@@ -1,0 +1,45 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:20b_clinical_drugs_by_kingdom a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Non-human organismal origins of MedlinePlus and WHO Essential Medicines grouped across vascular plants, fungi, bacteria, and animals."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pr: <http://www.wikidata.org/prop/reference/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?kingdom (COUNT(DISTINCT ?drug) AS ?clinical_compounds) (COUNT(DISTINCT ?taxon) AS ?taxa) WHERE {
+  VALUES (?k ?kingdom) {
+    (wd:Q27133 "Tracheophyta")
+    (wd:Q764 "Fungi")
+    (wd:Q10876 "Bacteria")
+    (wd:Q729 "Animalia")
+  }
+  {
+    ?drug wdt:P235 ?ik ; wdt:P10245 ?medline ; p:P703 ?stmt .
+    ?stmt ps:P703 ?taxon ; wikibase:rank ?rank ; prov:wasDerivedFrom/pr:P248 ?ref .
+  }
+  UNION
+  {
+    ?drug wdt:P235 ?ik ; wdt:P2868 wd:Q35456 ; p:P703 ?stmt .
+    ?stmt ps:P703 ?taxon ; wikibase:rank ?rank ; prov:wasDerivedFrom/pr:P248 ?ref .
+  }
+  FILTER(?taxon != wd:Q15978631 && ?rank != wikibase:DeprecatedRank)
+  ?taxon wdt:P171+ ?k .
+}
+GROUP BY ?kingdom
+ORDER BY DESC(?clinical_compounds)
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "clinical drugs, taxonomy, natural products" ;
+    dc:creator "LOTUS Contributors" .

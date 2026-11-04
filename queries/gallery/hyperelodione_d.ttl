@@ -1,0 +1,37 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/gallery/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:hyperelodione_d a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Structure statements of hyperelodione D (Q116482353), with rank, reason for deprecation, and reference."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX pr: <http://www.wikidata.org/prop/reference/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?smiles ?rank ?reason ?ref WHERE {
+  wd:Q116482353 p:P2017 ?s .
+  ?s ps:P2017 ?smiles ;
+     wikibase:rank ?rank .
+  OPTIONAL {
+    wd:Q116482353 p:P2017 ?s .
+    ?s pq:P2241 ?reason .
+  }
+  OPTIONAL {
+    wd:Q116482353 p:P2017 ?s .
+    ?s prov:wasDerivedFrom/pr:P248 ?ref .
+  }
+}
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "stereochemistry, curation, deprecation" ;
+    dc:creator "LOTUS Contributors" .

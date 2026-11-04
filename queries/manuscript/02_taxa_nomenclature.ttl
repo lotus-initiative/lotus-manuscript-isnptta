@@ -1,0 +1,29 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:02_taxa_nomenclature a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Chemically investigated taxa: how many carry synonym (P1420), basionym (P566), original combination (P1403) links, and vernacular names (P1843)?"@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+SELECT (COUNT(DISTINCT ?t) AS ?taxa)
+       (COUNT(DISTINCT ?tSyn) AS ?with_synonym)
+       (COUNT(DISTINCT ?tBas) AS ?with_basionym)
+       (COUNT(DISTINCT ?tVern) AS ?with_vernacular)
+WHERE {
+  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t . ?c wdt:P235 ?ik . } }
+  OPTIONAL { ?t wdt:P1420 ?s1 . BIND(?t AS ?tSyn) }
+  OPTIONAL { ?t wdt:P566 ?b1 . BIND(?t AS ?tBas) }
+  OPTIONAL { ?t wdt:P1843 ?v1 . BIND(?t AS ?tVern) }
+}
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "taxonomy, nomenclature" ;
+    dc:creator "LOTUS Contributors" .

@@ -1,0 +1,38 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:22_positive_control_audit a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Referenced non-deprecated found-in-taxon statements for 5-fluorouracil (wd:Q238512), exposing genuine marine reports alongside retrospective positive-control scraping from bioassay abstracts."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX pr: <http://www.wikidata.org/prop/reference/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?stmt ?taxon ?taxonName ?ref ?title WHERE {
+  wd:Q238512 p:P703 ?stmt .
+  ?stmt ps:P703 ?taxon ;
+        wikibase:rank ?rank ;
+        prov:wasDerivedFrom/pr:P248 ?ref .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  ?taxon wdt:P225 ?taxonName .
+  OPTIONAL {
+    ?ref rdfs:label ?title .
+    FILTER(LANG(?title) = "en")
+  }
+}
+ORDER BY ?taxonName ?ref
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "provenance, auditing, false positives" ;
+    dc:creator "LOTUS Contributors" .

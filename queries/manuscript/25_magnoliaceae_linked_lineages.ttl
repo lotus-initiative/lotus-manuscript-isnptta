@@ -1,0 +1,30 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:25_magnoliaceae_linked_lineages a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Parent-taxon edges, up to Magnoliaceae, of the names in segregate genera that Wikidata links to Magnolia species with recorded natural products (right tree of Figure 3A)."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?child_name ?parent_name WHERE {
+  VALUES ?taxon_name { "Aromadendron elegans" "Houpoea obovata" "Houpoea officinalis" "Lirianthe henryi" "Lirianthe pterocarpa" "Manglietia chevalieri" "Manglietia crassipes" "Manglietia garrettii" "Manglietiastrum sinicum" "Michelia cathcartii" "Michelia champaca" "Michelia kachirachirai" "Michelia lacei" "Michelia lanuginosa" "Michelia montana" "Michelia nilagirica" "Michelia rajaniana" "Michelia tsiampacca" "Oyama sieboldii" "Parakmeria yunnanensis" "Talauma arcabucoana" "Talauma gitigensis" "Talauma gloriensis" "Talauma mutabilis" "Talauma ovata" "Tsoongiodendron odorum" "Yulania acuminata" "Yulania biondii" "Yulania campbellii" "Yulania denudata" "Yulania liliiflora" "Yulania sprengeri" "Yulania tomentosa" }
+  ?fam wdt:P225 "Magnoliaceae" ; wdt:P105 wd:Q35409 .
+  ?t wdt:P225 ?taxon_name ; wdt:P105 wd:Q7432 .
+  ?t wdt:P171* ?c .
+  ?c wdt:P171 ?p .
+  ?p wdt:P171* ?fam .
+  ?c wdt:P225 ?child_name .
+  ?p wdt:P225 ?parent_name .
+}
+ORDER BY ?parent_name ?child_name
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "taxonomy, Magnoliaceae" ;
+    dc:creator "LOTUS Contributors" .
