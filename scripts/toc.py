@@ -174,7 +174,7 @@ def build_toc() -> None:
         ax2.text(x0 + 0.5 * w, 1.05, txt, ha="center", va="center", fontsize=3.5, fontweight="bold", color=ecol, linespacing=1.12)
 
     ax2.text(0.0, 1.17, "LINKED OPEN DATA", transform=ax2.transAxes, fontsize=4.9, fontweight="bold", color=INK)
-    ax2.text(0.0, 1.05, "One statement feeds 5 doors", transform=ax2.transAxes, fontsize=3.9, fontweight="bold", color=WD_BLUE)
+    ax2.text(0.0, 1.05, "One statement feeds 4 doors", transform=ax2.transAxes, fontsize=3.9, fontweight="bold", color=WD_BLUE)
 
     # ------------------------------------------------------------------
     # Panel 3 (Right): Reopen the flow (JNP coverage)
@@ -202,31 +202,31 @@ def build_toc() -> None:
     ax3.plot(rec_y, rec_c, color=WD_GREEN, lw=1.0, ls="--", zorder=3)
     ax3.scatter([2027, 2030], [45.0, 92.0], color=WD_GREEN, s=8, zorder=4)
 
-    ax3.text(1996.5, 88, "76%\n(1998–04)", ha="right", va="center", fontsize=3.5, fontweight="bold", color=WD_GREEN, linespacing=1.05)
+    ax3.text(1997.5, 86, "76%\n(1998–04)", ha="right", va="center", fontsize=3.3, fontweight="bold", color=WD_GREEN, linespacing=1.12)
     ax3.text(
         2021.5,
-        14,
+        13,
         "0.5%\n(2023–26)",
         ha="right",
         va="center",
-        fontsize=3.5,
+        fontsize=3.3,
         fontweight="bold",
         color=WD_RED,
-        linespacing=1.05,
+        linespacing=1.12,
     )
     ax3.text(
-        2035.0,
-        65,
+        2020.0,
+        83,
         "2027 SI:\nSMILES +\nOrganism",
-        ha="right",
+        ha="center",
         va="center",
-        fontsize=3.4,
+        fontsize=3.0,
         fontweight="bold",
         color=WD_GREEN,
-        linespacing=1.05,
+        linespacing=1.08,
     )
 
-    ax3.set_xlim(1982, 2035.5)
+    ax3.set_xlim(1982, 2034.5)
     ax3.set_ylim(0, 105)
     ax3.set_xticks([1985, 2005, 2025])
     ax3.set_xticklabels(["1985", "2005", "2025"], fontsize=4.1)

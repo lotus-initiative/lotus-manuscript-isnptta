@@ -168,6 +168,8 @@ def main() -> None:
         "cpb_pairs": int(jour[2]["pairs"]),
         "planta_med_pairs": int(jour[3]["pairs"]),
         "cnc_pairs": int(jour[4]["pairs"]),
+        "pairs_peak_year": int(max(yr, key=lambda r: int(r["new_pairs"]))["year"]),
+        "pairs_peak_val": int(max(yr, key=lambda r: int(r["new_pairs"]))["new_pairs"]),
         "pairs_2019": next(int(r["new_pairs"]) for r in yr if int(r["year"]) == 2019),
         "pairs_2023_2026": sum(int(r["new_pairs"]) for r in yr if int(r["year"]) >= 2023),
         "ros_old": next(int(r["?compounds"]) for r in ros if "Rosmarinus" in r["?name"]),
@@ -207,8 +209,14 @@ def main() -> None:
         "edelweiss_cur": int(nom_ex["1_edelweiss"]["?queried_compounds"]),
         "edelweiss_uni": int(nom_ex["1_edelweiss"]["?unified_compounds"]),
         "magnolia_bas": int(bas_zero["Houpoea officinalis"]["?only_o"]),
+        "rhodiola_bas": int(bas_zero["Sedum rosea"]["?only_o"]),
         "actaea_bas": int(bas_zero["Cimicifuga racemosa"]["?only_o"]),
         "tanacetum_bas": int(bas_zero["Chrysanthemum vulgare"]["?only_o"]),
+        "inula_uni": (
+            int(bas_splits["Pentanema britannicum"]["?only_o"])
+            + int(bas_splits["Pentanema britannicum"]["?only_t"])
+            + int(bas_splits["Pentanema britannicum"]["?shared"])
+        ),
         "dino_old": int(nom_ex["3_dinoflagellate"]["?queried_compounds"]),
         "dino_uni": int(nom_ex["3_dinoflagellate"]["?unified_compounds"]),
         "ros_genus_old": int(nom_ex["5_genus_rosmarinus"]["?queried_compounds"]),
@@ -306,6 +314,7 @@ def main() -> None:
         "D_hits": gs_rows["piperine"][0],
         "D_time": gs_rows["piperine"][2],
         "D_piper": next(cnt for t, cnt in gD_taxa if t == "Piper"),
+        "D_piperaceae": next(cnt for t, cnt in gD_taxa if t == "Piperaceae"),
         "D_other": [t for t, _ in gD_taxa if t not in ("Piper", "Piperaceae", "Peperomia")],
         "E_unified": int(gE["unified"]),
         "E_new": int(gE["new_name"]),

@@ -473,10 +473,10 @@ def build_figure4() -> None:
         "Replacement name\n(P694 / P12764)",
     ][::-1]
     sw_ex = [
-        "e.g., Leontopodium nivale (0 -> 49 cpds)",
-        "e.g., Houpoea officinalis (0 -> 226 cpds)",
-        "e.g., Gonyaulax tamarensis (12 -> 14 cpds)",
-        "e.g., Salvia rosmarinus (25 -> 304 cpds)",
+        f"e.g., Leontopodium nivale (0 -> {n['edelweiss_uni']} cpds)",
+        f"e.g., Houpoea officinalis (0 -> {n['magnolia_bas']} cpds)",
+        f"e.g., Gonyaulax tamarensis ({n['dino_old']} -> {n['dino_uni']} cpds)",
+        f"e.g., Salvia rosmarinus ({g['E_new']} -> {g['E_unified']} cpds)",
     ][::-1]
     sw_occ = [int(r["?occurrences_only_under_linked_name"]) for r in sw_rows][::-1]
     sw_tax = [int(r["?taxa"]) for r in sw_rows][::-1]
@@ -685,21 +685,21 @@ def build_figure5() -> None:
     axB.plot(proj_y, proj_c, color=WD_GREEN, lw=1.1, ls="--", zorder=3)
     axB.scatter(proj_y[1:], proj_c[1:], color=WD_GREEN, s=13, zorder=4)
 
-    # Unboxed Subtortin A structure inset sitting cleanly on white canvas
+    # Unboxed Subtortin A structure inset sitting cleanly on white canvas above the 1990 curve
     add_rdkit_svg_inset(
         axB,
         "subtortin_a",
-        bounds=(0.01, 0.51, 0.39, 0.29),
-        lw_scale=0.21,
-        box_facecolor="white",
+        bounds=(-0.02, 0.56, 0.34, 0.23),
+        lw_scale=0.19,
+        box_facecolor=None,
         box_edgecolor=None,
-        box_alpha=0.88,
+        box_alpha=0.0,
         caption="Subtortin A (JNP 2026)",
         caption_color=WD_GREY,
-        caption_size=3.9,
+        caption_size=3.7,
     )
 
-    axB.text(1997.0, 91, f"1998–2004:\n{n['jnp_cov_9804']}% cited", ha="right", va="center", fontsize=4.7, fontweight="bold", color=WD_GREEN)
+    axB.text(1997.0, 94.5, f"1998–2004:\n{n['jnp_cov_9804']}% cited", ha="right", va="center", fontsize=4.6, fontweight="bold", color=WD_GREEN, linespacing=1.18)
     axB.text(2014.5, 97, "2005 (>100%:\narchive dates)", ha="center", va="center", fontsize=4.4, color=WD_GREY)
     axB.annotate(
         f"2023–2026: {n['jnp_cov_2326']}%\n({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])} articles)",
@@ -812,7 +812,7 @@ def build_figure6() -> None:
     si_fields = [
         ("compound_id:", "1 (Subtortin A)", WD_RED),
         ("smiles:", "CC(=O)O[C@@H]1CC[C@]2(C)...", WD_RED),
-        ("organism:", "Cortinarius subtortus (Q10475342)", WD_BLUE),
+        ("organism:", "Cortinarius subtortus (-> wd:Q10475342)", WD_BLUE),
         ("context:", "fruiting body · new · 10.1021/...6c00850", WD_BLUE),
     ]
     for idx, (col_k, col_v, dot_c) in enumerate(si_fields):
@@ -861,7 +861,7 @@ def build_figure6() -> None:
     states = [
         ("existing_complete", "12/12 JNP demo", WD_GREEN),
         ("existing_updates", "add P703 / P248", WD_BLUE),
-        ("new_compound", "mint item + P235", TOL_AMBER),
+        ("new_compound", "mint item + P235", "#996600"),
         ("pending_deps", "await taxon QID", WD_GREY),
         ("not_checked", "offline (--offline)", WD_GREY),
         ("error", "halted safely", WD_RED),
@@ -943,10 +943,10 @@ def build_figure6() -> None:
     base_pct = [0.5, 0.01, 3.4, 1.5, 76.0][::-1]
     targ_pct = [90.0, 50.0, 15.0, 10.0, 95.0][::-1]
     base_short = [
-        f"0.5% ({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])})",
+        f"{n['jnp_cov_2326']}% ({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])})",
         f"0.01% ({n['qual_statements']} pairs)",
         f"{n['plant_pct']}% ({fmt(n['plant_investigated'])} spp.)",
-        f"1.1–1.9% ({fmt(int(n['fungi_inv']) + int(n['bacteria_inv']))} spp.)",
+        f"{n['fungi_pct']}–{n['bacteria_pct']}% ({fmt(int(n['fungi_inv']) + int(n['bacteria_inv']))} spp.)",
         f"{n['iso_pct']}% (172,772 cpds)",
     ][::-1]
     targ_short = [
