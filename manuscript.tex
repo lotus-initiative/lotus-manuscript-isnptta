@@ -1186,7 +1186,17 @@ compilation (\texttt{./mk\ all}) with no manual entry. All citations
 carry explicit Citation Typing Ontology (CiTO) annotations
 \citep{Peroni2012}, extracted at render time by
 \texttt{\_extensions/cito/cito.lua} into
-\texttt{data/processed/cito\_annotations.tsv}.
+\texttt{data/processed/cito\_annotations.tsv} and rendered in the
+bibliography. In accordance with American Chemical Society policy on
+computational writing and coding tools, large language model assistants
+(Anthropic Claude Opus 4.6 and Google Gemini 2.5 Pro within the
+Antigravity development environment) were used during software
+engineering of \texttt{lotus-explore-rs}, refactoring of Python
+(\texttt{uv}) data-processing and plotting scripts, and copy-editing of
+the manuscript text; all code, SPARQL queries, RDKit chemical
+depictions, \texttt{matplotlib} figures (none of which use generative
+image synthesis), and numerical claims were executed and verified
+deterministically by the authors.
 
 \section{Data and Code Availability}\label{data-and-code-availability}
 
@@ -1200,29 +1210,40 @@ Catalogue is available at
 queries, Python (\texttt{uv}) scripts, DuckDB SQL aggregations, raw and
 processed tables, CiTO citation annotations, Supporting Information
 templates, and the Quarto source of this article are openly available at
-\url{https://github.com/lotus-initiative/lotus-manuscript-isnptta}. All
-data in Wikidata and all figures in this manuscript are dedicated to the
-public domain under CC0.
+\url{https://github.com/lotus-initiative/lotus-manuscript-isnptta}
+\textbf{[TODO: Mint and insert permanent Zenodo archive DOI upon submission]}.
+All data in Wikidata and all figures in this manuscript are dedicated to
+the public domain under CC0.
+
+\section{Notes}\label{notes}
+
+\textbf{Author Contributions (CRediT).}
+\textbf{[TODO: Confirm final CRediT roles with all co-authors.]}
+P.-M.A.: Conceptualization, Investigation, Writing -- Review \& Editing,
+Funding Acquisition. J.B.: Conceptualization, Software, Methodology,
+Writing -- Review \& Editing. A.R.: Conceptualization, Data Curation,
+Formal Analysis, Software (\texttt{lotus-explore-rs}), Visualization,
+Writing -- Original Draft, Writing -- Review \& Editing.
+
+\textbf{Competing Financial Interests.}
+\textbf{[TODO: Confirm competing financial interest declaration with all co-authors; e.g., "J.B. is an employee of Collaborative Drug Discovery, Inc. P.-M.A. and A.R. declare no competing financial interest." or "The authors declare no competing financial interest."]}
 
 \begin{acknowledgement}
-\textbf{Author Contributions (CRediT).} P.-M.A.: Conceptualization,
-Investigation, Writing -- Review \& Editing, Funding Acquisition. J.B.:
-Conceptualization, Software, Methodology, Writing -- Review \& Editing.
-A.R.: Conceptualization, Data Curation, Formal Analysis, Software
-(\texttt{lotus-explore-rs}), Visualization, Writing -- Original Draft,
-Writing -- Review \& Editing.
+\textbf{Funding.}
+\textbf{[TODO: Confirm exact grant numbers and funding sources for P.-M.A. (e.g., SNSF grant number), J.B., and A.R. (ETH Zürich / SNSF), and add any specific individuals to thank by initials and surname per ACS style.]}
 
-We thank the generations of botanists, mycologists, microbiologists,
-marine biologists, pharmacognosists, phytochemists, taxonomists, and
-traditional knowledge holders whose observations form this living
-pharmacopeia; the Wikidata, Wikipedia, and Wikimedia Commons volunteer
-communities; Egon Willighagen, Jean-Luc Wolfender, Guido F. Pauli, and
-Geoffrey A. Cordell for discussions on open science and the generations
-of pharmacognosy; the developers of QLever (University of Freiburg),
-IDSM (IOCB Prague), and the SIB SPARQL examples ecosystem; and the
-University of Fribourg, Collaborative Drug Discovery, ETH Zürich, and
-the Swiss National Science Foundation (SNSF, grants 215524 and 214930)
-for support.
+\textbf{Use of Coding and Language Model Tools (ACS Policy Disclosure).}
+During the development of \texttt{lotus-explore-rs} and the preparation
+of this manuscript (2026), the authors used coding and language model
+assistants (Anthropic Claude Opus 4.6 and Google Gemini 2.5 Pro via the
+Antigravity IDE;
+\textbf{[TODO: confirm exact tools/versions used by all co-authors before submission]})
+to assist with Rust and Python script refactoring, SPARQL query
+formatting, and prose editing. All chemical structure depictions and
+figures were generated deterministically from primary data using RDKit
+and \texttt{matplotlib} scripts without generative image tools, and the
+authors reviewed, verified, and take full responsibility for all code,
+data, and text in the manuscript.
 
 \end{acknowledgement}
 
