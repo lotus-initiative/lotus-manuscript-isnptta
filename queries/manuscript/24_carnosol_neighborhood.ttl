@@ -1,0 +1,38 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:24_carnosol_neighborhood a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Following the links of one statement: the organisms in which carnosol (Q16634054) is recorded, grouped by genus, and the compounds most often recorded from the same organisms."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?kind ?label ?inchikey (COUNT(DISTINCT ?t) AS ?organisms) WHERE {
+  wd:Q16634054 p:P703/ps:P703 ?t .
+  {
+    ?t wdt:P171* ?g . ?g wdt:P105 wd:Q34740 ; wdt:P225 ?label .
+    BIND("genus" AS ?kind)
+  }
+  UNION
+  {
+    ?c p:P703/ps:P703 ?t .
+    FILTER(?c != wd:Q16634054)
+    ?c rdfs:label ?label ; wdt:P235 ?inchikey . FILTER(LANG(?label) = "en")
+    BIND("co-occurring compound" AS ?kind)
+  }
+}
+GROUP BY ?kind ?label ?inchikey
+ORDER BY ?kind DESC(?organisms) ?label
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "neighborhood, co-occurrence, carnosol" ;
+    dc:creator "LOTUS Contributors" .

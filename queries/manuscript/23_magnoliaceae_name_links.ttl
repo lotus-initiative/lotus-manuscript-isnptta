@@ -1,0 +1,34 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:23_magnoliaceae_name_links a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Species of Magnoliaceae with recorded natural products, their genus, the names in other Magnoliaceae genera that Wikidata links to them (synonym, basionym or replacement name, either direction), and the number of distinct compounds recorded under each name."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+SELECT ?taxon_name ?genus ?link_name ?link_genus ?n_taxon ?n_link WHERE {
+  ?fam wdt:P225 "Magnoliaceae" ; wdt:P105 wd:Q35409 .
+  { SELECT ?t (COUNT(DISTINCT ?c) AS ?n_taxon) WHERE { ?c p:P703/ps:P703 ?t } GROUP BY ?t }
+  ?t wdt:P105 wd:Q7432 ; wdt:P225 ?taxon_name ; wdt:P171 ?g .
+  ?g wdt:P225 ?genus ; wdt:P171+ ?fam .
+  OPTIONAL {
+    { ?l wdt:P1420|wdt:P566|wdt:P694 ?t } UNION { ?t wdt:P1420|wdt:P566|wdt:P694|wdt:P12763|wdt:P12766|wdt:P12764 ?l }
+    ?l wdt:P105 wd:Q7432 ; wdt:P225 ?link_name ; wdt:P171 ?lg .
+    ?lg wdt:P225 ?link_genus ; wdt:P171+ ?fam .
+    OPTIONAL { SELECT ?l (COUNT(DISTINCT ?c2) AS ?n_link) WHERE { ?c2 p:P703/ps:P703 ?l } GROUP BY ?l }
+  }
+}
+ORDER BY DESC(?n_taxon) ?taxon_name ?link_name
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "nomenclature, synonymy, Magnoliaceae" ;
+    dc:creator "LOTUS Contributors" .

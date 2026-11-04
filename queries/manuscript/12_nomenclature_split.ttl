@@ -1,0 +1,27 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:12_nomenclature_split a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Knowledge split across names: for taxon items linked by basionym (P566) or taxon synonym (P1420), compounds filed under the other name item and absent from the current one."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+SELECT ?link (COUNT(DISTINCT ?t) AS ?taxa) (COUNT(DISTINCT ?o) AS ?other_names) (COUNT(*) AS ?compound_occurrences_only_under_other_name) WHERE {
+  { SELECT DISTINCT ?link ?t ?o ?co WHERE {
+      { ?t wdt:P566 ?o . BIND("basionym" AS ?link) } UNION { ?t wdt:P1420 ?o . BIND("synonym" AS ?link) }
+      ?co wdt:P703 ?o ; wdt:P235 ?ik .
+      MINUS { ?co wdt:P703 ?t }
+  } }
+}
+GROUP BY ?link
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "nomenclature, synonymy" ;
+    dc:creator "LOTUS Contributors" .

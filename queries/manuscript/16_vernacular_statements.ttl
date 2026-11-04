@@ -1,0 +1,45 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:16_vernacular_statements a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Vernacular names (P1843): truthy (wdt:P1843) vs. full statement path (p:P1843/ps:P1843) across chemically investigated taxa and on Gentiana lutea (wd:Q158572), where a single preferred-rank name hides 64 other vernacular names under wdt:P1843."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+SELECT ?investigated_truthy_names ?investigated_statement_names ?gentiana_truthy ?gentiana_statements WHERE {
+  {
+    SELECT (COUNT(*) AS ?investigated_truthy_names) WHERE {
+      { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      ?t wdt:P1843 ?v .
+    }
+  }
+  {
+    SELECT (COUNT(*) AS ?investigated_statement_names) WHERE {
+      { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      ?t p:P1843/ps:P1843 ?v .
+    }
+  }
+  {
+    SELECT (COUNT(*) AS ?gentiana_truthy) WHERE {
+      wd:Q158572 wdt:P1843 ?v .
+    }
+  }
+  {
+    SELECT (COUNT(*) AS ?gentiana_statements) WHERE {
+      wd:Q158572 p:P1843/ps:P1843 ?v .
+    }
+  }
+}
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "vernacular names, statements" ;
+    dc:creator "LOTUS Contributors" .

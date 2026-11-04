@@ -1,0 +1,22 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/gallery/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:taxon_lineages a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Investigated taxa and the scientific names of all their ancestors (filtered to broad lineages locally)."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?t ?anc_name WHERE {
+  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+  ?t wdt:P171* ?anc . ?anc wdt:P225 ?anc_name .
+}
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "taxonomy, phylogeny" ;
+    dc:creator "LOTUS Contributors" .

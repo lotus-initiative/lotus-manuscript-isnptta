@@ -1,0 +1,22 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/gallery/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:rosemary_both_names a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Compounds reported from rosemary under either name."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?name (COUNT(DISTINCT ?c) AS ?compounds) WHERE {
+  VALUES ?name { "Rosmarinus officinalis" "Salvia rosmarinus" }
+  ?t wdt:P225 ?name . ?c wdt:P703 ?t ; wdt:P235 ?ik .
+} GROUP BY ?name
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "nomenclature, synonymy" ;
+    dc:creator "LOTUS Contributors" .
