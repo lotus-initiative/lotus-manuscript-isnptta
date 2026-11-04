@@ -1,0 +1,14 @@
+wd_nps_simillarity_to_classes	2026-10-30T10:45:23Z	https://query.wikidata.org/sparql	-1	65.200939
+piperine_similarity	2026-10-30T10:46:28Z	https://query.wikidata.org/sparql	-1	65.195277
+wd_nps_bioactivity_scholarly_subgraph	2026-10-30T10:47:01Z	https://query.wikidata.org/sparql	3371	32.681337
+quillaja_seeds	2026-10-30T10:47:17Z	https://qlever.dev/api/wikidata	4	0.173259
+piperine_seed	2026-10-30T10:47:17Z	https://qlever.dev/api/wikidata	1	0.122775
+piperine_by_taxon	2026-10-30T10:47:42Z	https://qlever.dev/api/wikidata	9	0.088754
+quillaja_by_taxon	2026-10-30T10:47:44Z	https://qlever.dev/api/wikidata	716	1.001221
+pathways_by_kingdom_class	2026-10-30T10:50:24Z	https://qlever.dev/api/wikidata	6	135.502387
+compound_classes	2026-10-30T10:50:38Z	https://qlever.dev/api/wikidata	184346	2.223992
+taxon_classes	2026-10-30T10:50:52Z	https://qlever.dev/api/wikidata	39451	12.077368
+taxon_lineages	2026-10-30T10:53:46Z	https://qlever.dev/api/wikidata	6	122.461941
+taxon_lineages	2026-10-30T10:54:04Z	https://qlever.dev/api/wikidata	983315	4.567355
+rosemary_both_names	2026-10-30T10:55:06Z	https://qlever.dev/api/wikidata	2	0.135569
+hyperelodione_d	2026-10-30T10:57:08Z	https://qlever.dev/api/wikidata	6	121.059409

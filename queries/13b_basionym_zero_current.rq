@@ -1,0 +1,17 @@
+# Renamed taxa linked by basionym (P566) where compounds are filed exclusively under one name and zero under the other.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?t_name ?o_name ?only_o WHERE {
+  {
+    SELECT ?t ?o (COUNT(DISTINCT ?co) AS ?only_o) WHERE {
+      ?t wdt:P566 ?o .
+      ?co wdt:P703 ?o ; wdt:P235 ?ik1 .
+      MINUS { ?ct wdt:P703 ?t ; wdt:P235 ?ik2 }
+    }
+    GROUP BY ?t ?o
+    ORDER BY DESC(?only_o)
+    LIMIT 25
+  }
+  ?t wdt:P225 ?t_name .
+  ?o wdt:P225 ?o_name .
+}
+ORDER BY DESC(?only_o)

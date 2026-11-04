@@ -1,0 +1,15 @@
+# Chemically investigated taxa: how many carry synonym (P1420), basionym (P566),
+# original combination (P1403) links, and vernacular names (P1843)?
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX schema: <http://schema.org/>
+SELECT (COUNT(DISTINCT ?t) AS ?taxa)
+       (COUNT(DISTINCT ?tSyn) AS ?with_synonym)
+       (COUNT(DISTINCT ?tBas) AS ?with_basionym)
+       (COUNT(DISTINCT ?tVern) AS ?with_vernacular)
+WHERE {
+  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t . ?c wdt:P235 ?ik . } }
+  OPTIONAL { ?t wdt:P1420 ?s1 . BIND(?t AS ?tSyn) }
+  OPTIONAL { ?t wdt:P566 ?b1 . BIND(?t AS ?tBas) }
+  OPTIONAL { ?t wdt:P1843 ?v1 . BIND(?t AS ?tVern) }
+}

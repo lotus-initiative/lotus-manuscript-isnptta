@@ -1,0 +1,11 @@
+# Ethnobotanical context: investigated taxa with a stated use (P366) - top uses.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?use ?useLabel (COUNT(DISTINCT ?t) AS ?taxa) WHERE {
+  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t . ?c wdt:P235 ?ik . } }
+  ?t wdt:P366 ?use .
+  OPTIONAL { ?use rdfs:label ?useLabel . FILTER(LANG(?useLabel) = "en") }
+}
+GROUP BY ?use ?useLabel ORDER BY DESC(?taxa) LIMIT 30

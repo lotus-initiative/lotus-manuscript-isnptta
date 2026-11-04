@@ -1,0 +1,8 @@
+# Compounds with occurrences and the broad structural classes they belong to (subclass chains in Wikidata).
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?c ?chem WHERE {
+  VALUES (?cls ?chem) { (wd:Q70702 "alkaloid") (wd:Q426694 "terpenoid") (wd:Q3561192 "flavonoid") (wd:Q516751 "polyketide") (wd:Q417181 "phenylpropanoid") (wd:Q61476 "fatty acid") (wd:Q172847 "peptide") (wd:Q177911 "steroid") }
+  { SELECT DISTINCT ?c WHERE { ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+  ?c wdt:P279+ ?cls .
+}

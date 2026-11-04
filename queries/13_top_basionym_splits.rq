@@ -1,0 +1,33 @@
+# Taxon pairs linked by basionym (P566) or taxon synonym (P1420) where compounds are split across both names.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?t_name ?o_name ?only_o ?only_t ?shared WHERE {
+  {
+    SELECT ?t ?o (COUNT(DISTINCT ?co) AS ?only_o) WHERE {
+      { ?t wdt:P566 ?o } UNION { ?t wdt:P1420 ?o }
+      ?co wdt:P703 ?o ; wdt:P235 ?ik1 .
+      MINUS { ?co wdt:P703 ?t }
+      FILTER EXISTS { ?ct wdt:P703 ?t }
+    }
+    GROUP BY ?t ?o
+    ORDER BY DESC(?only_o)
+    LIMIT 30
+  }
+  ?t wdt:P225 ?t_name .
+  ?o wdt:P225 ?o_name .
+  {
+    SELECT ?t ?o (COUNT(DISTINCT ?ct2) AS ?only_t) WHERE {
+      { ?t wdt:P566 ?o } UNION { ?t wdt:P1420 ?o }
+      ?ct2 wdt:P703 ?t ; wdt:P235 ?ik3 .
+      MINUS { ?ct2 wdt:P703 ?o }
+    }
+    GROUP BY ?t ?o
+  }
+  OPTIONAL {
+    SELECT ?t ?o (COUNT(DISTINCT ?cs) AS ?shared) WHERE {
+      { ?t wdt:P566 ?o } UNION { ?t wdt:P1420 ?o }
+      ?cs wdt:P703 ?t ; wdt:P703 ?o ; wdt:P235 ?ik4 .
+    }
+    GROUP BY ?t ?o
+  }
+}
+ORDER BY DESC(?only_o)

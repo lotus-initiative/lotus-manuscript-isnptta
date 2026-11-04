@@ -1,0 +1,7 @@
+# Species of  (Q729 animals) in Wikidata vs. species with >=1 compound occurrence.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+SELECT (COUNT(DISTINCT ?sp) AS ?species) (COUNT(DISTINCT ?spc) AS ?investigated) WHERE {
+  ?sp wdt:P171+ wd:Q729 animals ; wdt:P105 wd:Q7432 .
+  OPTIONAL { ?c wdt:P703 ?sp . ?c wdt:P235 ?ik . BIND(?sp AS ?spc) }
+}

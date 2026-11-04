@@ -1,0 +1,2 @@
+compound_number	name	smiles	status	organism	taxon_id	voucher_or_strain	part_or_condition	collection_place	collection_date	observation	evidence	doi
+1	<name>	<isomeric SMILES>	new|known	<scientific name with authority>	<NCBI:txid… | GBIF:… | OTT:… | wikidata:Q…>	<herbarium voucher or culture collection ID>	<organ, tissue, or culture medium>	<locality or GeoNames ID>	<YYYY-MM-DD>	isolated|detected	<NMR | X-ray | MS/MS (annotation level)>	<10.1021/acs.jnatprod.…>

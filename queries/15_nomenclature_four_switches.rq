@@ -1,0 +1,24 @@
+# Nomenclatural splitting across all four nomenclatural relationship switches implemented in lotus-explore-rs:
+# (1) taxon synonym / accepted name (P1420 / P12763)
+# (2) basionym / new combination (P566 / P12766)
+# (3) original combination / protonym (P1403 / P12765)
+# (4) replaced synonym / replacement name, nomen novum (P694 / P12764)
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?switch (COUNT(DISTINCT ?t) AS ?taxa) (COUNT(DISTINCT ?o) AS ?linked_names) (COUNT(DISTINCT ?pair) AS ?occurrences_only_under_linked_name) WHERE {
+  {
+    SELECT ?switch ?t ?o (CONCAT(STR(?t), "|", STR(?co)) AS ?pair) WHERE {
+      { ?t wdt:P1420|^wdt:P1420|wdt:P12763|^wdt:P12763 ?o . BIND("synonym_P1420_P12763" AS ?switch) }
+      UNION
+      { ?t wdt:P566|^wdt:P566|wdt:P12766|^wdt:P12766 ?o . BIND("basionym_P566_P12766" AS ?switch) }
+      UNION
+      { ?t wdt:P1403|^wdt:P1403|wdt:P12765|^wdt:P12765 ?o . BIND("protonym_P1403_P12765" AS ?switch) }
+      UNION
+      { ?t wdt:P694|^wdt:P694|wdt:P12764|^wdt:P12764 ?o . BIND("nomen_novum_P694_P12764" AS ?switch) }
+      FILTER(?t != ?o)
+      ?co wdt:P703 ?o ; wdt:P235 ?ik .
+      MINUS { ?co wdt:P703 ?t }
+    }
+  }
+}
+GROUP BY ?switch
+ORDER BY DESC(?occurrences_only_under_linked_name)

@@ -1,0 +1,6 @@
+?example	?queried_name	?linked_name	?switch	?queried_compounds	?linked_compounds	?unified_compounds
+"1_edelweiss"	"Leontopodium nivale"	"Leontopodium alpinum"	"synonym (P1420)"	0	33	33
+"2_magnolia"	"Houpoea officinalis"	"Magnolia officinalis"	"basionym (P566)"	0	226	226
+"3_dinoflagellate"	"Gonyaulax tamarensis"	"Alexandrium tamarense"	"protonym (P1403)"	8	10	10
+"4_rosemary"	"Salvia rosmarinus"	"Rosmarinus officinalis"	"nomen novum (P694)"	25	302	304
+"5_genus_rosmarinus"	"Rosmarinus (genus)"	"Salvia (genus)"	"genus synonym + P171*"	302	2131	2261

@@ -1,0 +1,9 @@
+# Taxa described as medicinal plants (P366 = Q188840): how many are chemically investigated?
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+SELECT (COUNT(DISTINCT ?t) AS ?medicinal) (COUNT(DISTINCT ?tc) AS ?investigated) WHERE {
+  ?t wdt:P366 wd:Q188840 .
+  OPTIONAL { ?c wdt:P703 ?t . ?c wdt:P235 ?ik . BIND(?t AS ?tc) }
+}

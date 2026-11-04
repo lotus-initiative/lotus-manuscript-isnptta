@@ -1,0 +1,9 @@
+# Chemically investigated fraction of vascular plant species (Tracheophyta, Q27133)
+# with at least one referenced compound occurrence vs. all species in Wikidata.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX schema: <http://schema.org/>
+SELECT (COUNT(DISTINCT ?sp) AS ?species) (COUNT(DISTINCT ?spc) AS ?investigated) WHERE {
+  ?sp wdt:P171+ wd:Q27133 ; wdt:P105 wd:Q7432 .
+  OPTIONAL { ?c wdt:P703 ?sp . ?c wdt:P235 ?ik . BIND(?sp AS ?spc) }
+}

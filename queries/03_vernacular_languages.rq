@@ -1,0 +1,10 @@
+# Languages in which chemically investigated taxa have vernacular names (P1843).
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX schema: <http://schema.org/>
+SELECT ?lang (COUNT(DISTINCT ?t) AS ?taxa) WHERE {
+  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t . ?c wdt:P235 ?ik . } }
+  ?t wdt:P1843 ?name .
+  BIND(LANG(?name) AS ?lang)
+}
+GROUP BY ?lang ORDER BY DESC(?taxa)

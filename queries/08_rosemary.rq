@@ -1,0 +1,8 @@
+# Occurrences filed under the old and the accepted name of rosemary.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?name (COUNT(DISTINCT ?c) AS ?compounds) WHERE {
+  VALUES ?name { "Rosmarinus officinalis" "Salvia rosmarinus" }
+  ?t wdt:P225 ?name .
+  ?c wdt:P703 ?t ; wdt:P235 ?ik .
+}
+GROUP BY ?name

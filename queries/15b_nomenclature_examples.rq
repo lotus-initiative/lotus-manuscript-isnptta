@@ -1,0 +1,54 @@
+# Five concrete nomenclatural closure examples across the four switches in lotus-explore-rs:
+# 1. Leontopodium nivale <-> Leontopodium alpinum [synonym P1420]
+# 2. Houpoea officinalis <-> Magnolia officinalis [basionym P566]
+# 3. Gonyaulax tamarensis <-> Alexandrium tamarense [original combination P1403]
+# 4. Salvia rosmarinus <-> Rosmarinus officinalis [replacement name / nomen novum P694]
+# 5. Genus Rosmarinus <-> Genus Salvia [genus synonym + child taxa P171*]
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT ?example ?queried_name ?linked_name ?switch ?queried_compounds ?linked_compounds ?unified_compounds WHERE {
+  {
+    SELECT ("1_edelweiss" AS ?example) ("Leontopodium nivale" AS ?queried_name) ("Leontopodium alpinum" AS ?linked_name) ("synonym (P1420)" AS ?switch)
+           ?queried_compounds ?linked_compounds ?unified_compounds WHERE {
+      { SELECT (COUNT(DISTINCT ?c) AS ?queried_compounds) WHERE { ?t wdt:P225 "Leontopodium nivale" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?linked_compounds) WHERE { ?t wdt:P225 "Leontopodium alpinum" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?unified_compounds) WHERE { VALUES ?n { "Leontopodium nivale" "Leontopodium alpinum" } ?t wdt:P225 ?n . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+    }
+  }
+  UNION
+  {
+    SELECT ("2_magnolia" AS ?example) ("Houpoea officinalis" AS ?queried_name) ("Magnolia officinalis" AS ?linked_name) ("basionym (P566)" AS ?switch)
+           ?queried_compounds ?linked_compounds ?unified_compounds WHERE {
+      { SELECT (COUNT(DISTINCT ?c) AS ?queried_compounds) WHERE { ?t wdt:P225 "Houpoea officinalis" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?linked_compounds) WHERE { ?t wdt:P225 "Magnolia officinalis" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?unified_compounds) WHERE { VALUES ?n { "Houpoea officinalis" "Magnolia officinalis" } ?t wdt:P225 ?n . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+    }
+  }
+  UNION
+  {
+    SELECT ("3_dinoflagellate" AS ?example) ("Gonyaulax tamarensis" AS ?queried_name) ("Alexandrium tamarense" AS ?linked_name) ("protonym (P1403)" AS ?switch)
+           ?queried_compounds ?linked_compounds ?unified_compounds WHERE {
+      { SELECT (COUNT(DISTINCT ?c) AS ?queried_compounds) WHERE { ?t wdt:P225 "Gonyaulax tamarensis" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?linked_compounds) WHERE { ?t wdt:P225 "Alexandrium tamarense" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?unified_compounds) WHERE { VALUES ?n { "Gonyaulax tamarensis" "Alexandrium tamarense" } ?t wdt:P225 ?n . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+    }
+  }
+  UNION
+  {
+    SELECT ("4_rosemary" AS ?example) ("Salvia rosmarinus" AS ?queried_name) ("Rosmarinus officinalis" AS ?linked_name) ("nomen novum (P694)" AS ?switch)
+           ?queried_compounds ?linked_compounds ?unified_compounds WHERE {
+      { SELECT (COUNT(DISTINCT ?c) AS ?queried_compounds) WHERE { ?t wdt:P225 "Salvia rosmarinus" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?linked_compounds) WHERE { ?t wdt:P225 "Rosmarinus officinalis" . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?unified_compounds) WHERE { VALUES ?n { "Salvia rosmarinus" "Rosmarinus officinalis" } ?t wdt:P225 ?n . ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
+    }
+  }
+  UNION
+  {
+    SELECT ("5_genus_rosmarinus" AS ?example) ("Rosmarinus (genus)" AS ?queried_name) ("Salvia (genus)" AS ?linked_name) ("genus synonym + P171*" AS ?switch)
+           ?queried_compounds ?linked_compounds ?unified_compounds WHERE {
+      { SELECT (COUNT(DISTINCT ?c) AS ?queried_compounds) WHERE { ?g wdt:P225 "Rosmarinus" . ?sub wdt:P171* ?g . ?c wdt:P703 ?sub ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?linked_compounds) WHERE { ?g wdt:P225 "Salvia" . ?sub wdt:P171* ?g . ?c wdt:P703 ?sub ; wdt:P235 ?ik . } }
+      { SELECT (COUNT(DISTINCT ?c) AS ?unified_compounds) WHERE { VALUES ?gn { "Rosmarinus" "Salvia" } ?g wdt:P225 ?gn . ?sub wdt:P171* ?g . ?c wdt:P703 ?sub ; wdt:P235 ?ik . } }
+    }
+  }
+}
+ORDER BY ?example

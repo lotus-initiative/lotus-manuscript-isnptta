@@ -1,0 +1,10 @@
+{
+    "exception": "User submitted timeout was higher than what is currently allowed by this instance (30s). Please use a valid-access token to override this server configuration.",
+    "query": "# Headline counts: referenced structure-organism pairs in Wikidata.\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX prov: <http://www.w3.org/ns/prov#>\nPREFIX pr: <http://www.wikidata.org/prop/reference/>\nSELECT (COUNT(DISTINCT ?c) AS ?compounds) (COUNT(DISTINCT ?t) AS ?taxa) (COUNT(DISTINCT ?r) AS ?references) (COUNT(DISTINCT ?s) AS ?statements) WHERE {\n  ?c wdt:P235 ?ik ; p:P703 ?s .\n  ?s ps:P703 ?t ; prov:wasDerivedFrom ?ref .\n  ?ref pr:P248 ?r .\n}\n",
+    "resultsize": 0,
+    "status": "ERROR",
+    "time": {
+        "computeResult": 1,
+        "total": 1
+    }
+}

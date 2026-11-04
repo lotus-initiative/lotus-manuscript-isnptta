@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Compute every manuscript statistic from data/raw/ and data/processed/.
+
+Writes data/processed/numbers.json and data/processed/numbers_summary.tsv so that
+both Python and R/Quarto read the exact same pre-computed dictionary with zero
+duplicated logic.
+
+Run via uv:
+    uv run python scripts/compute_numbers.py
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import pathlib
+from typing import Any
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW_DIR = ROOT / "data" / "raw"
+PROC_DIR = ROOT / "data" / "processed"
+
+
+def read_tsv_dicts(path: pathlib.Path) -> list[dict[str, str]]:
+    lines = [ln for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    if not lines:
+        return []
+    headers = lines[0].split("\t")
+    rows = []
+    for ln in lines[1:]:
+        vals = ln.split("\t")
+        rows.append(dict(zip(headers, vals)))
+    return rows
+
+
+def read_tsv_rows(path: pathlib.Path) -> list[list[str]]:
+    return [
+        ln.split("\t")
+        for ln in path.read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+
+
+def unq(val: str) -> str:
+    v = val.strip()
+    if v.startswith('"'):
+        v = v[1:]
+    if '"@' in v:
+        v = v.split('"@', 1)[0]
+    elif v.endswith('"'):
+        v = v[:-1]
+    return v
+
+
+def pct(a: float | int, b: float | int, digits: int = 1) -> str:
+    return f"{100.0 * float(a) / float(b):.{digits}f}"
+
+
+def fmt(x: int | float) -> str:
+    return f"{int(round(float(x))):,}"
+
+
+def main() -> None:
+    nom = read_tsv_dicts(RAW_DIR / "02_taxa_nomenclature.tsv")[0]
+    lang = read_tsv_dicts(RAW_DIR / "03_vernacular_languages.tsv")
+    ster = read_tsv_dicts(RAW_DIR / "04_stereo.tsv")[0]
+    wpc = read_tsv_dicts(RAW_DIR / "05a_wikipedia_compounds.tsv")[0]
+    wpt = read_tsv_dicts(RAW_DIR / "05b_wikipedia_taxa.tsv")[0]
+    pl = read_tsv_dicts(RAW_DIR / "06_plant_coverage.tsv")[0]
+    use = read_tsv_dicts(RAW_DIR / "07_taxon_uses.tsv")
+    exp = read_tsv_dicts(PROC_DIR / "export_headline.tsv")[0]
+    jour = read_tsv_dicts(PROC_DIR / "export_journals.tsv")
+    yr = read_tsv_dicts(PROC_DIR / "export_pairs_by_year.tsv")
+    cpt = read_tsv_dicts(PROC_DIR / "export_compounds_per_taxon.tsv")
+    tpc = read_tsv_dicts(PROC_DIR / "export_taxa_per_compound.tsv")
+    ros = read_tsv_dicts(RAW_DIR / "08_rosemary.tsv")
+    opsin = json.loads((RAW_DIR / "wd_labels_to_iupac_statistics.json").read_text(encoding="utf-8"))["summary"]
+
+    grp = {
+        g_name: read_tsv_dicts(RAW_DIR / f"09_species_{g_name}.tsv")[0]
+        for g_name in ("fungi", "bacteria", "animals")
+    }
+    qual = read_tsv_dicts(RAW_DIR / "10_occurrence_qualifiers.tsv")
+    medc = read_tsv_dicts(RAW_DIR / "11_medicinal_coverage.tsv")[0]
+    split_other = {unq(r["?link"]): r for r in read_tsv_dicts(RAW_DIR / "12_nomenclature_split.tsv")}
+    split_cur = {unq(r["?link"]): r for r in read_tsv_dicts(RAW_DIR / "12b_nomenclature_current.tsv")}
+    bas_splits = {unq(r["?t_name"]): r for r in read_tsv_dicts(RAW_DIR / "13_top_basionym_splits.tsv")}
+    bas_zero = {unq(r["?t_name"]): r for r in read_tsv_dicts(RAW_DIR / "13b_basionym_zero_current.tsv")}
+    four_sw = {unq(r["?switch"]): r for r in read_tsv_dicts(RAW_DIR / "15_nomenclature_four_switches.tsv")}
+    nom_ex = {unq(r["?example"]): r for r in read_tsv_dicts(RAW_DIR / "15b_nomenclature_examples.tsv")}
+    vern_stmt = read_tsv_dicts(RAW_DIR / "16_vernacular_statements.tsv")[0]
+
+    jnp_rec7 = read_tsv_dicts(PROC_DIR / "export_jnp_recent_7.tsv")
+    rec_sum = {r["method"]: r for r in read_tsv_dicts(RAW_DIR / "structure_recovery_summary.tsv")}
+    jnp_cr = {int(r["year"]): int(r["articles"]) for r in read_tsv_dicts(RAW_DIR / "crossref_jnp_articles_by_year.tsv")}
+    jnp_lt = {int(r["year"]): int(r["jnp_references"]) for r in read_tsv_dicts(PROC_DIR / "export_jnp_refs_by_year.tsv") if r["year"]}
+
+    def cov_period(a: int, b: int, digits: int = 0) -> str:
+        refs = sum(jnp_lt.get(y, 0) for y in range(a, b + 1) if y != 2005 and jnp_cr.get(y, 0) > 0)
+        arts = sum(jnp_cr.get(y, 0) for y in range(a, b + 1) if y != 2005 and jnp_cr.get(y, 0) > 0)
+        return pct(refs, arts, digits)
+
+    cat_q = {r["category"]: int(r["queries"]) for r in read_tsv_dicts(RAW_DIR / "catalogue_counts.tsv")}
+
+    def use_n(qid: str) -> int:
+        for r in use:
+            if f"/{qid}>" in r["?use"]:
+                return int(r["?taxa"])
+        return 0
+
+    bas_other_val = int(split_other["basionym"]["?compound_occurrences_only_under_other_name"])
+    bas_cur_val = int(split_cur["basionym"]["?compound_occurrences_under_current_name"])
+
+    n: dict[str, Any] = {
+        "compounds": int(exp["compounds"]),
+        "connectivities": int(exp["connectivities"]),
+        "taxa": int(exp["taxa"]),
+        "references": int(exp["references_"]),
+        "pairs": int(exp["pairs"]),
+        "triplets": int(exp["triplets"]),
+        "jnp_pairs": int(exp["jnp_pairs"]),
+        "jnp_refs": int(exp["jnp_references"]),
+        "jnp_pct": pct(int(exp["jnp_pairs"]), int(exp["pairs"])),
+        "jnp_rank": next(i + 1 for i, r in enumerate(jour) if r["journal"] == "Journal of Natural Products"),
+        "top_journal": jour[0]["journal"],
+        "iso_pct": pct(int(ster["?with_isomeric_smiles"]), int(ster["?compounds"])),
+        "flat_pct": pct(int(ster["?compounds"]) - int(ster["?with_isomeric_smiles"]), int(ster["?compounds"])),
+        "plant_species": int(pl["?species"]),
+        "plant_investigated": int(pl["?investigated"]),
+        "plant_pct": pct(int(pl["?investigated"]), int(pl["?species"])),
+        "taxa_wp_pct": pct(int(wpt["?with_article"]), int(nom["?taxa"])),
+        "taxa_wp_articles": int(wpt["?articles"]),
+        "cpd_wp": int(wpc["?with_article"]),
+        "cpd_wp_pct": pct(int(wpc["?with_article"]), int(ster["?compounds"])),
+        "cpd_wp_articles": int(wpc["?articles"]),
+        "vern_taxa": int(nom["?with_vernacular"]),
+        "vern_pct": pct(int(nom["?with_vernacular"]), int(nom["?taxa"]), 0),
+        "vern_langs": len(lang),
+        "vern_truthy_names": int(vern_stmt["?investigated_truthy_names"]),
+        "vern_statement_names": int(vern_stmt["?investigated_statement_names"]),
+        "vern_hidden_names": int(vern_stmt["?investigated_statement_names"]) - int(vern_stmt["?investigated_truthy_names"]),
+        "gentiana_truthy": int(vern_stmt["?gentiana_truthy"]),
+        "gentiana_statements": int(vern_stmt["?gentiana_statements"]),
+        "basionym": int(nom["?with_basionym"]),
+        "basionym_pct": pct(int(nom["?with_basionym"]), int(nom["?taxa"]), 0),
+        "synonym": int(nom["?with_synonym"]),
+        "medicinal": use_n("Q188840"),
+        "food": use_n("Q2095"),
+        "taxa_le5_pct": pct(
+            sum(int(r["taxa"]) for r in cpt if int(r["n_compounds"]) <= 5),
+            sum(int(r["taxa"]) for r in cpt),
+            0,
+        ),
+        "cpd_single": sum(int(r["compounds"]) for r in tpc if int(r["n_taxa"]) == 1),
+        "cpd_single_pct": pct(
+            sum(int(r["compounds"]) for r in tpc if int(r["n_taxa"]) == 1),
+            sum(int(r["compounds"]) for r in tpc),
+            1,
+        ),
+        "taxa_single": sum(int(r["taxa"]) for r in cpt if int(r["n_compounds"]) == 1),
+        "taxa_single_pct": pct(
+            sum(int(r["taxa"]) for r in cpt if int(r["n_compounds"]) == 1),
+            sum(int(r["taxa"]) for r in cpt),
+            1,
+        ),
+        "phytochem_pairs": int(jour[0]["pairs"]),
+        "phytochem_refs": int(jour[0]["references_"]),
+        "cpb_pairs": int(jour[2]["pairs"]),
+        "planta_med_pairs": int(jour[3]["pairs"]),
+        "cnc_pairs": int(jour[4]["pairs"]),
+        "pairs_2019": next(int(r["new_pairs"]) for r in yr if int(r["year"]) == 2019),
+        "pairs_2023_2026": sum(int(r["new_pairs"]) for r in yr if int(r["year"]) >= 2023),
+        "ros_old": next(int(r["?compounds"]) for r in ros if "Rosmarinus" in r["?name"]),
+        "ros_new": next(int(r["?compounds"]) for r in ros if "Salvia" in r["?name"]),
+        "opsin_total": int(opsin["total_input"]),
+        "opsin_match": int(opsin["matches"]),
+        "opsin_fail": int(opsin["total_input"]) - int(opsin["matches"]),
+        "opsin_pct": f"{float(opsin['success_rate']):.1f}",
+        "opsin_fail_pct": f"{100.0 - float(opsin['success_rate']):.1f}",
+        "fungi_pct": pct(int(grp["fungi"]["?investigated"]), int(grp["fungi"]["?species"])),
+        "fungi_inv": int(grp["fungi"]["?investigated"]),
+        "bacteria_pct": pct(int(grp["bacteria"]["?investigated"]), int(grp["bacteria"]["?species"])),
+        "bacteria_inv": int(grp["bacteria"]["?investigated"]),
+        "animals_pct": pct(int(grp["animals"]["?investigated"]), int(grp["animals"]["?species"]), 2),
+        "animals_inv": int(grp["animals"]["?investigated"]),
+        "qual_statements": sum(int(r["?statements"]) for r in qual),
+        "qual_part": next(int(r["?statements"]) for r in qual if "P518>" in r["?q"]),
+        "medicinal_all": int(medc["?medicinal"]),
+        "medicinal_inv_pct": pct(int(medc["?investigated"]), int(medc["?medicinal"]), 0),
+        "bas_taxa": int(split_other["basionym"]["?taxa"]),
+        "bas_other": bas_other_val,
+        "bas_cur": bas_cur_val,
+        "bas_cur_taxa": int(split_cur["basionym"]["?taxa"]),
+        "bas_miss_pct": pct(bas_other_val, bas_other_val + bas_cur_val, 1),
+        "syn_taxa": int(split_other["synonym"]["?taxa"]),
+        "syn_other": int(split_other["synonym"]["?compound_occurrences_only_under_other_name"]),
+        # Bidirectional 4-switch counts from 15_nomenclature_four_switches.tsv
+        "sw_syn_taxa": int(four_sw["synonym_P1420_P12763"]["?taxa"]),
+        "sw_syn_occ": int(four_sw["synonym_P1420_P12763"]["?occurrences_only_under_linked_name"]),
+        "sw_bas_taxa": int(four_sw["basionym_P566_P12766"]["?taxa"]),
+        "sw_bas_occ": int(four_sw["basionym_P566_P12766"]["?occurrences_only_under_linked_name"]),
+        "sw_pro_taxa": int(four_sw["protonym_P1403_P12765"]["?taxa"]),
+        "sw_pro_occ": int(four_sw["protonym_P1403_P12765"]["?occurrences_only_under_linked_name"]),
+        "sw_nov_taxa": int(four_sw["nomen_novum_P694_P12764"]["?taxa"]),
+        "sw_nov_occ": int(four_sw["nomen_novum_P694_P12764"]["?occurrences_only_under_linked_name"]),
+        # Showcase examples
+        "edelweiss_cur": int(nom_ex["1_edelweiss"]["?queried_compounds"]),
+        "edelweiss_uni": int(nom_ex["1_edelweiss"]["?unified_compounds"]),
+        "magnolia_bas": int(bas_zero["Houpoea officinalis"]["?only_o"]),
+        "actaea_bas": int(bas_zero["Cimicifuga racemosa"]["?only_o"]),
+        "tanacetum_bas": int(bas_zero["Chrysanthemum vulgare"]["?only_o"]),
+        "dino_old": int(nom_ex["3_dinoflagellate"]["?queried_compounds"]),
+        "dino_uni": int(nom_ex["3_dinoflagellate"]["?unified_compounds"]),
+        "ros_genus_old": int(nom_ex["5_genus_rosmarinus"]["?queried_compounds"]),
+        "ros_genus_uni": int(nom_ex["5_genus_rosmarinus"]["?unified_compounds"]),
+        "ligusticum_old": int(bas_splits["Oreocome striata"]["?only_o"]),
+        "ligusticum_new": int(bas_splits["Oreocome striata"]["?only_t"]),
+        "ligusticum_shared": int(bas_splits["Oreocome striata"]["?shared"]),
+        "picrorhiza_old": int(bas_splits["Neopicrorhiza scrophulariiflora"]["?only_o"]),
+        "picrorhiza_new": int(bas_splits["Neopicrorhiza scrophulariiflora"]["?only_t"]),
+        "picrorhiza_shared": int(bas_splits["Neopicrorhiza scrophulariiflora"]["?shared"]),
+        "jnp_cov_9804": cov_period(1998, 2004),
+        "jnp_cov_1620": cov_period(2016, 2020),
+        "jnp_cov_2326": cov_period(2023, 2026, 1),
+        "jnp_2005_refs": jnp_lt.get(2005, 0),
+        "jnp_2005_articles": jnp_cr.get(2005, 0),
+        "jnp_articles_2326": sum(v for y, v in jnp_cr.items() if y >= 2023 and v > 0),
+        "jnp_refs_2326": sum(jnp_lt.get(y, 0) for y, v in jnp_cr.items() if y >= 2023 and v > 0),
+        "jnp_rec_pairs": len(jnp_rec7),
+        "jnp_rec_taxa": len({r["taxon_qid"] for r in jnp_rec7}),
+        "jnp_rec_cpds": len({r["compound_qid"] for r in jnp_rec7}),
+        "rec_n": int(rec_sum["smiles_2027"]["n_total"]),
+        "rec_opsin_p": int(rec_sum["opsin"]["planar_hits"]),
+        "rec_opsin_e": int(rec_sum["opsin"]["exact_hits"]),
+        "rec_cir_p": int(rec_sum["cir"]["planar_hits"]),
+        "rec_cir_e": int(rec_sum["cir"]["exact_hits"]),
+        "rec_cir_p_pct": rec_sum["cir"]["planar_pct"],
+        "rec_cir_e_pct": rec_sum["cir"]["exact_pct"],
+        "rec_chembl_p": int(rec_sum["chembl"]["planar_hits"]),
+        "rec_chembl_e": int(rec_sum["chembl"]["exact_hits"]),
+        "rec_chembl_p_pct": rec_sum["chembl"]["planar_pct"],
+        "rec_chembl_e_pct": rec_sum["chembl"]["exact_pct"],
+        "rec_pubchem_p": int(rec_sum["pubchem"]["planar_hits"]),
+        "rec_pubchem_e": int(rec_sum["pubchem"]["exact_hits"]),
+        "rec_pubchem_p_pct": rec_sum["pubchem"]["planar_pct"],
+        "rec_pubchem_e_pct": rec_sum["pubchem"]["exact_pct"],
+        "rec_decimer_p": int(rec_sum["decimer"]["planar_hits"]),
+        "rec_decimer_e": int(rec_sum["decimer"]["exact_hits"]),
+        "rec_decimer_p_pct": rec_sum["decimer"]["planar_pct"],
+        "rec_decimer_e_pct": rec_sum["decimer"]["exact_pct"],
+        "rec_union_p": int(rec_sum["union_posthoc"]["planar_hits"]),
+        "rec_union_e": int(rec_sum["union_posthoc"]["exact_hits"]),
+        "rec_union_p_pct": rec_sum["union_posthoc"]["planar_pct"],
+        "rec_union_e_pct": rec_sum["union_posthoc"]["exact_pct"],
+        "catalogue_total": sum(cat_q.values()),
+        "catalogue_np": cat_q["NPs"],
+        "snapshot": "2026-10-29",
+    }
+
+    # Gallery metrics (Figure 1)
+    gt_rows = read_tsv_rows(RAW_DIR / "_gallery_timing.tsv")
+    gtime_map: dict[str, float] = {}
+    for r in gt_rows:
+        q_name, _, _, rows_s, time_s = r[0], r[1], r[2], int(r[3]), float(r[4])
+        if rows_s >= 100 or q_name in ("rosemary_both_names", "piperine_seed", "quillaja_seeds"):
+            gtime_map[q_name] = time_s
+
+    gs_rows = {r[0]: (int(r[1]), float(r[2]), float(r[3])) for r in read_tsv_rows(RAW_DIR / "_gallery_similarity.tsv")}
+    gA = read_tsv_dicts(PROC_DIR / "gallery_A_classes.tsv")
+
+    def gApct(lin_name: str, chem_name: str) -> float:
+        for r in gA:
+            if r["lineage"] == lin_name and r["chem"] == chem_name:
+                return float(r["pct"])
+        return 0.0
+
+    gB_rows = read_tsv_rows(RAW_DIR / "gallery_quillaja_by_taxon.tsv")[1:]
+    gB_filtered = [(unq(r[1]), int(r[2])) for r in gB_rows if unq(r[1]) != "Quillaja"]
+
+    gC_rows = read_tsv_rows(RAW_DIR / "gallery_wd_nps_bioactivity_scholarly_subgraph.tsv")[1:]
+    gD_rows = read_tsv_rows(RAW_DIR / "gallery_piperine_by_taxon.tsv")[1:]
+    gD_taxa = [(unq(r[1]), int(r[2])) for r in gD_rows]
+    gE = read_tsv_dicts(PROC_DIR / "gallery_E_rosemary.tsv")[0]
+
+    cc_lines = (RAW_DIR / "gallery_compound_classes.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    classified_cpds = len({ln.split("\t", 1)[0] for ln in cc_lines if ln.strip()})
+
+    g: dict[str, Any] = {
+        "A_time": f"{gtime_map['compound_classes'] + gtime_map['taxon_lineages']:.0f}",
+        "A_classified": fmt(classified_cpds),
+        "A_cnid_terp": gApct("Cnidarians", "terpenoid"),
+        "A_echi_ster": gApct("Echinoderms", "steroid"),
+        "A_tuni_alk": gApct("Tunicates", "alkaloid"),
+        "A_bryo_alk": gApct("Bryozoans", "alkaloid"),
+        "A_liver_terp": gApct("Liverworts", "terpenoid"),
+        "A_moss_pk": gApct("Mosses", "polyketide"),
+        "B_hits": fmt(gs_rows["quillaja"][0]),
+        "B_taxa": fmt(len(gB_rows)),
+        "B_time": gs_rows["quillaja"][2],
+        "B_top": [t for t, _ in gB_filtered[:4]],
+        "B_top_n": [cnt for _, cnt in gB_filtered[:4]],
+        "C_cpd": len({r[2] for r in gC_rows}),
+        "C_taxa": len({r[0] for r in gC_rows}),
+        "C_refs": len({r[5] for r in gC_rows}),
+        "C_time": f"{gtime_map['wd_nps_bioactivity_scholarly_subgraph']:.0f}",
+        "D_hits": gs_rows["piperine"][0],
+        "D_time": gs_rows["piperine"][2],
+        "D_piper": next(cnt for t, cnt in gD_taxa if t == "Piper"),
+        "D_other": [t for t, _ in gD_taxa if t not in ("Piper", "Piperaceae", "Peperomia")],
+        "E_unified": int(gE["unified"]),
+        "E_new": int(gE["new_name"]),
+        "E_old_only": int(gE["old_name"]) - int(gE["shared"]),
+        "E_time": f"{gtime_map['rosemary_both_names']:.1f}",
+    }
+
+    # Downstream services (Figure 3)
+    sc_rows = read_tsv_rows(RAW_DIR / "service_counts.tsv")
+    sc_map = {(r[0], r[1]): r[2] for r in sc_rows}
+    s: dict[str, Any] = {
+        "wp_module_articles": sum(int(r[2]) for r in sc_rows if r[0].startswith("wikipedia_")),
+        "pubchem_annotations": fmt(int(sc_map[("pubchem", "lotus_annotations")])),
+        "pubchem_updated": sc_map[("pubchem", "lotus_last_updated")].replace("/", "-"),
+        "zenodo_records": int(sc_map[("zenodo", "records")]),
+        "mastodon_posts": int(sc_map[("mastodon", "posts")]),
+        "mastodon_followers": int(sc_map[("mastodon", "followers")]),
+        "date": sc_rows[0][3],
+    }
+
+    payload = {"n": n, "g": g, "s": s}
+    out_json = PROC_DIR / "numbers.json"
+    out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+    out_tsv = PROC_DIR / "numbers_summary.tsv"
+    tsv_lines = ["group\tkey\tvalue"]
+    for grp_key, grp_dict in payload.items():
+        for k, v in grp_dict.items():
+            val_str = json.dumps(v) if isinstance(v, list) else str(v)
+            tsv_lines.append(f"{grp_key}\t{k}\t{val_str}")
+    out_tsv.write_text("\n".join(tsv_lines) + "\n", encoding="utf-8")
+    print(f"[numbers] Computed {len(n)} n-metrics, {len(g)} g-metrics, {len(s)} s-metrics -> {out_json.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

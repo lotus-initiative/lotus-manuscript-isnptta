@@ -1,0 +1,8 @@
+# Compounds with occurrences: share with isomeric SMILES (P2017) vs connectivity only.
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX schema: <http://schema.org/>
+SELECT (COUNT(DISTINCT ?c) AS ?compounds) (COUNT(DISTINCT ?cIso) AS ?with_isomeric_smiles) WHERE {
+  { SELECT DISTINCT ?c WHERE { ?c wdt:P703 ?t . ?c wdt:P235 ?ik . } }
+  OPTIONAL { ?c wdt:P2017 ?iso . BIND(?c AS ?cIso) }
+}
