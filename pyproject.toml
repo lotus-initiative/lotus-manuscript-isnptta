@@ -1,0 +1,59 @@
+[project]
+name = "lotus-manuscript-isnptta"
+version = "0.1.0"
+description = "Reproducible data acquisition, DuckDB summarization, chemical depiction, and metric computation for 'Names Change, Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata'"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+# Code and scripts: MIT; manuscript text, figures, and documentation: CC-BY-4.0 (see LICENSE).
+license = { text = "MIT AND CC-BY-4.0" }
+authors = [
+  { name = "Pierre-Marie Allard" },
+  { name = "Jonathan Bisson" },
+  { name = "Adriano Rutz", email = "adrutz@ethz.ch" },
+]
+dependencies = [
+  "cmcrameri>=1.10",
+  "duckdb>=1.1.0",
+  "httpx>=0.27.0",
+  "ipykernel>=7.4.0",
+  "jupyter>=1.1.1",
+  "matplotlib>=3.11.2",
+  "pillow>=10.0.0",
+  "rdkit>=2024.3.1",
+]
+
+[project.urls]
+Repository = "https://github.com/lotus-initiative/lotus-manuscript-isnptta"
+
+[tool.uv]
+# Keep the lockfile installable on Intel macOS, where recent RDKit releases have no wheel.
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.15",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 140
+extend-exclude = ["_extensions"]
+src = ["scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE", "S110", "RUF"]
+ignore = [
+  "E501",   # long f-strings and figure labels; formatter handles code layout
+  "RUF001", # prime and en-dash characters in chemical names and labels are intentional
+  "RUF002",
+  "RUF003",
+  "B905",   # zip() over parallel figure lists; strict= adds noise without catching anything here
+]
+
+[tool.ruff.lint.per-file-ignores]
+# _min_clearance is defined and called within the same loop iteration
+"scripts/depict_structures.py" = ["B023"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

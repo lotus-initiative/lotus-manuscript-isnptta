@@ -1,0 +1,47 @@
+This repository separates licensing between creative content and software/scripts:
+
+- **Manuscript prose, Supporting Information text, figures, TOC graphic, and documentation** (`manuscript.qmd`, `si/`, `figures/`, `toc/`, `README.md`, and rendered PDFs) are licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0 / CC-BY-4.0)** license (`https://creativecommons.org/licenses/by/4.0/`).
+- **Source code, scripts, tests, build configuration, Lua filters, and SPARQL queries** (`scripts/`, `tests/`, `queries/`, `mk`, `_extensions/cito/`) are licensed under the **MIT License** included below.
+- **Data and third-party materials:** Wikidata structured data remain dedicated to the public domain under Creative Commons Zero v1.0 Universal (`CC0-1.0`). Vendored templates and third-party bibliographic or database content (`_extensions/acs/`, article titles, Open Tree of Life, Crossref, PubChem, and ChEMBL content) remain under the terms of their respective sources.
+
+---
+
+## The MIT License (Code, Scripts, and Queries)
+
+Copyright (c) 2026 Pierre-Marie Allard, Jonathan Bisson, and Adriano Rutz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Creative Commons Attribution 4.0 International (Text, Figures, and Documentation)
+
+You are free to share (copy and redistribute the material in any medium or
+format) and adapt (remix, transform, and build upon the material for any
+purpose, even commercially) under the following terms:
+
+- **Attribution:** You must give appropriate credit to Pierre-Marie Allard,
+  Jonathan Bisson, and Adriano Rutz, provide a link to the license
+  (`https://creativecommons.org/licenses/by/4.0/`), and indicate if changes
+  were made.
+- **No additional restrictions:** You may not apply legal terms or
+  technological measures that legally restrict others from doing anything the
+  license permits.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
