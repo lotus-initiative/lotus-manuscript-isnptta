@@ -1,0 +1,64 @@
+extends: substitution
+message: "Use ACS American English spelling ('%s' instead of '%s')."
+level: error
+ignorecase: false
+action:
+  name: replace
+swap:
+  catalogue: catalog
+  catalogues: catalogs
+  catalogued: cataloged
+  cataloguing: cataloging
+  characterised: characterized
+  characterises: characterizes
+  characterising: characterizing
+  characterisation: characterization
+  analyse: analyze
+  analysed: analyzed
+  analysing: analyzing
+  synthesised: synthesized
+  synthesises: synthesizes
+  synthesising: synthesizing
+  optimised: optimized
+  optimises: optimizes
+  optimising: optimizing
+  optimisation: optimization
+  standardised: standardized
+  standardises: standardizes
+  standardising: standardizing
+  standardisation: standardization
+  generalised: generalized
+  generalisation: generalization
+  prioritised: prioritized
+  prioritising: prioritizing
+  utilised: used
+  utilising: using
+  harmonised: harmonized
+  harmonisation: harmonization
+  categorised: categorized
+  categorisation: categorization
+  labelled: labeled
+  labelling: labeling
+  modelled: modeled
+  modelling: modeling
+  travelled: traveled
+  travelling: traveling
+  cancelled: canceled
+  cancelling: canceling
+  sulphur: sulfur
+  sulphate: sulfate
+  sulphide: sulfide
+  artefact: artifact
+  artefacts: artifacts
+  colour: color
+  colours: colors
+  coloured: colored
+  favour: favor
+  favours: favors
+  favoured: favored
+  behaviour: behavior
+  behaviours: behaviors
+  centre: center
+  centres: centers
+  stereocentre: stereocenter
+  stereocentres: stereocenters

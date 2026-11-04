@@ -1,0 +1,10 @@
+extends: existence
+message: "Follow ACS Style Guide formatting for abbreviations and units ('%s'): use 'e.g.,' and 'i.e.,' with a trailing comma, 'et al.' with a period, and 'mL'/'μL' for liter units."
+level: error
+nonword: true
+tokens:
+  - '\be\.g\.\s+[A-Za-z]'
+  - '\bi\.e\.\s+[A-Za-z]'
+  - '\bet al\s+[A-Za-z]'
+  - '\b[0-9]+\s*ml\b'
+  - '\b[0-9]+\s*ul\b'

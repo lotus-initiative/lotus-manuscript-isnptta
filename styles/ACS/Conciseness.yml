@@ -1,0 +1,37 @@
+extends: substitution
+message: "Prefer concise scholarly phrasing ('%s' instead of '%s') per the ACS Guide to Scholarly Communication."
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  in order to: to
+  due to the fact that: because
+  owing to the fact that: because
+  in light of the fact that: because
+  on account of the fact that: because
+  in spite of the fact that: although
+  despite the fact that: although
+  at the present time: now
+  at this point in time: now
+  a large number of: many
+  a vast number of: many
+  a plethora of: many
+  a myriad of: many
+  in close proximity to: near
+  has the ability to: can
+  have the ability to: can
+  is able to: can
+  are able to: can
+  subsequent to: after
+  on the basis of: based on
+  with respect to: for
+  with regard to: regarding
+  in regard to: regarding
+  for the purpose of: for
+  in the event that: if
+  by means of: by
+  it is worth noting that: ""
+  it is interesting to note that: ""
+  it should be noted that: ""
+  needless to say: ""

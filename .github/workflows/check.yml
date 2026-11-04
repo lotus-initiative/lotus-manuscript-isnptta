@@ -1,0 +1,62 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  VALE_VERSION: "3.27.0"
+  # Newest release published as a versioned zip on languagetool.org (Homebrew may be newer).
+  LANGUAGETOOL_VERSION: "6.6"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: uv sync --frozen
+
+      - name: Lint and format
+        run: |
+          uv run ruff check scripts tests
+          uv run ruff format --check scripts tests
+
+      - name: Tests
+        run: uv run pytest
+
+      - name: Metrics regenerate without drift
+        run: |
+          ./mk numbers
+          git diff --exit-code -- data/processed/numbers.json data/processed/numbers_summary.tsv
+
+      - name: Install typos
+        uses: taiki-e/install-action@v2
+        with:
+          tool: typos-cli
+
+      - name: Install Vale
+        run: |
+          curl -fsSL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" vale
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install LanguageTool
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/lt.zip" "https://languagetool.org/download/LanguageTool-${LANGUAGETOOL_VERSION}.zip"
+          unzip -q "$RUNNER_TEMP/lt.zip" -d "$RUNNER_TEMP"
+          printf '#!/bin/sh\nexec java -jar %s/LanguageTool-%s/languagetool-commandline.jar "$@"\n' \
+            "$RUNNER_TEMP" "$LANGUAGETOOL_VERSION" > "$RUNNER_TEMP/languagetool"
+          chmod +x "$RUNNER_TEMP/languagetool"
+
+      - name: Language, citation, and identifier checks
+        run: ./mk check

@@ -1,0 +1,85 @@
+extends: substitution
+message: "Prefer '%s' over buzzword or hype phrasing '%s' (per Bender & Hanna 2025 and ACS scholarly style)."
+level: error
+ignorecase: true
+action:
+  name: replace
+swap:
+  artificial intelligence: statistical learning or specific computational operation
+  machine learning: statistical learning or specific model class
+  paradigm shift: shift
+  groundbreaking: notable
+  revolutionary: new
+  game-changing: significant
+  cutting-edge: modern
+  unprecedented: notable
+  delve into: examine
+  delves into: examines
+  delving into: examining
+  delve: examine
+  tapestry: collection
+  testament to: evidence of
+  beacon: example
+  unlock: enable
+  unlocks: enables
+  unlocking: enabling
+  harness: use
+  harnesses: uses
+  harnessing: using
+  synergy: interaction
+  synergistic: combined
+  seamless: direct
+  seamlessly: directly
+  pivotal: key
+  shed light on: clarify
+  sheds light on: clarifies
+  pave the way: enable
+  paves the way: enables
+  leverage: use
+  leverages: uses
+  leveraged: used
+  leveraging: using
+  utilize: use
+  utilizes: uses
+  utilized: used
+  utilizing: using
+  utilization: use
+  crucially: notably
+  vital: important
+  vitally: importantly
+  stark: clear
+  starkly: clearly
+  acutely: sharply
+  striking: notable
+  strikingly: notably
+  effortless: straightforward
+  effortlessly: readily
+  turnkey: ready-to-use
+  showcase: demonstrate
+  showcases: demonstrates
+  showcasing: demonstrating
+  underscore: highlight
+  underscores: highlights
+  underscoring: highlighting
+  foster: support
+  fosters: supports
+  fostering: supporting
+  empower: enable
+  empowers: enables
+  empowering: enabling
+  bolster: strengthen
+  bolsters: strengthens
+  poised: ready
+  burgeoning: growing
+  realm: domain
+  treasure trove: collection
+  goldmine: resource
+  cornerstone: foundation
+  linchpin: key element
+  bedrock: foundation
+  spearhead: lead
+  bridge the gap: connect
+  at the heart of: central to
+  in the spirit of: following
+  cliff-edge: sharp
+  flourishing: active
