@@ -1,0 +1,861 @@
+{
+  "entities": {
+    "Q116482353": {
+      "pageid": 111243490,
+      "ns": 0,
+      "title": "Q116482353",
+      "lastrevid": 2350990037,
+      "modified": "2025-05-21T20:21:02Z",
+      "type": "item",
+      "id": "Q116482353",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "hyperelodione D"
+        },
+        "de": {
+          "language": "de",
+          "value": "hyperelodione D"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "hyperelodione D"
+        },
+        "gsw": {
+          "language": "gsw",
+          "value": "hyperelodione D"
+        },
+        "it": {
+          "language": "it",
+          "value": "hyperelodione D"
+        }
+      },
+      "descriptions": {
+        "en": {
+          "language": "en",
+          "value": "chemical compound"
+        },
+        "af": {
+          "language": "af",
+          "value": "chemiese verbinding"
+        },
+        "an": {
+          "language": "an",
+          "value": "compuesto quimico"
+        },
+        "ar": {
+          "language": "ar",
+          "value": "\u0645\u0631\u0643\u0628 \u0643\u064a\u0645\u064a\u0627\u0626\u064a"
+        },
+        "ast": {
+          "language": "ast",
+          "value": "compuestu qu\u00edmicu"
+        },
+        "bn": {
+          "language": "bn",
+          "value": "\u09b0\u09be\u09b8\u09be\u09af\u09bc\u09a8\u09bf\u0995 \u09af\u09cc\u0997"
+        },
+        "ca": {
+          "language": "ca",
+          "value": "compost qu\u00edmic"
+        },
+        "cs": {
+          "language": "cs",
+          "value": "chemick\u00e1 slou\u010denina"
+        },
+        "da": {
+          "language": "da",
+          "value": "kemisk forbindelse"
+        },
+        "de": {
+          "language": "de",
+          "value": "chemische Verbindung"
+        },
+        "de-ch": {
+          "language": "de-ch",
+          "value": "chemische Verbindung"
+        },
+        "en-ca": {
+          "language": "en-ca",
+          "value": "chemical compound"
+        },
+        "en-gb": {
+          "language": "en-gb",
+          "value": "chemical compound"
+        },
+        "eo": {
+          "language": "eo",
+          "value": "kemia kombina\u0135o"
+        },
+        "es": {
+          "language": "es",
+          "value": "compuesto qu\u00edmico"
+        },
+        "eu": {
+          "language": "eu",
+          "value": "konposatu kimiko"
+        },
+        "fi": {
+          "language": "fi",
+          "value": "kemiallinen yhdiste"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "compos\u00e9 chimique"
+        },
+        "gl": {
+          "language": "gl",
+          "value": "composto qu\u00edmico"
+        },
+        "he": {
+          "language": "he",
+          "value": "\u05ea\u05e8\u05db\u05d5\u05d1\u05ea"
+        },
+        "hy": {
+          "language": "hy",
+          "value": "\u0584\u056b\u0574\u056b\u0561\u056f\u0561\u0576 \u0574\u056b\u0561\u0581\u0578\u0582\u0569\u0575\u0578\u0582\u0576"
+        },
+        "id": {
+          "language": "id",
+          "value": "senyawa kimia"
+        },
+        "it": {
+          "language": "it",
+          "value": "composto chimico"
+        },
+        "la": {
+          "language": "la",
+          "value": "compositum chemicum"
+        },
+        "lb": {
+          "language": "lb",
+          "value": "chemesch Verbindung"
+        },
+        "lv": {
+          "language": "lv",
+          "value": "\u0137\u012bmisks savienojums"
+        },
+        "nb": {
+          "language": "nb",
+          "value": "kjemisk forbindelse"
+        },
+        "nl": {
+          "language": "nl",
+          "value": "chemische verbinding"
+        },
+        "nn": {
+          "language": "nn",
+          "value": "kjemisk sambinding"
+        },
+        "oc": {
+          "language": "oc",
+          "value": "component quimic"
+        },
+        "pl": {
+          "language": "pl",
+          "value": "zwi\u0105zek chemiczny"
+        },
+        "pt": {
+          "language": "pt",
+          "value": "composto qu\u00edmico"
+        },
+        "pt-br": {
+          "language": "pt-br",
+          "value": "composto qu\u00edmico"
+        },
+        "ro": {
+          "language": "ro",
+          "value": "compus chimic"
+        },
+        "ru": {
+          "language": "ru",
+          "value": "\u0445\u0438\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435"
+        },
+        "sk": {
+          "language": "sk",
+          "value": "chemick\u00e1 zl\u00fa\u010denina"
+        },
+        "sq": {
+          "language": "sq",
+          "value": "komponim kimik"
+        },
+        "tg-cyrl": {
+          "language": "tg-cyrl",
+          "value": "\u043f\u0430\u0439\u0432\u0430\u0441\u0442\u0430\u0433\u0438\u0438 \u0445\u0438\u043c\u0438\u044f\u0432\u04e3"
+        },
+        "tg-latn": {
+          "language": "tg-latn",
+          "value": "payvastagii khimiyaviy"
+        },
+        "uk": {
+          "language": "uk",
+          "value": "\u0445\u0456\u043c\u0456\u0447\u043d\u0430 \u0441\u043f\u043e\u043b\u0443\u043a\u0430"
+        }
+      },
+      "aliases": {},
+      "claims": {
+        "P31": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P31",
+              "hash": "709145637d6ecae287cd5af6d57c52c393728f4d",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 113145171,
+                  "id": "Q113145171"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q116482353$80D93ACE-7DAC-4054-A707-6AE48222E7E6",
+            "rank": "normal"
+          }
+        ],
+        "P2017": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2017",
+              "hash": "fc23e4ca95950c8a123bacf5e74cb21f24b112b4",
+              "datavalue": {
+                "value": "C/C(C)=C\\CC/C(C)=C/CC1=C2[C@]3(O[H])[C@@]([C@]4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])[C@@](C(C)=CC4)([H])C[C@]3([H])C(C)(C)O2",
+                "type": "string"
+              },
+              "datatype": "string"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2241": [
+                {
+                  "snaktype": "value",
+                  "property": "P2241",
+                  "hash": "0fb44f093ea44f8b206dc86b96084a92c3b9ab59",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 116482192,
+                      "id": "Q116482192"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2241"
+            ],
+            "id": "Q116482353$EDB52628-5165-461E-B6E7-D6B2DA1CCB05",
+            "rank": "deprecated",
+            "references": [
+              {
+                "hash": "9874aa796048b53b811429eebe9135ff5edef54f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d6cae4cdd388f1006b95fffd7d9264d75d647a23",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 104685706,
+                          "id": "Q104685706"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2017",
+              "hash": "3ffa2e41fc30ff28ae39a06295d38d49125bec54",
+              "datavalue": {
+                "value": "C/C(C)=C/CC1=C2[C@]3(O[H])[C@@]([C@]4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])[C@@](C(C)=CC4)([H])C[C@]3([H])[C@](CC/C=C(C)/C)(C)O2",
+                "type": "string"
+              },
+              "datatype": "string"
+            },
+            "type": "statement",
+            "id": "Q116482353$35134322-41f3-1d46-c997-b08b68a61cf8",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "ec49285e9aa28d7bf3e007af19d8d94b454bf54e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "0af44eb7759421a835ec05a0c520bc92dfd017bb",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 116482433,
+                          "id": "Q116482433"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P274": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P274",
+              "hash": "af0726eac258ce9d95b301a3a915a56562649882",
+              "datavalue": {
+                "value": "C\u2083\u2086H\u2085\u2082O\u2084",
+                "type": "string"
+              },
+              "datatype": "string"
+            },
+            "type": "statement",
+            "id": "Q116482353$40DEA304-2FC9-4795-AD7C-03A4D60DC125",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "7bd256941f3e2ee1db6e62147809630219183faf",
+                "snaks": {
+                  "P887": [
+                    {
+                      "snaktype": "value",
+                      "property": "P887",
+                      "hash": "b8305fa1dacb526b7d69f5cd2ac85df0e707d673",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113907573,
+                          "id": "Q113907573"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P887"
+                ]
+              }
+            ]
+          }
+        ],
+        "P234": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P234",
+              "hash": "679ea4c85aff4189f0e3e02db6ac71581f3d2d66",
+              "datavalue": {
+                "value": "InChI=1S/C36H52O4/c1-23(2)12-10-14-25(5)16-17-28-31(37)34(20-18-26(6)15-11-13-24(3)4)21-19-27(7)29-22-30-33(8,9)40-32(28)35(30,38)36(29,34)39/h12-13,16,18-19,29-30,38-39H,10-11,14-15,17,20-22H2,1-9H3/b25-16+,26-18+/t29-,30+,34-,35-,36+/m0/s1",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2241": [
+                {
+                  "snaktype": "value",
+                  "property": "P2241",
+                  "hash": "0fb44f093ea44f8b206dc86b96084a92c3b9ab59",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 116482192,
+                      "id": "Q116482192"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2241"
+            ],
+            "id": "Q116482353$959F7A69-0437-42AD-B82E-2CB2447A486E",
+            "rank": "deprecated",
+            "references": [
+              {
+                "hash": "7bd256941f3e2ee1db6e62147809630219183faf",
+                "snaks": {
+                  "P887": [
+                    {
+                      "snaktype": "value",
+                      "property": "P887",
+                      "hash": "b8305fa1dacb526b7d69f5cd2ac85df0e707d673",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113907573,
+                          "id": "Q113907573"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P887"
+                ]
+              },
+              {
+                "hash": "9874aa796048b53b811429eebe9135ff5edef54f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d6cae4cdd388f1006b95fffd7d9264d75d647a23",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 104685706,
+                          "id": "Q104685706"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P234",
+              "hash": "972713fb3fbb9d29c8d77641b207a2bd026d3968",
+              "datavalue": {
+                "value": "InChI=1S/C36H52O4/c1-23(2)12-10-14-26(7)17-20-34-21-18-27(8)29-22-30-33(9,19-11-13-24(3)4)40-32(35(30,38)36(29,34)39)28(31(34)37)16-15-25(5)6/h12-13,15,17-18,29-30,38-39H,10-11,14,16,19-22H2,1-9H3/b26-17+/t29-,30+,33+,34-,35-,36+/m0/s1",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q116482353$994a039a-4280-66c6-dbd0-8238973a352f",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "ec49285e9aa28d7bf3e007af19d8d94b454bf54e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "0af44eb7759421a835ec05a0c520bc92dfd017bb",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 116482433,
+                          "id": "Q116482433"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P235": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P235",
+              "hash": "496ef1f9462dd68cae56ad5c1c859412ce327662",
+              "datavalue": {
+                "value": "GBKDFEWPGPDDBU-HPEFMPOCSA-N",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2241": [
+                {
+                  "snaktype": "value",
+                  "property": "P2241",
+                  "hash": "0fb44f093ea44f8b206dc86b96084a92c3b9ab59",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 116482192,
+                      "id": "Q116482192"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2241"
+            ],
+            "id": "Q116482353$8C2EF7D8-E49F-4AFA-95FA-C4C5CA49DA4E",
+            "rank": "deprecated",
+            "references": [
+              {
+                "hash": "9874aa796048b53b811429eebe9135ff5edef54f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d6cae4cdd388f1006b95fffd7d9264d75d647a23",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 104685706,
+                          "id": "Q104685706"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              },
+              {
+                "hash": "7bd256941f3e2ee1db6e62147809630219183faf",
+                "snaks": {
+                  "P887": [
+                    {
+                      "snaktype": "value",
+                      "property": "P887",
+                      "hash": "b8305fa1dacb526b7d69f5cd2ac85df0e707d673",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 113907573,
+                          "id": "Q113907573"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P887"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P235",
+              "hash": "960c951a29363584fb11ea9d33373aaf88bd2af0",
+              "datavalue": {
+                "value": "BYCBKRGQDGTNSG-GEAJLEHFSA-N",
+                "type": "string"
+              },
+              "datatype": "external-id"
+            },
+            "type": "statement",
+            "id": "Q116482353$8b40f031-4ba6-8c9d-adf9-e950cc312d10",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "ec49285e9aa28d7bf3e007af19d8d94b454bf54e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "0af44eb7759421a835ec05a0c520bc92dfd017bb",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 116482433,
+                          "id": "Q116482433"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P703": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P703",
+              "hash": "2e23bf4eae796c19e1c8daa0eee5a842ede950fa",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 11077835,
+                  "id": "Q11077835"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q116482353$93e0a3df-48a8-d05d-fd19-6f66d4685cac",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "9874aa796048b53b811429eebe9135ff5edef54f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d6cae4cdd388f1006b95fffd7d9264d75d647a23",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 104685706,
+                          "id": "Q104685706"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P233": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P233",
+              "hash": "736a657ab865cd9dc183303d680f0b22b0e5f5e5",
+              "datavalue": {
+                "value": "C/C(C)=C\\CC/C(C)=C/CC1=C2C3(O[H])C(C4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])C(C(C)=CC4)([H])CC3([H])C(C)(C)O2",
+                "type": "string"
+              },
+              "datatype": "string"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P2241": [
+                {
+                  "snaktype": "value",
+                  "property": "P2241",
+                  "hash": "0fb44f093ea44f8b206dc86b96084a92c3b9ab59",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 116482192,
+                      "id": "Q116482192"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P2241"
+            ],
+            "id": "Q116482353$c30d98e1-4b0e-c869-f344-23d2a6300bd3",
+            "rank": "deprecated",
+            "references": [
+              {
+                "hash": "2904c8932f1e83167de138cdae39b6ef6f1e7eb4",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d6cae4cdd388f1006b95fffd7d9264d75d647a23",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 104685706,
+                          "id": "Q104685706"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    },
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "0af44eb7759421a835ec05a0c520bc92dfd017bb",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 116482433,
+                          "id": "Q116482433"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P233",
+              "hash": "2eb3db05ef787de9d1390bacff0fd53c95dbca4c",
+              "datavalue": {
+                "value": "C/C(C)=C/CC1=C2C3(O[H])C(C4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])C(C(C)=CC4)([H])CC3([H])C(CC/C=C(C)/C)(C)O2",
+                "type": "string"
+              },
+              "datatype": "string"
+            },
+            "type": "statement",
+            "id": "Q116482353$0daec500-4f3d-4a37-380a-ade6f8929bbc",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "ec49285e9aa28d7bf3e007af19d8d94b454bf54e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "0af44eb7759421a835ec05a0c520bc92dfd017bb",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 116482433,
+                          "id": "Q116482433"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ]
+          }
+        ],
+        "P279": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P279",
+              "hash": "79211586eaa84e893ebd2c17fdb2e0982388c2ea",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 11173,
+                  "id": "Q11173"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q116482353$FB2CABFB-8A19-4879-AFAA-A6E2E6C4FF06",
+            "rank": "normal"
+          }
+        ],
+        "P2067": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P2067",
+              "hash": "cede73c2425d955f72e9b651b627b4b8a3115795",
+              "datavalue": {
+                "value": {
+                  "amount": "+548.386560144",
+                  "unit": "http://www.wikidata.org/entity/Q483261"
+                },
+                "type": "quantity"
+              },
+              "datatype": "quantity"
+            },
+            "type": "statement",
+            "id": "Q116482353$2316D8BF-5828-49E4-8C40-8A1096FB67C4",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "6bcee2e46d3d85c1b94f166594be6085b08cc22f",
+                "snaks": {
+                  "P887": [
+                    {
+                      "snaktype": "value",
+                      "property": "P887",
+                      "hash": "bd69e343e287dd96cbd5b9d278a9928340e5f894",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 123282952,
+                          "id": "Q123282952"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P887"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sitelinks": {}
+    }
+  }
+}

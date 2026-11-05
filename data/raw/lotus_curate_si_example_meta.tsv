@@ -1,0 +1,7 @@
+key	value
+run_start_utc	2026-11-14T12:32:51Z
+lotus_explore_rs_commit	d429a36
+command	lotus curate si/jnp_example_2027_submission.tsv --format tsv
+wall_seconds	200.88
+cpu_seconds	0.09
+note	An earlier run the same day returned transient errors for 3 rows; rerunning those rows gave existing_complete.
