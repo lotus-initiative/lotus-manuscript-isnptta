@@ -32,7 +32,7 @@ def build_si_timeline() -> None:
     n_rows = len(rows)
 
     fig, ax = plt.subplots(figsize=(18.0 / 2.54, 11.8 / 2.54))
-    ax.set_xlim(-2.4, 6.8)
+    ax.set_xlim(-2.4, 7.05)
     ax.set_ylim(0.3, n_rows + 0.8)
     ax.axis("off")
 
@@ -95,10 +95,11 @@ def build_si_timeline() -> None:
             col = WD_RED
         ax.scatter([0.0], [y], color=col, edgecolor="white", linewidth=0.6, s=34, zorder=3)
         ax.text(-0.16, y, yr_lbl, ha="right", va="center", fontsize=6.0, fontweight="bold", color=INK)
+        ev_lbl = "AlphaFold (built on 50 years of PDB)" if yr == 2021 else r["event"]
         ax.text(
             0.18,
             y,
-            r["event"],
+            ev_lbl,
             ha="left",
             va="center",
             fontsize=6.0,
@@ -107,7 +108,7 @@ def build_si_timeline() -> None:
         )
         note = right_notes.get(yr, "")
         if note:
-            ax.text(3.45, y, note, ha="left", va="center", fontsize=5.2, color=WD_GREY)
+            ax.text(3.55, y, note, ha="left", va="center", fontsize=5.2, color=WD_GREY)
 
     ax.legend(
         handles=[

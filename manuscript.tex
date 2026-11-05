@@ -591,11 +591,12 @@ biological side, taxon resolution runs a fast indexed lookup on
 scientific names (\texttt{P225}, \textasciitilde0.3 s on QLever) and
 falls back automatically to a case-folded scan over statement-level
 vernacular names (\texttt{p:P1843/ps:P1843}, \textasciitilde2.5 s across
-818,120 statements) when a common name such as \emph{bitterwort} is
-entered, reporting clearly which property matched and expanding all four
-bidirectional nomenclatural relationships by default. Results export in
-one click or one flag (\texttt{-\/-format}) to \texttt{tsv},
-\texttt{csv}, \texttt{json}, streaming \texttt{jsonl},
+all 818,120 Wikidata taxon vernacular statements, of which 101,487
+belong to chemically investigated taxa) when a common name such as
+\emph{bitterwort} is entered, reporting clearly which property matched
+and expanding all four bidirectional nomenclatural relationships by
+default. Results export in one click or one flag (\texttt{-\/-format})
+to \texttt{tsv}, \texttt{csv}, \texttt{json}, streaming \texttt{jsonl},
 \textbf{Bioschemas \texttt{jsonld}} (\texttt{Dataset} and
 \texttt{MolecularEntity} records), or \textbf{reified RDF \texttt{ttl}
 (Turtle)} emitted directly from fetched rows without re-querying the
@@ -787,8 +788,8 @@ of life.
 
 \textbf{Stereochemical completeness is high, but anatomical and
 ecological context is almost absent (\textbf{Figure 4}A;
-\textbf{Figure 6}B).} While 76.0\% (172,869 of 227,302) of chemical
-structures in the commons carry full 3D stereochemical specification,
+\textbf{Figure 6}B).} While 76.0\% (172,869 structures) carry an
+isomeric SMILES (\texttt{P2017}) specifying 3D stereochemistry,
 biological context on literature occurrences has barely been touched:
 only 65 occurrence statements (\texttt{0.01\%}) carry any context
 qualifier and just 4 specify an anatomical part (\texttt{P518}, such as
