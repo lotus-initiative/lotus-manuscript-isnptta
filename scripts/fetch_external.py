@@ -60,7 +60,7 @@ def fetch_catalogue_counts() -> pathlib.Path:
         headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
         with httpx.Client(timeout=30.0, headers=headers) as client:
             for cat in categories:
-                url = f"https://api.github.com/repos/lotusnprod/lotus-sparql-examples/contents/examples/{cat}"
+                url = f"https://api.github.com/repos/lotus-initiative/lotus-sparql-examples/contents/examples/{cat}"
                 resp = client.get(url)
                 resp.raise_for_status()
                 n_ttl = sum(1 for item in resp.json() if item.get("name", "").endswith(".ttl"))

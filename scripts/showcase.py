@@ -288,7 +288,7 @@ def build_figure1() -> None:
         box_facecolor="white",
         box_edgecolor=None,
         box_alpha=0.92,
-        caption="Quillaic acid (wd:Q27108090)",
+        caption="Quillaic acid (wd:Q27108137)",
         caption_color=WD_GREY,
         caption_size=4.6,
     )
@@ -407,7 +407,7 @@ def build_figure1() -> None:
         lw_scale=0.30,
         box_facecolor=None,
         box_edgecolor=None,
-        caption="Piperine (wd:Q412326)",
+        caption="Piperine (wd:Q414501)",
         caption_color=WD_GREY,
         caption_size=4.6,
     )
@@ -498,11 +498,11 @@ def build_figure1() -> None:
     add_rdkit_svg_inset(
         axE,
         "carnosic_acid",
-        bounds=(0.50, 0.01, 0.48, 0.34),
+        bounds=(0.54, 0.01, 0.45, 0.34),
         lw_scale=0.28,
         box_facecolor=None,
         box_edgecolor=None,
-        caption="Carnosic acid (wd:Q419559)",
+        caption="Carnosic acid (wd:Q412827)",
         caption_color=WD_GREY,
         caption_size=4.5,
     )
@@ -582,7 +582,7 @@ def build_figure1() -> None:
     add_rdkit_svg_inset(
         axF,
         "hyperelodione_d_deprecated",
-        bounds=(0.0, 0.22, 0.45, 0.60),
+        bounds=(-0.02, 0.22, 0.44, 0.58),
         lw_scale=0.30,
         box_facecolor=None,
         box_edgecolor=None,
@@ -590,7 +590,7 @@ def build_figure1() -> None:
     add_rdkit_svg_inset(
         axF,
         "hyperelodione_d_normal",
-        bounds=(0.55, 0.22, 0.45, 0.60),
+        bounds=(0.58, 0.22, 0.44, 0.58),
         lw_scale=0.30,
         box_facecolor=None,
         box_edgecolor=None,
@@ -599,13 +599,13 @@ def build_figure1() -> None:
     # Crisp chemical revision arrow between the two structures
     axF.annotate(
         "",
-        xy=(5.45, 5.2),
-        xytext=(4.55, 5.2),
+        xy=(5.55, 4.8),
+        xytext=(4.45, 4.8),
         arrowprops=dict(arrowstyle="-|>,head_length=0.30,head_width=0.17", color=WD_GREEN, lw=0.95),
     )
     axF.text(
         5.0,
-        5.75,
+        5.30,
         "revised",
         ha="center",
         va="bottom",
@@ -708,7 +708,7 @@ def build_figure2() -> None:
     ax_top.text(
         20.0,
         11.4,
-        "Amarogentin (wd:Q416779)",
+        "Amarogentin (wd:Q3613679)",
         fontsize=6.1,
         fontweight="bold",
         color=INK,

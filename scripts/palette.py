@@ -197,16 +197,20 @@ def _parse_svg_path_d(d_str: str) -> mpl.path.Path:
     if has_multi_m and codes and codes[-1] != Path.CLOSEPOLY:
         verts.append(sub_start)
         codes.append(Path.CLOSEPOLY)
-    return Path(verts, codes)
+    path_obj = Path(verts, codes)
+    path_obj.should_simplify = False
+    return path_obj
 
 
 def draw_rdkit_svg_on_axes(
     ax: plt.Axes,
     svg_path: pathlib.Path,
-    lw_scale: float = 0.35,
+    lw_scale: float | None = None,
     facecolor: str | None = None,
 ) -> None:
-    """Render an RDKit MolDraw2DSVG file as 100% native vector PathPatch/Ellipse artists on `ax`."""
+    """Render an RDKit MolDraw2DSVG file as 100% native vector PathPatch/Ellipse artists on `ax`,
+    preserving exact ACS 1996 bond-to-glyph proportions and disabling path simplification so
+    atom labels (O, H, N, subscript 2) never lose horizontal crossbars."""
     import xml.etree.ElementTree as ET
     from matplotlib.patches import Ellipse, PathPatch
 
@@ -226,6 +230,14 @@ def draw_rdkit_svg_on_axes(
     else:
         ax.patch.set_alpha(0.0)
 
+    # Compute exact physical conversion (points per SVG coordinate unit) from the axes box on the figure
+    pos = ax.get_position()
+    fig_w_pt = float(ax.figure.get_size_inches()[0]) * 72.0
+    fig_h_pt = float(ax.figure.get_size_inches()[1]) * 72.0
+    box_w_pt = pos.width * fig_w_pt
+    box_h_pt = pos.height * fig_h_pt
+    pt_per_unit = min(box_w_pt / max(1.0, w), box_h_pt / max(1.0, h))
+
     for el in root.iter():
         tag = el.tag.split("}")[-1]
         style = _parse_svg_style(el.attrib.get("style", ""))
@@ -234,7 +246,15 @@ def draw_rdkit_svg_on_axes(
         stroke = style.get("stroke", el.attrib.get("stroke", "none"))
         stroke_op = float(style.get("stroke-opacity", el.attrib.get("stroke-opacity", "1.0")))
         sw_raw = style.get("stroke-width", el.attrib.get("stroke-width", "0"))
-        sw = float(sw_raw.replace("px", "")) * lw_scale if sw_raw else 0.0
+        sw_svg = float(sw_raw.replace("px", "")) if sw_raw else 0.0
+        if sw_svg > 0:
+            # Scale stroke width proportionally to physical inset size, clamped to ACS print range
+            sw = min(0.90, max(0.45, sw_svg * pt_per_unit))
+            if sw_svg < 1.2:
+                # Wedge outline stroke
+                sw = min(0.35, max(0.18, sw_svg * pt_per_unit))
+        else:
+            sw = 0.0
 
         fc = "none" if fill == "none" else mpl.colors.to_rgba(fill, alpha=fill_op)
         ec = "none" if (stroke == "none" or sw <= 0) else mpl.colors.to_rgba(stroke, alpha=stroke_op)
@@ -256,6 +276,12 @@ def draw_rdkit_svg_on_axes(
             ax.add_patch(patch)
         elif tag == "path" and "d" in el.attrib:
             path_obj = _parse_svg_path_d(el.attrib["d"])
+            cls_attr = el.attrib.get("class", "")
+            is_atom_glyph = cls_attr.startswith("atom-") and fill != "none" and stroke == "none"
+            # Optical-size compensation for scaled-down atom glyphs so stems and H crossbars match bond weight
+            if is_atom_glyph:
+                ec = fc
+                sw = min(0.22, max(0.10, 0.32 * pt_per_unit * 4.0))
             # Highlight bonds/atoms have alpha < 1 or non-black fill; draw below black bonds/glyphs
             is_hl = (fill != "none" and fill != "#000000") or (stroke != "none" and stroke != "#000000")
             cap = style.get("stroke-linecap", "butt")
@@ -271,7 +297,8 @@ def draw_rdkit_svg_on_axes(
                 linewidth=sw,
                 capstyle=cap,
                 joinstyle=join,
-                zorder=2 if is_hl else 4,
+                antialiased=True,
+                zorder=2 if is_hl else (5 if is_atom_glyph else 4),
             )
             ax.add_patch(patch)
 

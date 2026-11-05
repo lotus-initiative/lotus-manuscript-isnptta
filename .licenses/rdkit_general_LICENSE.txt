@@ -1,0 +1,7 @@
+RDKit General Skill License & Attribution Notice
+Timestamp: 2026-11-04T22:51:00+01:00
+
+Tools and data sources used:
+- RDKit: Open-Source Cheminformatics Software, BSD 3-Clause License (Landrum et al., https://www.rdkit.org).
+- OPSIN: Open Parser for Systematic IUPAC Nomenclature, Apache 2.0 License (Lowe et al., https://opsin.ch.cam.ac.uk).
+- PubChem PUG REST: National Center for Biotechnology Information (https://pubchem.ncbi.nlm.nih.gov/docs/citation-guidelines).

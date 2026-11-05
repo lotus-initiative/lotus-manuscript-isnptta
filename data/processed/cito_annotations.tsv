@@ -33,9 +33,9 @@ Bast2017	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Chandrasekhar2024	cito:citesAsDataSource	http://purl.org/spar/cito/citesAsDataSource
 Poynton2024	cito:citesAsDataSource	http://purl.org/spar/cito/citesAsDataSource
 Rutz2019	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
-Vrandecic2021	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom
 Willighagen2024	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Bolleman2025	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
+Smeros2026	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Lowe2011opsin	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Rutz2025wdlabels	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
 OtogoNNang2023	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
@@ -47,7 +47,6 @@ Jagora2026	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
 Ozga2026	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
 Rajan2024stout	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Rajan2021decimer	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
-Smeros2026	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Bisson2015	cito:citesAsAuthority	http://purl.org/spar/cito/citesAsAuthority
 CamaraLeret2021	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom
 CamaraLeret2026	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom

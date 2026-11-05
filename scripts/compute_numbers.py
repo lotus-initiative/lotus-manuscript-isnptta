@@ -123,6 +123,7 @@ def main() -> None:
         "jnp_pct": pct(int(exp["jnp_pairs"]), int(exp["pairs"])),
         "jnp_rank": next(i + 1 for i, r in enumerate(jour) if r["journal"] == "Journal of Natural Products"),
         "top_journal": jour[0]["journal"],
+        "iso_compounds": int(ster["?with_isomeric_smiles"]),
         "iso_pct": pct(int(ster["?with_isomeric_smiles"]), int(ster["?compounds"])),
         "flat_pct": pct(int(ster["?compounds"]) - int(ster["?with_isomeric_smiles"]), int(ster["?compounds"])),
         "plant_species": int(pl["?species"]),
@@ -217,6 +218,7 @@ def main() -> None:
             + int(bas_splits["Pentanema britannicum"]["?only_t"])
             + int(bas_splits["Pentanema britannicum"]["?shared"])
         ),
+        "inula_shared": int(bas_splits["Pentanema britannicum"]["?shared"]),
         "dino_old": int(nom_ex["3_dinoflagellate"]["?queried_compounds"]),
         "dino_uni": int(nom_ex["3_dinoflagellate"]["?unified_compounds"]),
         "ros_genus_old": int(nom_ex["5_genus_rosmarinus"]["?queried_compounds"]),

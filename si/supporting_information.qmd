@@ -122,7 +122,7 @@ All Supporting Information files, reproducible SPARQL queries, and Citation Typi
 - `si/structure_organism_template.tsv`: Blank 2027 Supporting Information spreadsheet template.
 - `si/jnp_example_2027_submission.tsv`: Worked 12-row 2027 Supporting Information submission table.
 - `si/editorial_addendum_proposal.md`: Full text of the editorial proposal to the *Journal of Natural Products* Editors.
-- `data/processed/cito_annotations.tsv`: Machine-readable table of all 59 Citation Typing Ontology (CiTO) reference annotations across 10 semantic predicates connecting the manuscript to cited works, extracted automatically during Quarto compilation by `_extensions/cito/cito.lua`.
+- `data/processed/cito_annotations.tsv`: Machine-readable table of all 58 Citation Typing Ontology (CiTO) reference annotations across 10 semantic predicates connecting the manuscript to cited works, extracted automatically during Quarto compilation by `_extensions/cito/cito.lua`.
 - `data/raw/structure_recovery_benchmark.tsv` and `data/raw/structure_recovery_summary.tsv`: Multi-tool structure recovery benchmark across 22 recent *Journal of Natural Products* compounds (OPSIN, NCI CIR, ChEMBL v34, PubChem PUG REST, DECIMER v2.7 OCSR, and 2027 Supporting Information SMILES + `lotus curate`).
 - `data/raw/_provenance.tsv`, `data/raw/_gallery_timing.tsv`, and `data/raw/_gallery_similarity.tsv`: SHA-256 query hashes, row counts, and execution timings for all SPARQL and Sachem queries.
 
@@ -137,14 +137,14 @@ Artifact / CiTO predicate & Count & Scope and representative targets \\
 \midrule
 \texttt{cito:usesMethodIn} & 18 & Algorithms, software, ontologies, and palettes (QLever, Sachem, OPSIN, DECIMER, STOUT, LOTUS Explorer, CiTO, Tol/Crameri) \\
 \texttt{cito:usesDataFrom} & 13 & Knowledge bases and primary 2023--2026 \emph{J.\ Nat.\ Prod.}\ isolation studies (Wikidata, PubChem, NAPRALERT, \emph{Cortinarius}, \emph{Amanita}, \emph{Callichilia}, \emph{Mitragyna}, \emph{Stachylidium}, \emph{Heteromurus}) \\
-\texttt{cito:obtainsBackgroundFrom} & 8 & Historical pharmacognosy and biodiversity baselines (de Candolle, PDB, SuperNatural II, Cámara-Leret) \\
+\texttt{cito:obtainsBackgroundFrom} & 7 & Historical pharmacognosy and biodiversity baselines (de Candolle, PDB, NAPRALERT, Sorokina, GNPS, Cámara-Leret) \\
 \texttt{cito:extends} & 5 & Prior LOTUS, dereplication, and \emph{J.\ Nat.\ Prod.}\ policy milestones (Allard 2017/2018, Rutz 2022/2026, Linington 2026) \\
 \texttt{cito:agreesWith} & 4 & Editorial and community nomenclature/reporting standards (Proteau 2023, Moore 2025, Steffen 2025, Bender \& Hanna 2025) \\
-\texttt{cito:citesAsAuthority} & 4 & Normative chemical/governance standards (PAINS, Nagoya Protocol, IUPAC InChI, NP nomenclature) \\
-\texttt{cito:citesAsRelated} & 3 & Complementary genomic and metabolomic platforms (antiSMASH 8, MGF/rusmz, taxonomic-izer) \\
+\texttt{cito:citesAsAuthority} & 4 & Normative chemical/governance standards (Bisson 2015, Nagoya Protocol, IUPAC InChI v1.06, Rutz 2026) \\
+\texttt{cito:citesAsRelated} & 3 & Complementary genomic and chemosensory platforms (MIBiG 4.0, MITE, SAPID) \\
 \texttt{cito:citesAsDataSource} & 2 & Complementary open natural product databases (COCONUT 2.0, NP Atlas 2024) \\
 \texttt{cito:citesAsEvidence} & 1 & Structural biology paradigm shift enabled by open data (AlphaFold / Jumper 2021) \\
-\texttt{cito:corrects} & 1 & Structural revision propagated in the open graph (melongenaterpene A / Fráňov 2022) \\
+\texttt{cito:corrects} & 1 & Structural revision propagated in the open graph (hyperelodione D / Franov 2022) \\
 \midrule
 \texttt{queries/01\_*.rq} -- \texttt{16\_*.rq} & 16 & Live SPARQL queries executed against the QLever Wikidata endpoint (\texttt{scripts/fetch\_sparql.py}), logged with SHA-256 hashes in \texttt{data/raw/\_provenance.tsv} \\
 \bottomrule

@@ -689,7 +689,7 @@ def build_figure5() -> None:
     add_rdkit_svg_inset(
         axB,
         "subtortin_a",
-        bounds=(-0.02, 0.56, 0.34, 0.23),
+        bounds=(0.01, 0.58, 0.33, 0.24),
         lw_scale=0.19,
         box_facecolor=None,
         box_edgecolor=None,
@@ -812,7 +812,7 @@ def build_figure6() -> None:
     si_fields = [
         ("compound_id:", "1 (Subtortin A)", WD_RED),
         ("smiles:", "CC(=O)O[C@@H]1CC[C@]2(C)...", WD_RED),
-        ("organism:", "Cortinarius subtortus (-> wd:Q10475342)", WD_BLUE),
+        ("organism:", "Cortinarius subtortus (wd:Q10475342)", WD_BLUE),
         ("context:", "fruiting body · new · 10.1021/...6c00850", WD_BLUE),
     ]
     for idx, (col_k, col_v, dot_c) in enumerate(si_fields):
@@ -824,7 +824,7 @@ def build_figure6() -> None:
     add_rdkit_svg_inset(
         axA,
         "subtortin_a",
-        bounds=(0.66, 0.69, 0.34, 0.24),
+        bounds=(0.68, 0.68, 0.32, 0.25),
         lw_scale=0.19,
         box_facecolor=None,
         box_edgecolor=None,
@@ -947,7 +947,7 @@ def build_figure6() -> None:
         f"0.01% ({n['qual_statements']} pairs)",
         f"{n['plant_pct']}% ({fmt(n['plant_investigated'])} spp.)",
         f"{n['fungi_pct']}–{n['bacteria_pct']}% ({fmt(int(n['fungi_inv']) + int(n['bacteria_inv']))} spp.)",
-        f"{n['iso_pct']}% (172,772 cpds)",
+        f"{n['iso_pct']}% ({fmt(n['iso_compounds'])} cpds)",
     ][::-1]
     targ_short = [
         ">90% (automated SI)",

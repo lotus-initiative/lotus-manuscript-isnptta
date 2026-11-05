@@ -10,6 +10,7 @@ n	jnp_refs	9177
 n	jnp_pct	16.2
 n	jnp_rank	2
 n	top_journal	Phytochemistry
+n	iso_compounds	172869
 n	iso_pct	76.0
 n	flat_pct	24.0
 n	plant_species	746989
@@ -86,6 +87,7 @@ n	rhodiola_bas	280
 n	actaea_bas	170
 n	tanacetum_bas	181
 n	inula_uni	165
+n	inula_shared	95
 n	dino_old	8
 n	dino_uni	10
 n	ros_genus_old	302

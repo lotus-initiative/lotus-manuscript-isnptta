@@ -125,17 +125,17 @@ def build_toc() -> None:
     add_rdkit_svg_inset(
         ax2,
         "carnosic_acid",
-        bounds=(0.0, 0.48, 0.45, 0.48),
+        bounds=(-0.02, 0.48, 0.45, 0.48),
         lw_scale=0.19,
         box_facecolor=None,
         box_edgecolor=None,
     )
 
-    ax2.text(4.55, 8.95, "Carnosic acid", ha="left", va="center", fontsize=3.8, fontweight="bold", color=INK)
+    ax2.text(4.80, 8.95, "Carnosic acid", ha="left", va="center", fontsize=3.8, fontweight="bold", color=INK)
     ax2.text(
-        4.55,
+        4.80,
         7.35,
-        "wd:Q419559 · P703:\nR. officinalis (279) +\nS. rosmarinus (25)",
+        "wd:Q412827 · P703:\nR. officinalis (279) +\nS. rosmarinus (25)",
         ha="left",
         va="center",
         fontsize=3.3,
@@ -143,7 +143,7 @@ def build_toc() -> None:
         color=WD_GREY,
         linespacing=1.12,
     )
-    ax2.text(4.55, 5.55, "4-switch: 304 cpds", ha="left", va="center", fontsize=3.5, fontweight="bold", color=WD_BLUE)
+    ax2.text(4.80, 5.55, "4-switch: 304 cpds", ha="left", va="center", fontsize=3.5, fontweight="bold", color=WD_BLUE)
 
     # Middle divider + LOTUS Explorer hub line
     ax2.plot([0.1, 9.9], [4.55, 4.55], color="#E0E0E0", lw=0.5)
