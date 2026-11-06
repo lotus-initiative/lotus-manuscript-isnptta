@@ -9,6 +9,89 @@ Modern statistical learning and predictive modeling in the natural sciences were
 Natural products research needs its own publication-time deposition habit for *contextual* occurrence data, carried across taxonomic revisions and vernacular languages, and maintained as linked open data.
 This article showcases the new **LOTUS Explorer** (`lotus-explore-rs`) across six scales of biological and chemical resolution, measures the open commons (LOTUS on Wikidata) and its federation with specialized knowledge graphs (ENPKG, METRIN-KG, PubChem), audits the post-2022 literature drought against Crossref *Journal of Natural Products* publication counts, and pairs `lotus curate` with a concrete 2027 Supporting Information addendum and measurable milestones for 2030.
 
+## Collaborator Quickstart & Workflow Guide
+
+### 1. One-Time Environment Setup
+
+1. **Python (`uv`)**: Install [`uv`](https://docs.astral.sh/uv/) and create the locked Python 3.13 virtual environment:
+   ```bash
+   uv sync
+   ```
+2. **Quarto & LaTeX**: Ensure [Quarto](https://quarto.org/) (`>= 1.4`) and `lualatex` (via TeX Live or MacTeX, including `achemso`, `booktabs`, `longtable`, `xcolor`, `luatex85`) are on your `PATH`.
+3. **Rust CLI (optional — only needed to re-export `frozen.csv` from Wikidata)**:
+   ```bash
+   cargo install --git https://github.com/lotus-initiative/lotus-explore-rs lotus-cli
+   ```
+
+---
+
+### 2. Which Files to Edit (and Which Never to Edit by Hand)
+
+Because every statistic, bibliography entry, chemical structure depiction, and figure is generated reproducibly, **always edit the upstream source file and run `./mk`**, never the generated downstream artifact:
+
+| Task | Edit This File (Source of Truth) | DO NOT Edit by Hand (Generated) | Command to Run |
+|---|---|---|---|
+| **Edit manuscript text, tables, or author metadata** | `manuscript.qmd`<br>*(1 sentence per line; inline stats via `` `{python} fmt(n['...'])` ``)* | `manuscript.tex`, `manuscript.pdf`, `data/processed/cito_annotations.tsv` | `./mk pdf` |
+| **Edit Supporting Information text or tables** | `si/supporting_information.qmd`, `si/editorial_addendum_proposal.md`, `si/structure_organism_template.tsv` | `si/supporting_information.tex`, `si/supporting_information.pdf`, `si/jnp_example_2027_submission.tsv` | `./mk pdf` |
+| **Add a reference with a DOI** | `bib/dois.txt`<br>*(append the DOI; Crossref metadata & citekey are fetched automatically)* | `bib/references.bib`, `bib/keys.tsv` | `./mk bib` then `./mk pdf` |
+| **Add a reference without a DOI** *(software, web resources, herbals)* | `bib/manual.bib`<br>*(add full BibTeX entry here)* | `bib/references.bib`, `bib/keys.tsv` | `./mk bib` then `./mk pdf` |
+| **Edit 2D chemical structure depictions** | `scripts/depict_structures.py` | `figures/structures/*.svg`, `figures/structures/*.png` | `./mk structures` (or `./mk figs`) |
+| **Edit Figure 1 (6-scale showcase)** | `scripts/showcase.py` | `figures/figure1_gallery.pdf`, `figures/figure1_gallery.png` | `./mk figs && ./mk pdf` |
+| **Edit Figures 2–6 (main text figures)** | `scripts/figures.py` | `figures/figure2_doors.pdf` … `figures/figure6_circle.pdf` | `./mk figs && ./mk pdf` |
+| **Edit Table of Contents (TOC) graphic** | `scripts/toc.py` | `toc/toc.pdf`, `toc/toc.png` | `./mk figs` |
+| **Edit SI Figure S1 (commons timeline)** | `scripts/si_figure_timeline.py` | `figures/figureS1_timeline.pdf`, `figures/figureS1_timeline.png` | `./mk figs && ./mk pdf` |
+| **Adjust shared colors / colormaps** | `scripts/palette.py` | — | `./mk figs && ./mk pdf` |
+| **Add or change an inline metric (`n[...]`, `g[...]`, `s[...]`)** | `scripts/compute_numbers.py` | `data/processed/numbers.json`, `data/processed/numbers_summary.tsv` | `./mk numbers && ./mk all` |
+| **Modify DuckDB aggregations on the LOTUS export** | `scripts/summarise_export.sql`, `scripts/gallery.sql`, `scripts/summarise_export.py` | `data/processed/*.tsv`, `si/jnp_example_2027_submission.tsv` | `./mk summarise && ./mk all` |
+| **Modify live SPARQL queries** | `queries/*.rq`, `queries/gallery/*.rq`, `scripts/fetch_sparql.py` | `data/raw/*.tsv`, `data/raw/gallery/*.tsv` | `./mk data && ./mk all` |
+| **Modify external API queries or structure recovery benchmark** | `scripts/fetch_external.py`, `scripts/benchmark_structure_recovery.py` | `data/raw/external/*.json`, `data/raw/external/*.tsv` | `./mk external && ./mk all` |
+
+---
+
+### 3. Authoring Conventions in `manuscript.qmd`
+
+- **One sentence per line**: Keep each sentence on its own line in `manuscript.qmd` to make `git diff` and collaborative reviews clean.
+- **No hardcoded numbers**: Any empirical count, percentage, timing, or ratio must come from `scripts/metrics.py` (`n` for manuscript metrics, `g` for gallery metrics, `s` for service counts):
+  - Integer with thousands separator: `` `{python} fmt(n['total_pairs'])` `` → `925,759`
+  - Percentage: `` `{python} pct(n['curation_drought_pct'])` `` → `99.9%`
+- **CiTO citation annotations**: Every citation in `manuscript.qmd` must include a [Citation Typing Ontology (CiTO)](http://purl.org/spar/cito/) prefix (resolved by `_extensions/cito/cito.lua`), e.g.:
+  - `[@citesAsDataSource:Rutz2022]`
+  - `[@usesMethodIn:Bolyen2019; @usesMethodIn:Pluskal2010]`
+  - `[@citesAsAuthority:Wermuth2008]`
+  - Check `bib/keys.tsv` to find the auto-generated `AuthorYear` key for any DOI in `bib/dois.txt`.
+
+---
+
+### 4. `./mk` Command Reference
+
+All build steps are orchestrated by `./mk` from the repository root:
+
+```bash
+# Fast path: recompile manuscript.pdf and si/supporting_information.pdf (uses cached data & figures)
+./mk pdf
+
+# Standard path: recompute metrics, regenerate all RDKit depictions & vector figures, and compile both PDFs
+./mk all
+
+# Regenerate only RDKit depictions and all figures (Figures 1–6, Figure S1, TOC)
+./mk figs
+
+# Rebuild bibliography (bib/dois.txt + bib/manual.bib -> bib/references.bib + bib/keys.tsv)
+./mk bib
+
+# Recompute data/processed/numbers.json from existing raw/processed TSVs
+./mk numbers
+
+# Re-run DuckDB SQL summaries on data/raw/lotus-export/frozen.csv
+./mk summarise
+
+# Refresh live external APIs (Crossref, PubChem, Zenodo) & 5-tool structure recovery benchmark
+./mk external
+
+# Refresh live SPARQL queries (QLever + IDSM Sachem) and full Wikidata export (requires network + lotus CLI)
+./mk data
+```
+
 ## Computational Ecosystem & Execution Environments
 
 Every computed number, table, chemical depiction, and vector figure in the manuscript has its associated reproducible script. Execution uses **only Rust and Python (`uv`)**—with zero R dependencies—orchestrated by `./mk`:
