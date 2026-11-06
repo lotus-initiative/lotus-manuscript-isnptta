@@ -1,0 +1,10 @@
+metric	value
+structures	227364
+taxa	37509
+pairs	544633
+test_fraction	0.2
+random_split_twin_share	0.4770
+matrix_density	6.386e-05
+structures_with_twin	122338
+twin_group_has_incomplete	85669
+incomplete_with_full_twin	32651

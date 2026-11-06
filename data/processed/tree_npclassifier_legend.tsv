@@ -1,0 +1,37 @@
+ord	pathway	superclass	bin_label	palette_key	shade_idx	compound_count
+1	Terpenoids	Sesquiterpenoids	Sesquiterpenoids	cvd_green	0	23971
+2	Terpenoids	Diterpenoids	Diterpenoids	cvd_green	1	22352
+3	Terpenoids	Triterpenoids	Triterpenoids	cvd_green	2	22022
+4	Terpenoids	Steroids	Steroids	cvd_green	3	10938
+5	Terpenoids	Terpenoids (other)	Terpenoids (other)	cvd_green	4	14712
+6	Shikimates and Phenylpropanoids	Flavonoids	Flavonoids	cvd_purple	0	14287
+7	Shikimates and Phenylpropanoids	Lignans	Lignans	cvd_purple	1	4904
+8	Shikimates and Phenylpropanoids	Coumarins	Coumarins	cvd_purple	2	4290
+9	Shikimates and Phenylpropanoids	Isoflavonoids	Isoflavonoids	cvd_purple	3	3679
+10	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	Shikimates and Phenylpropanoids (other)	cvd_purple	4	14895
+11	Alkaloids	Tryptophan alkaloids	Tryptophan alkaloids	cvd_blue	0	7786
+12	Alkaloids	Tyrosine alkaloids	Tyrosine alkaloids	cvd_blue	1	4438
+13	Alkaloids	Lysine alkaloids	Lysine alkaloids	cvd_blue	2	2577
+14	Alkaloids	Ornithine alkaloids	Ornithine alkaloids	cvd_blue	3	2209
+15	Alkaloids	Alkaloids (other)	Alkaloids (other)	cvd_blue	4	13882
+16	Polyketides	Polycyclic aromatic polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3565
+17	Polyketides	Macrolides	Macrolides	cvd_orange	1	3337
+18	Polyketides	Linear polyketides	Linear polyketides	cvd_orange	2	2969
+19	Polyketides	Aromatic polyketides	Aromatic polyketides	cvd_orange	3	2711
+20	Polyketides	Polyketides (other)	Polyketides (other)	cvd_orange	4	15313
+21	Amino acids and Peptides	Oligopeptides	Oligopeptides	cvd_turquoise	0	7618
+22	Amino acids and Peptides	Small peptides	Small peptides	cvd_turquoise	1	1978
+23	Amino acids and Peptides	Amino acid glycosides	Amino acid glycosides	cvd_turquoise	2	391
+24	Amino acids and Peptides	β-lactams	β-lactams	cvd_turquoise	3	136
+25	Amino acids and Peptides	Amino acids and Peptides (other)	Amino acids and Peptides (other)	cvd_turquoise	4	1742
+26	Fatty acids	Fatty acyls	Fatty acyls	orange	0	3543
+27	Fatty acids	Fatty Acids and Conjugates	Fatty Acids and Conjugates	orange	1	2487
+28	Fatty acids	Fatty esters	Fatty esters	orange	2	1722
+29	Fatty acids	Sphingolipids	Sphingolipids	orange	3	630
+30	Fatty acids	Fatty acids (other)	Fatty acids (other)	orange	4	3112
+31	Carbohydrates	Saccharides	Saccharides	purple	0	1054
+32	Carbohydrates	Nucleosides	Nucleosides	purple	1	597
+33	Carbohydrates	Polyols	Polyols	purple	2	301
+34	Carbohydrates	Aminosugars and aminoglycosides	Aminosugars and aminoglycosides	purple	3	299
+35	Carbohydrates	Carbohydrates (other)	Carbohydrates (other)	purple	4	187
+36	Unclassified	Unclassified	Unclassified	cvd_gray	2	6668

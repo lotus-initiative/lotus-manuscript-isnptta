@@ -1,0 +1,9 @@
+metric	value
+distinct_qids	227302
+distinct_inchikeys	227364
+empty_smiles_iks	24
+invalid_smiles_iks	3
+multi_ik_qids	77
+extra_ik_slots	79
+multi_qid_iks	16
+extra_qid_slots	17
