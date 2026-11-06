@@ -1,0 +1,97 @@
+ord	clade_id	clade_label	kingdom_group	supergroup	subclade	n_taxa	n_compounds	n_pairs	compounds_per_taxon	alkaloid	fatty_acid	flavonoid	peptide	phenylpropanoid	polyketide	steroid	terpenoid	clade_qid	ott_id	n_ethno_taxa	ethno_pct	kingdom_ethno_pct	ethno_enriched
+1	Chlorophyta	Chlorophyta	Algae & Protists	Viridiplantae	Chlorophyta	201	731	1424	3.64	55	62	0	0	3	57	94	332	Q264543	979501	0	0.00	0.00	0
+2	Rhodophyta	Rhodophyta	Algae & Protists	Archaeplastida	Rhodophyta	345	2381	3728	6.9	114	87	4	0	0	55	91	1008	Q103169	878953	0	0.00	0.00	0
+3	Phaeophyceae	Phaeophyceae	Algae & Protists	Stramenopiles	Ochrophyta	201	1625	2572	8.08	20	23	3	0	3	340	44	523	Q184573	48614	0	0.00	0.00	0
+4	Bacillariophyta	Bacillariophyta	Algae & Protists	Stramenopiles	Ochrophyta	33	88	201	2.67	2	15	0	0	0	7	8	24	Q9642991		0	0.00	0.00	0
+5	Dinophyceae	Dinophyceae	Algae & Protists	Alveolata	Dinophyceae	67	340	559	5.07	32	8	0	0	0	86	45	76	Q2567254	621380	0	0.00	0.00	0
+6	Marchantiophyta	Marchantiophyta	Plantae	Bryophytes	Marchantiophyta	341	2212	3988	6.49	12	24	205	0	41	249	25	1189	Q189808	56601	0	0.00	14.16	0
+7	Bryophyta	Bryophyta	Plantae	Bryophytes	Bryophyta	102	238	700	2.33	8	21	83	0	15	101	14	53	Q25347	246594	0	0.00	14.16	0
+8	Lycopodiopsida	Lycopodiopsida	Plantae	Pteridophytes	Lycopodiopsida	104	694	1389	6.67	386	3	68	0	19	84	7	135	Q1149748	144795	31	29.81	14.16	1
+9	Polypodiopsida	Polypodiopsida	Plantae	Pteridophytes	Polypodiopsida	566	2317	5065	4.09	30	21	570	0	83	651	172	757	Q373615	166292	115	20.32	14.16	0
+10	Cycadophyta	Cycadophyta	Plantae	Gymnosperms	Cycadales	17	72	130	4.24	4	8	21	0	0	22	2	4	Q1089795		2	11.76	14.16	0
+11	Ginkgophyta	Ginkgophyta	Plantae	Gymnosperms	Ginkgoales	2	326	328	163.0	14	14	121	0	1	158	4	51	Q1241896	7580118	1	50.00	14.16	0
+12	Gnetophyta	Gnetophyta	Plantae	Gymnosperms	Gnetales	60	421	859	7.02	50	12	134	0	53	224	13	23	Q309147	10209	12	20.00	14.16	0
+13	Pinaceae	Pinaceae	Plantae	Gymnosperms	Conifers	175	2177	5070	12.44	70	88	307	0	76	365	137	973	Q101680	994067	30	17.14	14.16	0
+14	Podocarpaceae	Podocarpaceae	Plantae	Gymnosperms	Conifers	70	590	1000	8.43	33	5	113	0	3	117	27	290	Q157160	620760	5	7.14	14.16	0
+15	Cupressaceae	Cupressaceae	Plantae	Gymnosperms	Conifers	139	2241	4716	16.12	39	35	167	0	67	202	27	1302	Q146037	620757	22	15.83	14.16	0
+16	Taxaceae	Taxaceae	Plantae	Gymnosperms	Conifers	34	1195	1868	35.15	156	7	64	0	3	67	25	502	Q223751	807158	13	38.24	14.16	1
+17	Schisandraceae	Schisandraceae	Plantae	Basal Angiosperms	Austrobaileyales	58	1590	2405	27.41	6	3	18	0	3	41	42	193	Q282324	1022517	31	53.45	14.16	1
+18	Piperaceae	Piperaceae	Plantae	Magnoliids	Piperales	166	1871	4065	11.27	370	8	120	0	27	295	34	434	Q156522	1022519	24	14.46	14.16	0
+19	Aristolochiaceae	Aristolochiaceae	Plantae	Magnoliids	Piperales	155	870	2628	5.61	159	7	40	0	11	52	17	304	Q156446	37785	27	17.42	14.16	0
+20	Lauraceae	Lauraceae	Plantae	Magnoliids	Laurales	345	2916	5596	8.45	461	33	288	0	47	427	75	621	Q26538	913246	39	11.30	14.16	0
+21	Annonaceae	Annonaceae	Plantae	Magnoliids	Magnoliales	379	3604	6661	9.51	830	39	282	0	34	561	70	595	Q220025	98426	35	9.23	14.16	0
+22	Orchidaceae	Orchidaceae	Plantae	Monocots	Asparagales	242	1668	3043	6.89	79	25	327	0	58	349	65	228	Q25308	568878	71	29.34	14.16	1
+23	Amaryllidaceae	Amaryllidaceae	Plantae	Monocots	Asparagales	254	1750	3758	6.89	607	38	200	1	34	221	293	336	Q155848	17701	30	11.81	14.16	0
+24	Asparagaceae	Asparagaceae	Plantae	Monocots	Asparagales	240	1882	2647	7.84	99	26	93	0	26	288	1054	1130	Q157167	17704	28	11.67	14.16	0
+25	Zingiberaceae	Zingiberaceae	Plantae	Monocots	Commelinids	144	2660	5479	18.47	33	29	226	0	48	633	28	1070	Q37021	207467	41	28.47	14.16	1
+26	Poaceae	Poaceae	Plantae	Monocots	Commelinids	225	2024	3557	9.0	262	83	282	1	69	367	180	559	Q43238	508090	48	21.33	14.16	0
+27	Cyperaceae	Cyperaceae	Plantae	Monocots	Commelinids	267	638	2088	2.39	17	19	127	0	32	177	6	235	Q155843	105574	24	8.99	14.16	0
+28	Papaveraceae	Papaveraceae	Plantae	Early Eudicots	Ranunculales	249	1085	3663	4.36	879	22	95	0	43	114	8	28	Q144723	438092	55	22.09	14.16	0
+29	Menispermaceae	Menispermaceae	Plantae	Early Eudicots	Ranunculales	171	1309	2487	7.65	885	7	29	0	11	31	37	92	Q855116	964065	52	30.41	14.16	1
+30	Berberidaceae	Berberidaceae	Plantae	Early Eudicots	Ranunculales	165	801	1984	4.85	263	3	284	0	65	306	9	91	Q155949	297866	59	35.76	14.16	1
+31	Ranunculaceae	Ranunculaceae	Plantae	Early Eudicots	Ranunculales	509	3493	7033	6.86	1770	49	246	0	152	294	447	2146	Q145869	387826	148	29.08	14.16	1
+32	Crassulaceae	Crassulaceae	Plantae	Superrosids	Saxifragales	159	909	1866	5.72	45	18	288	0	9	298	87	307	Q155938	509332	23	14.47	14.16	0
+33	Polygonaceae	Polygonaceae	Plantae	Superasterids	Caryophyllales	177	919	2221	5.19	29	39	283	0	81	367	32	171	Q156117	904376	51	28.81	14.16	1
+34	Amaranthaceae	Amaranthaceae	Plantae	Superasterids	Caryophyllales	187	1341	2323	7.17	169	46	208	1	47	250	116	521	Q155931	317791	44	23.53	14.16	0
+35	Fabaceae	Fabaceae	Plantae	Rosids	Fabales	2669	13862	35250	5.19	1361	176	5812	4	453	6563	713	2953	Q44448	560323	309	11.58	14.16	0
+36	Rosaceae	Rosaceae	Plantae	Rosids	Rosales	451	3155	7947	7.0	152	92	680	0	121	812	93	1011	Q46299	208036	121	26.83	14.16	0
+37	Moraceae	Moraceae	Plantae	Rosids	Rosales	174	2577	4305	14.81	176	25	1070	1	137	1464	180	501	Q156579	84017	39	22.41	14.16	0
+38	Cucurbitaceae	Cucurbitaceae	Plantae	Rosids	Cucurbitales	116	1616	2448	13.93	33	38	121	1	20	128	730	1055	Q8314	1006267	42	36.21	14.16	1
+39	Celastraceae	Celastraceae	Plantae	Rosids	Celastrales	199	2863	4519	14.39	525	23	105	0	49	545	82	1912	Q135336	601168	31	15.58	14.16	0
+40	Euphorbiaceae	Euphorbiaceae	Plantae	Rosids	Malpighiales	497	4824	7973	9.71	274	58	355	0	63	627	310	2370	Q156584	914245	82	16.50	14.16	0
+41	Clusiaceae	Clusiaceae	Plantae	Rosids	Malpighiales	153	1704	3175	11.14	15	22	175	0	16	588	52	350	Q132429	349175	15	9.80	14.16	0
+42	Hypericaceae	Hypericaceae	Plantae	Rosids	Malpighiales	151	1435	2952	9.5	2	25	130	0	27	470	12	271	Q158185	873015	18	11.92	14.16	0
+43	Salicaceae	Salicaceae	Plantae	Rosids	Malpighiales	135	958	2035	7.1	45	33	158	0	45	169	21	362	Q158487	530183	21	15.56	14.16	0
+44	Myrtaceae	Myrtaceae	Plantae	Rosids	Myrtales	448	2334	7860	5.21	31	47	409	0	55	527	31	768	Q156563	1015492	19	4.24	14.16	0
+45	Rutaceae	Rutaceae	Plantae	Rosids	Sapindales	716	6277	15400	8.77	1806	44	672	0	725	1753	138	1682	Q146030	43847	67	9.36	14.16	0
+46	Meliaceae	Meliaceae	Plantae	Rosids	Sapindales	203	3982	5434	19.62	177	23	125	0	57	294	834	1453	Q158979	655984	28	13.79	14.16	0
+47	Anacardiaceae	Anacardiaceae	Plantae	Rosids	Sapindales	88	1432	1973	16.27	23	43	168	0	14	351	133	471	Q156589	423320	18	20.45	14.16	0
+48	Malvaceae	Malvaceae	Plantae	Rosids	Malvales	235	1551	2786	6.6	123	101	228	0	98	296	103	420	Q156551	279960	61	25.96	14.16	0
+49	Brassicaceae	Brassicaceae	Plantae	Rosids	Brassicales	217	2400	4275	11.06	338	136	314	1	85	369	173	420	Q156888	309271	32	14.75	14.16	0
+50	Ericaceae	Ericaceae	Plantae	Asterids	Ericales	300	1521	3663	5.07	17	32	372	0	56	453	24	524	Q975872	66730	47	15.67	14.16	0
+51	Rubiaceae	Rubiaceae	Plantae	Asterids	Gentianales	534	3546	6299	6.64	697	47	300	1	213	389	102	1177	Q156569	1014022	95	17.79	14.16	0
+52	Gentianaceae	Gentianaceae	Plantae	Asterids	Gentianales	206	983	2283	4.77	37	6	132	0	30	363	27	338	Q157216	816899	49	23.79	14.16	0
+53	Apocynaceae	Apocynaceae	Plantae	Asterids	Gentianales	611	6070	11591	9.93	2583	71	175	1	42	308	1590	2004	Q173756	524059	93	15.22	14.16	0
+54	Boraginaceae	Boraginaceae	Plantae	Asterids	Lamiids	263	1049	2010	3.99	240	40	123	0	50	273	43	256	Q26568	147029	17	6.46	14.16	0
+55	Solanaceae	Solanaceae	Plantae	Asterids	Solanales	507	5451	9484	10.75	840	145	375	4	86	447	1687	2434	Q134172	473827	71	14.00	14.16	0
+56	Oleaceae	Oleaceae	Plantae	Asterids	Lamiales	95	1073	2003	11.29	19	18	53	0	95	124	32	550	Q155966	23723	36	37.89	14.16	1
+57	Plantaginaceae	Plantaginaceae	Plantae	Asterids	Lamiales	309	1552	3423	5.02	25	44	202	0	198	210	239	746	Q1748235	1041309	24	7.77	14.16	0
+58	Lamiaceae	Lamiaceae	Plantae	Asterids	Lamiales	1389	10168	28936	7.32	230	154	1031	0	412	1210	292	5331	Q53476	544714	203	14.61	14.16	0
+59	Apiaceae	Apiaceae	Plantae	Asterids	Apiales	614	4557	10187	7.42	67	79	256	0	429	997	75	1925	Q145794	372831	85	13.84	14.16	0
+60	Araliaceae	Araliaceae	Plantae	Asterids	Apiales	125	2459	3648	19.67	65	36	53	0	42	81	515	1528	Q193335	524079	36	28.80	14.16	1
+61	Asteraceae	Asteraceae	Plantae	Asterids	Asterales	4400	26322	64391	5.98	793	240	1765	1	615	3098	551	15482	Q25400	46248	326	7.41	14.16	0
+62	Mucoromycota	Mucoromycota	Fungi	Early Fungi	Mucoromycota	27	302	329	11.19	42	57	3	0	4	24	47	134	Q27928169		0	0.00	0.03	0
+63	Saccharomycetales	Saccharomycetales	Fungi	Ascomycota	Saccharomycotina	12	136	149	11.33	19	18	2	0	0	5	31	45	Q5147886	4085960	0	0.00	0.03	0
+64	Pezizales	Pezizales	Fungi	Ascomycota	Pezizomycetes	52	218	365	4.19	6	7	0	0	2	4	14	58	Q660555	880969	0	0.00	0.03	0
+65	Lecanorales	Lecanorales	Fungi	Ascomycota	Lecanoromycetes	551	740	2008	1.34	12	46	1	0	2	290	32	126	Q133589	306155	0	0.00	0.03	0
+66	Helotiales	Helotiales	Fungi	Ascomycota	Leotiomycetes	89	725	869	8.15	26	12	15	5	8	114	21	179	Q134490	51652	0	0.00	0.03	0
+67	Pleosporales	Pleosporales	Fungi	Ascomycota	Dothideomycetes	308	3334	3975	10.82	318	22	14	1	36	524	32	371	Q147296	18194	0	0.00	0.03	0
+68	Eurotiales	Eurotiales	Fungi	Ascomycota	Eurotiomycetes	418	10070	12648	24.09	2142	110	46	6	94	1257	115	1105	Q135266	800595	0	0.00	0.03	0
+69	Hypocreales	Hypocreales	Fungi	Ascomycota	Sordariomycetes	364	5217	6414	14.33	880	57	10	2	37	615	81	1205	Q132255	728371	0	0.00	0.03	0
+70	Xylariales	Xylariales	Fungi	Ascomycota	Sordariomycetes	126	1545	1733	12.26	201	29	4	0	12	245	43	309	Q1625604	565288	0	0.00	0.03	0
+71	Sordariales	Sordariales	Fungi	Ascomycota	Sordariomycetes	99	1065	1195	10.76	221	3	2	0	9	284	19	56	Q143039	153813	0	0.00	0.03	0
+72	Agaricales	Agaricales	Fungi	Basidiomycota	Agaricomycetes	476	2869	3918	6.03	264	104	1	7	6	96	260	848	Q221448	8364	1	0.21	0.03	0
+73	Polyporales	Polyporales	Fungi	Basidiomycota	Agaricomycetes	216	3052	3933	14.13	68	78	23	0	5	231	1286	1690	Q1343309	390367	0	0.00	0.03	0
+74	Russulales	Russulales	Fungi	Basidiomycota	Agaricomycetes	123	1010	1405	8.21	98	12	1	1	0	156	58	481	Q219143	247825	0	0.00	0.03	0
+75	Boletales	Boletales	Fungi	Basidiomycota	Agaricomycetes	73	505	708	6.92	35	34	0	0	2	101	89	151	Q659629	207725	0	0.00	0.03	0
+76	Porifera	Porifera	Animalia	Early Metazoa	Porifera	700	7392	9953	10.56	1947	285	5	12	1	451	658	1754	Q18960	67819	0	0.00	0.00	0
+77	Cnidaria	Cnidaria	Animalia	Early Metazoa	Cnidaria	367	4756	5746	12.96	199	45	8	0	1	106	554	3348	Q25441	641033	0	0.00	0.00	0
+78	Mollusca	Mollusca	Animalia	Lophotrochozoa	Mollusca	296	1693	2142	5.72	226	40	10	5	6	164	74	608	Q25326	802117	0	0.00	0.00	0
+79	Nematoda	Nematoda	Animalia	Ecdysozoa	Nematoda	9	805	812	89.44	121	109	2	1	2	8	9	14	Q5185	395057	0	0.00	0.00	0
+80	Insecta	Insecta	Animalia	Ecdysozoa	Arthropoda	482	1971	2507	4.09	335	46	165	0	15	226	119	570	Q1390	1062253	0	0.00	0.00	0
+81	Crustacea	Crustacea	Animalia	Ecdysozoa	Arthropoda	41	193	219	4.71	31	19	1	2	1	3	6	44	Q25364	632176	0	0.00	0.00	0
+82	Echinodermata	Echinodermata	Animalia	Deuterostomia	Echinodermata	195	960	1284	4.92	41	58	0	0	2	32	542	581	Q44631	451020	0	0.00	0.00	0
+83	Tunicata	Tunicata	Animalia	Deuterostomia	Chordata	167	1300	1577	7.78	649	19	7	9	0	95	163	227	Q165118	125649	0	0.00	0.00	0
+84	Actinopterygii	Actinopterygii	Animalia	Deuterostomia	Vertebrata	92	258	338	2.8	26	41	6	0	0	14	22	94	Q127282	773483	0	0.00	0.00	0
+85	Amphibia	Amphibia	Animalia	Deuterostomia	Vertebrata	76	337	517	4.43	85	4	0	4	0	0	129	132	Q10908	544595	0	0.00	0.00	0
+86	Mammalia	Mammalia	Animalia	Deuterostomia	Vertebrata	39	2125	2215	54.49	277	261	11	10	2	39	187	331	Q7377	244265	0	0.00	0.00	0
+87	Streptomycetaceae	Streptomycetaceae	Bacteria & Archaea	Actinomycetota	Actinomycetes	486	10843	12862	22.31	2587	111	111	7	63	2284	34	410	Q1430556	700213	0	0.00	0.00	0
+88	Micromonosporaceae	Micromonosporaceae	Bacteria & Archaea	Actinomycetota	Actinomycetes	42	784	817	18.67	157	4	6	1	0	193	0	18	Q6839689	794945	0	0.00	0.00	0
+89	Cyanophyceae	Cyanophyceae	Bacteria & Archaea	Terrabacteria	Cyanobacteria	222	2636	3366	11.87	500	21	0	14	0	122	8	96	Q18575364	225495	0	0.00	0.00	0
+90	Bacillota	Bacillota	Bacteria & Archaea	Terrabacteria	Bacillota	106	1071	1162	10.1	159	33	2	2	1	109	2	41	Q25519942		0	0.00	0.00	0
+91	Myxococcales	Myxococcales	Bacteria & Archaea	Pseudomonadota	Deltaproteobacteria	30	465	492	15.5	192	4	0	0	0	108	0	66	Q1068698	1007130	0	0.00	0.00	0
+92	Gammaproteobacteria	Gammaproteobacteria	Bacteria & Archaea	Pseudomonadota	Gammaproteobacteria	195	2604	2811	13.35	642	94	12	45	8	127	10	95	Q134668	822744	0	0.00	0.00	0
+93	Alphaproteobacteria	Alphaproteobacteria	Bacteria & Archaea	Pseudomonadota	Alphaproteobacteria	92	557	796	6.05	83	15	9	0	2	31	1	194	Q306579	683449	0	0.00	0.00	0
+94	Betaproteobacteria	Betaproteobacteria	Bacteria & Archaea	Pseudomonadota	Betaproteobacteria	56	365	382	6.52	85	14	0	2	0	20	0	35	Q136674	683406	0	0.00	0.00	0
+95	Bacteroidota	Bacteroidota	Bacteria & Archaea	FCB group	Bacteroidota	40	251	256	6.28	43	2	0	0	0	12	0	43	Q9810870		0	0.00	0.00	0
+96	Archaea	Archaea	Bacteria & Archaea	Archaea	Archaea	27	91	109	3.37	14	13	0	0	0	5	0	24	Q10872	996421	0	0.00	0.00	0
