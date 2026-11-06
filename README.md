@@ -17,6 +17,7 @@ This article showcases the new **LOTUS Explorer** (`lotus-explore-rs`) across si
    ```bash
    uv sync
    ```
+   On Intel macOS, the lockfile selects the latest RDKit release with an x86_64 wheel; do not bypass the lockfile to install the newer ARM-only macOS wheel.
 2. **Quarto & LaTeX**: Ensure [Quarto](https://quarto.org/) (`>= 1.4`) and `lualatex` (via TeX Live or MacTeX, including `achemso`, `booktabs`, `longtable`, `xcolor`, `luatex85`) are on your `PATH`.
 3. **Rust CLI (optional — only needed to re-export `frozen.csv` from Wikidata)**:
    ```bash

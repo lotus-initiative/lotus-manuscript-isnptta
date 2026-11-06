@@ -413,6 +413,7 @@ A.R.: Conceptualization, Data Curation, Formal Analysis, Software (`lotus-explor
 
 **Funding.**
 \textbf{[TODO: Confirm exact grant numbers and funding sources for P.-M.A. (e.g., SNSF grant number), J.B., and A.R. (ETH Zürich / SNSF), and add any specific individuals to thank by initials and surname per ACS style.]}
+P.-M.A. was supported by Swiss Open Research Data Grants (CHORD), a programme jointly organized by swissuniversities and the ETH Domain Swiss National Science Foundation (SNSF) grant no. 10000895 (Anticipating the Chemistry of Life) Swiss National Science Foundation (SNSF) grant no. 10002786 (MetaboLinkAI)
 
 **Use of Coding and Language Model Tools (ACS Policy Disclosure).**
 During the development of `lotus-explore-rs` and the preparation of this manuscript (2026), the authors used coding and language model assistants (Anthropic Claude Opus 4.6 and Google Gemini 2.5 Pro via the Antigravity IDE) \textbf{[TODO: confirm exact tools/versions used by all co-authors before submission]} to assist with Rust and Python script refactoring, SPARQL query formatting, and prose editing.
