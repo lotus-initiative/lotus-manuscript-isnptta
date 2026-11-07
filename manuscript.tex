@@ -208,7 +208,7 @@ across the tree of life down to the revision of a single stereocenter.
 The answers draw on 543,779 referenced structure--organism pairs curated
 as linked open data in Wikidata, synchronized with PubChem, reused by
 specialized metabolomics and ecological knowledge graphs, and paired
-with a catalogue of plain-language questions that both researchers and
+with a catalog of plain-language questions that both researchers and
 natural-language-to-SPARQL query tools reuse. Placing this commons
 within the four-generation history of pharmacognosy---from annotated
 herbals and isolated compounds to metabolomes and linked open knowledge
@@ -566,7 +566,7 @@ the weekly-indexed QLever engine (\texttt{qlever.dev/api/wikidata})
 \citep{Bast2017} for sub-second to 3 s interactive response, while a
 single selector or \texttt{-\/-endpoint} flag switches to the live
 Wikidata Query Service (WDQS, which streams edits within minutes of
-deposition); a query executed in the browser Explorer and a query
+deposition). A query executed in the browser Explorer and a query
 executed from the \texttt{lotus} CLI are therefore the exact same query,
 and passing \texttt{-\/-explain} prints the generated SPARQL offline
 without sending a network request.
@@ -600,12 +600,13 @@ to \texttt{tsv}, \texttt{csv}, \texttt{json}, streaming \texttt{jsonl},
 \textbf{Bioschemas \texttt{jsonld}} (\texttt{Dataset} and
 \texttt{MolecularEntity} records), or \textbf{reified RDF \texttt{ttl}
 (Turtle)} emitted directly from fetched rows without re-querying the
-endpoint, alongside three full-graph stewardship subcommands:
-\texttt{lotus\ export} (streaming the complete occurrence graph in
-bounded memory), \texttt{lotus\ export-pubchem-tree} (building
-biological, chemical, and NPClassifier JSON trees), and
-\texttt{lotus\ archive} (packaging deduplicated InChIKey-to-SMILES
-archives with SHA-256 checksums and Zenodo validation).
+endpoint. For corpus-wide maintenance, the CLI also provides three
+full-graph stewardship subcommands: \texttt{lotus\ export} (streaming
+the complete occurrence graph in bounded memory),
+\texttt{lotus\ export-pubchem-tree} (building biological, chemical, and
+NPClassifier JSON trees), and \texttt{lotus\ archive} (packaging
+deduplicated InChIKey-to-SMILES archives with SHA-256 checksums and
+Zenodo validation).
 
 Because the underlying statements use standard URIs and CC0 licensing,
 curating into Wikidata does not create a competing silo alongside
@@ -640,8 +641,8 @@ the Question Catalogue pairs 85 plain-language questions (35 focused on
 natural product occurrences) with the verified SPARQL queries that
 answer them. When statistical language models are prompted in free text
 to list the constituents of an organism, they interpolate statistical
-word patterns rather than consulting evidence \citep{BenderHanna2025};
-by contrast, pairing the Question Catalogue with the endpoint schema
+word patterns rather than consulting evidence \citep{BenderHanna2025}.
+By contrast, pairing the Question Catalogue with the endpoint schema
 grounds natural-language-to-SPARQL translation models
 \citep{Bolleman2025, Smeros2026} so that a researcher's question is
 compiled into an exact formal query over the knowledge graph
@@ -661,8 +662,9 @@ publication-time SMILES deposition on the ingestion side
 rule-based IUPAC parsing (\texttt{OPSIN})
 \citep{Lowe2011opsin, Rutz2025wdlabels} fails on 37.5\% (503,154), and
 on the complete census of 22 distinct natural products across all 7
-\emph{Journal of Natural Products} articles from 2023--2026 currently in
-the commons (\texttt{scripts/benchmark\_structure\_recovery.py})
+\emph{Journal of Natural Products} articles published in 2023--2026
+currently in the commons
+(\texttt{scripts/benchmark\_structure\_recovery.py})
 \citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026},
 both \texttt{OPSIN} and sequence-to-sequence transformer IUPAC
 translators (\texttt{STOUT\ v2}) \citep{Rajan2024stout} recover
@@ -672,15 +674,15 @@ organism-derived trivial names encode no molecular connectivity.
 Querying chemical registries by name recovers stereo-complete InChIKeys
 for only 1/22 (4.5\%) in the NCI/CADD Chemical Identifier Resolver (3/22
 planar), 3/22 (13.6\%) in PubChem PUG REST (6/22 planar), and 4/22
-(18.2\%) in ChEMBL (7/22 planar), while deep-learning optical chemical
-structure recognition (\texttt{DECIMER\ v2.7})
+(18.2\%) in ChEMBL (7/22 planar). Meanwhile, deep-learning optical
+chemical structure recognition (\texttt{DECIMER\ v2.7})
 \citep{Rajan2021decimer}---evaluated under best-case upper-bound
 conditions on clean, isolated 300-DPI 2D depictions free of Markush
 R-group tables or overlaid 2D NMR (\texttt{HMBC}/\texttt{NOESY})
 arrows---recovers 6/22 (27.3\%) planar skeletons and 3/22 (13.6\%)
-stereo-complete InChIKeys (reconstructing the planar constitutions of
+stereo-complete InChIKeys, reconstructing the planar constitutions of
 \emph{subtortin A} and \emph{criophylline} while scrambling their
-stereochemical blocks, and failing on bicyclic \emph{Amanita} peptides).
+stereochemical blocks and failing on bicyclic \emph{Amanita} peptides.
 Even combining all five post-hoc methods together recovers at most 12/22
 (54.5\%) planar skeletons and 8/22 (36.4\%) stereo-complete structures,
 whereas author-deposited 2027 \emph{Journal of Natural Products}
@@ -725,9 +727,9 @@ across specialized natural products graphs (ENPKG, METRIN-KG), MS/NMR
 dereplication priors (TIS, NAP), the LOTUS Explorer, PubChem,
 Zenodo/Mastodon daily quality control, and the SPARQL Question Catalogue
 on 2026-10-30. (C) Multi-tool structure recovery benchmark across 22
-recent \emph{Journal of Natural Products} natural products (2023--2026;
-\texttt{scripts/benchmark\_structure\_recovery.py}) and 1,341,787
-Wikidata chemical labels \citep{Rutz2025wdlabels}, comparing
+natural products reported in the \emph{Journal of Natural Products}
+(2023--2026; \texttt{scripts/benchmark\_structure\_recovery.py}) and
+1,341,787 Wikidata chemical labels \citep{Rutz2025wdlabels}, comparing
 stereo-complete InChIKey recovery (27-character match, filled circles)
 and planar constitution recovery (first-block match, open circles)
 across \texttt{OPSIN}/\texttt{STOUT\ v2}/\texttt{NCI\ CIR} name parsers
@@ -747,7 +749,7 @@ structure--organism pairs (674,447 triplets), connecting 227,302 unique
 chemical structures (151,929 planar skeletons) across 37,509 organisms
 backed by 91,439 primary publications. After \emph{Phytochemistry}
 (152,890 pairs from 15,868 articles), the \emph{Journal of Natural
-Products} is the second largest pillar of this commons, contributing
+Products} is the second-largest pillar of this commons, contributing
 88,059 pairs (16.2\%) across 9,177 articles. Auditing the graph with
 open queries reveals four structural blind spots that define the
 priorities for fourth-generation pharmacognosy (\textbf{Figure 4}).
@@ -806,7 +808,7 @@ nomenclatural relationships (\textbf{Figure 4}C; \textbf{Table 1}).}
 Across 1,998 studied taxa linked directly to a basionym (\texttt{P566}),
 30,354 compound occurrences (81.8\%) reside solely on the basionym item
 compared with 6,747 on the accepted name. In designing
-\texttt{lotus-explore-rs}, we kept \emph{taxonomic judgement}
+\texttt{lotus-explore-rs}, we kept \emph{taxonomic judgment}
 (\texttt{P1420} / \texttt{P12763} accepted name \(\leftrightarrow\)
 synonym, which carries no chronology and can change as systematics
 advances) separate from \emph{nomenclatural fact} (\texttt{P566} /
@@ -814,28 +816,29 @@ advances) separate from \emph{nomenclatural fact} (\texttt{P566} /
 \texttt{P1403} / \texttt{P12765} original combination
 \(\leftrightarrow\) protonym, and \texttt{P694} / \texttt{P12764}
 replacement name / \emph{nomen novum} \(\leftrightarrow\) replaced
-homonym), and we traverse all eight predicates in both directions inside
-a dedicated seed subquery before descending the parent-taxon hierarchy
-(\texttt{wdt:P171*}) (\textbf{Table 1}). Each of the four switches
-rescues real organisms that the other three miss: turning off
-\texttt{P1420}/\texttt{P12763} drops \emph{Leontopodium nivale} from 33
-compounds to 0; turning off \texttt{P566}/\texttt{P12766} drops
-\emph{Houpoea officinalis} from 226 to 0; turning off
-\texttt{P1403}/\texttt{P12765} misses the saxitoxin records uniting
-\emph{Gonyaulax tamarensis} (8 compounds) with \emph{Alexandrium
-tamarense} (10); and turning off \texttt{P694}/\texttt{P12764} severs
-\emph{Salvia rosmarinus} (25 compounds) from \emph{Rosmarinus
-officinalis} (304 unified). At the genus rank, expanding the
-nomenclatural closure in a seed subquery before descending
-\texttt{wdt:P171*} unites \emph{Rosmarinus} (302 compounds across 3 taxa
-when off) and \emph{Salvia} (2,131 compounds across 216 taxa when off)
-into the identical clade (2,261 compounds across 246 taxa), and recovers
-more compounds across large orders such as \emph{Gentianales} (11,088
-vs.~11,009) than interleaving \texttt{(P171*\textbar{}SYN*)}.
-Conversely, \emph{hybrid parentage} (\texttt{P1531}) is deliberately
-excluded (and locked out by automated tests) so that querying a hybrid
-(\emph{Nepeta \(\times\) catariensis}) never falsely inherits the
-metabolome of its parent (\emph{Nepeta cataria}).
+homonym). The query planner traverses all eight predicates in both
+directions inside a dedicated seed subquery before descending the
+parent-taxon hierarchy (\texttt{wdt:P171*}) (\textbf{Table 1}). Each of
+the four switches rescues real organisms that the other three miss:
+turning off \texttt{P1420}/\texttt{P12763} drops \emph{Leontopodium
+nivale} from 33 compounds to 0; turning off
+\texttt{P566}/\texttt{P12766} drops \emph{Houpoea officinalis} from 226
+to 0; turning off \texttt{P1403}/\texttt{P12765} misses the saxitoxin
+records uniting \emph{Gonyaulax tamarensis} (8 compounds) with
+\emph{Alexandrium tamarense} (10); and turning off
+\texttt{P694}/\texttt{P12764} severs \emph{Salvia rosmarinus} (25
+compounds) from \emph{Rosmarinus officinalis} (304 unified). At the
+genus rank, expanding the nomenclatural closure in a seed subquery
+before descending \texttt{wdt:P171*} unites \emph{Rosmarinus} (302
+compounds across 3 taxa when off) and \emph{Salvia} (2,131 compounds
+across 216 taxa when off) into the identical clade (2,261 compounds
+across 246 taxa), and recovers more compounds across large orders such
+as \emph{Gentianales} (11,088 vs.~11,009) than interleaving
+\texttt{(P171*\textbar{}SYN*)}. Conversely, \emph{hybrid parentage}
+(\texttt{P1531}) is deliberately excluded (and locked out by automated
+tests) so that querying a hybrid (\emph{Nepeta \(\times\) catariensis})
+never falsely inherits the metabolome of its parent (\emph{Nepeta
+cataria}).
 
 \textbf{Biocultural vernacular links require statement-level stewardship
 (\textbf{Figure 4}D).} Over 75\% of documented medicinal plant uses in
@@ -969,51 +972,51 @@ the LOTUS Explorer and on the command line via
 \texttt{organism} and \texttt{doi} columns), \texttt{lotus\ curate}
 canonicalizes each structure to its InChIKey (so equivalent SMILES
 strings such as \texttt{CCO} and \texttt{OCC} are recognized as one
-molecule), refuses bare genus names when a species is required, and
-classifies every row into one of six explicit states:
+molecule) and refuses bare genus names when a species is required. It
+then classifies every row into one of six explicit states:
 \texttt{existing\_complete} (compound and occurrence already in
 Wikidata), \texttt{existing\_updates} (compound present, occurrence
 missing), \texttt{new\_compound}, \texttt{pending\_dependencies},
 \texttt{not\_checked}, or \texttt{error} (crucially distinguishing a
-failed lookup from a genuinely new compound so duplicates are never
+failed lookup from a genuinely new compound so that duplicates are never
 minted by mistake). The schema also accommodates two routine nuances of
-natural products isolation: when only relative configuration is
-established by NOESY/ROESY or \(J\)-based analysis (or when a compound
-exhibits axial chirality/atropisomerism or tautomeric equilibrium not
+natural products isolation. First, when only relative configuration is
+established by NOESY/ROESY or \(J\)-based analysis---or when a compound
+exhibits axial chirality, atropisomerism, or tautomeric equilibrium not
 distinguished by the standard InChI v1.06 stereochemical block
-\citep{Goodman2021}), pairing the full \texttt{Isomeric\_SMILES}
+\citep{Goodman2021}---pairing the full \texttt{Isomeric\_SMILES}
 (\texttt{P2017}, or CXSMILES enhanced stereochemistry) with the
 experimental determination method (\texttt{evidence} / \texttt{P459},
 e.g., \texttt{relative\ configuration\ (NOESY)}
 vs.~\texttt{absolute\ configuration\ (ECD;\ X-ray;\ Mosher)}) prevents
 relative assignments from being conflated with proven single
-enantiomers; likewise, for host-associated microbes, endophytes, or
-marine holobionts, recording the immediate producer in \texttt{organism}
-and the host substrate in \texttt{part\_or\_condition} preserves both
-sides of the symbiosis. By design, \texttt{lotus\ curate} has no
+enantiomers. Second, for host-associated microbes, endophytes, or marine
+holobionts, recording the immediate producer in \texttt{organism} and
+the host substrate in \texttt{part\_or\_condition} preserves both sides
+of the symbiosis. By design, \texttt{lotus\ curate} has no
 \texttt{-\/-apply} flag: it emits separated QuickStatements blocks
 (compound, occurrence, reference) for human review so that an uncreated
 taxon never aborts compound deposition and no script ever pushes
 unreviewed edits automatically.
 
-The 7 \emph{Journal of Natural Products} articles from 2023--2026
-already in the commons (22 pairs across 9 organisms;
+The 7 \emph{Journal of Natural Products} articles published in
+2023--2026 already in the commons (22 pairs across 9 organisms;
 \texttt{si/jnp\_example\_2027\_submission.tsv}) illustrate how compact
 this table is across fungi, arthropods, and plants (\textbf{Table 2}).
 They span the malabaricane triterpenoids subtortins A--C from the
 basidiomycete \emph{Cortinarius subtortus} (Pers.)
 Fr.~(\textbf{Figure 5}B inset) \citep{Ozga2026}, the cycloamanide
-peptide viduamanide from \emph{Amanita vidua} Gasch, G.Moreno \&
-P.-A.Moreau \citep{Jagora2026} and bicyclic octapeptides from European
-\emph{Amanita} sect. \emph{Phalloideae} species \citep{Jagora2025}, the
-irregular prenylated diterpene nitidane from the cuticle of the
-springtail \emph{Heteromurus nitidus} (Templeton, 1835)
-\citep{Mollerke2024}, cyclic peptides endolides E and F from the
-marine-sponge-derived fungus \emph{Stachylidium bicolor} Link
+peptide viduamanide from \emph{Amanita vidua} Gasch, G. Moreno \& P.-A.
+Moreau \citep{Jagora2026}, and bicyclic octapeptides from European
+\emph{Amanita} sect. \emph{Phalloideae} species \citep{Jagora2025}. The
+same set also covers the irregular prenylated diterpene nitidane from
+the cuticle of the springtail \emph{Heteromurus nitidus} (Templeton,
+1835) \citep{Mollerke2024}, the cyclic peptides endolides E and F from
+the marine-sponge-derived fungus \emph{Stachylidium bicolor} Link
 \citep{Berger2024}, and new criophylline bisindole alkaloids reported
 alongside known tabersonine and corynanthe alkaloids from
 \emph{Callichilia inaequalis} Stapf \citep{OtogoNNang2023} and
-\emph{Mitragyna speciosa} (Korth.) Havil. \citep{Laforest2023}. Running
+\emph{Mitragyna speciosa} (Korth.) Havil \citep{Laforest2023}. Running
 \texttt{lotus\ curate} on \texttt{si/jnp\_example\_2027\_submission.tsv}
 verifies header and column integrity in \texttt{\textless{}\ 0.05\ s}
 offline (\texttt{-\/-offline}) and resolves all 12 representative rows
@@ -1119,9 +1122,9 @@ full bibliographic provenance in seconds. Because a single curated
 statement feeds PubChem, specialized metabolomics and ecological
 knowledge graphs (ENPKG, METRIN-KG), MS/MS and NMR dereplication priors
 (TIS, NAP), multilingual vernacular and chemical search across 330
-languages, and a catalogue of plain-language questions that ground
-SPARQL query generation, every addition or correction strengthens the
-entire discipline at once.
+languages, and a catalog of plain-language questions that ground SPARQL
+query generation, every addition or correction strengthens the entire
+discipline at once.
 
 Yet our audit also demonstrates how quickly a commons stagnates when it
 depends on one-off retrospective imports: only 3.4\% of vascular plant
@@ -1232,8 +1235,9 @@ Zenodo snapshots, and Mastodon posts) were retrieved with
 recovery was benchmarked across 1,341,787 Wikidata chemical labels using
 OPSIN \citep{Lowe2011opsin, Rutz2025wdlabels} and across the complete
 census of 22 distinct natural products from all 7 \emph{Journal of
-Natural Products} articles from 2023--2026 present in the commons at the
-snapshot date (\texttt{scripts/benchmark\_structure\_recovery.py})
+Natural Products} articles published in 2023--2026 present in the
+commons at the snapshot date
+(\texttt{scripts/benchmark\_structure\_recovery.py})
 \citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026}
 using OPSIN, STOUT v2 \citep{Rajan2024stout}, the NCI/CADD Chemical
 Identifier Resolver, ChEMBL v34 REST, PubChem PUG REST, and DECIMER v2.7
@@ -1258,7 +1262,7 @@ computational writing and coding tools, large language model assistants
 Antigravity development environment) were used during software
 engineering of \texttt{lotus-explore-rs}, refactoring of Python
 (\texttt{uv}) data-processing and plotting scripts, and copy-editing of
-the manuscript text; all code, SPARQL queries, RDKit chemical
+the manuscript text. All code, SPARQL queries, RDKit chemical
 depictions, \texttt{matplotlib} figures (none of which use generative
 image synthesis), and numerical claims were executed and verified
 deterministically by the authors.

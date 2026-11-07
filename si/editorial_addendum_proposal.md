@@ -16,7 +16,7 @@
 
 Dear Professors Moore, Linington, and Oberlies,
 
-Alongside our manuscript *"Nature's Living Pharmacopeia: Linked Open Natural Products Data, from the Tree of Life to a Single Stereocenter"* submitted to the Special Issue *Informatics Strategies in Natural Products: Tools, Technologies, and Applications*, we write to applaud your October 2026 Editorial (*"Increasing Data Accessibility in the Journal of Natural Products"*, `10.1021/acs.jnatprod.6c01153`) and to offer our concrete collaboration on a small, high-leverage extension.
+Alongside our manuscript *"Nature's Living Pharmacopeia: Linked Open Natural Products Data, from the Tree of Life to a Single Stereocenter"* submitted to the Special Issue *Informatics Strategies in Natural Products: Tools, Technologies, and Applications*, we write to applaud your October 2026 Editorial (*"Increasing Data Accessibility in the Journal of Natural Products"*, `10.1021/acs.jnatprod.6c01153`) and to offer our concrete collaboration on a small, practical extension.
 
 ### 1. Why the 2027 SMILES Mandate Is a Turning Point
 In our audit of the open natural products commons (`543,779` referenced structure–organism pairs in Wikidata/LOTUS), the *Journal of Natural Products* is the second-largest primary source in history (`88,059` pairs across `9,177` articles). However, when we matched every *JNP* article indexed in Crossref against the open commons by publication year, we found a stark post-2022 drop:

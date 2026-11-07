@@ -69,7 +69,7 @@ Column header & Requirement & Wikidata / RDF mapping & Description and example v
 
 ## 3. Worked 2027 Supporting Information Submission Example
 
-To verify the workflow on real literature, we assembled 12 representative compound–organism records across the *Journal of Natural Products* articles from 2023–2026 currently present in the open commons (`si/jnp_example_2027_submission.tsv`) and ran `lotus curate si/jnp_example_2027_submission.tsv --format tsv`.
+To verify the workflow on real literature, we assembled 12 representative compound–organism records across the *Journal of Natural Products* articles published in 2023–2026 currently present in the open commons (`si/jnp_example_2027_submission.tsv`) and ran `lotus curate si/jnp_example_2027_submission.tsv --format tsv`.
 All 12 rows resolved their canonical SMILES and InChIKeys, matched their corresponding Wikidata compound items, verified the *found in taxon* (`P703`) and *stated in* (`P248`) statements, and returned status `existing_complete` (\textbf{Table S2}).
 
 ```{=latex}

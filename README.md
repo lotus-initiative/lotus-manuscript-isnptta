@@ -18,7 +18,11 @@ This article showcases the new **LOTUS Explorer** (`lotus-explore-rs`) across si
    uv sync
    ```
 2. **Quarto & LaTeX**: Ensure [Quarto](https://quarto.org/) (`>= 1.4`) and `lualatex` (via TeX Live or MacTeX, including `achemso`, `booktabs`, `longtable`, `xcolor`, `luatex85`) are on your `PATH`.
-3. **Rust CLI (optional — only needed to re-export `frozen.csv` from Wikidata)**:
+3. **Open-Source Language & Grammar Checkers (`vale`, `languagetool`, `typos`)**:
+   ```bash
+   brew install vale languagetool typos-cli
+   ```
+4. **Rust CLI (optional — only needed to re-export `frozen.csv` from Wikidata)**:
    ```bash
    cargo install --git https://github.com/lotus-initiative/lotus-explore-rs lotus-cli
    ```
@@ -31,8 +35,9 @@ Because every statistic, bibliography entry, chemical structure depiction, and f
 
 | Task | Edit This File (Source of Truth) | DO NOT Edit by Hand (Generated) | Command to Run |
 |---|---|---|---|
-| **Edit manuscript text, tables, or author metadata** | `manuscript.qmd`<br>*(1 sentence per line; inline stats via `` `{python} fmt(n['...'])` ``)* | `manuscript.tex`, `manuscript.pdf`, `data/processed/cito_annotations.tsv` | `./mk pdf` |
-| **Edit Supporting Information text or tables** | `si/supporting_information.qmd`, `si/editorial_addendum_proposal.md`, `si/structure_organism_template.tsv` | `si/supporting_information.tex`, `si/supporting_information.pdf`, `si/jnp_example_2027_submission.tsv` | `./mk pdf` |
+| **Edit manuscript text, tables, or author metadata** | `manuscript.qmd`<br>*(1 sentence per line; inline stats via `` `{python} fmt(n['...'])` ``)* | `manuscript.tex`, `manuscript.pdf`, `data/processed/cito_annotations.tsv` | `./mk check && ./mk pdf` |
+| **Edit Supporting Information text or tables** | `si/supporting_information.qmd`, `si/editorial_addendum_proposal.md`, `si/structure_organism_template.tsv` | `si/supporting_information.tex`, `si/supporting_information.pdf`, `si/jnp_example_2027_submission.tsv` | `./mk check && ./mk pdf` |
+| **Customize ACS scholarly style or domain vocabulary** | `.vale.ini`, `styles/ACS/*.yml`, `styles/config/vocabularies/LOTUS/`, `_typos.toml`, `scripts/check_language.py` | — | `./mk check` |
 | **Add a reference with a DOI** | `bib/dois.txt`<br>*(append the DOI; Crossref metadata & citekey are fetched automatically)* | `bib/references.bib`, `bib/keys.tsv` | `./mk bib` then `./mk pdf` |
 | **Add a reference without a DOI** *(software, web resources, herbals)* | `bib/manual.bib`<br>*(add full BibTeX entry here)* | `bib/references.bib`, `bib/keys.tsv` | `./mk bib` then `./mk pdf` |
 | **Edit 2D chemical structure depictions** | `scripts/depict_structures.py` | `figures/structures/*.svg`, `figures/structures/*.png` | `./mk structures` (or `./mk figs`) |
@@ -67,10 +72,13 @@ Because every statistic, bibliography entry, chemical structure depiction, and f
 All build steps are orchestrated by `./mk` from the repository root:
 
 ```bash
+# Run automated scholarly language, grammar, and ACS style checks (Vale + LanguageTool + Typos + sentence-length audit)
+./mk check
+
 # Fast path: recompile manuscript.pdf and si/supporting_information.pdf (uses cached data & figures)
 ./mk pdf
 
-# Standard path: recompute metrics, regenerate all RDKit depictions & vector figures, and compile both PDFs
+# Standard path: run language/grammar checks, recompute metrics, regenerate all RDKit depictions & vector figures, and compile both PDFs
 ./mk all
 
 # Regenerate only RDKit depictions and all figures (Figures 1–6, Figure S1, TOC)

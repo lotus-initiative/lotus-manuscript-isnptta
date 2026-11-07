@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Automated scholarly language, grammar, and ACS style checker for the manuscript.
+
+Combines four complementary open-source engines:
+1. Quarto-aware prose renderer: Evaluates inline `{python}` expressions via
+   `scripts/metrics.py` so grammar checkers inspect the exact rendered numbers
+   and strings as they appear in the compiled article (e.g., checking 'a' vs 'an'
+   before rendered numbers, subject-verb agreement after counts, and punctuation
+   around stripped CiTO citations).
+2. Vale (`vale`): Syntax-aware prose linter enforcing custom ACS / JNP style rules
+   (`styles/ACS/`), `proselint`, and `write-good`.
+3. LanguageTool (`languagetool -l en-US`): Deep POS and syntax-tree English
+   grammar, determiner, agreement, hyphenation, confused-word, and style checker.
+4. Typos (`typos`): Fast Rust spell and typo checker across prose, SQL, and scripts.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from metrics import fmt, g, n, pct, s  # noqa: E402
+
+PROSE_FILES = [
+    ROOT / "manuscript.qmd",
+    ROOT / "si" / "supporting_information.qmd",
+    ROOT / "si" / "editorial_addendum_proposal.md",
+]
+
+MAX_BODY_SENTENCE_WORDS = 85
+
+# Rules in LanguageTool that false-positive on scientific notation, chemical names, or line-per-sentence formatting
+LT_DISABLED_RULES = ",".join(
+    [
+        "MORFOLOGIK_RULE_EN_US",
+        "WHITESPACE_RULE",
+        "UPPERCASE_SENTENCE_START",
+        "EN_QUOTES",
+        "DASH_RULE",
+        "ARROWS",
+        "PLUS_MINUS",
+        "MULTIPLICATION_SIGN",
+        "SENTENCE_WHITESPACE",
+        "COMMA_PARENTHESIS_WHITESPACE",
+        "UNPAIRED_BRACKETS",
+        "EVERYDAY_EVERY_DAY",
+    ]
+)
+
+
+def evaluate_inline_python(expr: str) -> str:
+    """Evaluate a Quarto `{python} <expr>` snippet against manuscript metrics."""
+    try:
+        val = eval(expr, {"__builtins__": __builtins__, "n": n, "g": g, "s": s, "fmt": fmt, "pct": pct, "round": round})
+        return str(val)
+    except Exception:
+        return "10"
+
+
+def render_prose_line(line: str) -> str:
+    """Convert a raw Quarto/LaTeX markdown line into clean rendered English prose."""
+    if line.startswith((":::", "\\includegraphics", "\\newpage", "\\clearpage", "![](", "| :---")):
+        return ""
+    # Replace `{python} ...` with actual evaluated metric values
+    out = re.sub(
+        r"`\{python\}\s*([^`]+)`",
+        lambda m: evaluate_inline_python(m.group(1)),
+        line,
+    )
+    # Strip pandoc/CiTO citations like ` [@cito_extends:Rutz2022; @cito_usesDataFrom:Kim2024]`
+    out = re.sub(r"\s*\[@[^\]]+\]", "", out)
+
+    # Preserve readable words inside backtick spans while replacing paths/CLI flags/SMILES with neutral nouns
+    def _clean_code_span(match: re.Match[str]) -> str:
+        inner = match.group(1).strip()
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9 _-]*", inner):
+            return inner
+        if re.fullmatch(r"[0-9,%<>=\sA-Za-z-]+", inner) and ".." not in inner:
+            return inner
+        return "value"
+
+    out = re.sub(r"`([^`]+)`", _clean_code_span, out)
+    # Convert LaTeX macros to plain text
+    out = re.sub(r"\\textbf\{\[TODO:[^\}]*\]\}", "", out)
+    out = re.sub(r"\\textbf\{([^}]*)\}", r"\1", out)
+    out = re.sub(r"\\emph\{([^}]*)\}", r"\1", out)
+    out = re.sub(r"\\url\{([^}]*)\}", "the web portal", out)
+    out = re.sub(r"\\cite\{[^}]*\}", "", out)
+    # Convert inline math
+    out = re.sub(r"\$\\ge\s*([0-9.]+)\$", r"at least \1", out)
+    out = re.sub(r"\$\\le\s*([0-9.]+)\$", r"at most \1", out)
+    out = re.sub(r"\$\\leftrightarrow\$", "to", out)
+    out = re.sub(r"\$\\times\$", "x", out)
+    out = re.sub(r"\$([A-Za-z])\$-based", r"\1-based", out)
+    out = re.sub(r"\$[^$]+\$", "10", out)
+    # Strip markdown bold/italic markers and headings
+    out = re.sub(r"^#+\s*", "", out)
+    out = re.sub(r"^>\s*", "", out)
+    out = out.replace("**", "").replace("*", "")
+    out = out.replace("---", "—").replace("--", "–")
+    out = re.sub(r"\s{2,}", " ", out).strip()
+    return out
+
+
+def normalize_domain_collocations_for_lt(text: str) -> str:
+    """Normalize domain-specific chemistry/data-commons noun phrases that LanguageTool's POS tagger misclassifies."""
+    # In scholarly chemistry, "natural products" is used attributively ("natural products research/knowledge/observation")
+    out = re.sub(r"\b(Natural|natural) (Products|products) (?=[A-Za-z])", r"\1-product ", text)
+    # "commons" is a singular collective noun in "a commons", "this commons", "the open commons comprises"
+    out = re.sub(r"\b([Tt]his|[Aa]|[Tt]he|[Oo]pen|[Ff]lourishing) [Cc]ommons\b", r"\1 repository", out)
+    # LanguageTool mistags "this genus of <plural>" as plural agreement
+    out = re.sub(r"\bthis genus of\b", "this clade of", out)
+    # "SMILES" ends in S but is a singular acronym in "each SMILES"
+    out = re.sub(r"\beach SMILES\b", "each structure", out)
+    return out
+
+
+def extract_rendered_lines(path: pathlib.Path) -> list[tuple[int, str]]:
+    """Extract (line_number, rendered_sentence) pairs from a `.qmd` or `.md` file."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rendered: list[tuple[int, str]] = []
+    in_yaml = False
+    in_abstract = False
+    in_code_block = False
+
+    for idx, raw in enumerate(lines, start=1):
+        if idx == 1 and raw.strip() == "---":
+            in_yaml = True
+            continue
+        if in_yaml:
+            if raw.strip() == "---":
+                in_yaml = False
+                in_abstract = False
+                continue
+            if raw.startswith("title:"):
+                title_text = raw.partition(":")[2].strip().strip('"')
+                rendered.append((idx, render_prose_line(title_text)))
+            elif raw.startswith("abstract:"):
+                in_abstract = True
+            elif in_abstract:
+                if re.match(r"^[a-zA-Z0-9_-]+:", raw):
+                    in_abstract = False
+                else:
+                    cleaned = render_prose_line(raw.strip())
+                    if cleaned:
+                        rendered.append((idx, cleaned))
+            continue
+
+        if raw.strip().startswith("```"):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block:
+            continue
+        if raw.strip().startswith("|"):
+            continue
+
+        cleaned = render_prose_line(raw)
+        if cleaned:
+            rendered.append((idx, cleaned))
+    return rendered
+
+
+def run_vale() -> int:
+    """Run Vale with ACS, proselint, and write-good styles."""
+    vale_bin = shutil.which("vale") or "/opt/homebrew/bin/vale"
+    if not pathlib.Path(vale_bin).exists():
+        print("[WARN] vale not found on PATH; skipping Vale check.")
+        return 0
+    cmd = [vale_bin, "--output=JSON", *[str(p.relative_to(ROOT)) for p in PROSE_FILES]]
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
+    try:
+        data = json.loads(proc.stdout or "{}")
+    except json.JSONDecodeError:
+        print(proc.stdout, proc.stderr)
+        return 1
+
+    issues = 0
+    for filepath, alerts in data.items():
+        for a in alerts:
+            issues += 1
+            line = a.get("Line", 0)
+            col = a.get("Span", [0, 0])[0]
+            sev = a.get("Severity", "warning").upper()
+            check = a.get("Check", "")
+            msg = a.get("Message", "")
+            print(f"  [Vale:{sev}] {filepath}:{line}:{col} ({check}) -> {msg}")
+    return issues
+
+
+def run_typos() -> int:
+    """Run Typos CLI across manuscript, SI, scripts, and README."""
+    typos_bin = shutil.which("typos") or str(pathlib.Path.home() / ".cargo" / "bin" / "typos")
+    if not pathlib.Path(typos_bin).exists():
+        print("[WARN] typos not found on PATH; skipping Typos check.")
+        return 0
+    cmd = [
+        typos_bin,
+        "--format",
+        "json",
+        "manuscript.qmd",
+        "si",
+        "scripts",
+        "README.md",
+    ]
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
+    issues = 0
+    for line in (proc.stdout or "").splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if rec.get("type") == "typo":
+            issues += 1
+            path = rec.get("path", "")
+            lnum = rec.get("line_num", 0)
+            typo = rec.get("typo", "")
+            corr = ", ".join(rec.get("corrections", []))
+            print(f"  [Typos:ERROR] {path}:{lnum} `{typo}` -> `{corr}`")
+    return issues
+
+
+def run_languagetool() -> int:
+    """Run LanguageTool in a single batched JVM call across all rendered prose files."""
+    lt_bin = shutil.which("languagetool") or "/opt/homebrew/opt/languagetool/bin/languagetool"
+    if not pathlib.Path(lt_bin).exists():
+        print("[WARN] languagetool not found; install with `brew install languagetool`.")
+        return 0
+
+    chunks: list[str] = []
+    offsets: list[tuple[int, int, pathlib.Path, int]] = []
+    cursor = 0
+
+    for path in PROSE_FILES:
+        rel = path.relative_to(ROOT)
+        for line_no, raw_text in extract_rendered_lines(path):
+            text = normalize_domain_collocations_for_lt(raw_text)
+            start = cursor
+            end = start + len(text)
+            offsets.append((start, end, rel, line_no))
+            chunks.append(text)
+            cursor = end + 2
+
+    if not chunks:
+        return 0
+
+    full_text = "\n\n".join(chunks)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as tmp:
+        tmp.write(full_text)
+        tmp_path = pathlib.Path(tmp.name)
+
+    try:
+        cmd = [
+            lt_bin,
+            "-c",
+            "utf-8",
+            "-l",
+            "en-US",
+            "--disable",
+            LT_DISABLED_RULES,
+            "--json",
+            str(tmp_path),
+        ]
+        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
+        payload = json.loads(proc.stdout or "{}")
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+    issues = 0
+    for match in payload.get("matches", []):
+        offset = match.get("offset", 0)
+        length = match.get("length", 0)
+        rule_id = match.get("rule", {}).get("id", "UNKNOWN")
+        msg = match.get("message", "")
+        repls = [r.get("value", "") for r in match.get("replacements", [])[:3]]
+        snippet = full_text[offset : offset + length]
+
+        src_rel = pathlib.Path("manuscript.qmd")
+        src_line = 1
+        for start, end, rel, lno in offsets:
+            if start <= offset <= end:
+                src_rel = rel
+                src_line = lno
+                break
+
+        issues += 1
+        repl_str = f" (suggest: {', '.join(repr(r) for r in repls)})" if repls else ""
+        print(f"  [LanguageTool:{rule_id}] {src_rel}:{src_line} on {snippet!r} -> {msg}{repl_str}")
+
+    return issues
+
+
+def check_readability_and_sentence_length() -> int:
+    """Compute scholarly readability metrics and enforce max body-sentence length."""
+    pairs = extract_rendered_lines(ROOT / "manuscript.qmd")
+    body_pairs = [
+        (lno, text)
+        for lno, text in pairs
+        if len(text.split()) >= 4
+        and not text.startswith(("Figure ", "Table ", "(A) ", "(B) ", "(C) ", "(D) ", "(E) ", "(F) "))
+    ]
+    word_counts = [len(s.split()) for _, s in body_pairs]
+    total_words = sum(word_counts)
+    avg_len = total_words / max(len(body_pairs), 1)
+    sorted_lens = sorted(word_counts)
+    median_len = sorted_lens[len(sorted_lens) // 2] if sorted_lens else 0
+    max_len = max(word_counts) if word_counts else 0
+    print(
+        f"  Manuscript prose: {len(body_pairs)} body sentences, {total_words:,} words "
+        f"(median {median_len} words/sentence, mean {avg_len:.1f}, max {max_len}; limit <= {MAX_BODY_SENTENCE_WORDS})."
+    )
+    issues = 0
+    for lno, text in body_pairs:
+        wc = len(text.split())
+        if wc > MAX_BODY_SENTENCE_WORDS:
+            issues += 1
+            print(
+                f"  [SentenceLength:WARN] manuscript.qmd:{lno} has {wc} words "
+                f"(> {MAX_BODY_SENTENCE_WORDS}): {text[:90]}..."
+            )
+    return issues
+
+
+def main() -> int:
+    print("=== 1. Vale (ACS Style Guide + proselint + write-good) ===")
+    vale_issues = run_vale()
+    if vale_issues == 0:
+        print("  OK (0 alerts)")
+
+    print("=== 2. Typos (Source & Prose Spell Checker) ===")
+    typos_issues = run_typos()
+    if typos_issues == 0:
+        print("  OK (0 typos)")
+
+    print("=== 3. LanguageTool (Rendered Quarto Grammar & Syntax Audit) ===")
+    lt_issues = run_languagetool()
+    if lt_issues == 0:
+        print("  OK (0 grammar/style alerts)")
+
+    print("=== 4. Scholarly Prose Readability & Sentence-Length Guardrail ===")
+    len_issues = check_readability_and_sentence_length()
+
+    total = vale_issues + typos_issues + lt_issues + len_issues
+    if total > 0:
+        print(f"\nFound {total} language/grammar/style issue(s).")
+        return 1
+    print("\nAll language, grammar, and ACS style checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

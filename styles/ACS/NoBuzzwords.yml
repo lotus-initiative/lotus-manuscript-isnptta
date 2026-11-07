@@ -1,0 +1,47 @@
+extends: substitution
+message: "Prefer '%s' over buzzword or hype phrasing '%s' (per Bender & Hanna 2025 and ACS scholarly style)."
+level: error
+ignorecase: true
+action:
+  name: replace
+swap:
+  artificial intelligence: statistical learning or specific computational operation
+  machine learning: statistical learning or specific model class
+  paradigm shift: shift
+  groundbreaking: notable
+  revolutionary: new
+  game-changing: significant
+  cutting-edge: modern
+  unprecedented: notable
+  delve into: examine
+  delves into: examines
+  delving into: examining
+  delve: examine
+  tapestry: collection
+  testament to: evidence of
+  beacon: example
+  unlock: enable
+  unlocks: enables
+  unlocking: enabling
+  harness: use
+  harnesses: uses
+  harnessing: using
+  synergy: interaction
+  synergistic: combined
+  holistic: comprehensive
+  seamless: direct
+  seamlessly: directly
+  pivotal: key
+  shed light on: clarify
+  sheds light on: clarifies
+  pave the way: enable
+  paves the way: enables
+  leverage: use
+  leverages: uses
+  leveraged: used
+  leveraging: using
+  utilize: use
+  utilizes: uses
+  utilized: used
+  utilizing: using
+  utilization: use
