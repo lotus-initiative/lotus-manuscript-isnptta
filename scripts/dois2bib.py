@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Resolve DOIs in bib/dois.txt to BibTeX via Crossref and merge bib/manual.bib.
 
-Replaces scripts/dois2bib.sh.
-Run via uv:
-    uv run python scripts/dois2bib.py
+Applies deterministic ACS / JNP title formatting (protecting acronyms such as
+{LOTUS}, {Wikidata}, {SMILES}, {InChI}, {NMR}, {SPARQL}, {PubChem}, {COCONUT}
+and italicizing Latin binomials and journal titles inside article titles) so
+that running `./mk bib` always produces a publication-ready `bib/references.bib`.
 """
 
 from __future__ import annotations
@@ -36,10 +37,70 @@ GREEK_MAP = {
     "δ": "{$\\delta$}",
 }
 
+PROTECTED_TITLE_TERMS = [
+    "LOTUS",
+    "Wikidata",
+    "PubChem",
+    "COCONUT",
+    "MIBiG",
+    "MITE",
+    "NAPRALERT",
+    "IDSM ChemWebRDF",
+    "SPARQLing",
+    "SPARQL",
+    "QLever",
+    "InChIKey",
+    "InChI",
+    "SMILES",
+    "IUPAC",
+    "OPSIN",
+    "DECIMER",
+    "STOUT",
+    "NMR",
+    "SAPID",
+    "RXR",
+    "FAIR",
+    "CARE",
+    "AlphaFold",
+    "SIB",
+    "MassQL",
+    "Hyperelodione D",
+    "Erectones A and B",
+]
+
+ITALIC_TITLE_TERMS = [
+    "Journal of Natural Products",
+    "Swertia chirayita",
+    "Hypericum elodeoides",
+    "Cortinarius subtortus",
+    "Amanita vidua",
+    "Callichilia inaequalis",
+    "Mitragyna speciosa",
+    "Heteromurus nitidus",
+]
+
 
 def ascii_alnum(text: str) -> str:
     norm = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"[^A-Za-z0-9]", "", norm)
+
+
+def format_title_field(bib: str) -> str:
+    """Protect acronyms and italicize Latin binomials inside the BibTeX title={...} field."""
+    m = re.search(r"(title\s*=\s*\{)(.*?)(\},\s*(?:volume|url|DOI|number|journal|booktitle|publisher|author|year|howpublished|pages|ISSN|ISBN))", bib, flags=re.S)
+    if not m:
+        return bib
+    prefix, title, suffix = m.group(1), m.group(2), m.group(3)
+    # Strip HTML italics from Crossref if present
+    title = re.sub(r"<i>(.*?)</i>", r"\\emph{\1}", title)
+    title = title.replace("&amp;", r"\&").replace("%", r"\%")
+    for phrase in ITALIC_TITLE_TERMS:
+        if f"\\emph{{{phrase}}}" not in title:
+            title = title.replace(phrase, f"\\emph{{{phrase}}}")
+    for term in PROTECTED_TITLE_TERMS:
+        if f"{{{term}}}" not in title:
+            title = re.sub(rf"(?<!\{{)\b{re.escape(term)}\b(?!\}})", f"{{{term}}}", title)
+    return bib[: m.start()] + prefix + title + suffix + bib[m.end() :]
 
 
 def main() -> None:
@@ -80,6 +141,7 @@ def main() -> None:
                 bib = re.sub(r"^@article\{", "@misc{", bib, flags=re.IGNORECASE)
             for greek, tex in GREEK_MAP.items():
                 bib = bib.replace(greek, tex)
+            bib = format_title_field(bib)
             entries.append(bib)
             key_rows.append(f"{doi}\t{new_key}")
 

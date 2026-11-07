@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Automated scholarly language, grammar, and ACS style checker for the manuscript.
+"""Automated scholarly language, grammar, ACS style, and bibliography checker.
 
-Combines four complementary open-source engines:
+Combines five complementary quality gates:
 1. Quarto-aware prose renderer: Evaluates inline `{python}` expressions via
    `scripts/metrics.py` so grammar checkers inspect the exact rendered numbers
    and strings as they appear in the compiled article (e.g., checking 'a' vs 'an'
@@ -12,6 +12,9 @@ Combines four complementary open-source engines:
 3. LanguageTool (`languagetool -l en-US`): Deep POS and syntax-tree English
    grammar, determiner, agreement, hyphenation, confused-word, and style checker.
 4. Typos (`typos`): Fast Rust spell and typo checker across prose, SQL, and scripts.
+5. Bibliography & Readability Integrity: Verifies that every cited key in
+   `manuscript.qmd` is present in `bib/references.bib` and backed by `bib/dois.txt`
+   or `bib/manual.bib`, and enforces the maximum body-sentence length guardrail.
 """
 
 from __future__ import annotations
@@ -112,13 +115,9 @@ def render_prose_line(line: str) -> str:
 
 def normalize_domain_collocations_for_lt(text: str) -> str:
     """Normalize domain-specific chemistry/data-commons noun phrases that LanguageTool's POS tagger misclassifies."""
-    # In scholarly chemistry, "natural products" is used attributively ("natural products research/knowledge/observation")
     out = re.sub(r"\b(Natural|natural) (Products|products) (?=[A-Za-z])", r"\1-product ", text)
-    # "commons" is a singular collective noun in "a commons", "this commons", "the open commons comprises"
     out = re.sub(r"\b([Tt]his|[Aa]|[Tt]he|[Oo]pen|[Ff]lourishing) [Cc]ommons\b", r"\1 repository", out)
-    # LanguageTool mistags "this genus of <plural>" as plural agreement
     out = re.sub(r"\bthis genus of\b", "this clade of", out)
-    # "SMILES" ends in S but is a singular acronym in "each SMILES"
     out = re.sub(r"\beach SMILES\b", "each structure", out)
     return out
 
@@ -296,6 +295,35 @@ def run_languagetool() -> int:
     return issues
 
 
+def check_bibliography_integrity() -> int:
+    """Verify all cited keys in manuscript.qmd exist in references.bib and upstream sources."""
+    ms_text = (ROOT / "manuscript.qmd").read_text(encoding="utf-8")
+    cited_keys = set(re.findall(r"@cito_[A-Za-z]+:([A-Za-z0-9_]+)", ms_text))
+    cited_keys.update(re.findall(r"\\cite\{([A-Za-z0-9_]+)\}", ms_text))
+
+    ref_text = (ROOT / "bib" / "references.bib").read_text(encoding="utf-8")
+    ref_keys = set(re.findall(r"^@[A-Za-z]+\{([^,]+),", ref_text, flags=re.M))
+
+    manual_text = (ROOT / "bib" / "manual.bib").read_text(encoding="utf-8")
+    manual_keys = set(re.findall(r"^@[A-Za-z]+\{([^,]+),", manual_text, flags=re.M))
+
+    keys_tsv = (ROOT / "bib" / "keys.tsv").read_text(encoding="utf-8").splitlines()
+    doi_keys = {line.split("\t")[1].strip() for line in keys_tsv if "\t" in line}
+    upstream_keys = manual_keys | doi_keys
+
+    issues = 0
+    for k in sorted(cited_keys):
+        if k not in ref_keys:
+            issues += 1
+            print(f"  [Bib:ERROR] Cited key `{k}` is missing from `bib/references.bib`.")
+        if k not in upstream_keys:
+            issues += 1
+            print(f"  [Bib:ERROR] Cited key `{k}` is missing from upstream `bib/dois.txt` (`keys.tsv`) and `bib/manual.bib`.")
+    if issues == 0:
+        print(f"  Verified {len(cited_keys)} unique cited keys across `bib/references.bib` and upstream sources (`dois.txt` + `manual.bib`).")
+    return issues
+
+
 def check_readability_and_sentence_length() -> int:
     """Compute scholarly readability metrics and enforce max body-sentence length."""
     pairs = extract_rendered_lines(ROOT / "manuscript.qmd")
@@ -343,14 +371,17 @@ def main() -> int:
     if lt_issues == 0:
         print("  OK (0 grammar/style alerts)")
 
-    print("=== 4. Scholarly Prose Readability & Sentence-Length Guardrail ===")
+    print("=== 4. Bibliography & CiTO Citation Integrity ===")
+    bib_issues = check_bibliography_integrity()
+
+    print("=== 5. Scholarly Prose Readability & Sentence-Length Guardrail ===")
     len_issues = check_readability_and_sentence_length()
 
-    total = vale_issues + typos_issues + lt_issues + len_issues
+    total = vale_issues + typos_issues + lt_issues + bib_issues + len_issues
     if total > 0:
-        print(f"\nFound {total} language/grammar/style issue(s).")
+        print(f"\nFound {total} language/grammar/style/bibliography issue(s).")
         return 1
-    print("\nAll language, grammar, and ACS style checks passed.")
+    print("\nAll language, grammar, bibliography, and ACS style checks passed.")
     return 0
 
 

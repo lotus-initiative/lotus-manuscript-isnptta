@@ -1,0 +1,37 @@
+name: Manuscript Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Metrics, Bibliography, Language & ACS Style Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv (Python 3.13)
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Python dependencies
+        run: uv sync --frozen
+
+      - name: Install Vale and Typos
+        uses: taiki-e/install-action@v2
+        with:
+          tool: typos-cli
+
+      - name: Install Vale CLI
+        uses: errata-ai/vale-action@v2
+        with:
+          files: 'manuscript.qmd'
+          version: '3.26.0'
+
+      - name: Verify computed manuscript metrics (168 metrics)
+        run: ./mk numbers
+
+      - name: Run scholarly language, ACS style, and bibliography checks
+        run: ./mk check
