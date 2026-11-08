@@ -17,6 +17,7 @@ This article showcases the new **LOTUS Explorer** (`lotus-explore-rs`) across si
    ```bash
    uv sync
    ```
+   On Intel macOS, the lockfile selects the latest RDKit release with an x86_64 wheel; do not bypass the lockfile to install the newer ARM-only macOS wheel.
 2. **Quarto & LaTeX**: Ensure [Quarto](https://quarto.org/) (`>= 1.4`) and `lualatex` (via TeX Live or MacTeX, including `achemso`, `booktabs`, `longtable`, `xcolor`, `luatex85`) are on your `PATH`.
 3. **Open-Source Language & Grammar Checkers (`vale`, `languagetool`, `typos`)**:
    ```bash
@@ -64,6 +65,17 @@ Because every statistic, bibliography entry, chemical structure depiction, and f
   - `[@usesMethodIn:Bolyen2019; @usesMethodIn:Pluskal2010]`
   - `[@citesAsAuthority:Wermuth2008]`
   - Check `bib/keys.tsv` to find the auto-generated `AuthorYear` key for any DOI in `bib/dois.txt`.
+
+**Wikidata links in the manuscript.** We used [moteado](https://github.com/oolonek/moteado) to enrich `manuscript.qmd` in place with Wikidata links for bare Q/P identifiers and exact-match chemical and taxon names:
+
+```bash
+cargo install --git https://github.com/oolonek/moteado --rev 54743fcb07082f9c6acba457e6b602b02a2ac5e4 --locked
+moteado --auto-taxa --auto-chemicals --in-place manuscript.qmd --log moteado-review.log
+git diff -- manuscript.qmd
+./mk pdf
+```
+
+The pass processed 169 name candidates and inserted 122 links; the review log records two choices of individual compounds (quillaic acid and carnosic acid) over stereoisomer-group items. Inspect `moteado-review.log` (ignored by Git) and the manuscript diff before publishing: name lookup needs Wikidata access, automatic name discovery can miss or misidentify entities, and bare Q/P IDs are linked by syntax without checking their existence. Existing links, code chunks, and citations remain unchanged; rerunning does not duplicate links.
 
 ---
 

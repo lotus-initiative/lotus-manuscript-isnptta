@@ -80,6 +80,8 @@ def render_prose_line(line: str) -> str:
     )
     # Strip pandoc/CiTO citations like ` [@cito_extends:Rutz2022; @cito_usesDataFrom:Kim2024]`
     out = re.sub(r"\s*\[@[^\]]+\]", "", out)
+    # Unwrap Markdown links `[label](https://...)` -> `label` (e.g. moteado Wikidata entity links)
+    out = re.sub(r"\[([^\]]+)\]\(https?://[^\)]+\)", r"\1", out)
 
     # Preserve readable words inside backtick spans while replacing paths/CLI flags/SMILES with neutral nouns
     def _clean_code_span(match: re.Match[str]) -> str:
