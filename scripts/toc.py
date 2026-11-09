@@ -185,7 +185,7 @@ def build_toc() -> None:
         ax2.text(x0 + 0.5 * w, 1.05, txt, ha="center", va="center", fontsize=3.5, fontweight="bold", color=ecol, linespacing=1.12)
 
     ax2.text(0.0, 1.17, "LINKED OPEN DATA", transform=ax2.transAxes, fontsize=4.9, fontweight="bold", color=INK)
-    ax2.text(0.0, 1.05, "One statement feeds 4 doors", transform=ax2.transAxes, fontsize=3.9, fontweight="bold", color=WD_BLUE)
+    ax2.text(0.0, 1.05, "One statement, many interfaces", transform=ax2.transAxes, fontsize=3.9, fontweight="bold", color=WD_BLUE)
 
     # ------------------------------------------------------------------
     # Panel 3 (Right): Reopen the flow (JNP coverage)

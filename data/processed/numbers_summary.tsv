@@ -48,6 +48,7 @@ n	planta_med_pairs	26186
 n	cnc_pairs	20200
 n	pairs_peak_year	2002
 n	pairs_peak_val	32468
+n	pairs_2012	17280
 n	pairs_2019	6020
 n	pairs_2023_2026	260
 n	ros_old	302
@@ -105,7 +106,10 @@ n	picrorhiza_old	61
 n	picrorhiza_new	19
 n	picrorhiza_shared	26
 n	jnp_cov_9804	76
+n	jnp_cov_0610	81
+n	jnp_cov_1215	46
 n	jnp_cov_1620	25
+n	jnp_cov_2122	5
 n	jnp_cov_2326	0.5
 n	jnp_2005_refs	1163
 n	jnp_2005_articles	468

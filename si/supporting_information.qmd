@@ -41,7 +41,7 @@ format:
 
 ## Contents of Supporting Information
 
-1. **Figure S1.** Two millennia of natural products knowledge infrastructure across the four epistemological generations of pharmacognosy (ca. 60 CE – 2027).
+1. **Figure S1.** Two millennia of natural products knowledge infrastructure across the four complementary epistemological approaches of pharmacognosy (ca. 60 CE – 2027).
 2. **Table S1.** Ready-to-use 2027 *Journal of Natural Products* Supporting Information spreadsheet schema (`si/structure_organism_template.tsv`), directly compatible with `lotus curate`.
 3. **Table S2.** Worked 2027 Supporting Information submission example (`si/jnp_example_2027_submission.tsv`, 12 entries across recent *Journal of Natural Products* articles) and `lotus curate` validation results.
 4. **Text S1.** Proposed "One Column More" Author Guidelines Addendum for the January 2027 *Journal of Natural Products* SMILES Policy (`si/editorial_addendum_proposal.md`).
@@ -54,7 +54,7 @@ format:
 ![](../figures/figureS1_timeline.pdf){width=100%}
 
 **Figure S1. Two millennia of natural products knowledge infrastructure (ca. 60 CE – 2027).**
-Fifteen historical milestones from Dioscorides' *De materia medica* (ca. 60 CE) to the 2027 *Journal of Natural Products* Supporting Information SMILES mandate, organized across the four epistemological generations of pharmacognosy (Allard et al., 2018) and three eras of knowledge transmission (shared by copying, enclosed by volume, opened by deposition).
+Fifteen historical milestones from Dioscorides' *De materia medica* (ca. 60 CE) to the 2027 *Journal of Natural Products* Supporting Information SMILES mandate, organized across the four complementary epistemological approaches of pharmacognosy (Allard et al., 2018) and five regimes of knowledge transmission.
 
 \newpage
 

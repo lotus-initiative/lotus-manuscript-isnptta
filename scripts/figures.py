@@ -55,17 +55,17 @@ def build_figure3() -> None:
         wspace=0.74,
     )
 
-    # Panel A: Timeline of 15 milestones across 4 generations (clean bracketed spine on white)
+    # Panel A: Timeline of 15 milestones across 4 epistemological approaches (clean bracketed spine on white)
     axA = fig.add_subplot(gs[:, 0])
     axA.set_xlim(-2.05, 3.12)
     axA.set_ylim(0.4, 15.6)
     axA.axis("off")
 
     brackets = [
-        (12.65, 15.35, "Gen. I\nHerbals &\nbinomials", TOL_AMBER),
-        (8.65, 12.35, "Gen. II\nIsolation &\nvolumes", WD_GREY),
-        (4.65, 8.35, "Gen. III\nDatabases &\nMS/NMR omics", WD_BLUE),
-        (0.65, 4.35, "Gen. IV\nLinked open\ncommons", WD_GREEN),
+        (12.65, 15.35, "Empirical\nHerbals &\nbinomials", TOL_AMBER),
+        (8.65, 12.35, "Reductionist\nIsolation &\nvolumes", WD_GREY),
+        (4.65, 8.35, "Untargeted\nProfiling &\nrepositories", WD_BLUE),
+        (0.65, 4.35, "Contextualized\nLinked open\ncommons", WD_GREEN),
     ]
     for ymin, ymax, label, col in brackets:
         # Clean vertical generation bar on the left margin
@@ -166,7 +166,7 @@ def build_figure3() -> None:
     tag_axis(
         axA,
         "A",
-        "Four generations of pharmacognosy",
+        "Complementary epistemological approaches",
         "15 milestones from Dioscorides (ca. 60 CE) to 2027 JNP SI deposition",
         x_tag=-0.06,
         y_title=1.07,
@@ -622,29 +622,43 @@ def build_figure5() -> None:
     peak_yr = years_a[peak_idx]
     peak_val = pairs_a[peak_idx]
 
-    axA.axvspan(2022.5, 2026.8, color=TINT_RED, alpha=0.85, zorder=0)
+    axA.axvspan(2002.5, 2022.0, color=TINT_GREY, alpha=0.65, zorder=0)
+    axA.axvspan(2022.0, 2026.8, color=TINT_RED, alpha=0.85, zorder=0)
     axA.bar(years_a, pairs_a, width=0.82, color=WD_GREEN, zorder=2)
+    axA.axvline(2002.0, color=WD_GREY, ls=":", lw=0.70, zorder=3)
     axA.axvline(2022.0, color=WD_RED, ls="--", lw=0.75, zorder=3)
 
     axA.annotate(
         f"{peak_yr} peak\n({peak_val:,} pairs)",
         xy=(peak_yr, peak_val),
-        xytext=(1970, peak_val * 0.86),
+        xytext=(1968, peak_val * 0.90),
         ha="center",
         va="center",
-        fontsize=4.9,
+        fontsize=4.7,
         fontweight="bold",
         color=INK,
         linespacing=1.12,
         arrowprops=dict(arrowstyle="->", color=WD_GREY, lw=0.55),
     )
     axA.annotate(
-        f"Post-2022 drought:\n{n['pairs_2023_2026']} pairs (2023–26)",
-        xy=(2024.0, 600),
-        xytext=(1978, peak_val * 0.46),
+        "20-yr curation lag\n(after 2002/2012)",
+        xy=(2014.0, 7500),
+        xytext=(1967, peak_val * 0.62),
         ha="center",
         va="center",
-        fontsize=4.9,
+        fontsize=4.6,
+        fontweight="bold",
+        color=WD_GREY,
+        linespacing=1.12,
+        arrowprops=dict(arrowstyle="->", color=WD_GREY, lw=0.55),
+    )
+    axA.annotate(
+        f"Post-2022 halt:\n{n['pairs_2023_2026']} pairs (2023–26)",
+        xy=(2024.0, 500),
+        xytext=(1967, peak_val * 0.34),
+        ha="center",
+        va="center",
+        fontsize=4.7,
         fontweight="bold",
         color=WD_RED,
         linespacing=1.12,
@@ -944,7 +958,7 @@ def build_figure6() -> None:
     tag_axis(
         axA,
         "A",
-        "From 2027 Supporting Information to the four doors",
+        "From 2027 Supporting Information to the commons",
         "Pre-submission validation (lotus curate) and day-one linked open data propagation",
         x_tag=-0.06,
         y_title=1.12,

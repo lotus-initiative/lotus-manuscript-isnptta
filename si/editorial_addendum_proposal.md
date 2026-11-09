@@ -12,10 +12,11 @@ The schema separates the **four core occurrence fields already validated today b
 
 Today, the open-source **LOTUS Explorer** curation workspace (<https://lotus.nprod.net>) and the `lotus curate` command-line tool (`lotus-explore-rs`) parse, validate, and emit human-reviewed Wikidata QuickStatements for four core fields:
 
-1. `compound_number` *(required by JNP 2027 policy)* and `name` *(required by `lotus curate`; mapped to `rdfs:label` / `skos:altLabel`)*: The bold manuscript compound number (e.g., `1`, `4`, `8`) and trivial or semi-systematic compound name (e.g., `Subtortin A`).
-2. `smiles` *(required by JNP 2027 policy; validated by `lotus curate`)*: Stereo-complete isomeric SMILES (`wd:P2017`; or CXSMILES enhanced stereochemistry when only relative configuration or atropisomerism is established). `lotus curate` canonicalizes each structure locally via RDKit to its standard InChI (`wd:P234`), canonical SMILES (`wd:P233`), and 27-character InChIKey (`wd:P235`).
-3. `organism` *(proposed "one column more"; resolved by `lotus curate`)*: Plain-text scientific binomial or strain name of the producing organism (e.g., *Cortinarius subtortus*). Authors do not need to look up taxon identifiers manually: `lotus curate` resolves the name automatically via `wd:P225` and all four bidirectional nomenclatural switches (synonyms `wd:P1420`, basionyms `wd:P566`, protonyms `wd:P1403`, and replacement names `wd:P694`) to a persistent `taxon_id` (`wd:Q...`, cross-linked to `ncbitaxon:`, `gbif:`, `wfo:`, and `ott:`) to mint the *found in taxon* (`wd:P703`) statement, while rejecting bare genus names when species-level resolution is expected.
-4. `doi` *(resolved by `lotus curate`)*: Digital Object Identifier of the article (`wd:P356`, e.g., `10.1021/acs.jnatprod.6c00850`), resolved to the scholarly article item (`wd:Q...`) to mint the primary reference qualifier *stated in* (`pr:P248`).
+### 1. Why the 2027 SMILES Mandate Is a Turning Point
+In our audit of the open natural products commons (`543,779` referenced structure–organism pairs in Wikidata/LOTUS), the *Journal of Natural Products* is the second-largest primary source in history (`88,059` pairs across `9,177` articles). However, when we matched every *JNP* article indexed in Crossref against the open commons by publication year, we found a two-decade retrospective curation lag followed by a near-complete halt after the 2022 bulk aggregation:
+- **1998–2010:** `76–81%` of *JNP* articles are represented in the open commons.
+- **2016–2020:** `25%` of *JNP* articles are represented.
+- **2023–2026:** Only **`0.5%` (`7` of `1,280` articles)** have entered the open commons.
 
 ---
 
