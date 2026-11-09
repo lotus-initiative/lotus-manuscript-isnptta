@@ -233,7 +233,7 @@ plain-language questions that both researchers and
 natural-language-to-SPARQL query tools reuse. Situating this commons
 within the four complementary epistemological approaches of
 pharmacognosy---empirical observation, reductionist isolation,
-untargeted metabolomics, and contextualized knowledge graphs---also
+computational metabolomics, and contextualized knowledge graphs---also
 reveals where our shared memory breaks down: fewer than 5\% of described
 vascular plant (3.4\%), fungal, and bacterial species carry a referenced
 molecule, 73.0\% of all compounds are reported from a single organism,
@@ -258,17 +258,17 @@ pharmacopeia on the day it is published.
 \expandafter\gdef\csname cito@Graham2024\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
 \expandafter\gdef\csname cito@Sorokina2020\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
 \expandafter\gdef\csname cito@Rutz2022\endcsname{\space \mbox{\textbf{[cito:extends]}}}
-\expandafter\gdef\csname cito@Wang2016\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
-\expandafter\gdef\csname cito@Allard2017\endcsname{\space \mbox{\textbf{[cito:extends]}}}
 \expandafter\gdef\csname cito@Rutz2026a\endcsname{\space \mbox{\textbf{[cito:citesAsAuthority]}}}
+\expandafter\gdef\csname cito@Kim2024\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
+\expandafter\gdef\csname cito@Allard2017\endcsname{\space \mbox{\textbf{[cito:extends]}}}
 \expandafter\gdef\csname cito@Gaudry2024\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Tandon2026\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
+\expandafter\gdef\csname cito@Wang2016\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
 \expandafter\gdef\csname cito@Steffen2025\endcsname{\space \mbox{\textbf{[cito:agreesWith]}}}
 \expandafter\gdef\csname cito@PDB1971\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
 \expandafter\gdef\csname cito@Jumper2021\endcsname{\space \mbox{\textbf{[cito:citesAsEvidence]}}}
 \expandafter\gdef\csname cito@Vrandecic2014\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
 \expandafter\gdef\csname cito@Waagmeester2020\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
-\expandafter\gdef\csname cito@Kim2024\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
 \expandafter\gdef\csname cito@Galgonek2021\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Blin2025\endcsname{\space \mbox{\textbf{[cito:citesAsRelated]}}}
 \expandafter\gdef\csname cito@Rutz2025\endcsname{\space \mbox{\textbf{[cito:citesAsRelated]}}}
@@ -329,44 +329,56 @@ in the margins, and amended by readers over fifteen centuries.
 
 In the epistemological framework of Allard, Bisson, Azzollini, Pauli,
 Cordell, and Wolfender \citep{Allard2018}, pharmacognosy is organized
-around four complementary approaches that emerged at different
-historical moments yet remain equally active today, each bringing
-distinct strengths and blind spots (\textbf{Figure 3}A;
-\textbf{Figure S1}). \emph{Empirical and ethnobotanical observation}
-documents whole organisms in their ecological and cultural settings,
-transmitting knowledge from Dioscorides' \emph{De materia medica} (ca.
-60 CE) through Mattioli's commented Renaissance editions (1544) to
-Linnaeus's binomial nomenclature (1753); it anchors biocultural and
-therapeutic relevance, even when individual active constituents remain
-unresolved. \emph{Reductionist isolation and structural elucidation},
-inaugurated by Sertürner's isolation of
-\href{https://www.wikidata.org/wiki/Q81225}{morphine} in 1804 and
-consolidated around dedicated periodicals such as \emph{Lloydia}
+across two axes---\emph{empirical} versus \emph{computational} and
+\emph{holistic} versus \emph{reductionist}---defining four complementary
+corners that emerged at different historical moments yet remain equally
+active today (\textbf{Figure 3}A; \textbf{Figure S1}). \emph{Empirical
+and holistic approaches} (lower-right corner) document whole organisms
+and complex preparations in their cultural and ecological
+settings---from a traditional practitioner (\emph{curandero}) selecting
+and preparing medicinal plants to Dioscorides' \emph{De materia medica}
+(ca. 60 CE), Mattioli's commented Renaissance editions (1544), and
+Linnaeus's binomial nomenclature (1753)---anchoring biocultural and
+therapeutic relevance even when individual active constituents remain
+unresolved. \emph{Empirical and reductionist approaches} (lower-left
+corner)---inaugurated by Sertürner's isolation of
+\href{https://www.wikidata.org/wiki/Q81225}{morphine} from opium in
+1804, consolidated around dedicated periodicals such as \emph{Lloydia}
 (founded in 1938 and renamed the \emph{Journal of Natural Products} in
-1979) and early relational compilations such as Farnsworth's NAPRALERT
-\citep{Loub1985, Graham2024}, establishes unambiguous molecular
-constitutions, stereocenters, and bioactivities---the irreplaceable
-ground truth of natural products chemistry. Yet this reductionist focus
-also fragmented the published record: hundreds of thousands of articles
-locked molecular structures into static ink drawings and tied biological
-sources to taxonomic names that continued to change as systematics
-advanced \citep{Sorokina2020, Rutz2022}. \emph{Untargeted metabolomic
-profiling}---using high-throughput mass spectrometry, NMR profiling, and
-spectral molecular networking \citep{Wang2016, Allard2017}---captures
-complex extract chemistry across thousands of spectral features, but
-generates a flood of unisolated signals that quickly outstrip their
-biological and taxonomic provenance \citep{Allard2018, Rutz2026a}.
-
-Rather than replacing empirical observation, targeted isolation, or
-untargeted metabolomics, the fourth approach---\textbf{contextualized
-linked open data and knowledge graphs}---connects chemical structures,
-spectra, organisms, biosynthetic genes, and ecological traits so that
-all four modes of inquiry reinforce one another
-\citep{Allard2018, Rutz2022, Gaudry2024, Tandon2026}. An incomplete or
-fragmented record carries a steep price in daily laboratory work: a
-dereplication query that misses a report filed under a basionym condemns
-an isolation campaign to months of rediscovery, a chemotaxonomic survey
-built on partial literature yields brittle evolutionary inferences, and
+1979) and compilations such as Farnsworth's NAPRALERT
+\citep{Loub1985, Graham2024}, and extended today by high-throughput
+data-dependent MS\(^2\) and NMR profiling that record over \(10{,}000\)
+experimental fragmentation spectra from a single crude extract---measure
+individual constituents and spectral features experimentally. Yet this
+reductionist record also fragmented over time: hundreds of thousands of
+articles locked purified molecular structures into static ink drawings
+and tied biological sources to taxonomic names that continued to change
+as systematics advanced \citep{Sorokina2020, Rutz2022}, while untargeted
+MS\(^2\) experiments generated floods of unisolated spectral signals
+that quickly outstripped their biological provenance
+\citep{Allard2018, Rutz2026a}. \emph{Computational and reductionist
+approaches} (upper-left corner) compute properties or theoretical
+observations for individual molecular structures---such as calculating
+the octanol--water partition coefficient (\(\log P\)) of morphine or
+predicting \emph{in silico} tandem mass spectra across public structure
+repositories such as PubChem \citep{Kim2024, Allard2017}. Finally,
+\emph{computational and holistic approaches} (upper-right corner)
+connect experimental mass-spectrometry and NMR ensembles, chemical
+structures, biological organisms, biosynthetic genes, and ecological
+traits into contextualized linked open knowledge graphs---including
+Wikidata, ENPKG, and METRIN-KG
+\citep{Allard2018, Rutz2022, Gaudry2024, Tandon2026}. In practice, these
+four corners have no rigid boundaries and modern workflows routinely
+draw on several at once: spectral molecular networking
+\citep{Wang2016, Allard2017}, for example, combines
+empirical-reductionist MS\(^2\) acquisition and
+computational-reductionist \emph{in silico} fragmentation with a
+computational-holistic view of spectral ensembles so that all four modes
+of inquiry reinforce one another. An incomplete or fragmented record
+carries a steep price in daily laboratory work: a dereplication query
+that misses a report filed under a basionym condemns an isolation
+campaign to months of rediscovery, a chemotaxonomic survey built on
+partial literature yields brittle evolutionary inferences, and
 statistical models trained on whatever subset of structures happens to
 be machine-readable inherit every taxonomic and stereochemical blind
 spot of that subset \citep{Steffen2025}. Predictive models in the
@@ -536,9 +548,10 @@ aggregate under their genus (such as
 compounds, and
 \emph{\href{https://www.wikidata.org/wiki/Q1354632}{Peperomia}}, 1
 compound), whereas occurrences recorded on genus-rank items for
-unidentified species (\emph{Macropiper} sp., \emph{Piper} sp.,
-\emph{Periconia} sp., and \emph{Ulocladium} sp.) step up one level to
-their family
+unidentified species (\emph{Macropiper} sp.,
+\emph{\href{https://www.wikidata.org/wiki/Q10623747}{Periconia}} sp.,
+and \emph{\href{https://www.wikidata.org/wiki/Q7879722}{Ulocladium}}
+sp.) step up one level to their family
 (\emph{\href{https://www.wikidata.org/wiki/Q156522}{Piperaceae}}, 7
 compounds;
 \emph{\href{https://www.wikidata.org/wiki/Q4348758}{Pleosporaceae}}, 1
@@ -557,18 +570,21 @@ the linked primary references behind those distant hits immediately
 separates three distinct biological and curation phenomena: the fungal
 records trace to plant-associated fungi shown to biosynthesize
 \href{https://www.wikidata.org/wiki/Q414501}{piperine} in axenic
-culture---including an endophytic \emph{Periconia} sp. isolated directly
-from \emph{Piper longum}
-(\href{https://www.wikidata.org/wiki/Q46121401}{\texttt{wd:Q46121401}})
-and an \emph{Ulocladium} sp.
-(\href{https://www.wikidata.org/wiki/Q104386631}{\texttt{wd:Q104386631}})---whereas
-\emph{\href{https://www.wikidata.org/wiki/Q15542297}{Aglaia perviridis}}
+culture---including an endophytic
+\emph{\href{https://www.wikidata.org/wiki/Q10623747}{Periconia}} sp.
+isolated directly from
+\emph{\href{https://www.wikidata.org/wiki/Q685336}{Piper longum}}
+(\href{https://www.wikidata.org/wiki/Q33877248}{\texttt{wd:Q33877248}})
+and an \emph{\href{https://www.wikidata.org/wiki/Q7879722}{Ulocladium}}
+sp.
+(\href{https://www.wikidata.org/wiki/Q104388407}{\texttt{wd:Q104388407}})---whereas
+\emph{\href{https://www.wikidata.org/wiki/Q3338042}{Aglaia perviridis}}
 represents distant angiosperm convergence
-(\href{https://www.wikidata.org/wiki/Q83316503}{\texttt{wd:Q83316503}}),
+(\href{https://www.wikidata.org/wiki/Q36711394}{\texttt{wd:Q36711394}}),
 and the \emph{\href{https://www.wikidata.org/wiki/Q1380}{Capsicum
 annuum}} record traces to an analytical food-chemistry assay detecting
 black-pepper adulteration in chili samples
-(\href{https://www.wikidata.org/wiki/Q72786919}{\texttt{wd:Q72786919}}),
+(\href{https://www.wikidata.org/wiki/Q104388164}{\texttt{wd:Q104388164}}),
 illustrating how statement-level provenance lets researchers spot an
 analytical false positive in seconds.
 
@@ -786,9 +802,11 @@ pages (last refreshed 2026-08-26; \textbf{Figure 3}B), alongside
 bioassays, spectra, and chemical vendors \citep{Kim2024}. Meanwhile,
 \textbf{COCONUT} ingests LOTUS occurrences into its open natural
 products collection \citep{Chandrasekhar2024}, and microbial compounds
-are cross-referenced with the \textbf{Natural Products Atlas} via its
-dedicated Wikidata identifier property
-(\href{https://www.wikidata.org/wiki/Property:P11189}{\texttt{P11189}})
+are cross-referenced with the \textbf{Natural Products Atlas} through
+shared InChIKeys
+(\href{https://www.wikidata.org/wiki/P235}{\texttt{P235}}) and PubChem
+compound identifiers
+(\href{https://www.wikidata.org/wiki/P662}{\texttt{P662}})
 \citep{Poynton2024}. In experimental metabolomics and chemical ecology,
 the nearly 550,000 structure--organism pairs exported from the commons
 weight candidate structures by taxonomic proximity in
@@ -818,10 +836,10 @@ compiled into an exact formal query over the knowledge graph
 Wikidata in seconds with every primary reference preserved
 \citep{Bast2017}.
 
-Just as free-text prompting cannot replace formal graph queries on the
-retrieval side, post-hoc extraction from article PDFs cannot replace
-publication-time SMILES deposition on the ingestion side
-(\textbf{Figure 3}C). Across over 1.3 million Wikidata chemical labels,
+\textbf{Just as free-text prompting cannot replace formal graph queries
+on the retrieval side, post-hoc extraction from article PDFs cannot
+replace publication-time SMILES deposition on the ingestion side
+(\textbf{Figure 3}C).} Across over 1.3 million Wikidata chemical labels,
 rule-based IUPAC parsing (\texttt{OPSIN})
 \citep{Lowe2011opsin, Rutz2025wdlabels} fails on 37.5\%, and on the
 complete census of 22 distinct natural products across the 7
@@ -1146,25 +1164,29 @@ LOTUS in 2022 \citep{Graham2024, Rutz2022}. Over the twenty years
 following 2002, however, annual new pairs step down after 2012 (over
 17,000 pairs) to over 6,000 in 2019, while \emph{Journal of Natural
 Products} coverage falls to 46\% in 2012--2015 and 25\% in 2016--2020 as
-upstream compilation grants ended or narrowed to specific clades. Once
-those retrospective sources reached their cutoff dates around the 2022
-bulk import, inflow nearly stopped: only 260 pairs in total entered the
-commons across 2023--2026, representing \textbf{0.5\% (7 of over 1,200
-articles) of recent \emph{Journal of Natural Products} publications}.
-Meanwhile, just two journals---\emph{Phytochemistry} (over 150,000
-pairs) and the \emph{Journal of Natural Products} (over 88,000
-pairs)---supply 44.3\% of all referenced pairs in the commons
-(\textbf{Figure 5}C), ahead of \emph{Chemical \& Pharmaceutical
-Bulletin}, \emph{Planta Medica}, and \emph{Chemistry of Natural
-Compounds}. Why does this twenty-year lag exist, and why did inflow
-stall after 2022? Because natural product structures have historically
-been published as 2D drawings in figures while source organisms and
-re-isolated known compounds are buried in prose Experimental Sections,
-secondary databases had to rely on labor-intensive manual abstraction
-years after publication; as grant-funded compilation projects ended in
-the 2000s and 2010s, their backlogs lengthened, and once the 2022 LOTUS
-release imported those static snapshots, no continuous publication-time
-pipeline existed to ingest new journal issues \citep{Rutz2026}.
+the constituent open and historical compilations approached their
+respective literature cutoff dates
+\citep{Sorokina2020, Rutz2022, Graham2024}. Once those retrospective
+sources reached their cutoff dates around the 2022 bulk import, inflow
+nearly stopped: only 260 pairs in total entered the commons across
+2023--2026, representing \textbf{0.5\% (7 of over 1,200 articles) of
+recent \emph{Journal of Natural Products} publications}. Meanwhile, just
+two journals---\emph{Phytochemistry} (over 150,000 pairs) and the
+\emph{Journal of Natural Products} (over 88,000 pairs)---supply 44.3\%
+of all referenced pairs in the commons (\textbf{Figure 5}C), ahead of
+\emph{Chemical \& Pharmaceutical Bulletin}, \emph{Planta Medica}, and
+\emph{Chemistry of Natural Compounds}. Why does this twenty-year lag
+exist, and why did inflow stall after 2022? Because natural product
+structures have historically been published as 2D drawings in figures
+while source organisms and re-isolated known compounds are buried in
+prose Experimental Sections, secondary databases had to rely on
+labor-intensive manual abstraction years after publication;
+consequently, the constituent compilations harmonized into LOTUS in 2022
+were static snapshots whose comprehensive literature coverage peaked in
+the early 2000s and tapered toward their 2010s cutoff dates
+\citep{Sorokina2020, Rutz2022, Graham2024}, and once that 2022
+aggregation was completed, no continuous publication-time pipeline
+existed to ingest new journal issues \citep{Rutz2026}.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure5_flow.pdf}
 
@@ -1287,12 +1309,13 @@ holobionts, three distinct biological or abiotic entities may be
 involved: the immediate microbial producer (\texttt{organism},
 \href{https://www.wikidata.org/wiki/P703}{\texttt{P703}}, e.g., the
 fungus \emph{\href{https://www.wikidata.org/wiki/Q10676916}{Stachylidium
-bicolor}} or an endophytic \emph{Periconia} sp.), the biological host
-organism from which that strain was isolated (\texttt{host\_taxon} /
-\emph{biological host},
+bicolor}} or an endophytic
+\emph{\href{https://www.wikidata.org/wiki/Q10623747}{Periconia}} sp.),
+the biological host organism from which that strain was isolated
+(\texttt{host\_taxon} / \emph{biological host},
 \href{https://www.wikidata.org/wiki/P2975}{\texttt{P2975}}, e.g., the
 marine sponge \emph{Callyspongia} sp. or the host plant
-\emph{\href{https://www.wikidata.org/wiki/Q238345}{Piper longum}}),
+\emph{\href{https://www.wikidata.org/wiki/Q685336}{Piper longum}}),
 along with the isolated host tissue (\texttt{part},
 \href{https://www.wikidata.org/wiki/P518}{\texttt{P518}}, e.g., leaf
 \texttt{PO:0025034}) and the laboratory fermentation medium

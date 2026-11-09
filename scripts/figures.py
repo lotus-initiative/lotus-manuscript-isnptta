@@ -57,34 +57,34 @@ def build_figure3() -> None:
 
     # Panel A: Timeline of 15 milestones across 4 epistemological approaches (clean bracketed spine on white)
     axA = fig.add_subplot(gs[:, 0])
-    axA.set_xlim(-2.05, 3.12)
+    axA.set_xlim(-2.22, 3.12)
     axA.set_ylim(0.4, 15.6)
     axA.axis("off")
 
     brackets = [
-        (12.65, 15.35, "Empirical\nHerbals &\nbinomials", TOL_AMBER),
-        (8.65, 12.35, "Reductionist\nIsolation &\nvolumes", WD_GREY),
-        (4.65, 8.35, "Untargeted\nProfiling &\nrepositories", WD_BLUE),
-        (0.65, 4.35, "Contextualized\nLinked open\ncommons", WD_GREEN),
+        (12.65, 15.35, "Empirical &\nHolistic\nHerbals & taxa", TOL_AMBER),
+        (8.65, 12.35, "Empirical &\nReductionist\nIsolation & MS²", WD_GREY),
+        (4.65, 8.35, "Computational &\nReductionist\nIn silico & DBs", WD_BLUE),
+        (0.65, 4.35, "Computational &\nHolistic\nLinked open KGs", WD_GREEN),
     ]
     for ymin, ymax, label, col in brackets:
         # Clean vertical generation bar on the left margin
-        axA.plot([-1.98, -1.98], [ymin, ymax], color=col, lw=2.4, solid_capstyle="butt")
-        axA.plot([-1.98, -1.86], [ymin, ymin], color=col, lw=0.8)
-        axA.plot([-1.98, -1.86], [ymax, ymax], color=col, lw=0.8)
+        axA.plot([-2.16, -2.16], [ymin, ymax], color=col, lw=2.4, solid_capstyle="butt")
+        axA.plot([-2.16, -2.04], [ymin, ymin], color=col, lw=0.8)
+        axA.plot([-2.16, -2.04], [ymax, ymax], color=col, lw=0.8)
         axA.text(
-            -1.82,
+            -2.00,
             0.5 * (ymin + ymax),
             label,
             ha="left",
             va="center",
-            fontsize=5.0,
+            fontsize=4.85,
             fontweight="bold",
             color=col,
             linespacing=1.15,
         )
     for y_sep in (4.5, 8.5, 12.5):
-        axA.plot([-1.98, 3.06], [y_sep, y_sep], color="#E0E0E0", lw=0.5, ls=":")
+        axA.plot([-2.16, 3.06], [y_sep, y_sep], color="#E0E0E0", lw=0.5, ls=":")
 
     milestones = [
         ("ca. 60", "Dioscorides, De materia medica", TOL_AMBER),

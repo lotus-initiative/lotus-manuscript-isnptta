@@ -37,10 +37,10 @@ def build_si_timeline() -> None:
     ax.axis("off")
 
     brackets = [
-        (12.65, 15.35, "Empirical\nHerbals &\nbinomials", TOL_AMBER),
-        (8.65, 12.35, "Reductionist\nPurified molecules\n& journal volumes", WD_GREY),
-        (4.65, 8.35, "Untargeted\nOpen repositories\n& MS/NMR omics", WD_BLUE),
-        (0.65, 4.35, "Contextualized\nLinked open data\n& knowledge graphs", WD_GREEN),
+        (12.65, 15.35, "Empirical &\nHolistic\nHerbals & binomials", TOL_AMBER),
+        (8.65, 12.35, "Empirical &\nReductionist\nIsolation & MS²", WD_GREY),
+        (4.65, 8.35, "Computational &\nReductionist\nIn silico & DBs", WD_BLUE),
+        (0.65, 4.35, "Computational &\nHolistic\nLinked open KGs", WD_GREEN),
     ]
     for ymin, ymax, label, col in brackets:
         ax.plot([-2.30, -2.30], [ymin, ymax], color=col, lw=2.5, solid_capstyle="butt")
