@@ -7,7 +7,6 @@ Sorokina2020	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgro
 Rutz2022	cito:extends	http://purl.org/spar/cito/extends
 Wang2016	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom
 Allard2017	cito:extends	http://purl.org/spar/cito/extends
-daSilva2018	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Rutz2026a	cito:citesAsAuthority	http://purl.org/spar/cito/citesAsAuthority
 Gaudry2024	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Tandon2026	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn

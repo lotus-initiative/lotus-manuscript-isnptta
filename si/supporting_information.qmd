@@ -42,10 +42,11 @@ format:
 ## Contents of Supporting Information
 
 1. **Figure S1.** Two millennia of natural products knowledge infrastructure across the four complementary epistemological approaches of pharmacognosy (ca. 60 CE – 2027).
-2. **Table S1.** Ready-to-use 2027 *Journal of Natural Products* Supporting Information spreadsheet schema (`si/structure_organism_template.tsv`), directly compatible with `lotus curate`.
+2. **Table S1.** Ready-to-use 2027 *Journal of Natural Products* Supporting Information spreadsheet schema (`si/structure_organism_template.tsv`) and controlled-vocabulary mappings, directly compatible with `lotus curate`.
 3. **Table S2.** Worked 2027 Supporting Information submission example (`si/jnp_example_2027_submission.tsv`, 12 entries across recent *Journal of Natural Products* articles) and `lotus curate` validation results.
-4. **Text S1.** Proposed "One Column More" Author Guidelines Addendum for the January 2027 *Journal of Natural Products* SMILES Policy (`si/editorial_addendum_proposal.md`).
-5. **Table S3.** Inventory of machine-readable Citation Typing Ontology (CiTO) annotations (`data/processed/cito_annotations.tsv`) and reproducible SPARQL queries (`queries/`).
+4. **Text S1.** Step-by-step user guide for pre-submission validation and curation with `lotus curate` (Browser & Command Line).
+5. **Text S2.** Proposed "One Column More" Author Guidelines Addendum for the January 2027 *Journal of Natural Products* SMILES Policy (`si/editorial_addendum_proposal.md`).
+6. **Table S3.** Inventory of machine-readable Citation Typing Ontology (CiTO) annotations (`data/processed/cito_annotations.tsv`) and reproducible SPARQL queries (`queries/`).
 
 \newpage
 
@@ -58,29 +59,31 @@ Fifteen historical milestones from Dioscorides' *De materia medica* (ca. 60 CE) 
 
 \newpage
 
-## 2. Ready-to-Use 2027 Supporting Information Spreadsheet Schema
+## 2. Ready-to-Use 2027 Supporting Information Spreadsheet Schema and Controlled Vocabularies
 
-The 2027 Supporting Information template (`si/structure_organism_template.tsv`, \textbf{Table S1}) separates the **four core occurrence fields already parsed and validated by `lotus curate` today** (`name`, `smiles`, `organism`, and `doi` in `crates/lotus-curation/src/input.rs` of the `lotus-explore-rs` repository) from **proposed linked open data context columns** (`status`, `voucher_or_strain`, `part_or_condition`, `observation`, and `evidence`). Rather than leaving specimen vouchers, biological parts, and analytical methods as unindexed free text, the roadmap columns use Bioregistry-compliant compact identifiers (\url{https://bioregistry.io}, `prefix:identifier`) and OBO Foundry / Darwin Core ontologies (`dwc:`, `OBI:`, `ih:`, `dsmz:`, `PO:`, `FAO:`, `UBERON:`, `BTO:`, `ENVO:`, `RO:`, `CHMO:`, and `ECO:`).
+Combining the two columns required by the *Journal of Natural Products* from January 2027 (`compound_number` and `smiles`) with the producing organism (`organism`) and optional biological and bibliographic context columns (`taxon_id`, `voucher_or_strain`, `part_or_condition`, `host_taxon`, `status`, `evidence`, `doi`) allows [`lotus curate`](https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation) (both in the browser at \url{https://lotus.nprod.net} and on the command line) to validate structures, resolve taxa across four nomenclatural switches, map biological context to community ontologies, and emit human-reviewed QuickStatements on day one (\textbf{Table S1}).
 
 ```{=latex}
 \begin{table}[!htbp]
-\caption{\textbf{Column specification of the 2027 Supporting Information template (\texttt{si/structure\_organism\_template.tsv}).} The top rows list the core occurrence quartet implemented in \texttt{lotus curate} today (\texttt{crates/lotus-curation/src/input.rs}); the bottom rows define the Linked Open Data context extension standardized with Bioregistry and OBO Foundry CURIEs.}
+\caption{\textbf{Column specification and controlled-vocabulary mappings of the 2027 Supporting Information template (\texttt{si/structure\_organism\_template.tsv}).} Column names match the header parser of \texttt{lotus curate} (\texttt{crates/lotus-curation/src/input.rs}).}
 \label{tab:s1}
 \small
-\begin{tabular}{p{2.85cm}p{2.45cm}p{3.85cm}p{5.55cm}}
+\begin{tabular}{p{2.9cm}p{1.9cm}p{4.3cm}p{5.6cm}}
 \toprule
-Column header & Scope \& status & Ontology / RDF mapping & Description and CURIE example \\
+Column header & Requirement & Wikidata / Controlled vocabulary & Description and example value \\
 \midrule
-\texttt{compound\_number} & Required (JNP 2027) & Manuscript label & Bold compound number in article text (e.g., \texttt{1}, \texttt{8}) \\
-\texttt{name} & Implemented (\texttt{lotus curate}) & \texttt{rdfs:label} / \texttt{skos:altLabel} & Trivial or semi-systematic name (e.g., \texttt{Subtortin A}) \\
-\texttt{smiles} & Required (JNP 2027); \texttt{lotus curate} & \texttt{wd:P2017} (isomeric) / \texttt{wd:P233} + \texttt{wd:P235} & Stereo-complete isomeric SMILES (converted to InChI and InChIKey with RDKit.js in the browser, or by the Cheminformatics Microservice in the CLI) \\
-\texttt{organism} & Proposed (JNP 2027); \texttt{lotus curate} & \texttt{wd:P703} (\emph{found in taxon}) & Plain-text scientific binomial resolved automatically across 4 nomenclatural switches to \texttt{taxon\_id} (\texttt{wd:Q10475342}) \\
-\texttt{doi} & Implemented (\texttt{lotus curate}) & \texttt{pr:P248} (\emph{stated in}) / \texttt{wd:P356} & Article DOI resolved to reference QID (e.g., \texttt{10.1021/acs.jnatprod.6c00850}) \\
-\midrule
-\texttt{status} & Roadmap (controlled) & Curation provenance & \texttt{new} (newly characterized) or \texttt{known} (re-isolated in this study) \\
-\texttt{voucher\_or\_strain} & Roadmap (CURIE) & \texttt{dwc:basisOfRecord} / \texttt{OBI} + \texttt{wd:P195} / \texttt{wd:P217} & \texttt{dwc:PreservedSpecimen (ih:MPU)}, \texttt{dwc:LivingSpecimen (dsmz:DSM...)}, or \texttt{dwc:MaterialSample (OBI:0000747)} \\
-\texttt{part\_or\_condition} & Roadmap (CURIE) & \texttt{PO} / \texttt{FAO} / \texttt{UBERON} / \texttt{BTO} / \texttt{ENVO} / \texttt{RO} (\texttt{wd:P518}, \texttt{wd:P2974}, \texttt{wd:P2975}) & \texttt{PO:0009005; PO:0004518} (root bark), \texttt{FAO:0000012} (basidiocarp), \texttt{UBERON:0001001} (cuticle), \texttt{BTO:0000316; RO:0002454 wd:Q3461459} \\
-\texttt{evidence} & Roadmap (CURIE) & \texttt{CHMO} / \texttt{ECO} (\texttt{wd:P459} \emph{determination method}) & \texttt{CHMO:0000591} (NMR); \texttt{CHMO:0000485} (HRESIMS); \texttt{CHMO:0001926} (ECD); \texttt{CHMO:0000159} (X-ray) \\
+\texttt{compound\_number} & Required (JNP) & Manuscript compound label & Bold compound number in article text (e.g., \texttt{1}, \texttt{8}) \\
+\texttt{name} & Required & \texttt{rdfs:label} / \texttt{skos:altLabel} & Trivial or semi-systematic name (e.g., \texttt{Subtortin A}) \\
+\texttt{smiles} & Required (JNP) & \texttt{P2017} (isomeric) / \texttt{P233} + \texttt{P235} & Stereo-complete isomeric SMILES (or CXSMILES for relative/axial stereochemistry) \\
+\texttt{status} & Recommended & Curation novelty controlled list & Distinguishes compound vs.\ occurrence novelty: \texttt{new\_structure; new\_occurrence}, \texttt{known\_structure; new\_occurrence}, or \texttt{known\_structure; known\_occurrence} (or shorthand \texttt{new}/\texttt{known}; inferred automatically by \texttt{lotus curate}) \\
+\texttt{organism} & Proposed (JNP) & \texttt{P703} (\emph{found in taxon}); \texttt{NCBITaxon} / GBIF / WFO & Plain-text scientific binomial of the immediate producer (e.g., \emph{Cortinarius subtortus}, \emph{Stachylidium bicolor}) \\
+\texttt{taxon\_id} & Auto-resolved & Wikidata QID / \texttt{NCBITaxon} / GBIF / WFO & Resolved automatically by \texttt{lotus curate} across all 4 nomenclatural switches (e.g., \texttt{wikidata:Q10475342}) \\
+\texttt{voucher\_or\_strain} & Recommended & Darwin Core \texttt{dwc:catalogNumber} / \texttt{dwc:institutionCode}; Index Herbariorum / WFCC & Herbarium/fungarium voucher or culture collection accession (e.g., \texttt{IB 1995/0712}, \texttt{DSM 12345}) \\
+\texttt{part\_or\_condition} & Optional & \texttt{P518} (\emph{applies to part}): \texttt{PO} / \texttt{FAO} / \texttt{UBERON}; \texttt{P2974} (\emph{habitat/condition}): \texttt{ENVO} / \texttt{MediaDive} & Isolated organ (\texttt{PO:0009005} root, \texttt{PO:0025034} leaf, \texttt{FAO:0000001} fruiting body, \texttt{UBERON:0001001} cuticle) or culture medium (e.g., solid rice medium) \\
+\texttt{host\_taxon} & Optional & \texttt{P2975} (\emph{biological host}); \texttt{NCBITaxon} / GBIF / WFO & Host species for endophytes, symbionts, or marine holobionts (e.g., sponge \emph{Callyspongia} sp.\ or host plant \emph{Piper longum}) \\
+\texttt{observation} & Optional & Detection mode (\texttt{ECO}) & \texttt{isolated} (\texttt{ECO:0000006}) or \texttt{detected} (MS/NMR dereplication) \\
+\texttt{evidence} & Optional & \texttt{P459} (\emph{determination method}): \texttt{CHMO} / \texttt{ECO} & \texttt{NMR; HR-ESI-MS; X-ray; ECD} (\texttt{CHMO:0000591}, \texttt{CHMO:0000796}) and \texttt{relative} (\texttt{CHMO:0000605}) vs.\ \texttt{absolute} configuration \\
+\texttt{doi} & Optional & \texttt{P248} (\emph{stated in}) / \texttt{P356} (DOI) & Article DOI (populated at publication) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -119,29 +122,63 @@ No. & Name & Status & Organism (\texttt{wd:P703}) & Voucher / strain (\texttt{dw
 
 \newpage
 
-## 4. Text S1: Proposed Author Guidelines Addendum for the 2027 *Journal of Natural Products* SMILES Policy
+## 4. Text S1: Step-by-Step User Guide to Pre-Submission Validation and Curation with `lotus curate`
+
+Authors, reviewers, and curators can validate a Supporting Information spreadsheet and generate human-reviewed Wikidata QuickStatements either **in the browser** (zero installation) or **on the command line** (`lotus-explore-rs`, source code in \url{https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation}).
+
+### Option A: Browser Curation Workspace (\url{https://lotus.nprod.net})
+1. **Open the Curation Tab.** Navigate to \url{https://lotus.nprod.net} and select the **Curation** tab. All chemical canonicalization (SMILES $\rightarrow$ standard InChI and InChIKey) runs locally in your browser via RDKit WebAssembly, so unpublished structures are canonicalized client-side.
+2. **Load or Paste Your Spreadsheet.** Upload a TSV/CSV file following `si/structure_organism_template.tsv` (containing at minimum `name` and `smiles`, plus `organism` and optional `doi`, `voucher_or_strain`, `part_or_condition`, `host_taxon`, and `status`) or paste rows directly from Excel/LibreOffice.
+3. **Inspect the Six Validation States.** Click **Validate against Wikidata**. For each row, `lotus curate`:
+   - Canonicalizes the SMILES and computes its InChIKey (flagging valence or stereochemical syntax errors immediately).
+   - Resolves the plain-text scientific binomial (`organism`) across all four nomenclatural switches (`P1420`/`P12763`, `P566`/`P12766`, `P1403`/`P12765`, `P694`/`P12764`) and refuses bare genus names when a species-level taxon is required.
+   - Classifies the row into one of six states, automatically distinguishing **structural novelty** from **occurrence novelty**:
+     - `existing_complete`: Both the chemical structure (`known_structure`) and its occurrence in that taxon (`known_occurrence`) are already recorded in Wikidata.
+     - `existing_updates`: The chemical structure is already in Wikidata (`known_structure`), but the occurrence in this organism (`new_occurrence`) or the supporting reference (`P248`) is new and ready to be added.
+     - `new_compound`: Neither the full InChIKey nor its planar first block is present in Wikidata (`new_structure; new_occurrence`); a new compound item and occurrence statement will be prepared.
+     - `pending_dependencies`: The taxon or DOI is not yet present in Wikidata; `lotus curate` separates the compound block from the occurrence block so that compound creation is never blocked by a missing taxon.
+     - `not_checked` / `error`: Offline mode or failed network lookup (never conflated with `new_compound`, preventing accidental duplicate items).
+4. **Submit Human-Reviewed QuickStatements with ORCID Attribution.** Copy the generated QuickStatements v1 blocks (separated into Compound, Occurrence, and Reference blocks) and open the Wikimedia QuickStatements tool. Because submitting QuickStatements requires logging in with your personal Wikimedia/Wikidata account—which you can link to your ORCID identifier via property `P496` on your Wikidata user page or taxon/author item—every curated compound and occurrence is permanently attributed to you in the public revision history.
+
+### Option B: Command-Line Interface (`lotus curate`)
+1. **Install or build `lotus-explore-rs`:**
+   ```bash
+   cargo install --git https://github.com/lotus-initiative/lotus-explore-rs lotus-cli
+   ```
+2. **Run fast offline syntax and header validation (`< 0.05 s`):**
+   ```bash
+   lotus curate si/jnp_example_2027_submission.tsv --offline
+   ```
+3. **Run live resolution against Wikidata/QLever and emit QuickStatements:**
+   ```bash
+   lotus curate si/jnp_example_2027_submission.tsv --format tsv > audit_report.tsv
+   lotus curate si/jnp_example_2027_submission.tsv --quickstatements > batch.qs
+   ```
+
+## 5. Text S2: Proposed Author Guidelines Addendum for the 2027 *Journal of Natural Products* SMILES Policy
 
 The following draft addendum (`si/editorial_addendum_proposal.md`) is provided as a ready-to-adapt template for the *Journal of Natural Products* Author Guidelines:
 
 > **Compound Structures, Source Organisms, and Linked Open Context in Supporting Information (Effective January 2027).**
 > For all numbered compounds (both newly characterized natural products and known compounds re-isolated or re-identified in the study), authors should provide a machine-readable table (TSV, CSV, or XLSX; `si/structure_organism_template.tsv`) in the Supporting Information containing:
 >
-> 1. **Core occurrence quartet (validated today by `lotus curate` at \url{https://lotus.nprod.net}):** `compound_number` and `name` (`rdfs:label`), stereo-complete `smiles` (`wd:P2017`, converted to a `wd:P235` InChIKey with RDKit.js in the browser or by the Cheminformatics Microservice in the CLI), plain-text `organism` (resolved automatically across accepted names, synonyms, basionyms, protonyms, and replacement names to `wd:Q...`, `ncbitaxon:`, `gbif:`, or `wfo:` for `wd:P703` *found in taxon*), and article `doi` (`wd:P356` $\rightarrow$ `pr:P248` *stated in*).
-> 2. **Linked Open Data context columns (standardized with Bioregistry and OBO Foundry CURIEs for upcoming qualifier ingestion):**
->    - `status`: `new` or `known` (explicitly capturing re-isolated known compounds).
->    - `voucher_or_strain`: Specimen basis of record from Darwin Core and the Ontology for Biomedical Investigations (`dwc:PreservedSpecimen`, `dwc:LivingSpecimen`, or `dwc:MaterialSample` [`OBI:0000747`]) paired with a Bioregistry-prefixed institution or strain CURIE (`ih:<INSTITUTION>:<ID>`, `grscicoll:...`, `gbif.occ:...`, `dsmz:DSM...`, `atcc:...`, `cbs:...`, `wdcm:...`, `straininfo:...`; `wd:P195` / `wd:P217`).
->    - `part_or_condition`: OBO Foundry anatomical or environmental ontology CURIEs from the Plant Ontology (`PO:0009005` root, `PO:0004518` bark, `PO:0025034` leaf), Fungal Anatomy Ontology (`FAO:0000012` basidiocarp, `FAO:0000011` mycelium), Uber-anatomy Ontology (`UBERON:0001001` chitin-based cuticle), BRENDA Tissue Ontology (`BTO:0000316` culture medium), and Environment Ontology (`ENVO:01000320` marine environment) mapped to `wd:P518` / `wd:P2974`, plus Relation Ontology `RO:0002454` (*has host*, `wd:P2975`) with the host taxon CURIE (e.g., `wd:Q3461459` *Callyspongia*) for endophytes and marine holobionts.
->    - `evidence`: Chemical Methods Ontology (`CHMO`) and Evidence \& Conclusion Ontology (`ECO`) CURIEs mapped to `wd:P459` (*determination method*): `CHMO:0000591` / `ECO:0001105` (1D/2D NMR), `CHMO:0000607` (NOESY, relative configuration), `CHMO:0000610` (ROESY), `CHMO:0001926` / `ECO:0006200` (ECD, absolute configuration), `CHMO:0000159` / `ECO:0001823` (single-crystal X-ray diffraction), `CHMO:0000485` / `ECO:0001096` (HRESIMS), `CHMO:0000701` (LC-MS/MS), `CHMO:0000497` (GC-MS), and `ECO:0000177` (BGC genomic context).
+> 1. `compound_number`: The bold compound number used in the manuscript text and schemes.
+> 2. `name`: The trivial or systematic name of the compound.
+> 3. `smiles`: The stereo-complete isomeric SMILES string representing the assigned absolute or relative configuration (with CXSMILES enhanced stereochemistry or an explicit note in `evidence` when only relative configuration or atropisomerism is assigned).
+> 4. `status`: Whether the chemical structure and/or biological occurrence is new or previously known (`new_structure; new_occurrence`, `known_structure; new_occurrence`, or `known_structure; known_occurrence`, or shorthand `new`/`known`).
+> 5. `organism`: The plain-text full scientific binomial of the biological source from which the compound was isolated or detected (resolved automatically to Wikidata, NCBI Taxonomy, GBIF, or WFO identifiers by `lotus curate`), accompanied where available by the herbarium voucher or culture collection accession (`voucher_or_strain`, Darwin Core `dwc:catalogNumber`), the anatomical part or fermentation condition (`part_or_condition`, Plant Ontology `PO` / Fungal Anatomy Ontology `FAO` / `UBERON` / `ENVO`), and, for endophytes or marine holobionts, the biological host species (`host_taxon`, `P2975`).
+>
+> Authors may validate their Supporting Information table prior to submission using the free, open-source LOTUS Explorer curation workspace (\url{https://lotus.nprod.net}) or the `lotus curate` command-line tool.
 
-## 5. Machine-Readable CiTO Annotations and Reproducible Pipeline Files
+## 6. Machine-Readable CiTO Annotations and Reproducible Pipeline Files
 
 All Supporting Information files, reproducible SPARQL queries, and Citation Typing Ontology (CiTO) annotations are archived in the repository (\url{https://github.com/lotus-initiative/lotus-manuscript-isnptta}) (\textbf{Table S3}):
 
 - `si/structure_organism_template.tsv`: Blank 2027 Supporting Information spreadsheet template.
 - `si/jnp_example_2027_submission.tsv`: Worked 12-row 2027 Supporting Information submission table.
 - `si/editorial_addendum_proposal.md`: Full text of the editorial proposal to the *Journal of Natural Products* Editors.
-- `data/processed/cito_annotations.tsv`: Machine-readable table of all 59 Citation Typing Ontology (CiTO) reference annotations across 10 semantic predicates connecting the manuscript to cited works, extracted automatically during Quarto compilation by `_extensions/cito/cito.lua`.
-- `data/raw/structure_recovery_benchmark.tsv` and `data/raw/structure_recovery_summary.tsv`: Multi-tool structure recovery benchmark across 22 recent *Journal of Natural Products* compounds (OPSIN, NCI CIR, ChEMBL 37, PubChem PUG REST, DECIMER OCSR, with the deposited SMILES as a control that recovers every structure by construction). Per-tool `*_error` columns, added after these data were produced, separate network failures from misses when the benchmark is rerun.
+- `data/processed/cito_annotations.tsv`: Machine-readable table of all 57 Citation Typing Ontology (CiTO) reference annotations across 10 semantic predicates connecting the manuscript to cited works, extracted automatically during Quarto compilation by `_extensions/cito/cito.lua`.
+- `data/raw/structure_recovery_benchmark.tsv` and `data/raw/structure_recovery_summary.tsv`: Multi-tool structure recovery benchmark across 22 recent *Journal of Natural Products* compounds (OPSIN, NCI CIR, ChEMBL v34, PubChem PUG REST, DECIMER v2.7 OCSR, and 2027 Supporting Information SMILES + `lotus curate`).
 - `data/raw/_provenance.tsv`, `data/raw/_gallery_timing.tsv`, and `data/raw/_gallery_similarity.tsv`: SHA-256 query hashes, row counts, and execution timings for all SPARQL and Sachem queries.
 
 ```{=latex}
@@ -153,7 +190,7 @@ All Supporting Information files, reproducible SPARQL queries, and Citation Typi
 \toprule
 Artifact / CiTO predicate & Count & Scope and representative targets \\
 \midrule
-\texttt{cito:usesMethodIn} & 19 & Algorithms, software, ontologies, and palettes (QLever, Sachem, OPSIN, DECIMER, LOTUS Explorer, Bioregistry, CiTO, Tol/Crameri) \\
+\texttt{cito:usesMethodIn} & 17 & Algorithms, software, ontologies, and palettes (QLever, Sachem, OPSIN, DECIMER, STOUT, LOTUS Explorer, CiTO, Tol/Crameri) \\
 \texttt{cito:usesDataFrom} & 13 & Knowledge bases and primary 2023--2026 \emph{J.\ Nat.\ Prod.}\ isolation studies (Wikidata, PubChem, NAPRALERT, \emph{Cortinarius}, \emph{Amanita}, \emph{Callichilia}, \emph{Mitragyna}, \emph{Stachylidium}, \emph{Heteromurus}) \\
 \texttt{cito:obtainsBackgroundFrom} & 7 & Historical pharmacognosy and biodiversity baselines (de Candolle, PDB, NAPRALERT, Sorokina, GNPS, Cámara-Leret) \\
 \texttt{cito:extends} & 5 & Prior LOTUS, dereplication, and \emph{J.\ Nat.\ Prod.}\ policy milestones (Allard 2017/2018, Rutz 2022/2026, Linington 2026) \\

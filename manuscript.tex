@@ -224,7 +224,7 @@ weeks of reading, licensed databases exploration, or custom scripts
 writing. Here, we show how the LOTUS open knowledge base and its new
 browser and command-line platform, the LOTUS Explorer
 (\texttt{lotus-explore-rs}), answer such questions, from the
-distribution of biosynthetic classes across the tree of life down to the
+distribution of structural classes across the tree of life down to the
 revision of a single stereocenter. The answers draw on nearly 550,000
 referenced structure--organism pairs curated as linked open data in
 Wikidata, synchronized with PubChem, reused by specialized metabolomics
@@ -260,7 +260,6 @@ pharmacopeia on the day it is published.
 \expandafter\gdef\csname cito@Rutz2022\endcsname{\space \mbox{\textbf{[cito:extends]}}}
 \expandafter\gdef\csname cito@Wang2016\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
 \expandafter\gdef\csname cito@Allard2017\endcsname{\space \mbox{\textbf{[cito:extends]}}}
-\expandafter\gdef\csname cito@daSilva2018\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Rutz2026a\endcsname{\space \mbox{\textbf{[cito:citesAsAuthority]}}}
 \expandafter\gdef\csname cito@Gaudry2024\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Tandon2026\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
@@ -352,9 +351,8 @@ also fragmented the published record: hundreds of thousands of articles
 locked molecular structures into static ink drawings and tied biological
 sources to taxonomic names that continued to change as systematics
 advanced \citep{Sorokina2020, Rutz2022}. \emph{Untargeted metabolomic
-profiling}---using high-throughput mass spectrometry, NMR profiling,
-molecular networking \citep{Wang2016, Allard2017}, and \emph{in silico}
-network annotation propagation (NAP) \citep{daSilva2018}---captures
+profiling}---using high-throughput mass spectrometry, NMR profiling, and
+spectral molecular networking \citep{Wang2016, Allard2017}---captures
 complex extract chemistry across thousands of spectral features, but
 generates a flood of unisolated signals that quickly outstrip their
 biological and taxonomic provenance \citep{Allard2018, Rutz2026a}.
@@ -425,27 +423,28 @@ bacteria, and marine and terrestrial invertebrates, this article has
 four objectives. First, we showcase how the LOTUS Explorer, the
 \texttt{lotus} CLI, and the Question Catalogue answer everyday chemical
 and biological questions in seconds across six scales, from kingdom-wide
-biosynthesis to a single reassigned stereocenter. Second, we detail the
-architecture of the \texttt{lotus-explore-rs} platform---structure and
-element filtering, scientific and vernacular taxon resolution,
-four-switch nomenclatural closure, human-in-the-loop curation
-(\texttt{lotus\ curate}), and Bioschemas and RDF exports---and show how
-depositing a single statement in Wikidata makes it simultaneously
-accessible through any number of interfaces, portals, and query engines.
-Third, we audit the commons with reproducible open queries (which can be
-re-executed at any time to regenerate this living manuscript and track
-future progress) to examine what our collective memory captures, why
-roughly two-thirds of reported compounds appear in only a single
-organism, and why retrospective database curation exhibits a twenty-year
-lag after 2002 before nearly halting after 2022. Fourth, we pair
-\texttt{lotus\ curate} with a minimal addendum to the 2027 Supporting
-Information spreadsheet---recording the source organism, voucher, and
-anatomical context alongside each SMILES string---so that every article
-published in this Journal enriches nature's living pharmacopeia on the
-day it appears. Throughout, we refer to computational methods by the
-specific operations they perform (such as substructure indexing, optical
-structure recognition, or natural-language-to-SPARQL translation) rather
-than catch-all marketing terms \citep{BenderHanna2025}.
+structural class distributions to a single reassigned stereocenter.
+Second, we detail the architecture of the \texttt{lotus-explore-rs}
+platform---structure and element filtering, scientific and vernacular
+taxon resolution, four-switch nomenclatural closure, human-in-the-loop
+curation (\texttt{lotus\ curate}), and Bioschemas and RDF exports---and
+show how depositing a single statement in Wikidata makes it
+simultaneously accessible through any number of interfaces, portals, and
+query engines. Third, we audit the commons with reproducible open
+queries (which can be re-executed at any time to regenerate this living
+manuscript and track future progress) to examine what our collective
+memory captures, why roughly two-thirds of reported compounds appear in
+only a single organism, and why retrospective database curation exhibits
+a twenty-year lag after 2002 before nearly halting after 2022. Fourth,
+we pair \texttt{lotus\ curate} with a minimal addendum to the 2027
+Supporting Information spreadsheet---recording the source organism,
+voucher, and anatomical context alongside each SMILES string---so that
+every article published in this Journal enriches nature's living
+pharmacopeia on the day it appears. Throughout, we refer to
+computational methods by the specific operations they perform (such as
+substructure indexing, optical structure recognition, or
+natural-language-to-SPARQL translation) rather than catch-all marketing
+terms \citep{BenderHanna2025}.
 
 \section{Results and Discussion}\label{results-and-discussion}
 
@@ -465,13 +464,13 @@ chemical class annotations (nearly 140,000 classified molecules;
 \texttt{queries/gallery/compound\_classes.rq}) and with the taxonomic
 hierarchy of their producers
 (\texttt{queries/gallery/taxon\_lineages.rq}, summarized in
-\texttt{scripts/gallery.sql}) yields a quantitative map of eight
-biosynthetic classes across 21 major lineages (\textbf{Figure 1}A).
-Rather than slicing the tree of life at a single formal rank---which
-would lump all vascular plants into one row while splitting animals
-across dozens of phyla---we selected 21 non-overlapping clades at the
-division, phylum, or class level covering the principal producer groups
-in pharmacognosy. These span five land-plant clades (flowering plants,
+\texttt{scripts/gallery.sql}) yields a quantitative map of eight major
+structural classes across 21 major lineages (\textbf{Figure 1}A). Rather
+than slicing the tree of life at a single formal rank---which would lump
+all vascular plants into one row while splitting animals across dozens
+of phyla---we selected 21 non-overlapping clades at the division,
+phylum, or class level covering the principal producer groups in
+pharmacognosy. These span five land-plant clades (flowering plants,
 gymnosperms, ferns, mosses, and liverworts), three algal groups (red,
 brown, and green algae), two fungal phyla (ascomycetes and
 basidiomycetes), four bacterial phyla (actinomycetes, cyanobacteria,
@@ -657,10 +656,10 @@ original isolation proposal and the synthetic proof that revised it.
 
 \textbf{Figure 1. Six everyday natural products questions answered in
 seconds across scales, from the tree of life to a single stereocenter.}
-(A) Distribution of eight major biosynthetic classes across 21
-organismal lineages (138,808 classified compounds, 6.8 s). (B) Plant
-genera outside \emph{Quillaja} enriched in triterpenoids similar
-(Tanimoto \(\ge 0.90\)) to
+(A) Distribution of eight major structural classes across 21 organismal
+lineages (138,808 classified compounds, 6.8 s). (B) Plant genera outside
+\emph{Quillaja} enriched in triterpenoids similar (Tanimoto
+\(\ge 0.90\)) to
 \emph{\href{https://www.wikidata.org/wiki/Q2382775}{Quillaja saponaria}}
 Molina oleananes (597 compounds across 716 parent taxa, 1.9 s;
 \href{https://www.wikidata.org/wiki/Q27108137}{quillaic acid},
@@ -970,46 +969,67 @@ deprives the community of the exact bridge needed to connect singleton
 structures across the tree of life.
 
 \textbf{Stereochemical completeness is high, but anatomical and
-ecological context is almost absent (\textbf{Figure 4}A;
-\textbf{Figure 6}B).} While 76.0\% of structures carry an isomeric
-SMILES (\href{https://www.wikidata.org/wiki/P2017}{\texttt{P2017}})
-specifying 3D stereochemistry, biological context on literature
-occurrences has barely been touched: only 65 occurrence statements
-(\texttt{0.01\%}) carry any context qualifier and just 4 specify an
-anatomical part
-(\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}}, such as root,
-bark, leaf, or fruiting body). Because specialized metabolites are
-partitioned sharply across organs, developmental stages, and microbial
-symbionts, recording the isolated organ or culture condition in
-Supporting Information spreadsheets---and linking literature occurrences
-with sample-centric metabolomics graphs such as ENPKG and METRIN-KG
+ecological context is almost absent (\textbf{Figure 4}A).} While 76.0\%
+of structures carry an isomeric SMILES
+(\href{https://www.wikidata.org/wiki/P2017}{\texttt{P2017}}) specifying
+3D stereochemistry, biological context on literature occurrences has
+barely been touched. In Wikidata, a statement \emph{qualifier} is a
+property--value pair attached directly to an occurrence assertion
+(\texttt{compound} --
+\href{https://www.wikidata.org/wiki/P703}{\texttt{P703}} --
+\texttt{taxon}) to specify the biological or experimental conditions
+under which that occurrence was observed---such as the isolated
+anatomical organ (\emph{applies to part},
+\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}}: root, bark,
+leaf, or fruiting body), life stage, or culture medium. Today, only 65
+occurrence statements (\texttt{0.01\%}) carry any such context qualifier
+and just 4 specify an anatomical part
+(\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}}). Because
+specialized metabolites are partitioned sharply across organs,
+developmental stages, and microbial symbionts, recording the isolated
+organ or culture condition in Supporting Information spreadsheets---and
+linking literature occurrences with sample-centric metabolomics graphs
+such as ENPKG and METRIN-KG
 \citep{Allard2018, Gaudry2024, Tandon2026}---is essential to move from
 species-level checklists to contextualized biology.
 
 \textbf{Taxonomic revisions scatter chemistry across four independent
 nomenclatural relationships (\textbf{Figure 4}C; \textbf{Table 1}).}
-Across nearly 2,000 studied taxa linked directly to a basionym
-(\href{https://www.wikidata.org/wiki/P566}{\texttt{P566}}), over 30,000
-compound occurrences (81.8\%) reside solely on the basionym item
-compared with over 6,700 on the accepted name. In designing
-\texttt{lotus-explore-rs}, we kept \emph{taxonomic judgment}
-(\href{https://www.wikidata.org/wiki/P1420}{\texttt{P1420}} /
+When a species is reclassified, an \emph{accepted name} is the binomial
+currently recognized by taxonomic consensus, whereas older or
+alternative binomials become \emph{synonyms}---either \emph{heterotypic}
+(subjective) synonyms when two independently described species are later
+judged to be conspecific, or \emph{homotypic} (objective) synonyms when
+the same type specimen is transferred to another genus or given a
+replacement name. Across nearly 2,000 studied taxa linked directly to a
+botanical \emph{basionym}
+(\href{https://www.wikidata.org/wiki/P566}{\texttt{P566}})---the
+original validly published name whose epithet and type specimen are
+retained when a species is transferred to a new genus (\emph{new
+combination})---over 30,000 compound occurrences (81.8\%) reside solely
+on the basionym item compared with over 6,700 on the accepted name. In
+designing \texttt{lotus-explore-rs}, we therefore kept \emph{taxonomic
+judgment} (\href{https://www.wikidata.org/wiki/P1420}{\texttt{P1420}} /
 \href{https://www.wikidata.org/wiki/P12763}{\texttt{P12763}} accepted
-name \(\leftrightarrow\) synonym, which carries no chronology and can
-change as systematics advances) separate from \emph{nomenclatural fact}
+name \(\leftrightarrow\) heterotypic synonym, which can change as
+systematics advances) separate from three objective \emph{nomenclatural
+facts}: botanical basionym \(\leftrightarrow\) new combination
 (\href{https://www.wikidata.org/wiki/P566}{\texttt{P566}} /
-\href{https://www.wikidata.org/wiki/P12766}{\texttt{P12766}} basionym
-\(\leftrightarrow\) new combination,
-\href{https://www.wikidata.org/wiki/P1403}{\texttt{P1403}} /
-\href{https://www.wikidata.org/wiki/P12765}{\texttt{P12765}} original
-combination \(\leftrightarrow\) protonym, and
-\href{https://www.wikidata.org/wiki/P694}{\texttt{P694}} /
-\href{https://www.wikidata.org/wiki/P12764}{\texttt{P12764}} replacement
-name / \emph{nomen novum} \(\leftrightarrow\) replaced homonym). The
-query planner traverses all eight predicates in both directions inside a
+\href{https://www.wikidata.org/wiki/P12766}{\texttt{P12766}}),
+zoological or protist \emph{protonym} (the original name under the ICZN
+code) \(\leftrightarrow\) original combination
+(\href{https://www.wikidata.org/wiki/P1403}{\texttt{P1403}} /
+\href{https://www.wikidata.org/wiki/P12765}{\texttt{P12765}}), and
+\emph{replacement name} (\emph{nomen novum}, coined when an existing
+epithet is preoccupied by an earlier homonym) \(\leftrightarrow\)
+replaced synonym
+(\href{https://www.wikidata.org/wiki/P694}{\texttt{P694}} /
+\href{https://www.wikidata.org/wiki/P12764}{\texttt{P12764}}). The query
+planner traverses all eight predicates in both directions inside a
 dedicated seed subquery before descending the parent-taxon hierarchy
 (\texttt{wdt:P171*}) (\textbf{Table 1}). Each of the four switches
-rescues real organisms that the other three miss: turning off
+rescues real organisms that the other three miss: for example, turning
+off
 \href{https://www.wikidata.org/wiki/P1420}{\texttt{P1420}}/\href{https://www.wikidata.org/wiki/P12763}{\texttt{P12763}}
 drops \emph{\href{https://www.wikidata.org/wiki/Q178265}{Leontopodium
 nivale}} from 33 compounds to 0; turning off
@@ -1049,17 +1069,23 @@ Indigenous languages is projected to erase roughly a quarter of regional
 ethnobotanical knowledge \citep{CamaraLeret2026}. In the commons, over
 17,000 studied taxa (46\%) carry over 100,000 vernacular name statements
 across 330 language tags (\textbf{Figure 4}D), linking local plant names
-to chemical structures. Here too, graph query architecture is decisive:
-reading only default ``truthy'' triples (\texttt{wdt:P1843}) returns
-over 95,000 names and silently drops over 6,300 valid vernacular names
-whenever one name on a taxon is marked \texttt{preferred} rank (for
-\emph{\href{https://www.wikidata.org/wiki/Q158572}{Gentiana lutea}}, a
-truthy query returns 1 name and masks 71 others, hiding
+to chemical structures. Here too, graph query architecture is decisive.
+In Wikidata, every statement carries a rank (\texttt{normal},
+\texttt{preferred}, or \texttt{deprecated}), and simplified direct
+predicates (\texttt{wdt:P1843}, called ``truthy'' triples in Wikidata)
+return \texttt{normal}-rank values only when no \texttt{preferred}-rank
+value exists on the item. Consequently, whenever an editor marks a
+single common name in one language as \texttt{preferred}, a direct
+\texttt{wdt:P1843} query returns over 95,000 names across the commons
+and silently drops over 6,300 valid normal-rank vernacular names across
+all other languages (for
+\emph{\href{https://www.wikidata.org/wiki/Q158572}{Gentiana lutea}},
+\texttt{wdt:P1843} returns 1 name and masks 71 others, hiding
 \emph{bitterwort} and \emph{yellow gentian}), which is why the LOTUS
-Explorer searches across all vernacular statements
-(\texttt{p:P1843/ps:P1843}) regardless of rank. Stewarding these links
-responsibly requires pairing the FAIR principles with the CARE
-principles for Indigenous data governance and the Nagoya Protocol
+Explorer queries the full statement nodes (\texttt{p:P1843/ps:P1843})
+regardless of rank. Stewarding these links responsibly requires pairing
+the FAIR principles with the CARE principles for Indigenous data
+governance and the Nagoya Protocol
 \citep{Wilkinson2016, Carroll2020, Nagoya2010}.
 
 \begin{table}[!htbp]
@@ -1094,10 +1120,11 @@ four bidirectional nomenclatural switches
 \href{https://www.wikidata.org/wiki/P566}{\texttt{P566}}/\href{https://www.wikidata.org/wiki/P12766}{\texttt{P12766}},
 \href{https://www.wikidata.org/wiki/P1403}{\texttt{P1403}}/\href{https://www.wikidata.org/wiki/P12765}{\texttt{P12765}},
 and
-\href{https://www.wikidata.org/wiki/P694}{\texttt{P694}}/\href{https://www.wikidata.org/wiki/P12764}{\texttt{P12764}}).
-(D) Top 10 of 330 vernacular language tags across 17,320 studied taxa,
-with inset showing how statement-level querying
-(\texttt{p:P1843/ps:P1843}) rescues 6,335 rank-masked vernacular names.
+\href{https://www.wikidata.org/wiki/P694}{\texttt{P694}}/\href{https://www.wikidata.org/wiki/P12764}{\texttt{P12764}};
+see also \textbf{Figure 1}E and \textbf{Table 1}). (D) Top 10 of 330
+vernacular language tags across 17,320 studied taxa, with inset showing
+how statement-level querying (\texttt{p:P1843/ps:P1843}) rescues 6,335
+rank-masked vernacular names.
 
 \subsection{The Flow Has Stopped: Human-in-the-Loop Curation and One
 Column More in
@@ -1129,137 +1156,169 @@ pairs) and the \emph{Journal of Natural Products} (over 88,000
 pairs)---supply 44.3\% of all referenced pairs in the commons
 (\textbf{Figure 5}C), ahead of \emph{Chemical \& Pharmaceutical
 Bulletin}, \emph{Planta Medica}, and \emph{Chemistry of Natural
-Compounds}. Natural products discovery did not slow down after 2002 or
-2022; rather, manual retrospective extraction from published PDFs
-carries a chronic ten- to twenty-year lag and stalls completely between
-one-off bulk imports \citep{Rutz2026}.
+Compounds}. Why does this twenty-year lag exist, and why did inflow
+stall after 2022? Because natural product structures have historically
+been published as 2D drawings in figures while source organisms and
+re-isolated known compounds are buried in prose Experimental Sections,
+secondary databases had to rely on labor-intensive manual abstraction
+years after publication; as grant-funded compilation projects ended in
+the 2000s and 2010s, their backlogs lengthened, and once the 2022 LOTUS
+release imported those static snapshots, no continuous publication-time
+pipeline existed to ingest new journal issues \citep{Rutz2026}.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure5_flow.pdf}
 
 \textbf{Figure 5. The twenty-year retrospective curation lag, the
-post-2022 halt, and how the 2027 Supporting Information policy reopens
-the flow.} (A) Newly referenced organism--structure pairs by year of
-first report (1950--2026), showing the 2002 peak (32,468 pairs), the
-two-decade step-down across 2002--2022 as upstream retrospective
-databases aged (6,020 pairs in 2019), and the post-2022 halt (260 pairs
-across 2023--2026). (B) Percentage of \emph{Journal of Natural Products}
-articles (Crossref) cited in the commons by publication year: 76\% in
-1998--2004 and 81\% in 2006--2010, stepping down to 25\% in 2016--2020
-and 0.5\% (7 of 1,280 articles) in 2023--2026, with projected recovery
-under the 2027 SI spreadsheet policy and inset structure of subtortin A
-(\emph{\href{https://www.wikidata.org/wiki/Q10475342}{Cortinarius
-subtortus}}, \emph{J. Nat. Prod.} 2026) \citep{Ozga2026}. The 2005 spike
+post-2022 halt, and how publication-time Supporting Information curation
+could reopen the flow.} (A) Newly referenced organism--structure pairs
+by year of first report (1950--2026), showing the 2002 peak (32,468
+pairs), the two-decade step-down across 2002--2022 as upstream
+retrospective databases aged (6,020 pairs in 2019), and the post-2022
+halt (260 pairs across 2023--2026). (B) Percentage of \emph{Journal of
+Natural Products} articles (Crossref) cited in the commons by
+publication year: 76\% in 1998--2004 and 81\% in 2006--2010, stepping
+down to 25\% in 2016--2020 and 0.5\% (7 of 1,280 articles) in 2023--2026
+(inset: subtortin A from
+\emph{\href{https://www.wikidata.org/wiki/Q10475342}{Cortinarius
+subtortus}}, \emph{J. Nat. Prod.} 2026 \citep{Ozga2026}). The 2005 spike
 (1163 cited vs.~468 print articles) reflects online-archive posting
 dates. (C) Top 10 journals in the natural products commons by referenced
 organism--structure pairs (\emph{Phytochemistry} and \emph{J. Nat.
 Prod.} supply 44.3\% of all pairs).
 
-Capturing structured data directly from authors at publication avoids
-the errors and omissions of retrospective PDF scraping
-\citep{Steffen2025}. Beginning in January 2027, every manuscript in the
-\emph{Journal of Natural Products} must include a Supporting Information
-spreadsheet listing the compound number and machine-readable SMILES
-string for each numbered compound \citep{Linington2026}, placing every
-newly published structure into the public domain on day one
+\textbf{Retrospective scraping of PDFs and chemical schemes is no
+substitute for capturing structured data from authors at publication.}
+Beginning in January 2027, every manuscript in the \emph{Journal of
+Natural Products} must include a Supporting Information spreadsheet
+listing the compound number and machine-readable SMILES string for each
+numbered compound \citep{Linington2026}, placing every newly published
+structure into the public domain on day one
 \citep{Steffen2025, Linington2026}.
 
 To turn a chemical structure into a natural products occurrence record,
 a SMILES string must be paired with its biological source. Following the
 Editors' invitation to establish a shareable format
 \citep{Linington2026}, we offer to collaborate with the \emph{Journal of
-Natural Products} on a two-part addendum to the 2027 Supporting
-Information spreadsheet (\textbf{Table 2};
-\texttt{si/editorial\_addendum\_proposal.md}). First, at the core
-occurrence level already implemented today in \texttt{lotus\ curate}, we
-propose adding \textbf{one required column, the source organism} as a
-plain-text scientific binomial (\texttt{organism}), alongside the
-compound name (\texttt{name}), stereo-complete SMILES (\texttt{smiles})
-\citep{Goodman2021}, and article \texttt{doi}. Authors do not need to
-look up database identifiers by hand: typing the scientific binomial
+Natural Products} on a simple addendum to the 2027 Supporting
+Information spreadsheet: recording, alongside \texttt{Compound\_ID} and
+\texttt{Isomeric\_SMILES} \citep{Goodman2021}, \textbf{the source
+organism} as a plain-text scientific binomial (\texttt{organism}),
+together with optional voucher/strain code, anatomical part or
+culture/host context, and novelty status (\textbf{Table 2}). Crucially,
+in natural products isolation ``new'' versus ``known'' has two distinct
+meanings---whether the \textbf{chemical structure itself} is newly
+described (\texttt{new\_structure} vs.~\texttt{known\_structure}) or
+whether its \textbf{biological occurrence in that organism} is reported
+for the first time (\texttt{new\_occurrence}
+vs.~\texttt{known\_occurrence}). Recording both in the \texttt{status}
+column (or letting \texttt{lotus\ curate} infer them automatically from
+its \texttt{new\_compound}, \texttt{existing\_updates}, and
+\texttt{existing\_complete} validation states) removes any ambiguity
+between a novel scaffold and a new chemotaxonomic record of a known
+metabolite. Each optional field maps directly onto established community
+ontologies and Wikidata properties (\textbf{Table 2}; \textbf{Table
+S1}): \texttt{organism}
+(\href{https://www.wikidata.org/wiki/P703}{\texttt{P703}}) and
+\texttt{host\_taxon}
+(\href{https://www.wikidata.org/wiki/P2975}{\texttt{P2975}}) resolve to
+Wikidata, NCBI Taxonomy (\texttt{NCBITaxon}), GBIF, or World Flora
+Online (\texttt{WFO}), while \texttt{voucher\_or\_strain} maps to Darwin
+Core (\texttt{dwc:catalogNumber} / \texttt{dwc:institutionCode}) with
+Index Herbariorum or WFCC collection codes. Similarly, anatomical
+\texttt{part} (\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}})
+maps to the Plant Ontology (\texttt{PO}, e.g., \texttt{PO:0009005} root,
+\texttt{PO:0025034} leaf), Fungal Anatomy Ontology (\texttt{FAO}, e.g.,
+\texttt{FAO:0000001} fruiting body), or Uberon (\texttt{UBERON}, e.g.,
+\texttt{UBERON:0001001} arthropod cuticle); culture \texttt{condition}
+(\href{https://www.wikidata.org/wiki/P2974}{\texttt{P2974}}) maps to the
+Environment Ontology (\texttt{ENVO}) and \texttt{MediaDive}; and
+structural \texttt{evidence}
+(\href{https://www.wikidata.org/wiki/P459}{\texttt{P459}}) maps to the
+Chemical Methods Ontology (\texttt{CHMO}) and Evidence \& Conclusion
+Ontology (\texttt{ECO}). Authors never need to look up ontology terms or
+database identifiers by hand: typing a plain-text scientific binomial
 (such as
 \emph{\href{https://www.wikidata.org/wiki/Q10475342}{Cortinarius
-subtortus}}) is sufficient because \texttt{lotus\ curate} resolves the
-corresponding Wikidata, NCBI Taxonomy, GBIF, or WFO identifier
+subtortus}}) and organ name (\texttt{fruiting\ body}) is sufficient
+because \texttt{lotus\ curate} resolves the corresponding identifiers
 automatically across all four nomenclatural switches. \textbf{Including
-known re-isolated compounds in the same spreadsheet is equally
-important}: as shown in \textbf{Figure 4}B, 73.0\% of compounds in the
-commons are currently single-taxon orphans, and every confirmed
-re-isolation in another species directly enriches chemotaxonomic and
-MS/NMR dereplication priors.
+known re-isolated compounds (\texttt{known\_structure;\ new\_occurrence}
+or \texttt{known\_occurrence}) in the same spreadsheet is just as vital
+as recording new ones}: as shown in \textbf{Figure 4}B, 73.0\% of
+compounds in the commons are currently single-taxon orphans, and every
+confirmed re-isolation in another species directly enriches
+chemotaxonomic and MS/NMR dereplication priors.
 
-To make pre-submission validation of this core quartet fast and
-reliable, we built \texttt{lotus\ curate} (available both in the browser
-Curation tab of the LOTUS Explorer and on the command line via
-\texttt{lotus\ curate\ findings.tsv}). Today, \texttt{lotus\ curate}
-ingests only those four fields (\texttt{name}, \texttt{smiles},
-\texttt{taxon}/\texttt{organism}, and \texttt{doi}): it canonicalizes
-each SMILES string to its InChIKey
-(\href{https://www.wikidata.org/wiki/P235}{\texttt{P235}}, so equivalent
-SMILES strings such as \texttt{CCO} and \texttt{OCC} are recognized as
-one molecule), resolves the taxon across synonyms and basionyms while
-refusing bare genus names when a species is required, and resolves the
-publication DOI
-(\href{https://www.wikidata.org/wiki/P356}{\texttt{P356}}). It then
-classifies every row into one of six explicit states:
+To make pre-submission validation effortless and safe, we built
+\href{https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation}{\texttt{lotus\ curate}},
+available both in the browser Curation tab of the
+\href{https://lotus.nprod.net}{LOTUS Explorer}
+(\url{https://lotus.nprod.net}) and on the command line via
+\texttt{lotus\ curate\ findings.tsv} (a step-by-step user guide for both
+interfaces is provided in the Supporting Information). Given a
+spreadsheet containing \texttt{name} and \texttt{smiles} (plus optional
+\texttt{taxon} or \texttt{organism} and \texttt{doi} columns),
+\href{https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation}{\texttt{lotus\ curate}}
+canonicalizes each structure to its InChIKey (so equivalent SMILES
+strings such as \texttt{CCO} and \texttt{OCC} are recognized as one
+molecule) and refuses bare genus names when a species is required. It
+then classifies every row into one of six explicit states:
 \texttt{existing\_complete} (compound and occurrence already in
 Wikidata), \texttt{existing\_updates} (compound present, occurrence
 missing), \texttt{new\_compound}, \texttt{pending\_dependencies},
 \texttt{not\_checked}, or \texttt{error} (explicitly distinguishing a
 failed lookup from a genuinely new compound so that duplicates are never
-minted by mistake). By design, \texttt{lotus\ curate} has no
-\texttt{-\/-apply} flag: it emits separated QuickStatements blocks
-(compound, occurrence
-\href{https://www.wikidata.org/wiki/P703}{\texttt{P703}}, and reference
-\href{https://www.wikidata.org/wiki/P248}{\texttt{P248}}) for human
-review so that an uncreated taxon never aborts compound deposition and
-no script ever pushes unreviewed edits automatically.
-
-Second, looking ahead to the next phase of the curation pipeline, the
-template defines standardized Linked Open Data columns for biological
-material provenance (\texttt{voucher\_or\_strain}), anatomical or
-symbiotic context (\texttt{part\_or\_condition}), and analytical
-evidence (\texttt{evidence}) using Bioregistry-compliant compact
-identifiers (\texttt{prefix:identifier}) \citep{Hoyt2022} and OBO
-Foundry or Darwin Core ontologies rather than unindexed free text
-(\textbf{Table 2}). For \texttt{voucher\_or\_strain}, specimen basis of
-record is typed with Darwin Core and the Biological Collections Ontology
-(\texttt{dwc:PreservedSpecimen} {[}\texttt{BCO:0000046}{]},
-\texttt{dwc:LivingSpecimen} {[}\texttt{BCO:0000045}{]}, or
-\texttt{dwc:MaterialSample} {[}\texttt{OBI:0000747}{]}) and paired with
-a persistent Index Herbariorum (\texttt{ih:}), GRSciColl
-(\texttt{grscicoll:}), GBIF occurrence (\texttt{gbif.occ:}), or
-microbial culture collection (\texttt{dsmz:}, \texttt{atcc:},
-\texttt{cbs:}, \texttt{wdcm:}, \texttt{straininfo:}) CURIE mapped to
-Wikidata collection
-(\href{https://www.wikidata.org/wiki/P195}{\texttt{P195}}) and inventory
-number (\href{https://www.wikidata.org/wiki/P217}{\texttt{P217}}). In
-\texttt{part\_or\_condition}, anatomical structures and habitats use the
-Plant Ontology (\texttt{PO:0025025} root bark, \texttt{PO:0025034}
-leaf), Fungal Anatomy Ontology (\texttt{FAO:0000011} basidioma,
-\texttt{FAO:0000018} mycelium), Uber-anatomy Ontology
-(\texttt{UBERON:0001003} cuticle), BRENDA Tissue Ontology
-(\texttt{BTO:0000316} culture medium), and Environment Ontology
-(\texttt{ENVO:01000320} marine environment) mapped to
-\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}} and
-\href{https://www.wikidata.org/wiki/P2974}{\texttt{P2974}}, while
-endophytes and marine holobionts link the immediate microbial producer
-in \texttt{organism} to the macro-host taxon via Relation Ontology
-\texttt{RO:0002454} (\emph{has host},
-\href{https://www.wikidata.org/wiki/P2975}{\texttt{P2975}}). Finally, in
-\texttt{evidence}, structural and stereochemical characterization
-methods (\href{https://www.wikidata.org/wiki/P459}{\texttt{P459}}) are
-aligned on the Chemical Methods Ontology (\texttt{CHMO}) and Evidence
-and Conclusion Ontology (\texttt{ECO}), such as \texttt{CHMO:0000591} /
-\texttt{ECO:0006008} (\texttt{1D/2D\ NMR}), \texttt{CHMO:0000604}
-(\texttt{NOESY}, relative configuration), \texttt{CHMO:0000795} /
-\texttt{ECO:0000062} (\texttt{ECD}, absolute configuration),
-\texttt{CHMO:0000146} / \texttt{ECO:0001823}
-(\texttt{single-crystal\ X-ray\ diffraction}), \texttt{CHMO:0000470}
-(\texttt{HRESIMS}), \texttt{CHMO:0000705} (\texttt{LC-MS/MS}), and
-\texttt{ECO:0000362} (\texttt{BGC\ genome\ mining}), so that relative
-stereochemical assignments (or CXSMILES enhanced stereochemistry) are
-never conflated with proven single enantiomers
-\citep{Goodman2021, Schymanski2021}.
+minted by mistake). The schema also accommodates two routine nuances of
+natural products isolation. First, when only relative configuration is
+established by NOESY/ROESY or \(J\)-based analysis
+(\texttt{CHMO:0000605} / \texttt{CHMO:0000606})---or when a compound
+exhibits axial chirality, atropisomerism, or tautomeric equilibrium not
+distinguished by the standard InChI v1.06 stereochemical block
+\citep{Goodman2021}---pairing the full \texttt{Isomeric\_SMILES}
+(\href{https://www.wikidata.org/wiki/P2017}{\texttt{P2017}}, or CXSMILES
+enhanced stereochemistry) with the experimental determination method
+(\texttt{evidence} /
+\href{https://www.wikidata.org/wiki/P459}{\texttt{P459}}, e.g.,
+\texttt{relative\ configuration\ (NOESY)}
+vs.~\texttt{absolute\ configuration\ (ECD;\ X-ray;\ Mosher)}) prevents
+relative assignments from being conflated with proven single
+enantiomers. Second, for host-associated microbes, endophytes, or marine
+holobionts, three distinct biological or abiotic entities may be
+involved: the immediate microbial producer (\texttt{organism},
+\href{https://www.wikidata.org/wiki/P703}{\texttt{P703}}, e.g., the
+fungus \emph{\href{https://www.wikidata.org/wiki/Q10676916}{Stachylidium
+bicolor}} or an endophytic \emph{Periconia} sp.), the biological host
+organism from which that strain was isolated (\texttt{host\_taxon} /
+\emph{biological host},
+\href{https://www.wikidata.org/wiki/P2975}{\texttt{P2975}}, e.g., the
+marine sponge \emph{Callyspongia} sp. or the host plant
+\emph{\href{https://www.wikidata.org/wiki/Q238345}{Piper longum}}),
+along with the isolated host tissue (\texttt{part},
+\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}}, e.g., leaf
+\texttt{PO:0025034}) and the laboratory fermentation medium
+(\texttt{condition},
+\href{https://www.wikidata.org/wiki/P2974}{\texttt{P2974}}, e.g., solid
+rice medium). Recording the microbial strain in \texttt{organism}, the
+host species in \texttt{host\_taxon}
+(\href{https://www.wikidata.org/wiki/P2975}{\texttt{P2975}}), and the
+host organ or fermentation medium in \texttt{part}
+(\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}}) /
+\texttt{condition}
+(\href{https://www.wikidata.org/wiki/P2974}{\texttt{P2974}}) preserves
+both partners of the holobiont without conflating the biological host
+with an abiotic growth substrate. By design,
+\href{https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation}{\texttt{lotus\ curate}}
+has no \texttt{-\/-apply} flag: it emits separated QuickStatements
+blocks (compound, occurrence, reference) for human review so that an
+uncreated taxon never aborts compound deposition and no script ever
+pushes unreviewed edits automatically. Because submitting
+QuickStatements or curating directly in Wikidata requires logging in
+with a personal Wikimedia account---which links directly to an author's
+ORCID identifier
+(\href{https://www.wikidata.org/wiki/P496}{\texttt{P496}})---this
+human-in-the-loop step simultaneously prevents anonymous automated dumps
+and gives every contributor permanent, verifiable academic credit in the
+public revision history for each compound and occurrence they curate.
 
 The 7 \emph{Journal of Natural Products} articles published in
 2023--2026 already in the commons (22 pairs across 9 organisms;
@@ -1286,34 +1345,34 @@ corynanthe alkaloids from
 \emph{\href{https://www.wikidata.org/wiki/Q15397151}{Callichilia
 inaequalis}} Stapf \citep{OtogoNNang2023} and
 \emph{\href{https://www.wikidata.org/wiki/Q139698}{Mitragyna speciosa}}
-(Korth.) Havil \citep{Laforest2023}. Running \texttt{lotus\ curate} on
-\texttt{si/jnp\_example\_2027\_submission.tsv} verifies the core quartet
-(\texttt{name}, \texttt{smiles}, \texttt{organism}, and \texttt{doi}) in
-\texttt{\textless{}\ 0.05\ s} offline (\texttt{-\/-offline}) and
-resolves all 12 representative rows to \texttt{existing\_complete}
-against Wikidata (with local RDKit WebAssembly canonicalization in the
-browser Explorer eliminating remote structure-conversion round-trips),
-turning every Supporting Information file into a linked open occurrence
-record that the Natural Products Atlas \citep{Poynton2024}, PubChem
-\citep{Kim2024}, COCONUT \citep{Chandrasekhar2024}, ENPKG
-\citep{Gaudry2024}, METRIN-KG \citep{Tandon2026}, and Wikidata/LOTUS can
-harvest on the day of publication.
+(Korth.) Havil \citep{Laforest2023}. Running
+\href{https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation}{\texttt{lotus\ curate}}
+on \texttt{si/jnp\_example\_2027\_submission.tsv} verifies header and
+column integrity in \texttt{\textless{}\ 0.05\ s} offline
+(\texttt{-\/-offline}) and resolves all 12 representative rows to
+\texttt{existing\_complete} against Wikidata (with local RDKit
+WebAssembly canonicalization in the browser Explorer eliminating remote
+structure-conversion round-trips), turning every Supporting Information
+file into a complete linked open occurrence record that the Natural
+Products Atlas \citep{Poynton2024}, PubChem \citep{Kim2024}, COCONUT
+\citep{Chandrasekhar2024}, ENPKG \citep{Gaudry2024}, METRIN-KG
+\citep{Tandon2026}, and Wikidata/LOTUS can harvest on the day of
+publication.
 
 \begin{table}[!htbp]
-\caption{\textbf{From chemical structures to linked open natural products: core \texttt{lotus curate} fields and ontology-backed context in the 2027 Supporting Information spreadsheet.} Combining the January 2027 \emph{J.\ Nat.\ Prod.}\ requirements (\texttt{compound\_number}, \texttt{smiles}) \cite{Linington2026} with the plain-text source \texttt{organism} and \texttt{doi} (the four core fields validated today by \texttt{lotus curate}) and roadmap Linked Open Data qualifiers standardized with Bioregistry \cite{Hoyt2022} and OBO Foundry CURIEs (\texttt{dwc:}/\texttt{BCO:}/\texttt{ih:} for specimens, \texttt{PO:}/\texttt{FAO:}/\texttt{UBERON:}/\texttt{BTO:}/\texttt{RO:} for anatomy and hosts, and \texttt{CHMO:}/\texttt{ECO:} for evidence) turns each Supporting Information file into a machine-actionable occurrence record (computed from \texttt{si/jnp\_example\_2027\_submission.tsv}).}
+\caption{\textbf{From chemical structures to natural products: adding the source organism and controlled-vocabulary context to the 2027 Supporting Information spreadsheet.} Combining the two columns required from January 2027 (\texttt{compound\_number}, \texttt{smiles}) \cite{Linington2026} with the plain-text source organism (resolved to \texttt{NCBITaxon}/GBIF/WFO/\texttt{wd:P703} by \texttt{lotus curate}), Darwin Core voucher/strain code (\texttt{dwc:catalogNumber}), anatomical part (\texttt{PO}/\texttt{FAO}/\texttt{UBERON}, \texttt{wd:P518}) or host/culture context (\texttt{wd:P2975}/\texttt{ENVO}/\texttt{wd:P2974}), and explicit compound/occurrence novelty status (\texttt{new\_structure}, \texttt{known\_structure; new\_occurrence}, or \texttt{known\_structure; known\_occurrence}) turns each Supporting Information file into a day-one linked open occurrence record, illustrated with four recent \emph{Journal of Natural Products} entries (from \texttt{si/jnp\_example\_2027\_submission.tsv}; full ontology mappings in Table S1).}
 \label{tab:si2027}
-\footnotesize
-\begin{tabular}{p{1.85cm}p{2.25cm}p{2.35cm}p{2.60cm}p{2.30cm}p{2.25cm}}
+\small
+\begin{tabular}{p{1.9cm}p{2.65cm}p{2.25cm}p{2.55cm}p{2.1cm}p{1.75cm}}
 \toprule
-\multicolumn{3}{l}{\textbf{Core quartet (validated today by \texttt{lotus curate})}} & \multicolumn{3}{l}{\textbf{Roadmap context (Bioregistry \& OBO CURIEs)}} \\
-\cmidrule(lr){1-3} \cmidrule(lr){4-6}
-Compound (\texttt{name}) & Isomeric SMILES (\texttt{wd:P2017}) & Source organism (\texttt{wd:P703} $\rightarrow$ QID) & Voucher or strain (\texttt{dwc:}/\texttt{BCO:}/\texttt{ih:}) & Part / host (\texttt{FAO:}/\texttt{PO:}/\texttt{UBERON:}/\texttt{RO:}) & Evidence (\texttt{CHMO:}/\texttt{ECO:}) \& status \\
+\multicolumn{2}{l}{\textbf{2027 JNP requirement} \cite{Linington2026}} & \multicolumn{4}{l}{\textbf{Proposed LOTUS addendum (organism, voucher, ontology context \& novelty)}} \\
+\cmidrule(lr){1-2} \cmidrule(lr){3-6}
+Compound & Isomeric SMILES & Source organism (\texttt{P703}) & Taxon ID \& voucher (\texttt{dwc}) & Part / host (\texttt{P518}/\texttt{P2975}) & Novelty status (cpd; occ.) \\
 \midrule
-\textbf{1} (subtortin A) & \texttt{CC(=O)O[C@@H]..} & \emph{Cortinarius subtortus} (\texttt{wd:Q10475342}) & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000011} (basidioma) & \texttt{CHMO:0000591; CHMO:0000795} (new \cite{Ozga2026}) \\
-\textbf{4} (viduamanide) & \texttt{CC(C)C[C@@H]..} & \emph{Amanita vidua} (\texttt{wd:Q141169100}) & \texttt{dwc:PreservedSpecimen (ih:LIP)} & \texttt{FAO:0000011} (basidioma) & \texttt{ECO:0000362; CHMO:0000705} (new \cite{Jagora2026}) \\
-\textbf{5} (nitidane) & \texttt{CC(C)=CCC\textbackslash C...} & \emph{Heteromurus nitidus} (\texttt{wd:Q10523441}) & \texttt{dwc:LivingSpecimen (BCO:0000045)} & \texttt{UBERON:0001003} (cuticle) & \texttt{CHMO:0000591; CHMO:0000497} (new \cite{Mollerke2024}) \\
-\textbf{6} (endolide E) & \texttt{CC(C)C[C@@H]..} & \emph{Stachylidium bicolor} (\texttt{wd:Q10676916}) & \texttt{dwc:LivingSpecimen (strain:293K04)} & \texttt{BTO:0000316; RO:0002454 wd:Q4122726} & \texttt{CHMO:0000705; CHMO:0000591} (new \cite{Berger2024}) \\
-\textbf{8} (criophylline) & \texttt{CC[C@@]12CC...} & \emph{Callichilia inaequalis} (\texttt{wd:Q15397151}) & \texttt{dwc:MaterialSample (ih:LBV)} & \texttt{PO:0025025} (root bark) & \texttt{CHMO:0000591; CHMO:0000146} (known \cite{OtogoNNang2023}) \\
+\textbf{1} (subtortin A) & \texttt{CC(=O)O[C@@H]..} & \emph{Cortinarius subtortus} & \texttt{wd:Q10475342} (fungarium voucher) & fruiting body (\texttt{FAO:0000001}) & new struct.; new occ. \cite{Ozga2026} \\
+\textbf{4} (viduamanide) & \texttt{CC(C)C[C@@H]..} & \emph{Amanita vidua} & \texttt{wd:Q141169100} (fungarium voucher) & fruiting body (\texttt{FAO:0000001}) & new struct.; new occ. \cite{Jagora2026} \\
+\textbf{5} (nitidane) & \texttt{CC(C)=CCC\textbackslash C...} & \emph{Heteromurus nitidus} & \texttt{wd:Q10523441} (lab.\ population) & cuticle (\texttt{UBERON:0001001}) & new struct.; new occ. \cite{Mollerke2024} \\
+\textbf{8} (criophylline) & \texttt{CC[C@@]12CC...} & \emph{Callichilia inaequalis} & \texttt{wd:Q15397151} (herbarium voucher) & root bark (\texttt{PO:0009005}) & known struct.; new occ. \cite{OtogoNNang2023} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1321,16 +1380,21 @@ Compound (\texttt{name}) & Isomeric SMILES (\texttt{wd:P2017}) & Source organism
 \subsection{Sustaining the Commons: 2030
 Milestones}\label{sustaining-the-commons-2030-milestones}
 
-Extending the \emph{virtuous cycle} of spectral identification
-\citep{Allard2017} to the entire lifecycle of a natural products
-observation across all four epistemological approaches of pharmacognosy
-\citep{Allard2018} shows clearly where community action is needed
-(\textbf{Figure 6}A). The downstream half of the cycle, from validating
-core occurrences (\texttt{name}, \texttt{smiles}, \texttt{organism}, and
-\texttt{doi}) with \texttt{lotus\ curate} and minting RDF statements in
-Wikidata to exploring them across synonyms in the LOTUS Explorer,
-propagating them to PubChem, ENPKG, and METRIN-KG, and grounding SPARQL
-query generation, already runs continuously. The bottleneck lies at the
+In metabolomics, the \emph{virtuous cycle} of spectral identification
+\citep{Allard2017} implies that every newly isolated natural product
+whose structure, spectrum, and biological source are deposited into open
+reference libraries immediately improves spectral and taxonomic
+annotation for the next investigation, sparing researchers from
+rediscovering known molecules. Extending that virtuous cycle across all
+four epistemological approaches of pharmacognosy \citep{Allard2018}
+shows clearly where community action is needed (\textbf{Figure 6}A). The
+downstream half of the cycle---validating occurrences with
+\href{https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation}{\texttt{lotus\ curate}},
+minting RDF statements in Wikidata under authenticated user accounts,
+exploring them across synonyms in the
+\href{https://lotus.nprod.net}{LOTUS Explorer}, propagating them to
+PubChem, ENPKG, and METRIN-KG, and grounding SPARQL query
+generation---already runs continuously. The bottleneck lies at the
 upstream handoff between publication and deposition
 (\textbf{Figure 6}B). We define ten measurable milestones for 2030 that
 can be tracked directly by re-running the open queries of this study
@@ -1342,23 +1406,27 @@ can be tracked directly by re-running the open queries of this study
 the open commons, and measurable 2030 targets.} (A) Three-tier
 publication-time curation architecture extending the virtuous cycle of
 metabolite identification \citep{Allard2017, Allard2018}: (1) authors
-record the core occurrence quartet (\texttt{name}, \texttt{smiles},
-\texttt{organism}, \texttt{doi}) alongside ontology-prefixed specimen,
-anatomical, and evidence CURIEs in the 2027 Supporting Information
-spreadsheet; (2) \texttt{lotus\ curate} performs deterministic
-pre-submission validation of the core quartet across six row states
+record isomeric SMILES, source organisms, vouchers, organs, and known
+re-isolated compounds in the 2027 Supporting Information spreadsheet;
+(2)
+\href{https://github.com/lotus-initiative/lotus-explore-rs/tree/main/crates/lotus-curation}{\texttt{lotus\ curate}}
+performs deterministic pre-submission validation across six row states
 (\texttt{existing\_complete}, \texttt{existing\_updates},
 \texttt{new\_compound}, \texttt{pending\_dependencies},
 \texttt{not\_checked}, \texttt{error}) and emits human-reviewed
-QuickStatements; and (3) minted RDF statements (\texttt{compound} --
+QuickStatements, which authors submit under their authenticated
+Wikimedia/ORCID
+(\href{https://www.wikidata.org/wiki/P496}{\texttt{P496}}) accounts for
+permanent contributor credit; and (3) minted RDF statements
+(\texttt{compound} --
 \href{https://www.wikidata.org/wiki/P703}{\texttt{P703}} --
 \texttt{taxon} --
 \href{https://www.wikidata.org/wiki/P248}{\texttt{P248}} --
 \texttt{DOI}) propagate on day one across multiple interfaces and
 specialized natural products graphs to power future isolation and
-dereplication campaigns. (B) Cleveland dumbbell comparison of measured
-2026 empirical baselines (Wikidata red) and 2030 community targets
-(Wikidata green) across five core bottlenecks.
+dereplication campaigns. (B) Comparison of measured 2026 empirical
+baselines (Wikidata red) and proposed 2030 community targets (Wikidata
+green) across five core bottlenecks.
 
 \begin{table}[!htbp]
 \caption{\textbf{Measurable 2030 milestones for the natural products commons.} Baselines are measured on the open commons (snapshot 2026-10-29); targets are proposals for 2030.}
@@ -1390,9 +1458,9 @@ manual literature searching, commercial database subscriptions, and
 writing code to know what is known. Through the \textbf{LOTUS Explorer}
 (\url{https://lotus.nprod.net}), its unified Rust command-line and
 curation suite (\texttt{lotus-explore-rs}), and the linked open data
-commons in Wikidata, any investigator can map biosynthetic classes
-across the tree of life, filter structures by similarity, formula, or
-halogen content, reunite compound histories split across four
+commons in Wikidata, any investigator can survey reported structural
+classes across major lineages, filter structures by similarity, formula,
+or halogen content, reunite compound histories split across four
 nomenclatural relationships, and trace stereochemical reassignments with
 full bibliographic provenance in seconds. Because a single curated
 statement feeds PubChem, specialized metabolomics and ecological
@@ -1614,15 +1682,13 @@ data, and text in the manuscript.
 
 \begin{suppinfo}
 The Supporting Information is available free of charge: two-millennium
-timeline of natural products knowledge infrastructure (Figure S1);
-ready-to-use 2027 Supporting Information spreadsheet template
-(\texttt{structure\_organism\_template.tsv}) combining isomeric SMILES
-with source organism, taxon identifier, voucher, organ, and new/known
-status; worked 2027 Supporting Information example populated from recent
-\emph{Journal of Natural Products} articles
-(\texttt{jnp\_example\_2027\_submission.tsv}); draft Author Guidelines
-addendum proposal (\texttt{editorial\_addendum\_proposal.md});
-machine-readable CiTO citation annotations
+timeline of natural products knowledge infrastructure (Figure S1); 2027
+Supporting Information spreadsheet template
+(\texttt{structure\_organism\_template.tsv}) and worked \emph{Journal of
+Natural Products} example (\texttt{jnp\_example\_2027\_submission.tsv});
+step-by-step user guide for \texttt{lotus\ curate}; draft Author
+Guidelines addendum proposal
+(\texttt{editorial\_addendum\_proposal.md}); CiTO citation annotations
 (\texttt{cito\_annotations.tsv}); and all executable SPARQL queries,
 timings, and summary tables.
 

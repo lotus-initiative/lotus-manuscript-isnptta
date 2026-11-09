@@ -22,25 +22,12 @@ In our audit of the open natural products commons (`543,779` referenced structur
 
 ### 2. Extended Linked Open Data Context Columns (Standardized with Bioregistry & OBO Foundry Ontologies; Roadmap Extension)
 
-Free-text notes such as `"herbarium voucher"`, `"fruiting body"`, or `"NMR"` cannot be queried across repositories without manual re-curation. To make biological material provenance, anatomical/symbiotic context, and analytical evidence machine-actionable (and ready for upcoming `lotus curate` qualifier support), the extended template columns use compact identifiers (**CURIEs**, `prefix:identifier`) registered in the **Bioregistry** (<https://bioregistry.io>):
+We propose a lightweight addendum to the 2027 Supporting Information spreadsheet guidelines: **adding one required column (`organism`) alongside optional context columns (`taxon_id`, `status` [`new_structure; new_occurrence`, `known_structure; new_occurrence`, or `known_structure; known_occurrence`, or shorthand `new`/`known`], `voucher_or_strain` [Darwin Core `dwc:catalogNumber`], `part_or_condition` [Plant Ontology `PO` / Fungal Anatomy Ontology `FAO` / `UBERON` / `ENVO`], and `host_taxon` [`P2975` for endophytes and marine holobionts])**:
 
-5. `status` *(recommended; controlled values: `new` | `known`)*: Distinguishes newly characterized natural products (`new`) from previously known structures re-isolated or re-identified in the study (`known`), directly addressing the single-taxon orphan bottleneck across the commons.
-6. `voucher_or_strain` *(recommended; Darwin Core / Ontology for Biomedical Investigations + Collection CURIE; maps to `wd:P195` collection & `wd:P217` inventory number)*:
-   - **Record class**: `dwc:PreservedSpecimen` (herbarium, fungarium, or museum voucher, imported directly in the Biological Collections Ontology `BCO`), `dwc:LivingSpecimen` (microbial culture strain or living accession), or `dwc:MaterialSample` (`OBI:0000747`, archived extract or reference collection).
-   - **Collection / strain identifier**: Index Herbariorum / GRSciColl institution code and voucher catalog number (`ih:<INSTITUTION>:<CATALOG_NO>` or `grscicoll:...`), GBIF occurrence ID (`gbif.occ:...`), IGSN (`igsn:...`), or microbial culture collection CURIE (`dsmz:DSM...`, `atcc:...`, `cbs:...`, `wdcm:...`, `straininfo:...`, `bacdive:...`).
-7. `part_or_condition` *(optional; OBO Foundry Anatomy, Environment, and Host Relation CURIEs; maps to `wd:P518` applies to part, `wd:P2974` habitat, and `wd:P2975` host)*:
-   - **Plant anatomy**: **Plant Ontology (`PO`)** (e.g., `PO:0009005` root, `PO:0004518` bark, `PO:0025034` leaf, `PO:0009047` stem, `PO:0009010` seed).
-   - **Fungal anatomy**: **Fungal Anatomy Ontology (`FAO`)** (e.g., `FAO:0000012` basidiocarp / fruiting body, `FAO:0000011` mycelium).
-   - **Metazoan anatomy & tissue/culture sources**: **Uber-anatomy Ontology (`UBERON`)** (e.g., `UBERON:0001001` chitin-based cuticle) and **BRENDA Tissue Ontology (`BTO`)** (e.g., `BTO:0000316` culture medium).
-   - **Environment & symbiotic host**: **Environment Ontology (`ENVO`)** (e.g., `ENVO:01000320` marine environment) and **Relation Ontology (`RO`)** `RO:0002454` (*has host*, `wd:P2975`) paired with the host taxon CURIE (e.g., `RO:0002454 wd:Q3461459` for an endophyte or sponge-associated fungus isolated from *Callyspongia*).
-8. `evidence` *(optional; Chemical Methods Ontology `CHMO` & Evidence and Conclusion Ontology `ECO` CURIEs; maps to `wd:P459` determination method or standard)*:
-   - `CHMO:0000591` / `ECO:0001105`: 1D/2D nuclear magnetic resonance spectroscopy (`1D/2D NMR`; `CHMO:0000607` `NOESY` / `CHMO:0000610` `ROESY` for relative configuration).
-   - `CHMO:0001926` / `ECO:0006200`: Electronic circular dichroism spectroscopy (`ECD`, for absolute configuration).
-   - `CHMO:0000159` / `ECO:0001823`: Single-crystal X-ray diffraction (`X-ray`, for absolute configuration).
-   - `CHMO:0000485` / `ECO:0001096`: High-resolution electrospray ionization mass spectrometry (`HRESIMS`).
-   - `CHMO:0000701`: Liquid chromatography–tandem mass spectrometry (`LC-MS/MS` / `UPLC-MS/MS`).
-   - `CHMO:0000497`: Gas chromatography–mass spectrometry (`GC-MS`).
-   - `ECO:0000177`: Biosynthetic gene cluster (`BGC`) genomic context evidence.
+| `compound_number` | `name` | `smiles` | `status` | `organism` | `taxon_id` *(optional)* | `voucher_or_strain` *(optional)* | `part_or_condition` *(optional)* |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `1` | Subtortin A | `CC(=O)O[C@@H]1...` | `new_structure; new_occurrence` | *Cortinarius subtortus* | `wikidata:Q10475342` | fungarium voucher | fruiting body (`FAO:0000001`) |
+| `8` | Criophylline | `CC[C@@]12CC[C@@]34...` | `known_structure; new_occurrence` | *Callichilia inaequalis* | `wikidata:Q15397151` | herbarium voucher | root bark (`PO:0009005`) |
 
 ---
 
