@@ -6,7 +6,7 @@ CREATE TABLE lin AS SELECT * FROM (VALUES
   ('Angiosperms','Flowering plants',1),('Gymnospermae','Gymnosperms',2),('Polypodiopsida','Ferns',3),('Bryophyta','Mosses',4),('Marchantiophyta','Liverworts',5),
   ('Rhodophyta','Red algae',6),('Phaeophyceae','Brown algae',7),('Chlorophyta','Green algae',8),
   ('Ascomycota','Ascomycetes',9),('Basidiomycota','Basidiomycetes',10),
-  ('Actinomycetota','Actinomycetes',11),('Cyanobacteria','Cyanobacteria',12),('Pseudomonadota','Proteobacteria',13),('Bacillota','Firmicutes',14),
+  ('Actinomycetota','Actinomycetes',11),('Cyanobacteriota','Cyanobacteria',12),('Cyanobacteria','Cyanobacteria',12),('Pseudomonadota','Proteobacteria',13),('Bacillota','Firmicutes',14),
   ('Porifera','Sponges',15),('Cnidaria','Cnidarians',16),('Mollusca','Molluscs',17),('Echinodermata','Echinoderms',18),('Tunicata','Tunicates',19),('Arthropoda','Arthropods',20),('Bryozoa','Bryozoans',21)
 ) t(anc, lineage, ord);
 CREATE TABLE tl AS SELECT DISTINCT a.taxon_qid, l.lineage, l.ord FROM anc a JOIN lin l USING (anc);

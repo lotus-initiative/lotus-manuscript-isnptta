@@ -30,6 +30,39 @@ def fmt(x: int | float | str) -> str:
     return f"{int(float(x)):,}"
 
 
+def approx(x: int | float | str) -> str:
+    """Format a count as a human-readable prose approximation (e.g., 'over 100,000')."""
+    if isinstance(x, str):
+        x = x.replace(",", "").strip()
+    v = int(float(x))
+    if v >= 1_000_000:
+        m = v / 1_000_000.0
+        if m < 1.05:
+            return "over one million"
+        return f"over {int(m * 10) / 10:.1f} million"
+    if v >= 500_000:
+        step = 50_000 if (v % 100_000) >= 40_000 else 100_000
+    elif v >= 100_000:
+        if 0 < (round(v / 100_000) * 100_000 - v) <= 10_000:
+            return f"nearly {int(round(v / 100_000) * 100_000):,}"
+        step = 10_000
+    elif v >= 10_000:
+        if 0 < (round(v / 10_000) * 10_000 - v) <= 1_000:
+            return f"nearly {int(round(v / 10_000) * 10_000):,}"
+        step = 1_000
+    elif v >= 1_000:
+        step = 100
+    elif v >= 100:
+        step = 50
+    else:
+        return f"{v:,}"
+    ceil_val = ((v + step - 1) // step) * step
+    if 0 < (ceil_val - v) <= 0.15 * step:
+        return f"nearly {ceil_val:,}"
+    floor_val = (v // step) * step
+    return f"over {floor_val:,}"
+
+
 def pct(a: float, b: float, d: int = 1) -> str:
     """Format a percentage with `d` decimal places."""
     return f"{100.0 * float(a) / float(b):.{d}f}"

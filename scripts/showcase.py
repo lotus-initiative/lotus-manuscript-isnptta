@@ -251,8 +251,9 @@ def build_figure1() -> None:
     tag_axis(
         axB,
         "B",
-        "Order & family",
-        f"Who else makes Quillaja-like oleananes?\n{q_hits:,} similar cpds across 716 taxa · {q_time:.1f} s",
+        "Genus & family",
+        "Who else makes Quillaja-like oleananes?",
+        f"{q_hits:,} similar cpds across 716 taxa · {q_time:.1f} s",
         x_tag=-0.22,
         y_title=1.21,
         y_sub=1.12,
@@ -368,16 +369,16 @@ def build_figure1() -> None:
     )
     axD.legend(
         handles=[
-            Patch(facecolor=WD_BLUE, label="Plants (Angiosperms)"),
-            Patch(facecolor=WD_RED, label="Fungi (Pleosporales)"),
+            Patch(facecolor=WD_BLUE, label="Angiosperms (17–21 shared anc.)"),
+            Patch(facecolor=WD_RED, label="Fungi (3 shared anc.)"),
         ],
         loc="upper center",
         bbox_to_anchor=(0.48, -0.22),
         ncol=2,
         frameon=False,
-        fontsize=5.2,
+        fontsize=4.9,
         handlelength=1.0,
-        columnspacing=0.8,
+        columnspacing=0.7,
     )
     p_hits, _p_cut, p_time = sim_stats["piperine"]
     tag_axis(
@@ -447,7 +448,7 @@ def build_figure1() -> None:
 
     axE.set_yticks(y_e)
     axE.set_yticklabels(lbl_e, fontsize=5.4, fontstyle="italic")
-    axE.set_xlim(0, 395)
+    axE.set_xlim(0, 415)
     axE.set_xlabel("Unified compounds", fontsize=5.6)
     axE.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
     axE.set_axisbelow(True)
@@ -455,13 +456,13 @@ def build_figure1() -> None:
     add_rdkit_svg_inset(
         axE,
         "carnosic_acid",
-        bounds=(0.54, 0.01, 0.45, 0.34),
+        bounds=(0.59, 0.02, 0.41, 0.33),
         lw_scale=0.28,
         box_facecolor=None,
         box_edgecolor=None,
-        caption="Carnosic acid (wd:Q412827)",
+        caption="Carnosic acid (only on R. officinalis)",
         caption_color=WD_GREY,
-        caption_size=4.5,
+        caption_size=4.2,
     )
     axE.legend(
         loc="upper center",
