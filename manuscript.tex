@@ -671,12 +671,9 @@ element-count ranges (\texttt{-\/-carbon\ 10..20},
 \texttt{-\/-iodine} set to \texttt{allowed}, \texttt{required}, or
 \texttt{excluded}). On the biological side, taxon resolution runs a fast
 indexed lookup on scientific names
-(\href{https://www.wikidata.org/wiki/P225}{\texttt{P225}},
-\textasciitilde0.3 s on QLever) and falls back automatically to a
-case-folded scan over statement-level vernacular names
-(\texttt{p:P1843/ps:P1843}, \textasciitilde2.5 s across all 818,120
-Wikidata taxon vernacular statements, of which 101,487 belong to
-chemically investigated taxa) when a common name such as
+(\href{https://www.wikidata.org/wiki/P225}{\texttt{P225}}) and falls
+back automatically to a case-folded scan over statement-level vernacular
+names (\texttt{p:P1843/ps:P1843}) when a common name such as
 \emph{bitterwort} is entered, reporting clearly which property matched
 and expanding all four bidirectional nomenclatural relationships by
 default. Results export in one click or one flag (\texttt{-\/-format})
@@ -943,12 +940,12 @@ rosmarinus}} (25 compounds) from
 \emph{\href{https://www.wikidata.org/wiki/Q122679}{Rosmarinus
 officinalis}} (304 unified). At the genus rank, expanding the
 nomenclatural closure in a seed subquery before descending
-\texttt{wdt:P171*} unites \emph{Rosmarinus} (302 compounds across 3 taxa
-when off) and \emph{Salvia} (2,131 compounds across 216 taxa when off)
-into the identical clade (2,261 compounds across 246 taxa), and recovers
-more compounds across large orders such as \emph{Gentianales} (11,088
-vs.~11,009) than interleaving \texttt{(P171*\textbar{}SYN*)}.
-Conversely, \emph{hybrid parentage}
+\texttt{wdt:P171*} unites \emph{Rosmarinus} (302 compounds when off) and
+\emph{Salvia} into the identical clade (2,261 unified compounds;
+\textbf{Table 1}), and avoids the missing records that arise across
+large orders such as \emph{Gentianales} when parent-taxon and synonym
+paths are interleaved (\texttt{(P171*\textbar{}SYN*)}). Conversely,
+\emph{hybrid parentage}
 (\href{https://www.wikidata.org/wiki/P1531}{\texttt{P1531}}) is
 deliberately excluded (and locked out by automated tests) so that
 querying a hybrid (\emph{Nepeta \(\times\) catariensis}) never falsely

@@ -694,7 +694,8 @@ def build_figure5() -> None:
 
     axB.axvspan(1998, 2010, color=TINT_GREEN, alpha=0.85, zorder=0)
     axB.axvspan(2010, 2022.0, color=TINT_GREY, alpha=0.65, zorder=0)
-    axB.axvspan(2022.0, 2026.8, color=TINT_RED, alpha=0.85, zorder=0)
+    axB.axvspan(2022.0, 2026.5, color=TINT_RED, alpha=0.85, zorder=0)
+    axB.axvspan(2026.5, 2030.8, color=TINT_BLUE, alpha=0.75, zorder=0)
 
     axB.plot(j_years, j_cov, color=INK, lw=0.9, zorder=2)
     for y_val, c_val in zip(j_years, j_cov):
@@ -714,18 +715,8 @@ def build_figure5() -> None:
         caption_size=3.7,
     )
 
-    axB.text(
-        1997.0,
-        94.5,
-        f"1998–2004:\n{n['jnp_cov_9804']}% cited",
-        ha="right",
-        va="center",
-        fontsize=4.6,
-        fontweight="bold",
-        color=WD_GREEN,
-        linespacing=1.18,
-    )
-    axB.text(2014.5, 97, "2005 (>100%:\narchive dates)", ha="center", va="center", fontsize=4.4, color=WD_GREY)
+    axB.text(1997.0, 93.5, f"1998–2010:\n{n['jnp_cov_9804']}–{n['jnp_cov_0610']}% cited", ha="right", va="center", fontsize=4.5, fontweight="bold", color=WD_GREEN, linespacing=1.15)
+    axB.text(2014.5, 97, "2005 (>100%:\narchive dates)", ha="center", va="center", fontsize=4.3, color=WD_GREY)
     axB.annotate(
         f"2016–20: {n['jnp_cov_1620']}%\n(DB lag)",
         xy=(2018.0, 24.0),
@@ -741,7 +732,7 @@ def build_figure5() -> None:
     axB.annotate(
         f"2023–2026: {n['jnp_cov_2326']}%\n({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])} articles)",
         xy=(2024.5, 1.2),
-        xytext=(2002.0, 11.0),
+        xytext=(2003.0, 11.0),
         ha="center",
         va="center",
         fontsize=4.6,
