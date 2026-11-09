@@ -708,14 +708,14 @@ under CC0, any number of interfaces, aggregators, and query engines can
 read and build upon the same underlying statement (\textbf{Figure 2};
 \textbf{Figure 3}B). \textbf{Figure 2} illustrates four representative
 entry points tailored to different communities, while specialized
-natural products graphs and dereplication pipelines consume the same
-triples downstream (\textbf{Figure 3}B).
+natural products graphs and annotation workflows reuse the same curated
+entities downstream.
 
-To give natural products chemists, biologists, and students a fast,
-self-contained workspace that requires no programming, we engineered the
-\textbf{LOTUS Explorer} (\url{https://lotus.nprod.net};
-\textbf{Figure 2}B) and its underlying Rust workspace
-(\texttt{lotus-explore-rs},
+As a first entry point built for bench chemists, biologists, and
+students who want a fast, self-contained workspace requiring no
+programming, we engineered the \textbf{LOTUS Explorer}
+(\url{https://lotus.nprod.net}; \textbf{Figure 2}A) and its underlying
+Rust workspace (\texttt{lotus-explore-rs},
 \url{https://github.com/lotus-initiative/lotus-explore-rs})
 \citep{Rutz2026lotus, Rutz2026}. The domain vocabulary
 (\texttt{lotus-model}), pure SPARQL query construction
@@ -774,32 +774,31 @@ full-graph stewardship subcommands: \texttt{lotus\ export} (streaming
 the complete occurrence graph in bounded memory),
 \texttt{lotus\ export-pubchem-tree} (building biological, chemical, and
 NPClassifier JSON trees), and \texttt{lotus\ archive} (packaging
-deduplicated InChIKey-to-SMILES archives with SHA-256 checksums and
-Zenodo validation).
+deduplicated InChIKey-to-SMILES archives with SHA-256 checksums for the
+17 versioned CC0 Zenodo snapshots, pairing the live collaborative graph
+with immutable archival freezes for reproducible computational studies).
 
-Because the underlying statements use standard URIs and CC0 licensing,
-curating into Wikidata does not create a competing silo alongside
-specialist natural products repositories; instead, the same curation
-propagates automatically to external portals, aggregators, and
-domain-specific knowledge graphs (\textbf{Figure 2}A;
-\textbf{Figure 3}B). In \textbf{PubChem} (\textbf{Figure 2}A), nearly
-220,000 LOTUS taxonomic occurrence records are synchronized into Section
-13 (\emph{Taxonomy}) of Compound Summary pages (last refreshed
-2026-08-26), alongside bioassays, spectra, and chemical vendors
-\citep{Kim2024}, while \textbf{COCONUT} harvests LOTUS directly into its
-open structural collection \citep{Chandrasekhar2024} and microbial
-records cross-link with the \textbf{Natural Products Atlas}
-\citep{Poynton2024}. In metabolomics and chemical ecology, these linked
-occurrences supply the taxonomic priors for MS/MS and NMR dereplication
-pipelines (nearly 550,000 candidate pairs in Taxonomically Informed
-Scoring and Network Annotation Propagation)
-\citep{daSilva2018, Rutz2019} and serve as the taxonomic-chemical
-backbone for specialized RDF knowledge graphs such as \textbf{ENPKG}
-(which links LC--MS/MS spectral networks, SIRIUS/CSI:FingerID structural
-predictions, and bioassays across plant extract libraries)
-\citep{Gaudry2024} and \textbf{METRIN-KG} (which integrates metabolomes
-with plant functional traits from TRY and biotic interactions from
-GloBI) \citep{Tandon2026}.
+A second entry point is provided by external chemistry portals and
+specialist databases that harvest or cross-reference Wikidata directly
+(\textbf{Figure 2}B; \textbf{Figure 3}B). In \textbf{PubChem}
+(\textbf{Figure 2}B), nearly 220,000 LOTUS taxonomic occurrence records
+are synchronized into Section 13 (\emph{Taxonomy}) of Compound Summary
+pages (last refreshed 2026-08-26; \textbf{Figure 3}B), alongside
+bioassays, spectra, and chemical vendors \citep{Kim2024}. Meanwhile,
+\textbf{COCONUT} ingests LOTUS occurrences into its open natural
+products collection \citep{Chandrasekhar2024}, and microbial compounds
+are cross-referenced with the \textbf{Natural Products Atlas} via its
+dedicated Wikidata identifier property
+(\href{https://www.wikidata.org/wiki/Property:P11189}{\texttt{P11189}})
+\citep{Poynton2024}. In experimental metabolomics and chemical ecology,
+the nearly 550,000 structure--organism pairs exported from the commons
+weight candidate structures by taxonomic proximity in
+\textbf{taxonomically informed metabolite annotation} \citep{Rutz2019},
+while the shared Wikidata compound and taxon identifiers connect
+LC--MS/MS spectral features and bioassays across plant extract libraries
+in \textbf{ENPKG} \citep{Gaudry2024} and link metabolomes to plant
+functional traits (TRY) and biotic interactions (GloBI) in
+\textbf{METRIN-KG} \citep{Tandon2026}.
 
 Two further entry points---the \textbf{Question Catalogue}
 (\textbf{Figure 2}C) and direct \textbf{SPARQL Endpoints}
@@ -818,14 +817,7 @@ grounds natural-language-to-SPARQL translation models
 compiled into an exact formal query over the knowledge graph
 (\textbf{Figure 2}D), which engines such as QLever execute across all of
 Wikidata in seconds with every primary reference preserved
-\citep{Bast2017}. At the same time, four complementary
-safeguards---Wikidata property constraints
-(\href{https://www.wikidata.org/wiki/P2302}{\texttt{P2302}}),
-deterministic pre-deposition auditing in \texttt{lotus\ curate}, 17
-versioned CC0 Zenodo releases
-(\texttt{data/raw/lotus-export/frozen.csv}), and a daily Mastodon
-curation bot (over 550 audited posts)---protect the open graph against
-vandalism or unverified edits (\textbf{Figure 3}B).
+\citep{Bast2017}.
 
 Just as free-text prompting cannot replace formal graph queries on the
 retrieval side, post-hoc extraction from article PDFs cannot replace
@@ -856,11 +848,11 @@ InChIKeys, reconstructing the planar constitutions of \emph{subtortin A}
 and \emph{criophylline} while scrambling their stereochemical blocks and
 failing on bicyclic \emph{Amanita} peptides. Even combining all five
 post-hoc methods together recovers at most 12 of 22 planar skeletons and
-8 stereo-complete structures (36.4\%), whereas author-deposited 2027
-\emph{Journal of Natural Products} Supporting Information SMILES
-validated by \texttt{lotus\ curate} resolve all 22 stereo-complete
-InChIKeys (\texttt{100\%}) in \texttt{\textless{}\ 0.05\ s}
-(\textbf{Figure 3}C).
+8 stereo-complete structures (36.4\%), whereas a prototype 2027
+\emph{Journal of Natural Products} Supporting Information SMILES table
+(\texttt{si/jnp\_example\_2027\_submission.tsv}) validated by
+\texttt{lotus\ curate} resolves all 22 stereo-complete InChIKeys
+(\texttt{100\%}) in \texttt{\textless{}\ 0.05\ s} (\textbf{Figure 3}C).
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure2_doors.pdf}
 
@@ -871,44 +863,49 @@ official Wikidata barcode palette: red \texttt{\#990000}, green
 the underlying RDF statement on
 \href{https://www.wikidata.org/wiki/Q3613679}{amarogentin}
 (\href{https://www.wikidata.org/wiki/Q3613679}{\texttt{wd:Q3613679}}),
-via \emph{found in taxon} (\texttt{wdt:P703}) to
+connected via \emph{found in taxon} (\texttt{wdt:P703}) to
 \emph{\href{https://www.wikidata.org/wiki/Q158572}{Gentiana lutea}} L.
 (\href{https://www.wikidata.org/wiki/Q158572}{\texttt{wd:Q158572}}) and
 six additional \emph{Gentiana}, \emph{Gentianella}, and \emph{Swertia}
 species supported by 19 primary references (\emph{stated in},
 \texttt{pr:P248}). Because the statement resides in an open graph, any
 number of portals and tools can consume it; shown below are four
-representative entry points: (A) \textbf{PubChem} (CID 115149, Section
-13 \emph{Taxonomy}); (B) \textbf{LOTUS Explorer \& CLI}
-(\url{https://lotus.nprod.net}, \texttt{lotus-explore-rs}), providing
+representative entry points. (A) \textbf{LOTUS Explorer \& CLI}
+(\url{https://lotus.nprod.net},
+\url{https://github.com/lotus-initiative/lotus-explore-rs}), providing
 zero-code structure/taxon/element search, 4-switch synonym expansion,
 Bioschemas/RDF exports, and human-in-the-loop curation
-(\texttt{lotus\ curate}); (C) \textbf{Question Catalogue}, pairing 85
-plain-language questions with SHACL-documented queries for human
-adaptation and SPARQL query generation; and (D) \textbf{SPARQL
-Endpoint}, executing the formal graph query directly on QLever or WDQS.
+(\texttt{lotus\ curate}); (B) \textbf{PubChem}
+(\url{https://pubchem.ncbi.nlm.nih.gov/compound/115149#section=Taxonomy},
+CID 115149, Section 13 \emph{Taxonomy}); (C) \textbf{Question Catalogue}
+(\url{https://github.com/lotus-initiative/lotus-sparql-examples}),
+pairing 85 plain-language questions with SHACL-documented queries for
+human adaptation and SPARQL query generation; and (D) \textbf{SPARQL
+Endpoint} (\url{https://qlever.dev/wikidata} and
+\url{https://query.wikidata.org}), executing the formal graph query
+directly on QLever or WDQS.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure3_generations.pdf}
 
 \textbf{Figure 3. Two millennia of natural products transmission across
-four complementary epistemological approaches, the downstream reach of
-one curated statement, and why post-hoc structure extraction cannot
-replace 2027 Supporting Information SMILES.} (A) Fifteen historical
-milestones from Dioscorides (ca. 60 CE) to the 2027 \emph{Journal of
-Natural Products} data-accessibility policy, mapped across the four
-complementary epistemological approaches of pharmacognosy
-\citep{Allard2018} and regimes of transmission. (B) Quantitative
-propagation of a single curated Wikidata statement (\texttt{compound} --
-\emph{found in taxon}
-\href{https://www.wikidata.org/wiki/P703}{\texttt{P703}} -- \emph{stated
-in} \href{https://www.wikidata.org/wiki/P248}{\texttt{P248}}) across
-specialized natural products graphs (ENPKG, METRIN-KG), MS/NMR
-dereplication priors (TIS, NAP), the LOTUS Explorer, PubChem,
-Zenodo/Mastodon daily quality control, and the SPARQL Question Catalogue
-on 2026-10-30. (C) Multi-tool structure recovery benchmark across 22
-natural products reported in the \emph{Journal of Natural Products}
-(2023--2026; \texttt{scripts/benchmark\_structure\_recovery.py}) and
-1,341,787 Wikidata chemical labels \citep{Rutz2025wdlabels}, comparing
+four complementary epistemological approaches, the current scale of the
+open commons, and why post-hoc structure extraction cannot replace 2027
+Supporting Information SMILES.} (A) Fifteen historical milestones from
+Dioscorides (ca. 60 CE) to the 2027 \emph{Journal of Natural Products}
+data-accessibility policy, mapped across the four complementary
+epistemological approaches of pharmacognosy \citep{Allard2018} and
+regimes of transmission. (B) Quantitative scale of the open natural
+products commons in Wikidata (2026-10-29) and its synchronization into
+PubChem Section 13 (\emph{Taxonomy}, 2026-08-26), comparing referenced
+compound--taxon--reference triplets (674,447), distinct
+organism--structure pairs (543,779), PubChem-synchronized taxonomic
+occurrence records (219,891), unique stereo-complete structures
+(227,302) and planar skeletons (151,929), and supporting primary
+references (91,439) across 37,509 source taxa. (C) Multi-tool structure
+recovery benchmark across 22 natural products reported in the
+\emph{Journal of Natural Products} (2023--2026;
+\texttt{scripts/benchmark\_structure\_recovery.py}) and 1,341,787
+Wikidata chemical labels \citep{Rutz2025wdlabels}, comparing
 stereo-complete InChIKey recovery (27-character match, filled circles)
 and planar constitution recovery (first-block match, open circles)
 across \texttt{OPSIN}/\texttt{STOUT\ v2}/\texttt{NCI\ CIR} name parsers
@@ -916,9 +913,10 @@ across \texttt{OPSIN}/\texttt{STOUT\ v2}/\texttt{NCI\ CIR} name parsers
 \texttt{PubChem\ PUG\ REST} (3/22), \texttt{DECIMER\ v2.7} optical
 chemical structure recognition on 2D drawings (3/22 stereo, 6/22
 planar), \texttt{ChEMBL\ v34} (4/22), the ensemble union of all five
-post-hoc tools (8/22 stereo, 12/22 planar), and author-deposited 2027
-Supporting Information SMILES validated by \texttt{lotus\ curate}
-(22/22, \texttt{100\%}).
+post-hoc tools (8/22 stereo, 12/22 planar), and a prototype 2027
+Supporting Information SMILES table
+(\texttt{si/jnp\_example\_2027\_submission.tsv}) validated by
+\texttt{lotus\ curate} (22/22, \texttt{100\%}).
 
 \subsection{What Is Known, and What Is
 Missing}\label{what-is-known-and-what-is-missing}
@@ -927,14 +925,15 @@ As of 2026-10-29, the open commons comprises nearly 550,000 referenced
 structure--organism pairs (over 650,000 structure--organism--reference
 triplets), connecting over 220,000 unique chemical structures (over
 150,000 planar skeletons) across over 37,000 organisms backed by over
-91,000 primary publications. After \emph{Phytochemistry} (over 150,000
-pairs), the \emph{Journal of Natural Products} is the second-largest
-pillar of this commons, contributing over 88,000 pairs (16.2\%) across
-over 9,100 articles. Because every metric and figure in this article is
-compiled directly from live queries, the manuscript itself serves as a
-reproducible observatory that can be re-rendered in future years to
-measure community progress; auditing the current snapshot reveals four
-structural blind spots (\textbf{Figure 4}).
+91,000 primary publications (\textbf{Figure 3}B). After
+\emph{Phytochemistry} (over 150,000 pairs), the \emph{Journal of Natural
+Products} is the second-largest pillar of this commons, contributing
+over 88,000 pairs (16.2\%) across over 9,100 articles. Because every
+metric and figure in this article is compiled directly from live
+queries, the manuscript itself serves as a reproducible observatory that
+can be re-rendered in future years to measure community progress;
+auditing the current snapshot reveals four structural blind spots
+(\textbf{Figure 4}).
 
 \textbf{Taxonomic coverage is shallow and skewed toward human utility
 (\textbf{Figure 4}A).} Across described species in Wikidata
@@ -945,9 +944,10 @@ contrast, 37\% (over 4,100 of over 11,000) of taxa documented as
 medicinal plants have been chemically investigated---an 11-fold
 enrichment over vascular plants overall. Reading the current occurrence
 graph as an unbiased census of nature is therefore a sampling fallacy:
-whether a metabolite is recorded in a species reflects ethnomedical
-interest, accessibility, extraction protocol, and analytical window as
-strongly as biosynthetic capacity \citep{Graham2024, Bisson2015}.
+whether a metabolite is recorded in a species reflects human medicinal
+interest, geographic accessibility, and the polarity and sensitivity
+limits of the chosen extraction and analytical methods as strongly as
+the organism's biosynthetic capacity \citep{Graham2024, Bisson2015}.
 
 \textbf{Both organisms and compounds follow steep power-law tails,
 making the reporting of known compounds vital (\textbf{Figure 4}B).}
@@ -963,12 +963,11 @@ of publication practice: when an isolation study characterizes three new
 derivatives alongside ten known compounds from a newly studied species,
 the known compounds are often mentioned only in passing in the
 Experimental Section without machine-readable identifiers. Because
-taxonomically informed MS/MS scoring \citep{Rutz2019}, network
-annotation propagation \citep{daSilva2018}, and chemotaxonomic models
-rely on shared scaffolds across related taxa to propagate structural
-priors, every unreported ``known'' compound deprives the community of
-the exact bridge needed to connect singleton structures across the tree
-of life.
+taxonomically informed metabolite annotation \citep{Rutz2019} and
+chemotaxonomic models rely on shared scaffolds across related taxa to
+weight candidate structures, every unreported ``known'' compound
+deprives the community of the exact bridge needed to connect singleton
+structures across the tree of life.
 
 \textbf{Stereochemical completeness is high, but anatomical and
 ecological context is almost absent (\textbf{Figure 4}A;
@@ -1386,21 +1385,22 @@ Respect for biocultural knowledge holders & Provenance of traditional knowledge 
 
 \section{Conclusions}\label{conclusions}
 
-Through the \textbf{LOTUS Explorer} (\url{https://lotus.nprod.net}), its
-unified Rust command-line and curation suite
-(\texttt{lotus-explore-rs}), and the linked open data commons in
-Wikidata, natural products researchers can answer routine chemical,
-taxonomic, and bibliographic questions in seconds without commercial
-subscriptions or custom code. Any investigator can map biosynthetic
-classes across the tree of life, filter structures by similarity,
-formula, or halogen content, reunite compound histories split across
-four nomenclatural relationships, and trace stereochemical reassignments
-with full bibliographic provenance. Because a single curated statement
-feeds PubChem, specialized metabolomics and ecological knowledge graphs
-(ENPKG, METRIN-KG), MS/MS and NMR dereplication priors (TIS, NAP),
-multilingual vernacular and chemical search across 330 languages, and a
-catalog of plain-language questions that ground SPARQL query generation,
-every addition or correction strengthens the entire discipline at once.
+Natural products researchers no longer have to choose between weeks of
+manual literature searching, commercial database subscriptions, and
+writing code to know what is known. Through the \textbf{LOTUS Explorer}
+(\url{https://lotus.nprod.net}), its unified Rust command-line and
+curation suite (\texttt{lotus-explore-rs}), and the linked open data
+commons in Wikidata, any investigator can map biosynthetic classes
+across the tree of life, filter structures by similarity, formula, or
+halogen content, reunite compound histories split across four
+nomenclatural relationships, and trace stereochemical reassignments with
+full bibliographic provenance in seconds. Because a single curated
+statement feeds PubChem, specialized metabolomics and ecological
+knowledge graphs (ENPKG, METRIN-KG), taxonomically informed metabolite
+annotation, multilingual vernacular and chemical search across 330
+languages, and a catalog of plain-language questions that ground SPARQL
+query generation, every addition or correction strengthens the entire
+discipline at once.
 
 Yet our audit also demonstrates how quickly a commons falls behind when
 it depends on retrospective extraction and one-off bulk imports: only

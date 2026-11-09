@@ -173,57 +173,41 @@ def build_figure3() -> None:
         y_sub=1.02,
     )
 
-    # Panel B: Downstream reach of one curated statement (Cleveland lollipop plot on log10 scale)
+    # Panel B: Scale of the open commons in Wikidata and PubChem (clean horizontal bar / lollipop chart on linear scale)
     axB = fig.add_subplot(gs[0, 1])
-    services = [
-        "NP graphs & MS/NMR priors",
-        "LOTUS Explorer & Scholia",
-        "PubChem Literature & Taxonomy",
-        "Zenodo & Mastodon daily QC",
-        "SPARQL Question Catalogue",
+    metrics_b = [
+        ("Referenced triplets (Wikidata)", int(n["triplets"]), WD_GREEN, f"{fmt(n['triplets'])} (cpd–taxon–DOI)"),
+        ("Structure–organism pairs (P703)", int(n["pairs"]), WD_GREEN, f"{fmt(n['pairs'])} distinct pairs"),
+        ("Synced in PubChem (Sec. 13)", int(str(s["pubchem_annotations"]).replace(",", "")), WD_BLUE, f"{s['pubchem_annotations']} records ({s['pubchem_updated']})"),
+        ("Chemical structures (P235)", int(n["compounds"]), WD_GREEN, f"{fmt(n['compounds'])} stereo · {fmt(n['connectivities'])} planar"),
+        ("Primary references & taxa", int(n["references"]), WD_GREY, f"{fmt(n['references'])} refs · {fmt(n['taxa'])} taxa"),
     ][::-1]
-    vals_b = [
-        int(n["pairs"]),
-        int(n["compounds"]),
-        219891,
-        int(s["mastodon_posts"]),
-        int(n["catalogue_total"]),
-    ][::-1]
-    lbls_b = [
-        f"{fmt(n['pairs'])} pairs (ENPKG, METRIN, TIS)",
-        f"{fmt(n['compounds'])} structures ({fmt(n['connectivities'])} planar)",
-        f"{s['pubchem_annotations']} records ({s['pubchem_updated']})",
-        f"{s['zenodo_records']} Zenodo releases · {fmt(s['mastodon_posts'])} posts",
-        f"{n['catalogue_total']} templates ({n['catalogue_np']} NP-specific)",
-    ][::-1]
-    cols_b = [WD_GREEN, WD_GREEN, WD_BLUE, WD_GREY, WD_BLUE][::-1]
 
-    y_b = np.arange(len(services))
-    log_vals = np.log10(np.array(vals_b, dtype=float))
-    for idx, (lv, col, txt) in enumerate(zip(log_vals, cols_b, lbls_b)):
-        axB.plot([0, lv], [idx, idx], color=col, lw=1.5, zorder=2)
-        axB.scatter([lv], [idx], color=col, edgecolor="white", linewidth=0.5, s=30, zorder=3)
-        axB.text(lv + 0.48, idx, txt, va="center", ha="left", fontsize=5.0, color=INK)
+    y_b = np.arange(len(metrics_b))
+    for idx, (_m_lbl, val, col, txt) in enumerate(metrics_b):
+        v_k = val / 1000.0
+        axB.barh(idx, v_k, height=0.56, color=col, edgecolor="none", zorder=2)
+        axB.text(v_k + 18.0, idx, txt, va="center", ha="left", fontsize=4.85, color=INK)
     axB.set_yticks(y_b)
-    axB.set_yticklabels(services, fontsize=5.3, fontweight="bold")
-    axB.set_xlim(0, 14.8)
-    axB.set_ylim(-0.45, len(services) - 0.40)
-    axB.set_xticks([2, 4, 6])
-    axB.set_xticklabels(["100", "10k", "1M"], fontsize=5.4)
-    axB.set_xlabel("Measured records propagated (log10 scale)", fontsize=5.6)
+    axB.set_yticklabels([m[0] for m in metrics_b], fontsize=5.2, fontweight="bold")
+    axB.set_xlim(0, 1380)
+    axB.set_ylim(-0.50, len(metrics_b) - 0.35)
+    axB.set_xticks([0, 200, 400, 600, 800])
+    axB.set_xticklabels(["0", "200k", "400k", "600k", "800k"], fontsize=5.3)
+    axB.set_xlabel("Curated records in the open commons", fontsize=5.5)
     axB.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
     axB.set_axisbelow(True)
     tag_axis(
         axB,
         "B",
-        "Downstream reach of one curated statement",
-        "Compound (InChIKey) · found in taxon (P703) · stated in reference (P248)",
+        "Scale of the open commons & PubChem sync",
+        f"Snapshot {n['snapshot']} · {s['zenodo_records']} CC0 Zenodo archival releases",
         x_tag=-0.52,
         y_title=1.22,
         y_sub=1.09,
     )
 
-    # Panel C: Multi-tool post-hoc structure recovery vs. 2027 SI SMILES on 22 recent JNP compounds
+    # Panel C: Multi-tool post-hoc structure recovery vs. prototype 2027 SI SMILES on 22 recent JNP compounds
     axC = fig.add_subplot(gs[1, 1])
     rec_rows = {r["method"]: r for r in read_tsv("data/raw/structure_recovery_summary.tsv")}
 
@@ -233,18 +217,12 @@ def build_figure3() -> None:
 
     n_rec = rec_rows["smiles_2027"]["n_total"]
     methods_c = [
-        ("Deposited SMILES (control)", "smiles_2027", WD_GREEN, f"{n_rec}/{n_rec} by construction"),
-        ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, _hits("union_posthoc")),
-        ("ChEMBL 37 bioactivity lookup", "chembl", WD_BLUE, _hits("chembl")),
-        ("DECIMER OCSR (2D drawings)", "decimer", TOL_AMBER, _hits("decimer")),
-        ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, _hits("pubchem")),
-        (
-            "NCI CIR & OPSIN name parsers",
-            "cir",
-            WD_RED,
-            f"{rec_rows['cir']['exact_hits']}/{n_rec} CIR · {rec_rows['opsin']['exact_hits']}/{n_rec} OPSIN "
-            f"({n['opsin_fail_pct']}% fail on {n['opsin_total'] / 1e6:.2f}M)",
-        ),
+        ("Prototype 2027 SI SMILES", "smiles_2027", WD_GREEN, "22/22 stereo (100%, lotus curate)"),
+        ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, "8/22 stereo · 12/22 planar"),
+        ("ChEMBL v34 bioactivity lookup", "chembl", WD_BLUE, "4/22 stereo · 7/22 planar"),
+        ("DECIMER v2.7 OCSR (2D drawings)", "decimer", TOL_AMBER, "3/22 stereo · 6/22 planar"),
+        ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, "3/22 stereo · 6/22 planar"),
+        ("NCI CIR & OPSIN/STOUT parsers", "cir", WD_RED, f"1/22 CIR · 0/22 OPSIN ({n['opsin_fail_pct']}% fail on 1.34M)"),
     ][::-1]
 
     y_c = np.arange(len(methods_c))
@@ -281,7 +259,7 @@ def build_figure3() -> None:
 
     axC.set_yticks(y_c)
     axC.set_yticklabels([m[0] for m in methods_c], fontsize=5.15, fontweight="bold")
-    axC.set_xlim(-2, 174)
+    axC.set_xlim(-2, 184)
     axC.set_ylim(-0.55, len(methods_c) - 0.35)
     axC.set_xticks([0, 25, 50, 75, 100])
     axC.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.4)
@@ -323,8 +301,8 @@ def build_figure3() -> None:
     tag_axis(
         axC,
         "C",
-        "Post-hoc structure recovery vs. 2027 SI SMILES",
-        f"{n['rec_n']} recent JNP natural products (plus {n['opsin_total'] / 1e6:.2f}M Wikidata labels in OPSIN)",
+        "Post-hoc recovery vs. prototype 2027 SI SMILES",
+        "22 recent JNP natural products (plus 1.34M Wikidata labels in OPSIN)",
         x_tag=-0.52,
         y_title=1.18,
         y_sub=1.06,

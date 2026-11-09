@@ -699,7 +699,7 @@ def build_figure2() -> None:
         "",
         xy=(51.5, 11.4),
         xytext=(44.2, 11.4),
-        arrowprops=dict(arrowstyle="-|>,head_length=0.30,head_width=0.17", color=WD_GREEN, lw=0.95),
+        arrowprops=dict(arrowstyle="-|>,head_length=0.30,head_width=0.17", color=WD_GREY, lw=0.95),
     )
     ax_top.text(
         47.85,
@@ -709,7 +709,7 @@ def build_figure2() -> None:
         va="center",
         fontsize=4.6,
         fontweight="bold",
-        color=WD_GREEN,
+        color=WD_GREY,
     )
     ax_top.text(
         47.85,
@@ -719,7 +719,7 @@ def build_figure2() -> None:
         va="center",
         fontsize=4.4,
         family="monospace",
-        color=WD_GREEN,
+        color=WD_GREY,
     )
 
     # Object node: Taxa
@@ -765,7 +765,7 @@ def build_figure2() -> None:
         "",
         xy=(84.8, 11.4),
         xytext=(77.8, 11.4),
-        arrowprops=dict(arrowstyle="-|>,head_length=0.30,head_width=0.17", color=WD_RED, lw=0.95),
+        arrowprops=dict(arrowstyle="-|>,head_length=0.30,head_width=0.17", color=WD_GREY, lw=0.95),
     )
     ax_top.text(
         81.3,
@@ -775,7 +775,7 @@ def build_figure2() -> None:
         va="center",
         fontsize=4.6,
         fontweight="bold",
-        color=WD_RED,
+        color=WD_GREY,
     )
     ax_top.text(
         81.3,
@@ -785,7 +785,7 @@ def build_figure2() -> None:
         va="center",
         fontsize=4.4,
         family="monospace",
-        color=WD_RED,
+        color=WD_GREY,
     )
 
     # Provenance node
@@ -885,26 +885,26 @@ def build_figure2() -> None:
             ha="left",
         )
 
-    # 2x2 symmetrical grid: Doors A, B (row 1) and C, D (row 2)
+    # 2x2 symmetrical grid: Entry points A (LOTUS Explorer), B (PubChem), C (Question Catalogue), D (SPARQL Endpoint)
     axA = fig.add_subplot(gs[1, 0])
     draw_door_panel(
         axA,
         "A",
-        "PubChem",
-        "Browse Compound Summary (Section 13 Taxonomy)",
-        crop_arr("figures/doors/2_pubchem.png", None),
-        WD_BLUE,
+        "LOTUS Explorer & CLI",
+        "Search structure, taxon, or formula (lotus.nprod.net)",
+        crop_arr("figures/doors/3_explorer.png", (70, 915, 1150, 475)),
+        WD_GREEN,
+        dark_bg=True,
     )
 
     axB = fig.add_subplot(gs[1, 1])
     draw_door_panel(
         axB,
         "B",
-        "LOTUS Explorer & CLI",
-        "Search structure, taxon, or formula (lotus.nprod.net)",
-        crop_arr("figures/doors/3_explorer.png", (70, 915, 1150, 475)),
-        WD_GREEN,
-        dark_bg=True,
+        "PubChem",
+        "Browse Compound Summary (Section 13 Taxonomy)",
+        crop_arr("figures/doors/2_pubchem.png", None),
+        WD_BLUE,
     )
 
     axC = fig.add_subplot(gs[2, 0])
