@@ -94,6 +94,7 @@ def format_title_field(bib: str) -> str:
     # Strip HTML italics from Crossref if present
     title = re.sub(r"<i>(.*?)</i>", r"\\emph{\1}", title)
     title = title.replace("&amp;", r"\&").replace("%", r"\%")
+    title = title.replace("\u2014", " -- ").replace("---", "--")
     for phrase in ITALIC_TITLE_TERMS:
         if f"\\emph{{{phrase}}}" not in title:
             title = title.replace(phrase, f"\\emph{{{phrase}}}")

@@ -1,6 +1,6 @@
 # Figure briefs
 
-Rule for every showcase: one question a natural products chemist actually asks, in plain words. Then the door it was answered through, the catalogue entry that reproduces it, and the answer itself: a count, a time, and one striking finding. Each panel should make a reader think "I need this for my next paper", not "so what".
+Rule for every panel: one question a natural products chemist actually asks, in plain words. Then the door it was answered through, the catalogue entry that reproduces it, and the answer itself: a count, a time, and one clear finding. Each panel should make a reader think "I need this for my next paper", not "so what".
 
 ## Figure 1: From the tree of life to a single stereocentre (gallery, 6 panels)
 

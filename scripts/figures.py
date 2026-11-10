@@ -459,7 +459,7 @@ def build_figure4() -> None:
         axB,
         "B",
         "Two power-law tails of natural products knowledge",
-        "Why reporting known compounds alongside new ones is vital",
+        "Why reporting known compounds alongside new ones matters",
         x_tag=-0.20,
     )
 
@@ -917,7 +917,7 @@ def build_figure6() -> None:
     axA.text(
         0.05,
         0.15,
-        "Virtuous feedback loop: powers next isolation & dereplication campaign across the tree of life",
+        "Iterative reuse: powers next isolation & dereplication campaign across the tree of life",
         ha="left",
         va="center",
         fontsize=4.0,

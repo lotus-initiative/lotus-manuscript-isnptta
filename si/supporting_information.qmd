@@ -24,16 +24,16 @@ format:
           \begin{tikzpicture}[remember picture, overlay]
             \node[rotate=38, scale=2.15, text=black, opacity=0.11, font=\sffamily\bfseries, align=center]
               at (current page.center) {%
-                DRAFT SI --- FOR EDITORS ONLY\\[0.18em]
+                DRAFT SI $\cdot$ FOR EDITORS ONLY\\[0.18em]
                 {\footnotesize (Unpurified Crude Extract $\cdot$ Stereocenters Still Settling $\cdot$ Not Final SI)}%
               };
             \node[anchor=north, yshift=-0.32cm, text=red!70!black, opacity=0.80, font=\ttfamily\scriptsize\bfseries]
               at (current page.north) {%
-                [ DRAFT SUPPORTING INFORMATION FOR EDITORS ONLY --- CRUDE EXTRACT PREVIEW (NOT FINAL) ]%
+                [ DRAFT SUPPORTING INFORMATION FOR EDITORS ONLY $\cdot$ CRUDE EXTRACT PREVIEW (NOT FINAL) ]%
               };
             \node[anchor=south, yshift=0.32cm, text=red!70!black, opacity=0.80, font=\ttfamily\scriptsize\bfseries]
               at (current page.south) {%
-                [ PRE-SUBMISSION DRAFT FOR JNP EDITORIAL DISCUSSION --- DO NOT CITE OR DISTRIBUTE ]%
+                [ PRE-SUBMISSION DRAFT FOR JNP EDITORIAL DISCUSSION $\cdot$ DO NOT CITE OR DISTRIBUTE ]%
               };
           \end{tikzpicture}%
         }
@@ -161,7 +161,7 @@ Artifact / CiTO predicate & Count & Scope and representative targets \\
 \texttt{cito:citesAsAuthority} & 4 & Normative chemical/governance standards (Bisson 2015, Nagoya Protocol, IUPAC InChI v1.06, Rutz 2026) \\
 \texttt{cito:citesAsRelated} & 3 & Complementary genomic and chemosensory platforms (MIBiG 4.0, MITE, SAPID) \\
 \texttt{cito:citesAsDataSource} & 2 & Complementary open natural product databases (COCONUT 2.0, NP Atlas 2024) \\
-\texttt{cito:citesAsEvidence} & 1 & Structural biology paradigm shift enabled by open data (AlphaFold / Jumper 2021) \\
+\texttt{cito:citesAsEvidence} & 1 & Structural biology milestone enabled by open data (AlphaFold / Jumper 2021) \\
 \texttt{cito:corrects} & 1 & Structural revision propagated in the open graph (hyperelodione D / Franov 2022) \\
 \midrule
 \texttt{queries/01\_*.rq} -- \texttt{16\_*.rq} & 16 & Live SPARQL queries executed against the QLever Wikidata endpoint (\texttt{scripts/fetch\_sparql.py}), logged with SHA-256 hashes in \texttt{data/raw/\_provenance.tsv} \\

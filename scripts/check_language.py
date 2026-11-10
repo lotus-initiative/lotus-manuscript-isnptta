@@ -110,7 +110,7 @@ def render_prose_line(line: str) -> str:
     out = re.sub(r"^#+\s*", "", out)
     out = re.sub(r"^>\s*", "", out)
     out = out.replace("**", "").replace("*", "")
-    out = out.replace("---", "—").replace("--", "–")
+    out = out.replace("--", "–")
     out = re.sub(r"\s{2,}", " ", out).strip()
     return out
 
@@ -118,7 +118,7 @@ def render_prose_line(line: str) -> str:
 def normalize_domain_collocations_for_lt(text: str) -> str:
     """Normalize domain-specific chemistry/data-commons noun phrases that LanguageTool's POS tagger misclassifies."""
     out = re.sub(r"\b(Natural|natural) (Products|products) (?=[A-Za-z])", r"\1-product ", text)
-    out = re.sub(r"\b([Tt]his|[Aa]|[Tt]he|[Oo]pen|[Ff]lourishing) [Cc]ommons\b", r"\1 repository", out)
+    out = re.sub(r"\b([Tt]his|[Aa]|[Tt]he|[Oo]pen) [Cc]ommons\b", r"\1 repository", out)
     out = re.sub(r"\bthis genus of\b", "this clade of", out)
     out = re.sub(r"\beach SMILES\b", "each structure", out)
     return out
@@ -357,6 +357,39 @@ def check_readability_and_sentence_length() -> int:
     return issues
 
 
+def check_no_em_dashes() -> int:
+    """Ensure no Unicode em dashes (U+2014) or inline LaTeX triple-dashes (---) exist in prose, docs, or figure scripts."""
+    scan_paths = [
+        ROOT / "manuscript.qmd",
+        ROOT / "README.md",
+        ROOT / "PROPOSAL.md",
+        ROOT / "email_to_editor.md",
+        ROOT / "figures" / "BRIEFS.md",
+        *sorted((ROOT / "si").glob("*.qmd")),
+        *sorted((ROOT / "si").glob("*.md")),
+        *sorted((ROOT / "scripts").glob("*.py")),
+    ]
+    issues = 0
+    for path in scan_paths:
+        if not path.exists():
+            continue
+        rel = path.relative_to(ROOT)
+        for lno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if "\u2014" in line:
+                issues += 1
+                print(f"  [EmDash:ERROR] {rel}:{lno} contains Unicode em dash (U+2014): {line.strip()[:80]}")
+            stripped = line.strip()
+            # Allow YAML frontmatter / Markdown horizontal rules (`---`), Markdown table dividers (`|---|`), and LaTeX comments (`% ---`)
+            if stripped == "---" or stripped.startswith(("|", "% ---", "# ---")):
+                continue
+            if "---" in line and path.suffix in {".qmd", ".md", ".tex"}:
+                issues += 1
+                print(f"  [EmDash:ERROR] {rel}:{lno} contains inline triple-dash `---`: {line.strip()[:80]}")
+    if issues == 0:
+        print(f"  OK (0 em dashes or inline `---` across {len(scan_paths)} prose, documentation, and script files)")
+    return issues
+
+
 def main() -> int:
     print("=== 1. Vale (ACS Style Guide + proselint + write-good) ===")
     vale_issues = run_vale()
@@ -379,7 +412,10 @@ def main() -> int:
     print("=== 5. Scholarly Prose Readability & Sentence-Length Guardrail ===")
     len_issues = check_readability_and_sentence_length()
 
-    total = vale_issues + typos_issues + lt_issues + bib_issues + len_issues
+    print("=== 6. Zero Em-Dash & Inline Triple-Dash Guardrail ===")
+    dash_issues = check_no_em_dashes()
+
+    total = vale_issues + typos_issues + lt_issues + bib_issues + len_issues + dash_issues
     if total > 0:
         print(f"\nFound {total} language/grammar/style/bibliography issue(s).")
         return 1

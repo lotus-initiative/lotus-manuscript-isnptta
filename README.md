@@ -5,9 +5,9 @@ Manuscript for the *Journal of Natural Products* virtual special issue
 (deadline **2026-11-30**). Article type: **Article** (data-driven; no presubmission inquiry needed).
 
 **Thesis.** Natural products research is the oldest data-intensive science: the herbal was a shared, translated, annotated knowledge base.
-Modern statistical learning and predictive modeling in the natural sciences were made possible by the commons—decades of open, structured, provenance-tracked data curated by domain communities (PDB → structure prediction)—not by algorithms in a vacuum.
+Modern statistical learning and predictive modeling in the natural sciences depend on decades of open, structured, provenance-tracked data curated by domain communities (such as the Protein Data Bank enabling protein structure prediction).
 Natural products research needs its own publication-time deposition habit for *contextual* occurrence data, carried across taxonomic revisions and vernacular languages, and maintained as linked open data.
-This article showcases the new **LOTUS Explorer** (`lotus-explore-rs`) across six scales of biological and chemical resolution, measures the open commons (LOTUS on Wikidata) and its federation with specialized knowledge graphs (ENPKG, METRIN-KG, PubChem), audits the post-2022 literature drought against Crossref *Journal of Natural Products* publication counts, and pairs `lotus curate` with a concrete 2027 Supporting Information addendum and measurable milestones for 2030.
+This article presents the new **LOTUS Explorer** (`lotus-explore-rs`) across six scales of biological and chemical resolution, measures the open commons (LOTUS on Wikidata) and its federation with specialized knowledge graphs (ENPKG, METRIN-KG, PubChem), audits the post-2022 literature drought against Crossref *Journal of Natural Products* publication counts, and pairs `lotus curate` with a concrete 2027 Supporting Information addendum and measurable milestones for 2030.
 
 ## Collaborator Quickstart & Workflow Guide
 
@@ -23,7 +23,7 @@ This article showcases the new **LOTUS Explorer** (`lotus-explore-rs`) across si
    ```bash
    brew install vale languagetool typos-cli
    ```
-4. **Rust CLI (optional — only needed to re-export `frozen.csv` from Wikidata)**:
+4. **Rust CLI (optional, only needed to re-export `frozen.csv` from Wikidata)**:
    ```bash
    cargo install --git https://github.com/lotus-initiative/lotus-explore-rs lotus-cli
    ```
@@ -38,7 +38,7 @@ Because every statistic, bibliography entry, chemical structure depiction, and f
 |---|---|---|---|
 | **Edit manuscript text, tables, or author metadata** | `manuscript.qmd`<br>*(1 sentence per line; inline stats via `` `{python} fmt(n['...'])` ``)* | `manuscript.tex`, `manuscript.pdf`, `data/processed/cito_annotations.tsv` | `./mk check && ./mk pdf` |
 | **Edit Supporting Information text or tables** | `si/supporting_information.qmd`, `si/editorial_addendum_proposal.md`, `si/structure_organism_template.tsv` | `si/supporting_information.tex`, `si/supporting_information.pdf`, `si/jnp_example_2027_submission.tsv` | `./mk check && ./mk pdf` |
-| **Customize ACS scholarly style or domain vocabulary** | `.vale.ini`, `styles/ACS/*.yml`, `styles/config/vocabularies/LOTUS/`, `_typos.toml`, `scripts/check_language.py` | — | `./mk check` |
+| **Customize ACS scholarly style or domain vocabulary** | `.vale.ini`, `styles/ACS/*.yml`, `styles/config/vocabularies/LOTUS/`, `_typos.toml`, `scripts/check_language.py` | None | `./mk check` |
 | **Add a reference with a DOI** | `bib/dois.txt`<br>*(append the DOI; Crossref metadata & citekey are fetched automatically)* | `bib/references.bib`, `bib/keys.tsv` | `./mk bib` then `./mk pdf` |
 | **Add a reference without a DOI** *(software, web resources, herbals)* | `bib/manual.bib`<br>*(add full BibTeX entry here)* | `bib/references.bib`, `bib/keys.tsv` | `./mk bib` then `./mk pdf` |
 | **Edit 2D chemical structure depictions** | `scripts/depict_structures.py` | `figures/structures/*.svg`, `figures/structures/*.png` | `./mk structures` (or `./mk figs`) |
@@ -46,7 +46,7 @@ Because every statistic, bibliography entry, chemical structure depiction, and f
 | **Edit Figures 2–6 (main text figures)** | `scripts/figures.py` | `figures/figure2_doors.pdf` … `figures/figure6_circle.pdf` | `./mk figs && ./mk pdf` |
 | **Edit Table of Contents (TOC) graphic** | `scripts/toc.py` | `toc/toc.pdf`, `toc/toc.png` | `./mk figs` |
 | **Edit SI Figure S1 (commons timeline)** | `scripts/si_figure_timeline.py` | `figures/figureS1_timeline.pdf`, `figures/figureS1_timeline.png` | `./mk figs && ./mk pdf` |
-| **Adjust shared colors / colormaps** | `scripts/palette.py` | — | `./mk figs && ./mk pdf` |
+| **Adjust shared colors / colormaps** | `scripts/palette.py` | None | `./mk figs && ./mk pdf` |
 | **Add or change an inline metric (`n[...]`, `g[...]`, `s[...]`)** | `scripts/compute_numbers.py` | `data/processed/numbers.json`, `data/processed/numbers_summary.tsv` | `./mk numbers && ./mk all` |
 | **Modify DuckDB aggregations on the LOTUS export** | `scripts/summarise_export.sql`, `scripts/gallery.sql`, `scripts/summarise_export.py` | `data/processed/*.tsv`, `si/jnp_example_2027_submission.tsv` | `./mk summarise && ./mk all` |
 | **Modify live SPARQL queries** | `queries/*.rq`, `queries/gallery/*.rq`, `scripts/fetch_sparql.py` | `data/raw/*.tsv`, `data/raw/gallery/*.tsv` | `./mk data && ./mk all` |
@@ -114,7 +114,7 @@ All build steps are orchestrated by `./mk` from the repository root:
 
 ## Computational Ecosystem & Execution Environments
 
-Every computed number, table, chemical depiction, and vector figure in the manuscript has its associated reproducible script. Execution uses **only Rust and Python (`uv`)**—with zero R dependencies—orchestrated by `./mk`:
+Every computed number, table, chemical depiction, and vector figure in the manuscript has its associated reproducible script. Execution uses **only Rust and Python (`uv`)** (with zero R dependencies), orchestrated by `./mk`:
 
 | Environment | Tooling & Lockfiles | What Runs Here | Commands |
 |---|---|---|---|
