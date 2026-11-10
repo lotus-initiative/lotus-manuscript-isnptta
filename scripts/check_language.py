@@ -89,19 +89,7 @@ INLINE_ERRORS: set[tuple[str, str]] = set()
 def evaluate_inline_python(expr: str) -> str:
     """Evaluate a Quarto `{python} <expr>` snippet against manuscript metrics."""
     try:
-        val = eval(
-            expr,
-            {
-                "__builtins__": __builtins__,
-                "n": n,
-                "g": g,
-                "s": s,
-                "fmt": fmt,
-                "approx": approx,
-                "pct": pct,
-                "round": round,
-            },
-        )
+        val = eval(expr, {"__builtins__": __builtins__, "n": n, "g": g, "s": s, "fmt": fmt, "approx": approx, "pct": pct, "round": round})
         return str(val)
     except (KeyError, NameError, TypeError, ValueError, SyntaxError, ZeroDivisionError) as exc:
         INLINE_ERRORS.add((expr, f"{type(exc).__name__}: {exc}"))

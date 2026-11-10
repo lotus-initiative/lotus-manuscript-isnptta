@@ -138,7 +138,7 @@ Authors, reviewers, and curators can validate a Supporting Information spreadshe
      - `new_compound`: Neither the full InChIKey nor its planar first block is present in Wikidata (`new_structure; new_occurrence`); a new compound item and occurrence statement will be prepared.
      - `pending_dependencies`: The taxon or DOI is not yet present in Wikidata; `lotus curate` separates the compound block from the occurrence block so that compound creation is never blocked by a missing taxon.
      - `not_checked` / `error`: Offline mode or failed network lookup (never conflated with `new_compound`, preventing accidental duplicate items).
-4. **Submit Human-Reviewed QuickStatements with ORCID Attribution.** Copy the generated QuickStatements v1 blocks (separated into Compound, Occurrence, and Reference blocks) and open the Wikimedia QuickStatements tool. Because submitting QuickStatements requires logging in with your personal Wikimedia/Wikidata account—which you can link to your ORCID identifier via property `P496` on your Wikidata user page or taxon/author item—every curated compound and occurrence is permanently attributed to you in the public revision history.
+4. **Submit Human-Reviewed QuickStatements with ORCID Attribution.** Copy the generated QuickStatements v1 blocks (separated into Compound, Occurrence, and Reference blocks) and open the Wikimedia QuickStatements tool. Because submitting QuickStatements requires logging in with your personal Wikimedia/Wikidata account (which you can link to your ORCID identifier via property `P496` on your Wikidata user page or taxon/author item), every curated compound and occurrence is permanently attributed to you in the public revision history.
 
 ### Option B: Command-Line Interface (`lotus curate`)
 1. **Install or build `lotus-explore-rs`:**
@@ -190,13 +190,13 @@ All Supporting Information files, reproducible SPARQL queries, and Citation Typi
 \toprule
 Artifact / CiTO predicate & Count & Scope and representative targets \\
 \midrule
-\texttt{cito:usesMethodIn} & 17 & Algorithms, software, ontologies, and palettes (QLever, Sachem, OPSIN, DECIMER, STOUT, LOTUS Explorer, CiTO, Tol/Crameri) \\
+\texttt{cito:usesMethodIn} & 18 & Algorithms, software, ontologies, and palettes (QLever, Sachem, OPSIN, DECIMER, STOUT, LOTUS Explorer, Bioregistry, CiTO, Tol/Crameri) \\
 \texttt{cito:usesDataFrom} & 13 & Knowledge bases and primary 2023--2026 \emph{J.\ Nat.\ Prod.}\ isolation studies (Wikidata, PubChem, NAPRALERT, \emph{Cortinarius}, \emph{Amanita}, \emph{Callichilia}, \emph{Mitragyna}, \emph{Stachylidium}, \emph{Heteromurus}) \\
 \texttt{cito:obtainsBackgroundFrom} & 7 & Historical pharmacognosy and biodiversity baselines (de Candolle, PDB, NAPRALERT, Sorokina, GNPS, Cámara-Leret) \\
 \texttt{cito:extends} & 5 & Prior LOTUS, dereplication, and \emph{J.\ Nat.\ Prod.}\ policy milestones (Allard 2017/2018, Rutz 2022/2026, Linington 2026) \\
 \texttt{cito:agreesWith} & 4 & Editorial and community nomenclature/reporting standards (Proteau 2023, Moore 2025, Steffen 2025, Bender \& Hanna 2025) \\
 \texttt{cito:citesAsAuthority} & 4 & Normative chemical/governance standards (Bisson 2015, Nagoya Protocol, IUPAC InChI v1.06, Rutz 2026) \\
-\texttt{cito:citesAsRelated} & 3 & Complementary genomic and chemosensory platforms (MIBiG 4.0, MITE, SAPID) \\
+\texttt{cito:citesAsRelated} & 2 & Complementary biosynthetic repositories (MIBiG 4.0, MITE) \\
 \texttt{cito:citesAsDataSource} & 2 & Complementary open natural product databases (COCONUT 2.0, NP Atlas 2024) \\
 \texttt{cito:citesAsEvidence} & 1 & Structural biology milestone enabled by open data (AlphaFold / Jumper 2021) \\
 \texttt{cito:corrects} & 1 & Structural revision propagated in the open graph (hyperelodione D / Franov 2022) \\
