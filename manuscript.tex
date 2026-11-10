@@ -104,6 +104,26 @@
 
 
 \usepackage{booktabs}
+% --- EDITOR PREVIEW WATERMARK (remove block for final submission) ---
+\usepackage{eso-pic}
+\usepackage{tikz}
+\AddToShipoutPictureFG{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[rotate=38, scale=2.15, text=black, opacity=0.11, font=\sffamily\bfseries, align=center]
+      at (current page.center) {%
+        DRAFT VERSION --- FOR EDITORS ONLY\\[0.18em]
+        {\scriptsize (Unpurified Crude Extract $\cdot$ Stereocenters Still Settling $\cdot$ Not Final Submission)}%
+      };
+    \node[anchor=north, yshift=-0.32cm, text=red!70!black, opacity=0.80, font=\ttfamily\scriptsize\bfseries]
+      at (current page.north) {%
+        [ DRAFT VERSION FOR EDITORS ONLY --- CRUDE EXTRACT PREVIEW (NOT YET THE FINAL SUBMISSION) ]%
+      };
+    \node[anchor=south, yshift=0.32cm, text=red!70!black, opacity=0.80, font=\ttfamily\scriptsize\bfseries]
+      at (current page.south) {%
+        [ PRE-SUBMISSION DRAFT FOR JNP EDITORIAL DISCUSSION --- DO NOT CITE OR DISTRIBUTE ]%
+      };
+  \end{tikzpicture}%
+}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -377,9 +397,11 @@ unified Rust command-line and curation workspace
 same period, the \emph{Journal of Natural Products} has modernized data
 stewardship at publication: requiring raw NMR data for new natural
 products since 2023 \citep{Proteau2023}, refining crystallographic
-deposition in 2025 \citep{Moore2025}, and mandating, from January 2027,
-machine-readable SMILES strings for all numbered compounds in a
-Supporting Information spreadsheet \citep{Linington2026}.
+deposition in 2025 \citep{Moore2025}, making the case for
+machine-readable structural reporting \citep{Steffen2025}, and
+mandating, from January 2027, machine-readable SMILES strings for all
+numbered compounds in a Supporting Information spreadsheet
+\citep{Linington2026}.
 
 Written for natural products scientists working across plants, fungi,
 bacteria, and marine and terrestrial invertebrates, this article first
@@ -708,12 +730,12 @@ vandalism or unverified edits (\textbf{Figure 3}B).
 Just as free-text prompting cannot replace formal graph queries on the
 retrieval side, post-hoc extraction from article PDFs cannot replace
 publication-time SMILES deposition on the ingestion side
-(\textbf{Figure 3}C). Across 1,341,787 Wikidata chemical labels,
-rule-based IUPAC parsing (\texttt{OPSIN})
-\citep{Lowe2011opsin, Rutz2025wdlabels} fails on 37.5\% (503,154), and
-on the complete census of 22 distinct natural products across all 7
-\emph{Journal of Natural Products} articles published in 2023--2026
-currently in the commons
+(\textbf{Figure 3}C) \citep{Steffen2025, Linington2026}. Across
+1,341,787 Wikidata chemical labels, rule-based IUPAC parsing
+(\texttt{OPSIN}) \citep{Lowe2011opsin, Rutz2025wdlabels} fails on 37.5\%
+(503,154), and on the complete census of 22 distinct natural products
+across all 7 \emph{Journal of Natural Products} articles published in
+2023--2026 currently in the commons
 (\texttt{scripts/benchmark\_structure\_recovery.py})
 \citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026},
 both \texttt{OPSIN} and sequence-to-sequence transformer IUPAC
@@ -1007,23 +1029,24 @@ organism--structure pairs by year of first report (1950--2026), showing
 the collapse from 6,020 pairs in 2019 to 260 pairs across 2023--2026
 after the 2022 LOTUS bulk import. (B) Percentage of \emph{Journal of
 Natural Products} articles (Crossref) cited in the commons by
-publication year: 76\% in 1998--2004 versus 0.5\% (7 of 1,280 articles)
-in 2023--2026, with projected recovery under the 2027 SI spreadsheet
-policy and inset structure of subtortin A
-(\emph{\href{https://www.wikidata.org/wiki/Q10475342}{Cortinarius
-subtortus}}, \emph{J. Nat. Prod.} 2026) \citep{Ozga2026}. The 2005 spike
+publication year: 76\% in 1998--2004, stepping down to 25\% in
+2016--2020 and 0.5\% (7 of 1,280 articles) in 2023--2026 (inset:
+subtortin A from
+\emph{\href{https://www.wikidata.org/wiki/Q10475342}{Cortinarius
+subtortus}}, \emph{J. Nat. Prod.} 2026 \citep{Ozga2026}). The 2005 spike
 (1163 cited vs.~468 print articles) reflects online-archive posting
 dates. (C) Top 10 journals in the natural products commons by referenced
 organism--structure pairs (\emph{Phytochemistry} and \emph{J. Nat.
 Prod.} supply 44.3\% of all pairs).
 
 Retrospective scraping of PDFs and chemical schemes is no substitute for
-capturing structured data from authors at publication. Beginning in
-January 2027, every manuscript in the \emph{Journal of Natural Products}
-must include a Supporting Information spreadsheet listing the compound
-number and machine-readable SMILES string for each numbered compound
-\citep{Linington2026}, placing every newly published structure into the
-public domain on day one \citep{Steffen2025, Linington2026}.
+capturing structured data from authors at publication
+\citep{Steffen2025}. Beginning in January 2027, every manuscript in the
+\emph{Journal of Natural Products} must include a Supporting Information
+spreadsheet listing the compound number and machine-readable SMILES
+string for each numbered compound \citep{Linington2026}, placing every
+newly published structure into the public domain on day one
+\citep{Steffen2025, Linington2026}.
 
 Yet a SMILES string alone records a molecule, not a natural product. In
 the spirit of the Editors' invitation to establish a shareable format

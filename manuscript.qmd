@@ -63,6 +63,26 @@ format:
     include-in-header:
       text: |
         \usepackage{booktabs}
+        % --- EDITOR PREVIEW WATERMARK (remove block for final submission) ---
+        \usepackage{eso-pic}
+        \usepackage{tikz}
+        \AddToShipoutPictureFG{%
+          \begin{tikzpicture}[remember picture, overlay]
+            \node[rotate=38, scale=2.15, text=black, opacity=0.11, font=\sffamily\bfseries, align=center]
+              at (current page.center) {%
+                DRAFT VERSION --- FOR EDITORS ONLY\\[0.18em]
+                {\scriptsize (Unpurified Crude Extract $\cdot$ Stereocenters Still Settling $\cdot$ Not Final Submission)}%
+              };
+            \node[anchor=north, yshift=-0.32cm, text=red!70!black, opacity=0.80, font=\ttfamily\scriptsize\bfseries]
+              at (current page.north) {%
+                [ DRAFT VERSION FOR EDITORS ONLY --- CRUDE EXTRACT PREVIEW (NOT YET THE FINAL SUBMISSION) ]%
+              };
+            \node[anchor=south, yshift=0.32cm, text=red!70!black, opacity=0.80, font=\ttfamily\scriptsize\bfseries]
+              at (current page.south) {%
+                [ PRE-SUBMISSION DRAFT FOR JNP EDITORIAL DISCUSSION --- DO NOT CITE OR DISTRIBUTE ]%
+              };
+          \end{tikzpicture}%
+        }
 filters:
   - _extensions/cito/cito.lua
 ---
