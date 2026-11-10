@@ -54,6 +54,8 @@ Wilkinson2016	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Carroll2020	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Nagoya2010	cito:citesAsAuthority	http://purl.org/spar/cito/citesAsAuthority
 Goodman2021	cito:citesAsAuthority	http://purl.org/spar/cito/citesAsAuthority
+Hoyt2022	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
+Schymanski2021	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Crameri2020	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Tol2021	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Peroni2012	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn

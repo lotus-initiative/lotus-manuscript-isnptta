@@ -816,10 +816,10 @@ def build_figure6() -> None:
     )
 
     si_fields = [
-        ("compound_id:", "1 (Subtortin A)", WD_RED),
-        ("smiles:", "CC(=O)O[C@@H]1CC[C@]2(C)...", WD_RED),
-        ("organism:", "Cortinarius subtortus (wd:Q10475342)", WD_BLUE),
-        ("context:", "fruiting body · new · 10.1021/...6c00850", WD_BLUE),
+        ("name/smiles:", "1 (Subtortin A) · CC(=O)O[C@@H]1...", WD_RED),
+        ("organism:", "Cortinarius subtortus -> wd:Q10475342", WD_BLUE),
+        ("doi:", "10.1021/acs.jnatprod.6c00850 (pr:P248)", WD_BLUE),
+        ("roadmap CURIEs:", "dwc:PreservedSpecimen · FAO:0000011 · CHMO:0000591", WD_GREY),
     ]
     for idx, (col_k, col_v, dot_c) in enumerate(si_fields):
         yy = 8.58 - idx * 0.46

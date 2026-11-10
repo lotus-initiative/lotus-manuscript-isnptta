@@ -45,20 +45,80 @@ def build_si_2027_example() -> pathlib.Path:
         if raw_label.endswith("@en"):
             labels[qid] = raw_label[:-3].strip('"')
 
-    # Context annotations curated from the primary JNP articles
+    # Context annotations curated from the primary JNP articles using Bioregistry / OBO Foundry / Darwin Core CURIEs
     article_context: dict[tuple[str, str], tuple[str, str, str, str]] = {
-        ("10.1021/ACS.JNATPROD.6C00850", "Q141671552"): ("new", "fruiting body voucher", "fruiting body", "NMR; HR-ESI-MS"),
-        ("10.1021/ACS.JNATPROD.6C00850", "Q141671553"): ("new", "fruiting body voucher", "fruiting body", "NMR; HR-ESI-MS"),
-        ("10.1021/ACS.JNATPROD.6C00850", "Q141671554"): ("new", "fruiting body voucher", "fruiting body", "NMR; HR-ESI-MS"),
-        ("10.1021/ACS.JNATPROD.6C00782", "Q141169213"): ("new", "fungarium specimen", "fruiting body", "Genome mining; total synthesis; MS/MS"),
-        ("10.1021/ACS.JNATPROD.4C00258", "Q125704760"): ("new", "laboratory population", "cuticle", "NMR; GC-MS"),
-        ("10.1021/ACS.JNATPROD.3C00750", "Q124636245"): ("new", "fungal strain", "culture extract", "MassQL; NMR; MS/MS"),
-        ("10.1021/ACS.JNATPROD.3C00750", "Q124636246"): ("new", "fungal strain", "culture extract", "MassQL; NMR; MS/MS"),
-        ("10.1021/ACS.JNATPROD.2C01084", "Q106045488"): ("known", "authentic alkaloid collection", "root bark", "NMR; X-ray; MS/MS"),
-        ("10.1021/ACS.JNATPROD.2C01084", "Q118233688"): ("new", "herbarium voucher", "root bark", "Molecular networking; NMR"),
-        ("10.1021/ACS.JNATPROD.2C01084", "Q118233689"): ("new", "herbarium voucher", "root bark", "Molecular networking; NMR"),
-        ("10.1021/ACS.JNATPROD.3C00092", "Q27138410"): ("known", "cultivated accession", "leaf", "UPLC-MS; NMR"),
-        ("10.1021/ACS.JNATPROD.3C00092", "Q27138411"): ("known", "cultivated accession", "leaf", "UPLC-MS; NMR"),
+        ("10.1021/ACS.JNATPROD.6C00850", "Q141671552"): (
+            "new",
+            "dwc:PreservedSpecimen (BCO:0000046; ih:MPU)",
+            "FAO:0000011 (basidioma)",
+            "CHMO:0000591 (1D/2D NMR); CHMO:0000470 (HRESIMS); CHMO:0000795 (ECD)",
+        ),
+        ("10.1021/ACS.JNATPROD.6C00850", "Q141671553"): (
+            "new",
+            "dwc:PreservedSpecimen (BCO:0000046; ih:MPU)",
+            "FAO:0000011 (basidioma)",
+            "CHMO:0000591 (1D/2D NMR); CHMO:0000470 (HRESIMS); CHMO:0000795 (ECD)",
+        ),
+        ("10.1021/ACS.JNATPROD.6C00850", "Q141671554"): (
+            "new",
+            "dwc:PreservedSpecimen (BCO:0000046; ih:MPU)",
+            "FAO:0000011 (basidioma)",
+            "CHMO:0000591 (1D/2D NMR); CHMO:0000470 (HRESIMS); CHMO:0000795 (ECD)",
+        ),
+        ("10.1021/ACS.JNATPROD.6C00782", "Q141169213"): (
+            "new",
+            "dwc:PreservedSpecimen (BCO:0000046; ih:LIP)",
+            "FAO:0000011 (basidioma)",
+            "ECO:0000362 (BGC mining); CHMO:0000705 (LC-MS/MS); CHMO:0000591 (NMR)",
+        ),
+        ("10.1021/ACS.JNATPROD.4C00258", "Q125704760"): (
+            "new",
+            "dwc:LivingSpecimen (BCO:0000045)",
+            "UBERON:0001003 (cuticle)",
+            "CHMO:0000591 (1D/2D NMR); CHMO:0000497 (GC-MS)",
+        ),
+        ("10.1021/ACS.JNATPROD.3C00750", "Q124636245"): (
+            "new",
+            "dwc:LivingSpecimen (BCO:0000045; strain:293K04)",
+            "BTO:0000316 (culture medium); RO:0002454 wd:Q4122726 (Callyspongia)",
+            "CHMO:0000705 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
+        ),
+        ("10.1021/ACS.JNATPROD.3C00750", "Q124636246"): (
+            "new",
+            "dwc:LivingSpecimen (BCO:0000045; strain:293K04)",
+            "BTO:0000316 (culture medium); RO:0002454 wd:Q4122726 (Callyspongia)",
+            "CHMO:0000705 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
+        ),
+        ("10.1021/ACS.JNATPROD.2C01084", "Q106045488"): (
+            "known",
+            "dwc:MaterialSample (OBI:0000747; ih:LBV)",
+            "PO:0025025 (root bark)",
+            "CHMO:0000591 (1D/2D NMR); CHMO:0000146 (X-ray); CHMO:0000705 (LC-MS/MS)",
+        ),
+        ("10.1021/ACS.JNATPROD.2C01084", "Q118233688"): (
+            "new",
+            "dwc:PreservedSpecimen (BCO:0000046; ih:LBV)",
+            "PO:0025025 (root bark)",
+            "CHMO:0000705 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
+        ),
+        ("10.1021/ACS.JNATPROD.2C01084", "Q118233689"): (
+            "new",
+            "dwc:PreservedSpecimen (BCO:0000046; ih:LBV)",
+            "PO:0025025 (root bark)",
+            "CHMO:0000705 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
+        ),
+        ("10.1021/ACS.JNATPROD.3C00092", "Q27138410"): (
+            "known",
+            "dwc:LivingSpecimen (BCO:0000045)",
+            "PO:0025034 (leaf)",
+            "CHMO:0000705 (UPLC-MS/MS); CHMO:0000591 (NMR)",
+        ),
+        ("10.1021/ACS.JNATPROD.3C00092", "Q27138411"): (
+            "known",
+            "dwc:LivingSpecimen (BCO:0000045)",
+            "PO:0025034 (leaf)",
+            "CHMO:0000705 (UPLC-MS/MS); CHMO:0000591 (NMR)",
+        ),
     }
 
     with rec_path.open("r", encoding="utf-8") as fh:
@@ -98,7 +158,7 @@ def build_si_2027_example() -> pathlib.Path:
                     row["inchikey"],
                     status,
                     row["taxon_name"],
-                    f"wikidata:{row['taxon_qid']}",
+                    f"wd:{row['taxon_qid']}",
                     voucher,
                     part,
                     "isolated",
