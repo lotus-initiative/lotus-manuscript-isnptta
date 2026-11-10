@@ -1,49 +1,27 @@
-# Proposal to the Editors of the *Journal of Natural Products*: The "One Column More" Addendum to the 2027 SMILES Policy
+# Text S1: Proposed Author Guidelines Addendum for the January 2027 *Journal of Natural Products* SMILES Policy
 
-**To:**
-- Prof. Bradley S. Moore (Editor-in-Chief, *Journal of Natural Products*)
-- Prof. Roger G. Linington (Associate Editor, *Journal of Natural Products*)
-- Prof. Nicholas H. Oberlies (Associate Editor, *Journal of Natural Products*)
+## Compound Structures and Source Organisms in Supporting Information (Effective January 2027)
 
-**From:**
-- Pierre-Marie Allard (University of Fribourg & SIB Swiss Institute of Bioinformatics)
-- Jonathan Bisson (Collaborative Drug Discovery)
-- Adriano Rutz (ETH Zürich)
+For all numbered compounds (both newly characterized natural products and known compounds isolated or re-identified in the study), authors must provide a machine-readable table (TSV, CSV, or XLSX) in the Supporting Information (`si/structure_organism_template.tsv`) containing the following columns:
 
-**Subject:** Submission to the Special Issue *Informatics Strategies in Natural Products* & Proposal for a "Source Organism" Addendum to the January 2027 Supporting Information SMILES Guidelines
+1. `compound_number` *(required)*: The bold compound number used in the manuscript text, tables, and structural schemes (e.g., `1`, `2a`, `8`).
+2. `name` *(recommended)*: The trivial or systematic name of the compound, when assigned.
+3. `smiles` *(required)*: The stereo-complete isomeric SMILES string representing the assigned absolute or relative configuration (with CXSMILES enhanced stereochemistry or an explicit note in `evidence` when only relative configuration or atropisomerism is assigned).
+4. `status` *(required)*: Whether the compound is `new` (newly characterized natural product) or `known` (previously reported structure re-isolated or re-identified in the study).
+5. `organism` *(required)*: The plain-text full scientific binomial of the biological source from which the compound was isolated or detected (e.g., *Cortinarius subtortus*, *Callichilia inaequalis*, or *Stachylidium* sp. 293 K04).
+6. `taxon_id` *(optional — populated automatically by `lotus curate`)*: Persistent taxonomic identifier in Wikidata (`Q...`), NCBI Taxonomy (`ncbi:...`), GBIF (`gbif:...`), or World Flora Online (`wfo-...`), resolved automatically across accepted names, synonyms, basionyms, protonyms, and replacement names.
+7. `voucher_or_strain` *(recommended)*: Herbarium voucher specimen code, museum accession number, or microbial culture collection strain identifier anchoring the taxonomic identity of the biological material.
+8. `part_or_condition` *(optional)*: Anatomical part or organ (e.g., `root bark`, `fruiting body`, `leaf`), fermentation medium, or macro-host organism for endophytes and marine holobionts.
+9. `inchi` and `inchikey` *(optional — populated automatically by `lotus curate`)*: Standard InChI and 27-character hashed InChIKey derived automatically from the validated SMILES string.
+10. `evidence` *(optional)*: Analytical basis for the structural and stereochemical assignment (e.g., `1D/2D NMR, HRESIMS, ECD, X-ray`).
 
----
-
-Dear Professors Moore, Linington, and Oberlies,
-
-Alongside our manuscript *"Nature's Living Pharmacopeia: Linked Open Natural Products Data, from the Tree of Life to a Single Stereocenter"* submitted to the Special Issue *Informatics Strategies in Natural Products: Tools, Technologies, and Applications*, we write to applaud your October 2026 Editorial (*"Increasing Data Accessibility in the Journal of Natural Products"*, `10.1021/acs.jnatprod.6c01153`) and to offer our concrete collaboration on a small, practical extension.
-
-### 1. Why the 2027 SMILES Mandate Is a Turning Point
-In our audit of the open natural products commons (`543,779` referenced structure–organism pairs in Wikidata/LOTUS), the *Journal of Natural Products* is the second-largest primary source in history (`88,059` pairs across `9,177` articles). However, when we matched every *JNP* article indexed in Crossref against the open commons by publication year, we found a stark post-2022 drop:
-- **1998–2004:** `76%` of *JNP* articles are represented in the open commons.
-- **2016–2020:** `25%` of *JNP* articles are represented.
-- **2023–2026:** Only **`0.5%` (`7` of `1,280` articles)** have entered the open commons.
-
-Your decision to require machine-readable SMILES strings for all numbered compounds in a free-to-read Supporting Information spreadsheet starting in January 2027 removes the single hardest bottleneck in retrospective curation: re-drawing or OCR-extracting chemical structures from static page images.
-
-### 2. Why "One Column More" Turns a Chemical List into a Natural Products Stream
-A SMILES string on its own records a chemical structure, not a natural product occurrence. Without the producing organism in the same spreadsheet row, downstream repositories—including the Natural Products Atlas, PubChem, COCONUT, ENPKG, METRIN-KG, and the LOTUS commons on Wikidata—still must manually read the Experimental Section text of each article to determine which organism produced which numbered compound, especially when a paper investigates multiple species, strains, or host–endophyte systems.
-
-We propose a lightweight addendum to the 2027 Supporting Information spreadsheet guidelines: **adding one required column (`organism`) alongside optional context columns (`taxon_id`, `status` [`new`/`known`], `voucher_or_strain`, and `part_or_condition`)**:
+### Example Supporting Information Table (`si/jnp_example_2027_submission.tsv`)
 
 | `compound_number` | `name` | `smiles` | `status` | `organism` | `taxon_id` *(optional)* | `voucher_or_strain` *(optional)* | `part_or_condition` *(optional)* |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `1` | Subtortin A | `CC(=O)O[C@@H]1...` | `new` | *Cortinarius subtortus* | `wikidata:Q10475342` | fruiting body voucher | fruiting body |
 | `8` | Criophylline | `CC[C@@]12CC[C@@]34...` | `known` | *Callichilia inaequalis* | `wikidata:Q15397151` | authentic alkaloid collection | root bark |
 
-### 3. What We Offer to Build and Maintain for *JNP* Authors and Reviewers
-To ensure this adds virtually zero burden to authors or editorial staff, we provide in our Supporting Information and in the open-source **LOTUS Explorer** (<https://lotus.nprod.net>):
-1. **A ready-to-use spreadsheet template** (`si/structure_organism_template.tsv` and `.xlsx`) with a real worked example from recent *JNP* articles (`si/jnp_example_2027_submission.tsv`).
-2. **Browser-based pre-submission validation in the LOTUS Explorer**: authors can paste or upload their Supporting Information table to verify SMILES validity and stereocenter completeness, automatically resolve their organism names to NCBI/GBIF/Wikidata identifiers (including across botanical basionyms and synonyms), and check whether any compound has already been reported in that species, genus, or family.
-3. **Automated day-one harvesting**: once published in *JNP* Supporting Information, these tables can be ingested automatically with full DOI provenance into the Natural Products Atlas, PubChem, COCONUT, and LOTUS on Wikidata.
+### Pre-Submission Validation and Open Commons Indexing
 
-We would be delighted to discuss this proposal with you and, if useful, help draft a short joint Editorial Addendum or Author Guidelines note for the 2027 rollout.
-
-With best regards,
-
-**Pierre-Marie Allard, Jonathan Bisson, and Adriano Rutz**
+Authors and reviewers can validate their Supporting Information table prior to submission using the free, open-source **LOTUS Explorer** curation workspace (<https://lotus.nprod.net>) or the `lotus curate` command-line tool (`lotus-explore-rs`). The validator runs locally in the browser to verify SMILES syntax and stereocenter completeness, automatically resolves plain-text organism names to persistent taxonomic identifiers across nomenclatural switches, and checks whether each structure–organism pair is newly reported or already indexed in the open natural products commons (Natural Products Atlas, PubChem, COCONUT, and LOTUS on Wikidata).
