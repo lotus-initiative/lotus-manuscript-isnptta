@@ -21,6 +21,7 @@ from palette import (
     INK,
     ROOT,
     TINT_GREEN,
+    TINT_GREY,
     TINT_RED,
     WD_BLUE,
     WD_GREEN,
@@ -193,40 +194,27 @@ def build_toc() -> None:
     yrs = sorted(y for y, art in cr_map.items() if 1982 <= y <= 2026 and art > 0)
     cov = [min(100.0, 100.0 * lt_map.get(y, 0) / cr_map[y]) for y in yrs]
 
-    ax3.axvspan(1998, 2004, color=TINT_GREEN, alpha=0.88, zorder=0)
-    ax3.axvspan(2022.5, 2026.5, color=TINT_RED, alpha=0.88, zorder=0)
+    ax3.axvspan(1998, 2010, color=TINT_GREEN, alpha=0.88, zorder=0)
+    ax3.axvspan(2010, 2022.0, color=TINT_GREY, alpha=0.65, zorder=0)
+    ax3.axvspan(2022.0, 2026.8, color=TINT_RED, alpha=0.88, zorder=0)
     ax3.plot(yrs, cov, color=INK, lw=0.85, zorder=2)
+    ax3.scatter([2026], [cov[-1]], color=WD_RED, s=7, zorder=3)
 
-    rec_y = [2026, 2027, 2029, 2030]
-    rec_c = [cov[-1], 45.0, 85.0, 92.0]
-    ax3.plot(rec_y, rec_c, color=WD_GREEN, lw=1.0, ls="--", zorder=3)
-    ax3.scatter([2027, 2030], [45.0, 92.0], color=WD_GREEN, s=8, zorder=4)
-
-    ax3.text(1997.5, 86, "76%\n(1998–04)", ha="right", va="center", fontsize=3.3, fontweight="bold", color=WD_GREEN, linespacing=1.12)
-    ax3.text(
-        2021.5,
-        13,
+    ax3.text(1997.0, 86, "76%\n(1998–04)", ha="right", va="center", fontsize=3.3, fontweight="bold", color=WD_GREEN, linespacing=1.12)
+    ax3.annotate(
         "0.5%\n(2023–26)",
-        ha="right",
+        xy=(2024.5, 1.5),
+        xytext=(2004.5, 13.0),
+        ha="center",
         va="center",
         fontsize=3.3,
         fontweight="bold",
         color=WD_RED,
         linespacing=1.12,
-    )
-    ax3.text(
-        2020.0,
-        83,
-        "2027 SI:\nSMILES +\nOrganism",
-        ha="center",
-        va="center",
-        fontsize=3.0,
-        fontweight="bold",
-        color=WD_GREEN,
-        linespacing=1.08,
+        arrowprops=dict(arrowstyle="->", color=WD_RED, lw=0.45),
     )
 
-    ax3.set_xlim(1982, 2034.5)
+    ax3.set_xlim(1982, 2027.8)
     ax3.set_ylim(0, 105)
     ax3.set_xticks([1985, 2005, 2025])
     ax3.set_xticklabels(["1985", "2005", "2025"], fontsize=4.1)
