@@ -7,6 +7,9 @@
 #   - Quarto + LaTeX (using uv's .venv/bin/python): ACS PDF rendering with CiTO extraction
 set -euo pipefail
 cd "$(dirname "$0")"
+if [ -d "$HOME/Library/TinyTeX/bin/universal-darwin" ]; then
+  export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"
+fi
 export QUARTO_PYTHON="$PWD/.venv/bin/python"
 export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
 case "${1:-all}" in

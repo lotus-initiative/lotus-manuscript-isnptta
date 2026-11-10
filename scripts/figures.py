@@ -657,7 +657,7 @@ def build_figure5() -> None:
         y_sub=1.06,
     )
 
-    # Panel B: JNP coverage & 2027 SI recovery (unboxed vector structure & clean pointers)
+    # Panel B: JNP coverage in the commons (empirical data only, no projection)
     axB = fig.add_subplot(gs[0, 1])
     cr_map = {
         int(r["year"]): int(r["articles"])
@@ -672,24 +672,19 @@ def build_figure5() -> None:
     j_years = sorted(y for y, art in cr_map.items() if y >= 1979 and art > 0)
     j_cov = [min(1.05, lt_map.get(y, 0) / cr_map[y]) * 100.0 for y in j_years]
 
-    axB.axvspan(1998, 2004, color=TINT_GREEN, alpha=0.85, zorder=0)
-    axB.axvspan(2022.5, 2026.5, color=TINT_RED, alpha=0.85, zorder=0)
-    axB.axvspan(2026.5, 2030.8, color=TINT_BLUE, alpha=0.75, zorder=0)
+    axB.axvspan(1998, 2010, color=TINT_GREEN, alpha=0.85, zorder=0)
+    axB.axvspan(2010, 2022.0, color=TINT_GREY, alpha=0.65, zorder=0)
+    axB.axvspan(2022.0, 2026.8, color=TINT_RED, alpha=0.85, zorder=0)
 
     axB.plot(j_years, j_cov, color=INK, lw=0.9, zorder=2)
     for y_val, c_val in zip(j_years, j_cov):
         axB.scatter([y_val], [c_val], color=WD_RED if y_val in (2005, 2026) else INK, s=6.5, zorder=3)
 
-    proj_y = [2026, 2027, 2028, 2030]
-    proj_c = [j_cov[-1], 42.0, 78.0, 92.0]
-    axB.plot(proj_y, proj_c, color=WD_GREEN, lw=1.1, ls="--", zorder=3)
-    axB.scatter(proj_y[1:], proj_c[1:], color=WD_GREEN, s=13, zorder=4)
-
     # Unboxed Subtortin A structure inset sitting cleanly on white canvas above the 1990 curve
     add_rdkit_svg_inset(
         axB,
         "subtortin_a",
-        bounds=(0.01, 0.58, 0.33, 0.24),
+        bounds=(0.01, 0.58, 0.35, 0.24),
         lw_scale=0.19,
         box_facecolor=None,
         box_edgecolor=None,
@@ -702,20 +697,31 @@ def build_figure5() -> None:
     axB.text(1997.0, 94.5, f"1998–2004:\n{n['jnp_cov_9804']}% cited", ha="right", va="center", fontsize=4.6, fontweight="bold", color=WD_GREEN, linespacing=1.18)
     axB.text(2014.5, 97, "2005 (>100%:\narchive dates)", ha="center", va="center", fontsize=4.4, color=WD_GREY)
     axB.annotate(
-        f"2023–2026: {n['jnp_cov_2326']}%\n({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])} articles)",
-        xy=(2024.5, 1.2),
-        xytext=(2004.0, 12.0),
+        f"2016–20: {n['jnp_cov_1620']}%\n(DB lag)",
+        xy=(2018.0, 24.0),
+        xytext=(2001.0, 31.0),
         ha="center",
         va="center",
-        fontsize=4.7,
+        fontsize=4.5,
+        fontweight="bold",
+        color=WD_GREY,
+        linespacing=1.12,
+        arrowprops=dict(arrowstyle="->", color=WD_GREY, lw=0.55),
+    )
+    axB.annotate(
+        f"2023–2026: {n['jnp_cov_2326']}%\n({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])} articles)",
+        xy=(2024.5, 1.2),
+        xytext=(2002.0, 11.0),
+        ha="center",
+        va="center",
+        fontsize=4.6,
         fontweight="bold",
         color=WD_RED,
         linespacing=1.12,
         arrowprops=dict(arrowstyle="->", color=WD_RED, lw=0.6),
     )
-    axB.text(2025.8, 76, "2027 SI:\nSMILES +\nOrganism", ha="right", va="center", fontsize=4.7, fontweight="bold", color=WD_GREEN)
 
-    axB.set_xlim(1978, 2031)
+    axB.set_xlim(1978, 2027.5)
     axB.set_ylim(0, 108)
     axB.set_xticks([1980, 1995, 2010, 2025])
     axB.set_xticklabels(["1980", "1995", "2010", "2025"], fontsize=5.2)
@@ -728,7 +734,7 @@ def build_figure5() -> None:
     tag_axis(
         axB,
         "B",
-        "JNP coverage & recovery",
+        "JNP coverage in the commons",
         f"{fmt(n['jnp_pairs'])} pairs in {fmt(n['jnp_refs'])} JNP articles ({n['jnp_pct']}%)",
         x_tag=-0.22,
         y_title=1.16,
