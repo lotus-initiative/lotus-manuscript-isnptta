@@ -37,52 +37,9 @@ from palette import (
     apply_style,
     read_tsv,
     save_figure,
+    tag_axis,
     unq,
 )
-
-
-def tag_axis(
-    ax: plt.Axes,
-    tag: str,
-    title: str,
-    subtitle: str,
-    x_tag: float = -0.14,
-    y_title: float = 1.14,
-    y_sub: float = 1.05,
-) -> None:
-    """Add panel tag, title, and subtitle above an Axes."""
-    ax.text(
-        x_tag,
-        y_title,
-        tag,
-        transform=ax.transAxes,
-        fontsize=9.2,
-        fontweight="bold",
-        color=INK,
-        va="top",
-        ha="left",
-    )
-    ax.text(
-        0.0,
-        y_title,
-        title,
-        transform=ax.transAxes,
-        fontsize=7.3,
-        fontweight="bold",
-        color=INK,
-        va="top",
-        ha="left",
-    )
-    ax.text(
-        0.0,
-        y_sub,
-        subtitle,
-        transform=ax.transAxes,
-        fontsize=5.5,
-        color=WD_GREY,
-        va="top",
-        ha="left",
-    )
 
 
 # ---------------------------------------------------------------------------

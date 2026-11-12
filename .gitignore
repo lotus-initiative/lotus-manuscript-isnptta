@@ -1,14 +1,20 @@
 data/raw/lotus-export/
 .venv/
 __pycache__/
+*.pyc
 *.log
 *.aux
 manuscript_files/
 .quarto/
+.DS_Store
+.claude/
+
 # copied in by the acs format at render time
 /achemso.cls
 /achemso.bst
 /achemso-jnprdf.cfg
 /natmove.sty
 /acs-manuscript.bib
-!moteado-review.log
+
+# build artifacts
+/manuscript.tex

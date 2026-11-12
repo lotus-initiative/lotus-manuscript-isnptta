@@ -39,6 +39,7 @@ from palette import (
     draw_rdkit_svg_on_axes,
     read_tsv,
     save_figure,
+    tag_axis,
     unq,
 )
 
@@ -73,50 +74,6 @@ def load_similarity_stats() -> dict[str, tuple[int, float, float]]:
         name, hits, cutoff, time_s = line.split("\t")[:4]
         res[name] = (int(hits), float(cutoff), float(time_s))
     return res
-
-
-def panel_header(
-    ax: plt.Axes,
-    tag: str,
-    scale_title: str,
-    question: str,
-    metric_line: str,
-    x_tag: float = -0.16,
-) -> None:
-    """Render a clean, typographically aligned header with panel tag above a subplot."""
-    ax.text(
-        x_tag,
-        1.21,
-        tag,
-        transform=ax.transAxes,
-        fontsize=9.2,
-        fontweight="bold",
-        color=INK,
-        va="top",
-        ha="left",
-    )
-    ax.text(
-        0.0,
-        1.21,
-        scale_title,
-        transform=ax.transAxes,
-        fontsize=7.3,
-        fontweight="bold",
-        color=INK,
-        va="top",
-        ha="left",
-    )
-    ax.text(
-        0.0,
-        1.12,
-        f"{question}\n{metric_line}",
-        transform=ax.transAxes,
-        fontsize=5.5,
-        color=WD_GREY,
-        va="top",
-        ha="left",
-        linespacing=1.16,
-    )
 
 
 def _fmt_k(val: int) -> str:
@@ -242,13 +199,15 @@ def build_figure1() -> None:
     cbar.outline.set_linewidth(0.4)
 
     t_a = timings.get("compound_classes", 0.0) + timings.get("taxon_lineages", 0.0)
-    panel_header(
+    tag_axis(
         axA,
         "A",
         "Tree of life",
-        "Which biosynthetic classes occur where?",
-        f"138,808 classified compounds · {t_a:.1f} s",
+        f"Which biosynthetic classes occur where?\n138,808 classified compounds \u00b7 {t_a:.1f} s",
         x_tag=-0.26,
+        y_title=1.21,
+        y_sub=1.12,
+        linespacing=1.16,
     )
 
     # ------------------------------------------------------------------
@@ -293,13 +252,15 @@ def build_figure1() -> None:
         caption_size=4.6,
     )
     q_hits, _q_cut, q_time = sim_stats["quillaja"]
-    panel_header(
+    tag_axis(
         axB,
         "B",
         "Order & family",
-        "Who else makes Quillaja-like oleananes?",
-        f"{q_hits:,} similar cpds across 716 taxa · {q_time:.1f} s",
+        f"Who else makes Quillaja-like oleananes?\n{q_hits:,} similar cpds across 716 taxa · {q_time:.1f} s",
         x_tag=-0.22,
+        y_title=1.21,
+        y_sub=1.12,
+        linespacing=1.16,
     )
 
     # ------------------------------------------------------------------
@@ -364,13 +325,15 @@ def build_figure1() -> None:
         columnspacing=0.8,
     )
     t_c = timings.get("wd_nps_bioactivity_scholarly_subgraph", 33.0)
-    panel_header(
+    tag_axis(
         axC,
         "C",
         "Literature",
-        "Bioactive actinomycete metabolites, 2014–19",
-        f"{len(all_cpds_c)} cpds, {len(all_taxa_c)} taxa, {len(all_refs_c)} refs · {t_c:.0f} s",
+        f"Bioactive actinomycete metabolites, 2014–19\n{len(all_cpds_c)} cpds, {len(all_taxa_c)} taxa, {len(all_refs_c)} refs · {t_c:.0f} s",
         x_tag=-0.26,
+        y_title=1.21,
+        y_sub=1.12,
+        linespacing=1.16,
     )
 
     # ------------------------------------------------------------------
@@ -425,13 +388,15 @@ def build_figure1() -> None:
         columnspacing=0.8,
     )
     p_hits, _p_cut, p_time = sim_stats["piperine"]
-    panel_header(
+    tag_axis(
         axD,
         "D",
         "Chemical space",
-        "Where do piperine-like amides occur?",
-        f"{p_hits} similar cpds across kingdoms · {p_time:.1f} s",
+        f"Where do piperine-like amides occur?\n{p_hits} similar cpds across kingdoms · {p_time:.1f} s",
         x_tag=-0.26,
+        y_title=1.21,
+        y_sub=1.12,
+        linespacing=1.16,
     )
 
     # ------------------------------------------------------------------
@@ -516,13 +481,15 @@ def build_figure1() -> None:
         columnspacing=0.6,
     )
     t_e = timings.get("rosemary_both_names", 0.1)
-    panel_header(
+    tag_axis(
         axE,
         "E",
         "Species & synonyms",
-        "Reuniting renamed medicinal plants",
-        f"rosemary: {e_ros['new_name']} to {e_ros['unified']} cpds; 4-switch · {t_e:.1f} s",
+        f"Reuniting renamed medicinal plants\nrosemary: {e_ros['new_name']} to {e_ros['unified']} cpds; 4-switch · {t_e:.1f} s",
         x_tag=-0.22,
+        y_title=1.21,
+        y_sub=1.12,
+        linespacing=1.16,
     )
 
     # ------------------------------------------------------------------
@@ -640,13 +607,15 @@ def build_figure1() -> None:
         linespacing=1.15,
     )
 
-    panel_header(
+    tag_axis(
         axF,
         "F",
         "Constitution & stereocenter",
-        "Hyperelodione D, structure revised",
-        "2 structures on wd:Q116482353 with provenance",
+        f"Hyperelodione D, structure revised\n2 structures on wd:Q116482353 with provenance",
         x_tag=-0.16,
+        y_title=1.21,
+        y_sub=1.12,
+        linespacing=1.16,
     )
 
     save_figure(fig, "figure1_gallery")

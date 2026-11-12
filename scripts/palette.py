@@ -136,6 +136,58 @@ def save_figure(fig: plt.Figure, stem: str, out_dir: pathlib.Path | None = None,
     print(f"[fig] Wrote {pdf_path.relative_to(ROOT)} and {png_path.relative_to(ROOT)}")
 
 
+def tag_axis(
+    ax: plt.Axes,
+    tag: str,
+    title: str,
+    subtitle: str,
+    x_tag: float = -0.14,
+    y_title: float = 1.14,
+    y_sub: float = 1.05,
+    linespacing: float = 1.0,
+) -> None:
+    """Add panel tag, title, and subtitle above an Axes.
+
+    Unifies the former ``tag_axis`` (figures.py) and ``panel_header`` (showcase.py).
+    Both used identical font sizes and weights; the only differences were the
+    default *y_title*/*y_sub* offsets and the optional *linespacing* for multi-line
+    subtitles.  Callers keep their existing keyword overrides.
+    """
+    ax.text(
+        x_tag,
+        y_title,
+        tag,
+        transform=ax.transAxes,
+        fontsize=9.2,
+        fontweight="bold",
+        color=INK,
+        va="top",
+        ha="left",
+    )
+    ax.text(
+        0.0,
+        y_title,
+        title,
+        transform=ax.transAxes,
+        fontsize=7.3,
+        fontweight="bold",
+        color=INK,
+        va="top",
+        ha="left",
+    )
+    ax.text(
+        0.0,
+        y_sub,
+        subtitle,
+        transform=ax.transAxes,
+        fontsize=5.5,
+        color=WD_GREY,
+        va="top",
+        ha="left",
+        linespacing=linespacing,
+    )
+
+
 def _parse_svg_style(style_str: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for part in style_str.split(";"):

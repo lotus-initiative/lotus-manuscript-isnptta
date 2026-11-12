@@ -27,7 +27,7 @@ from palette import (
 
 def build_si_timeline() -> None:
     apply_style()
-    rows = read_tsv("data/timeline.tsv")
+    rows = read_tsv("data/raw/timeline.tsv")
     rows = sorted(rows, key=lambda r: int(r["year"]))
     n_rows = len(rows)
 
