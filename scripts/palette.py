@@ -69,7 +69,7 @@ def apply_style() -> None:
     mpl.rcParams.update(
         {
             "font.family": "sans-serif",
-            "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
             "font.size": 7.5,
             "axes.titlesize": 8.2,
             "axes.titleweight": "bold",

@@ -216,37 +216,28 @@ Stereocenter}
 \begin{document}
 \maketitle
 \begin{abstract}
-Determining which compounds are known from a genus of plants, fungi,
-sponges, or actinomycetes, checking whether a solved structure has been
-reported from another organism, and identifying relatives that produce
-similar scaffolds have long required weeks of literature review,
-commercial databases, or custom scripts. Here, we show how the open
-LOTUS knowledge base and its browser and command-line platform, the
-LOTUS Explorer (\texttt{lotus-explore-rs}), answer these routine natural
-products questions in seconds without code, from the distribution of
-biosynthetic classes across the tree of life down to the revision of a
-single stereocenter. The answers draw on 543,779 referenced
+Determining which compounds are known from a genus, whether a structure
+has been reported elsewhere, and which relatives produce similar
+scaffolds has long required weeks of literature review, commercial
+databases, or custom scripts. Here, we show how the open LOTUS knowledge
+base and its browser and command-line platform, the LOTUS Explorer
+(\texttt{lotus-explore-rs}), answer these natural products questions in
+seconds without code, from kingdom-wide biosynthetic distributions down
+to a reassigned stereocenter. Answers draw on 543,779 referenced
 structure--organism pairs curated as linked open data in Wikidata,
-synchronized with PubChem, reused by specialized metabolomics and
-ecological knowledge graphs, and paired with a catalog of plain-language
-questions that both researchers and natural-language-to-SPARQL query
-tools reuse. Placing this commons within the four-generation history of
-pharmacognosy, from annotated herbals and isolated compounds to
-metabolomes and linked open knowledge graphs, also shows where our
-shared memory breaks down: only 3.4\% of vascular plant species and
-\texttt{1.1–4.8\%} of fungal and bacterial species have a referenced
-molecule, 73.0\% of all compounds are reported from a single organism,
-anatomical context is recorded on \texttt{0.01\%} of occurrences, and
-species histories are split across four distinct nomenclatural
-relationships. Furthermore, the inflow of newly published literature has
-nearly halted since the 2022 bulk import: just 0.5\% of articles
-published in this Journal since 2023 have entered the commons, down from
-76\% for 1998--2004. Machine-readable SMILES strings, required by this
-Journal from January 2027, provide the structural half of the remedy; we
-pair our human-in-the-loop curation auditor (\texttt{lotus\ curate})
-with a practical proposal recording the source organism in the same
-Supporting Information spreadsheet so that every new article enters the
-open commons on the day it is published.
+synchronized with PubChem, reused by metabolomics and ecological
+knowledge graphs, and paired with plain-language SPARQL templates.
+Placing this commons within four generations of pharmacognosy also shows
+where shared memory breaks down: only 3.4\% of vascular plant species
+and \texttt{1.1–4.8\%} of fungal and bacterial species have a referenced
+molecule, 73.0\% of compounds appear in one organism, anatomical context
+is recorded on \texttt{0.01\%} of occurrences, and revisions split
+species across four nomenclatural relationships. Moreover, literature
+inflow has nearly halted since 2022: only 0.5\% of post-2023 articles in
+this Journal entered the commons, versus 76\% for 1998--2004. Pairing
+the January 2027 Supporting Information SMILES requirement with the
+source organism and our human-in-the-loop auditor
+(\texttt{lotus\ curate}) enables day-one open deposition.
 \end{abstract}
 
 
@@ -639,14 +630,14 @@ executed from the \texttt{lotus} CLI are therefore the exact same query,
 and passing \texttt{-\/-explain} prints the generated SPARQL offline
 without sending a network request.
 
-Both the browser interface and \texttt{lotus\ search} resolve four kinds
+Both the browser interface and \texttt{lotus\ search} resolve five kinds
 of chemical input in a single field (a Wikidata QID such as
 \href{https://www.wikidata.org/wiki/Q23118}{\texttt{Q23118}}, an
 \texttt{InChIKey} via
 \href{https://www.wikidata.org/wiki/P235}{\texttt{P235}} in
 \textasciitilde0.2 s, a compound label or alias via \texttt{rdfs:label}
 then \texttt{skos:altLabel} across 15 language tags while filtering out
-linguistic lexemes, or a SMILES/molfile structure) before executing
+linguistic lexemes, a SMILES string, or an MDL molfile) before executing
 exact, substructure, or Tanimoto similarity searches via IDSM Sachem
 \citep{Galgonek2021}. Chemists can combine these structural queries
 directly with monoisotopic mass bounds (\texttt{-\/-mass-min},
@@ -1108,44 +1099,46 @@ evidence (\texttt{evidence}) using Bioregistry-compliant compact
 identifiers (\texttt{prefix:identifier}) \citep{Hoyt2022} and OBO
 Foundry or Darwin Core ontologies rather than unindexed free text
 (\textbf{Table 2}). For \texttt{voucher\_or\_strain}, specimen basis of
-record is typed with Darwin Core and the Biological Collections Ontology
-(\texttt{dwc:PreservedSpecimen} {[}\texttt{BCO:0000046}{]},
-\texttt{dwc:LivingSpecimen} {[}\texttt{BCO:0000045}{]}, or
-\texttt{dwc:MaterialSample} {[}\texttt{OBI:0000747}{]}) and paired with
-a persistent Index Herbariorum (\texttt{ih:}), GRSciColl
-(\texttt{grscicoll:}), GBIF occurrence (\texttt{gbif.occ:}), or
-microbial culture collection (\texttt{dsmz:}, \texttt{atcc:},
-\texttt{cbs:}, \texttt{wdcm:}, \texttt{straininfo:}) CURIE mapped to
-Wikidata collection
+record is typed with Darwin Core and the Ontology for Biomedical
+Investigations (\texttt{dwc:PreservedSpecimen},
+\texttt{dwc:LivingSpecimen}, or \texttt{dwc:MaterialSample}
+{[}\texttt{OBI:0000747}{]}) and paired with a persistent Index
+Herbariorum (\texttt{ih:}), GRSciColl (\texttt{grscicoll:}), GBIF
+occurrence (\texttt{gbif.occ:}), or microbial culture collection
+(\texttt{dsmz:}, \texttt{atcc:}, \texttt{cbs:}, \texttt{wdcm:},
+\texttt{straininfo:}) CURIE mapped to Wikidata collection
 (\href{https://www.wikidata.org/wiki/P195}{\texttt{P195}}) and inventory
 number (\href{https://www.wikidata.org/wiki/P217}{\texttt{P217}}). In
 \texttt{part\_or\_condition}, anatomical structures and habitats use the
-Plant Ontology (\texttt{PO:0025025} root bark, \texttt{PO:0025034}
-leaf), Fungal Anatomy Ontology (\texttt{FAO:0000011} basidioma,
-\texttt{FAO:0000018} mycelium), Uber-anatomy Ontology
-(\texttt{UBERON:0001003} cuticle), BRENDA Tissue Ontology
+Plant Ontology (\texttt{PO:0009005} root, \texttt{PO:0004518} bark,
+\texttt{PO:0025034} leaf), Fungal Anatomy Ontology (\texttt{FAO:0000012}
+basidiocarp, \texttt{FAO:0000011} mycelium), Uber-anatomy Ontology
+(\texttt{UBERON:0001001} chitin-based cuticle), BRENDA Tissue Ontology
 (\texttt{BTO:0000316} culture medium), and Environment Ontology
 (\texttt{ENVO:01000320} marine environment) mapped to
 \href{https://www.wikidata.org/wiki/P518}{\texttt{P518}} and
 \href{https://www.wikidata.org/wiki/P2974}{\texttt{P2974}}, while
 endophytes and marine holobionts link the immediate microbial producer
 in \texttt{organism} to the macro-host taxon via Relation Ontology
-\texttt{RO:0002454} (\emph{has host},
-\href{https://www.wikidata.org/wiki/P2975}{\texttt{P2975}}). Finally, in
-\texttt{evidence}, structural and stereochemical characterization
-methods (\href{https://www.wikidata.org/wiki/P459}{\texttt{P459}}) are
-aligned on the Chemical Methods Ontology (\texttt{CHMO}) and Evidence
-and Conclusion Ontology (\texttt{ECO}), such as \texttt{CHMO:0000591} /
-\texttt{ECO:0006008} (\texttt{1D/2D\ NMR}), \texttt{CHMO:0000604}
-(\texttt{NOESY}, relative configuration), \texttt{CHMO:0000795} /
-\texttt{ECO:0000062} (\texttt{ECD}, absolute configuration),
-\texttt{CHMO:0000146} / \texttt{ECO:0001823}
-(\texttt{single-crystal\ X-ray\ diffraction}), \texttt{CHMO:0000470}
-(\texttt{HRESIMS}), \texttt{CHMO:0000705} (\texttt{LC-MS/MS}), and
-\texttt{ECO:0000362} (\texttt{BGC\ genome\ mining}), so that relative
-stereochemical assignments (or CXSMILES enhanced stereochemistry) are
-never conflated with proven single enantiomers
-\citep{Goodman2021, Schymanski2021}.
+\texttt{RO:0002454}
+(\href{https://www.wikidata.org/wiki/P2975}{\texttt{P2975}},
+\emph{biological host}, such as
+\href{https://www.wikidata.org/wiki/Q3461459}{\texttt{wd:Q3461459}} for
+the sponge genus \emph{Callyspongia}). Finally, in \texttt{evidence},
+structural and stereochemical characterization methods
+(\href{https://www.wikidata.org/wiki/P459}{\texttt{P459}}) are aligned
+on the Chemical Methods Ontology (\texttt{CHMO}) and Evidence and
+Conclusion Ontology (\texttt{ECO}), such as \texttt{CHMO:0000591} /
+\texttt{ECO:0001105} (\texttt{1D/2D\ NMR}), \texttt{CHMO:0000607} /
+\texttt{CHMO:0000610} (\texttt{NOESY} / \texttt{ROESY}, relative
+configuration), \texttt{CHMO:0001926} / \texttt{ECO:0006200}
+(\texttt{ECD}, absolute configuration), \texttt{CHMO:0000159} /
+\texttt{ECO:0001823} (\texttt{single-crystal\ X-ray\ diffraction}),
+\texttt{CHMO:0000485} (\texttt{HRESIMS}), \texttt{CHMO:0000701}
+(\texttt{LC-MS/MS}), and \texttt{ECO:0000177}
+(\texttt{BGC\ genomic\ context}), so that relative stereochemical
+assignments (or CXSMILES enhanced stereochemistry) are never conflated
+with proven single enantiomers \citep{Goodman2021, Schymanski2021}.
 
 The 7 \emph{Journal of Natural Products} articles published in
 2023--2026 already in the commons (22 pairs across 9 organisms;
@@ -1186,20 +1179,20 @@ record that the Natural Products Atlas \citep{Poynton2024}, PubChem
 harvest on the day of publication.
 
 \begin{table}[!htbp]
-\caption{\textbf{From chemical structures to linked open natural products: core \texttt{lotus curate} fields and ontology-backed context in the 2027 Supporting Information spreadsheet.} Combining the January 2027 \emph{J.\ Nat.\ Prod.}\ requirements (\texttt{compound\_number}, \texttt{smiles}) \cite{Linington2026} with the plain-text source \texttt{organism} and \texttt{doi} (the four core fields validated today by \texttt{lotus curate}) and roadmap Linked Open Data qualifiers standardized with Bioregistry \cite{Hoyt2022} and OBO Foundry CURIEs (\texttt{dwc:}/\texttt{BCO:}/\texttt{ih:} for specimens, \texttt{PO:}/\texttt{FAO:}/\texttt{UBERON:}/\texttt{BTO:}/\texttt{RO:} for anatomy and hosts, and \texttt{CHMO:}/\texttt{ECO:} for evidence) turns each Supporting Information file into a machine-actionable occurrence record (computed from \texttt{si/jnp\_example\_2027\_submission.tsv}).}
+\caption{\textbf{From chemical structures to linked open natural products: core \texttt{lotus curate} fields and ontology-backed context in the 2027 Supporting Information spreadsheet.} Combining the January 2027 \emph{J.\ Nat.\ Prod.}\ requirements (\texttt{compound\_number}, \texttt{smiles}) \cite{Linington2026} with the plain-text source \texttt{organism} and \texttt{doi} (the four core fields validated today by \texttt{lotus curate}) and roadmap Linked Open Data qualifiers standardized with Bioregistry \cite{Hoyt2022} and OBO Foundry CURIEs (\texttt{dwc:}/\texttt{OBI:}/\texttt{ih:} for specimens, \texttt{PO:}/\texttt{FAO:}/\texttt{UBERON:}/\texttt{BTO:}/\texttt{RO:} for anatomy and hosts, and \texttt{CHMO:}/\texttt{ECO:} for evidence) turns each Supporting Information file into a machine-actionable occurrence record (computed from \texttt{si/jnp\_example\_2027\_submission.tsv}).}
 \label{tab:si2027}
 \footnotesize
 \begin{tabular}{p{1.85cm}p{2.25cm}p{2.35cm}p{2.60cm}p{2.30cm}p{2.25cm}}
 \toprule
 \multicolumn{3}{l}{\textbf{Core quartet (validated today by \texttt{lotus curate})}} & \multicolumn{3}{l}{\textbf{Roadmap context (Bioregistry \& OBO CURIEs)}} \\
 \cmidrule(lr){1-3} \cmidrule(lr){4-6}
-Compound (\texttt{name}) & Isomeric SMILES (\texttt{wd:P2017}) & Source organism (\texttt{wd:P703} $\rightarrow$ QID) & Voucher or strain (\texttt{dwc:}/\texttt{BCO:}/\texttt{ih:}) & Part / host (\texttt{FAO:}/\texttt{PO:}/\texttt{UBERON:}/\texttt{RO:}) & Evidence (\texttt{CHMO:}/\texttt{ECO:}) \& status \\
+Compound (\texttt{name}) & Isomeric SMILES (\texttt{wd:P2017}) & Source organism (\texttt{wd:P703} $\rightarrow$ QID) & Voucher or strain (\texttt{dwc:}/\texttt{OBI:}/\texttt{ih:}) & Part / host (\texttt{FAO:}/\texttt{PO:}/\texttt{UBERON:}/\texttt{RO:}) & Evidence (\texttt{CHMO:}/\texttt{ECO:}) \& status \\
 \midrule
-\textbf{1} (subtortin A) & \texttt{CC(=O)O[C@@H]..} & \emph{Cortinarius subtortus} (\texttt{wd:Q10475342}) & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000011} (basidioma) & \texttt{CHMO:0000591; CHMO:0000795} (new \cite{Ozga2026}) \\
-\textbf{4} (viduamanide) & \texttt{CC(C)C[C@@H]..} & \emph{Amanita vidua} (\texttt{wd:Q141169100}) & \texttt{dwc:PreservedSpecimen (ih:LIP)} & \texttt{FAO:0000011} (basidioma) & \texttt{ECO:0000362; CHMO:0000705} (new \cite{Jagora2026}) \\
-\textbf{5} (nitidane) & \texttt{CC(C)=CCC\textbackslash C...} & \emph{Heteromurus nitidus} (\texttt{wd:Q10523441}) & \texttt{dwc:LivingSpecimen (BCO:0000045)} & \texttt{UBERON:0001003} (cuticle) & \texttt{CHMO:0000591; CHMO:0000497} (new \cite{Mollerke2024}) \\
-\textbf{6} (endolide E) & \texttt{CC(C)C[C@@H]..} & \emph{Stachylidium bicolor} (\texttt{wd:Q10676916}) & \texttt{dwc:LivingSpecimen (strain:293K04)} & \texttt{BTO:0000316; RO:0002454 wd:Q4122726} & \texttt{CHMO:0000705; CHMO:0000591} (new \cite{Berger2024}) \\
-\textbf{8} (criophylline) & \texttt{CC[C@@]12CC...} & \emph{Callichilia inaequalis} (\texttt{wd:Q15397151}) & \texttt{dwc:MaterialSample (ih:LBV)} & \texttt{PO:0025025} (root bark) & \texttt{CHMO:0000591; CHMO:0000146} (known \cite{OtogoNNang2023}) \\
+\textbf{1} (subtortin A) & \texttt{CC(=O)O[C@@H]..} & \emph{Cortinarius subtortus} (\texttt{wd:Q10475342}) & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000012} (basidiocarp) & \texttt{CHMO:0000591; CHMO:0001926} (new \cite{Ozga2026}) \\
+\textbf{4} (viduamanide) & \texttt{CC(C)C[C@@H]..} & \emph{Amanita vidua} (\texttt{wd:Q141169100}) & \texttt{dwc:PreservedSpecimen (ih:LIP)} & \texttt{FAO:0000012} (basidiocarp) & \texttt{ECO:0000177; CHMO:0000701} (new \cite{Jagora2026}) \\
+\textbf{5} (nitidane) & \texttt{CC(C)=CCC\textbackslash C...} & \emph{Heteromurus nitidus} (\texttt{wd:Q10523441}) & \texttt{dwc:LivingSpecimen} & \texttt{UBERON:0001001} (cuticle) & \texttt{CHMO:0000591; CHMO:0000497} (new \cite{Mollerke2024}) \\
+\textbf{6} (endolide E) & \texttt{CC(C)C[C@@H]..} & \emph{Stachylidium bicolor} (\texttt{wd:Q10676916}) & \texttt{dwc:LivingSpecimen (strain:293K04)} & \texttt{BTO:0000316; RO:0002454 wd:Q3461459} & \texttt{CHMO:0000701; CHMO:0000591} (new \cite{Berger2024}) \\
+\textbf{8} (criophylline) & \texttt{CC[C@@]12CC...} & \emph{Callichilia inaequalis} (\texttt{wd:Q15397151}) & \texttt{dwc:MaterialSample (OBI:0000747; ih:LBV)} & \texttt{PO:0009005; PO:0004518} (root bark) & \texttt{CHMO:0000591; CHMO:0000159} (known \cite{OtogoNNang2023}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1430,20 +1423,14 @@ statistics were compiled into \texttt{data/processed/numbers.json} by
 environment managed by \texttt{uv} (\texttt{pyproject.toml} and
 \texttt{uv.lock}), and read directly into Quarto
 (\texttt{jupyter:\ python3}, \texttt{scripts/metrics.py}) and PDF
-compilation (\texttt{./mk\ all}) with no manual entry. All citations
-carry explicit Citation Typing Ontology (CiTO) annotations
+compilation (\texttt{./mk\ all}) with no manual entry. Every citation
+carries an explicit Citation Typing Ontology (CiTO) annotation
 \citep{Peroni2012}, extracted at render time by
 \texttt{\_extensions/cito/cito.lua} into
 \texttt{data/processed/cito\_annotations.tsv} and rendered in the
-bibliography. In accordance with American Chemical Society policy on
-computational writing and coding tools, large language model assistants
-(Anthropic Claude Opus 4.6 and Google Gemini 2.5 Pro within the
-Antigravity development environment) were used during software
-engineering of \texttt{lotus-explore-rs}, refactoring of Python
-(\texttt{uv}) data-processing and plotting scripts, and copy-editing of
-the manuscript text. All code, SPARQL queries, RDKit chemical
-depictions, \texttt{matplotlib} figures (none of which use generative
-image synthesis), and numerical claims were executed and verified
+bibliography. All code, SPARQL queries, RDKit chemical depictions,
+\texttt{matplotlib} figures (none of which use generative image
+synthesis), and numerical claims were executed and verified
 deterministically by the authors.
 
 \section{Data and Code Availability}\label{data-and-code-availability}

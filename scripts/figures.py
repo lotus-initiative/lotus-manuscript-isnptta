@@ -401,7 +401,7 @@ def build_figure4() -> None:
     x_tpc = np.array([float(r["n_taxa"]) for r in tpc])
     y_tpc = np.array([float(r["compounds"]) for r in tpc])
 
-    axB.scatter(x_cpt, y_cpt, s=9, color=WD_BLUE, alpha=0.72, label="Compounds/taxon (48% <= 5)")
+    axB.scatter(x_cpt, y_cpt, s=9, color=WD_BLUE, alpha=0.72, label="Compounds/taxon (48% \u2264 5)")
     axB.scatter(x_tpc, y_tpc, s=9, color=WD_RED, alpha=0.72, label="Taxa/compound (73% in 1 taxon)")
 
     # Highlight the two k=1 singleton points with larger ringed markers
@@ -438,7 +438,7 @@ def build_figure4() -> None:
         arrowprops=dict(arrowstyle="->", color=WD_RED, lw=0.65),
     )
     axB.annotate(
-        f"k = 1: {fmt(n['taxa_single'])} taxa ({n['taxa_single_pct']}%) have 1 cpd;\n{n['taxa_le5_pct']}% have <= 5 compounds",
+        f"k = 1: {fmt(n['taxa_single'])} taxa ({n['taxa_single_pct']}%) have 1 cpd;\n{n['taxa_le5_pct']}% have \u2264 5 compounds",
         xy=(1.08, float(n["taxa_single"])),
         xytext=(12.0, 1100),
         fontsize=5.0,
@@ -473,10 +473,10 @@ def build_figure4() -> None:
         "Replacement name\n(P694 / P12764)",
     ][::-1]
     sw_ex = [
-        f"e.g., Leontopodium nivale (0 -> {n['edelweiss_uni']} cpds)",
-        f"e.g., Houpoea officinalis (0 -> {n['magnolia_bas']} cpds)",
-        f"e.g., Gonyaulax tamarensis ({n['dino_old']} -> {n['dino_uni']} cpds)",
-        f"e.g., Salvia rosmarinus ({g['E_new']} -> {g['E_unified']} cpds)",
+        f"e.g., Leontopodium nivale (0 \u2192 {n['edelweiss_uni']} cpds)",
+        f"e.g., Houpoea officinalis (0 \u2192 {n['magnolia_bas']} cpds)",
+        f"e.g., Gonyaulax tamarensis ({n['dino_old']} \u2192 {n['dino_uni']} cpds)",
+        f"e.g., Salvia rosmarinus ({g['E_new']} \u2192 {g['E_unified']} cpds)",
     ][::-1]
     sw_occ = [int(r["?occurrences_only_under_linked_name"]) for r in sw_rows][::-1]
     sw_tax = [int(r["?taxa"]) for r in sw_rows][::-1]
@@ -816,21 +816,21 @@ def build_figure6() -> None:
     )
 
     si_fields = [
-        ("name/smiles:", "1 (Subtortin A) · CC(=O)O[C@@H]1...", WD_RED),
-        ("organism:", "Cortinarius subtortus -> wd:Q10475342", WD_BLUE),
+        ("name/smiles:", "1 (Subtortin A) \u00b7 CC(=O)O[C@@H]1...", WD_RED),
+        ("organism:", "Cortinarius subtortus \u2192 wd:Q10475342", WD_BLUE),
         ("doi:", "10.1021/acs.jnatprod.6c00850 (pr:P248)", WD_BLUE),
-        ("roadmap CURIEs:", "dwc:PreservedSpecimen · FAO:0000011 · CHMO:0000591", WD_GREY),
+        ("context:", "dwc:PreservedSpecimen \u00b7 FAO:0000012 \u00b7 CHMO:0000591", WD_GREY),
     ]
     for idx, (col_k, col_v, dot_c) in enumerate(si_fields):
         yy = 8.58 - idx * 0.46
         axA.scatter([0.16], [yy], color=dot_c, s=11, zorder=3)
         axA.text(0.34, yy, col_k, fontsize=4.0, family="monospace", fontweight="bold", color=INK, va="center")
-        axA.text(2.15, yy, col_v, fontsize=4.0, color=WD_GREY, va="center")
+        axA.text(2.24, yy, col_v, fontsize=3.95, color=WD_GREY, va="center")
 
     add_rdkit_svg_inset(
         axA,
         "subtortin_a",
-        bounds=(0.68, 0.68, 0.32, 0.25),
+        bounds=(0.70, 0.70, 0.30, 0.24),
         lw_scale=0.19,
         box_facecolor=None,
         box_edgecolor=None,
@@ -849,7 +849,7 @@ def build_figure6() -> None:
     axA.text(
         0.05,
         5.74,
-        "2. PRE-SUBMISSION AUDIT · lotus curate (WASM & CLI, NO --apply)",
+        "2. PRE-SUBMISSION AUDIT \u00b7 lotus curate (WASM & CLI, NO --apply)",
         fontsize=4.8,
         fontweight="bold",
         color=INK,
@@ -858,7 +858,7 @@ def build_figure6() -> None:
     axA.text(
         0.05,
         5.26,
-        "SMILES -> InChIKey (P235) · Taxon + 4-switch synonyms (P225/P1843) · DOI (P356)",
+        "SMILES \u2192 InChIKey (P235) \u00b7 Taxon + 4-switch synonyms (P225/P1843) \u00b7 DOI (P356)",
         fontsize=4.0,
         color=WD_GREY,
         va="center",
@@ -894,8 +894,8 @@ def build_figure6() -> None:
     axA.text(
         0.05,
         2.24,
-        "3. DAY-ONE LINKED COMMONS · Compound (P235) --[P703]--> Taxon --[P248]--> DOI",
-        fontsize=4.7,
+        "3. DAY-ONE LINKED COMMONS \u00b7 Compound (P235) \u2192 P703 \u2192 Taxon \u2192 P248 \u2192 DOI",
+        fontsize=4.65,
         fontweight="bold",
         color=WD_GREEN,
         va="center",
@@ -969,42 +969,45 @@ def build_figure6() -> None:
         t_val = targ_pct[idx]
         # Full 0-100% subtle background track
         axB.plot([0, 100], [idx, idx], color="#F0F0F0", lw=2.5, solid_capstyle="round", zorder=1)
-        # Active arrow from 2026 baseline to 2030 target
-        axB.annotate(
-            "",
-            xy=(t_val - 1.2, idx),
-            xytext=(b_val + 1.0, idx),
-            arrowprops=dict(arrowstyle="-|>,head_length=0.28,head_width=0.16", color=WD_GREEN, lw=1.4),
-            zorder=2,
-        )
-        axB.scatter([b_val], [idx], color=WD_RED, edgecolor="white", linewidth=0.6, s=42, zorder=4)
-        axB.scatter([t_val], [idx], color=WD_GREEN, edgecolor="white", linewidth=0.6, s=46, zorder=4)
+        # Active connecting segment / arrow from 2026 baseline to 2030 target
+        if t_val - b_val > 12.0:
+            axB.annotate(
+                "",
+                xy=(t_val - 2.0, idx),
+                xytext=(b_val + 2.0, idx),
+                arrowprops=dict(arrowstyle="-|>,head_length=0.22,head_width=0.13", color=WD_GREEN, lw=1.25),
+                zorder=2,
+            )
+        else:
+            axB.plot([b_val, t_val], [idx, idx], color=WD_GREEN, lw=1.25, zorder=2)
+        axB.scatter([b_val], [idx], color=WD_RED, edgecolor="white", linewidth=0.55, s=30, zorder=4)
+        axB.scatter([t_val], [idx], color=WD_GREEN, edgecolor="white", linewidth=0.55, s=34, zorder=4)
 
         # Clean label placement above/beside the dots
         axB.text(
             b_val,
-            idx + 0.25,
+            idx + 0.24,
             base_short[idx],
             ha="left" if b_val < 50 else "right",
             va="bottom",
-            fontsize=4.7,
+            fontsize=4.65,
             fontweight="bold",
             color=WD_RED,
         )
         axB.text(
-            t_val + 2.5,
+            t_val + 3.0,
             idx - 0.02,
             targ_short[idx],
             ha="left",
             va="center",
-            fontsize=4.9,
+            fontsize=4.75,
             fontweight="bold",
             color=WD_GREEN,
         )
 
     axB.set_yticks(y_pos)
-    axB.set_yticklabels(metrics_lbl, fontsize=5.3, fontweight="bold")
-    axB.set_xlim(-3, 152)
+    axB.set_yticklabels(metrics_lbl, fontsize=5.2, fontweight="bold")
+    axB.set_xlim(-4, 168)
     axB.set_ylim(-0.45, len(metrics_lbl) - 0.35)
     axB.set_xticks([0, 25, 50, 75, 100])
     axB.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.4)

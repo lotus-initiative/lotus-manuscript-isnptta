@@ -60,7 +60,7 @@ Fifteen historical milestones from Dioscorides' *De materia medica* (ca. 60 CE) 
 
 ## 2. Ready-to-Use 2027 Supporting Information Spreadsheet Schema
 
-The 2027 Supporting Information template (`si/structure_organism_template.tsv`, \textbf{Table S1}) separates the **four core occurrence fields already parsed and validated by `lotus curate` today** (`name`, `smiles`, `organism`, and `doi` in `crates/lotus-curation/src/input.rs`) from **proposed linked open data context columns** (`status`, `voucher_or_strain`, `part_or_condition`, `observation`, and `evidence`). Rather than leaving specimen vouchers, biological parts, and analytical methods as unindexed free text, the roadmap columns use Bioregistry-compliant compact identifiers (\url{https://bioregistry.io}, `prefix:identifier`) and OBO Foundry / Darwin Core ontologies (`dwc:`, `BCO:`, `OBI:`, `ih:`, `dsmz:`, `PO:`, `FAO:`, `UBERON:`, `BTO:`, `ENVO:`, `RO:`, `CHMO:`, and `ECO:`).
+The 2027 Supporting Information template (`si/structure_organism_template.tsv`, \textbf{Table S1}) separates the **four core occurrence fields already parsed and validated by `lotus curate` today** (`name`, `smiles`, `organism`, and `doi` in `crates/lotus-curation/src/input.rs`) from **proposed linked open data context columns** (`status`, `voucher_or_strain`, `part_or_condition`, `observation`, and `evidence`). Rather than leaving specimen vouchers, biological parts, and analytical methods as unindexed free text, the roadmap columns use Bioregistry-compliant compact identifiers (\url{https://bioregistry.io}, `prefix:identifier`) and OBO Foundry / Darwin Core ontologies (`dwc:`, `OBI:`, `ih:`, `dsmz:`, `PO:`, `FAO:`, `UBERON:`, `BTO:`, `ENVO:`, `RO:`, `CHMO:`, and `ECO:`).
 
 ```{=latex}
 \begin{table}[!htbp]
@@ -78,9 +78,9 @@ Column header & Scope \& status & Ontology / RDF mapping & Description and CURIE
 \texttt{doi} & Implemented (\texttt{lotus curate}) & \texttt{pr:P248} (\emph{stated in}) / \texttt{wd:P356} & Article DOI resolved to reference QID (e.g., \texttt{10.1021/acs.jnatprod.6c00850}) \\
 \midrule
 \texttt{status} & Roadmap (controlled) & Curation provenance & \texttt{new} (newly characterized) or \texttt{known} (re-isolated in this study) \\
-\texttt{voucher\_or\_strain} & Roadmap (CURIE) & \texttt{dwc:basisOfRecord} / \texttt{BCO} + \texttt{wd:P195} / \texttt{wd:P217} & \texttt{dwc:PreservedSpecimen (BCO:0000046; ih:MPU)} or \texttt{dwc:LivingSpecimen (BCO:0000045; dsmz:DSM...)} \\
-\texttt{part\_or\_condition} & Roadmap (CURIE) & \texttt{PO} / \texttt{FAO} / \texttt{UBERON} / \texttt{BTO} / \texttt{ENVO} / \texttt{RO} (\texttt{wd:P518}, \texttt{wd:P2974}, \texttt{wd:P2975}) & \texttt{PO:0025025} (root bark), \texttt{FAO:0000011} (basidioma), \texttt{UBERON:0001003} (cuticle), \texttt{BTO:0000316; RO:0002454 wd:Q4122726} \\
-\texttt{evidence} & Roadmap (CURIE) & \texttt{CHMO} / \texttt{ECO} (\texttt{wd:P459} \emph{determination method}) & \texttt{CHMO:0000591} (NMR); \texttt{CHMO:0000470} (HRESIMS); \texttt{CHMO:0000795} (ECD); \texttt{CHMO:0000146} (X-ray) \\
+\texttt{voucher\_or\_strain} & Roadmap (CURIE) & \texttt{dwc:basisOfRecord} / \texttt{OBI} + \texttt{wd:P195} / \texttt{wd:P217} & \texttt{dwc:PreservedSpecimen (ih:MPU)}, \texttt{dwc:LivingSpecimen (dsmz:DSM...)}, or \texttt{dwc:MaterialSample (OBI:0000747)} \\
+\texttt{part\_or\_condition} & Roadmap (CURIE) & \texttt{PO} / \texttt{FAO} / \texttt{UBERON} / \texttt{BTO} / \texttt{ENVO} / \texttt{RO} (\texttt{wd:P518}, \texttt{wd:P2974}, \texttt{wd:P2975}) & \texttt{PO:0009005; PO:0004518} (root bark), \texttt{FAO:0000012} (basidiocarp), \texttt{UBERON:0001001} (cuticle), \texttt{BTO:0000316; RO:0002454 wd:Q3461459} \\
+\texttt{evidence} & Roadmap (CURIE) & \texttt{CHMO} / \texttt{ECO} (\texttt{wd:P459} \emph{determination method}) & \texttt{CHMO:0000591} (NMR); \texttt{CHMO:0000485} (HRESIMS); \texttt{CHMO:0001926} (ECD); \texttt{CHMO:0000159} (X-ray) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -89,7 +89,7 @@ Column header & Scope \& status & Ontology / RDF mapping & Description and CURIE
 ## 3. Worked 2027 Supporting Information Submission Example
 
 To verify the workflow on real literature, we assembled 12 representative compound–organism records across the *Journal of Natural Products* articles published in 2023–2026 currently present in the open commons (`si/jnp_example_2027_submission.tsv`) and ran `lotus curate si/jnp_example_2027_submission.tsv --format tsv`.
-Across the four core columns currently handled by `lotus curate` (`name`, `smiles`, `organism`, and `doi`), all 12 rows canonicalized their SMILES and InChIKeys, resolved their Wikidata compound and taxon items, verified the *found in taxon* (`wd:P703`) and *stated in* (`pr:P248`) statements, and returned status `existing_complete`, while the roadmap columns illustrate standardized `dwc:`/`BCO:`, `PO:`/`FAO:`/`UBERON:`/`BTO:`/`RO:`, and `CHMO:`/`ECO:` CURIEs (\textbf{Table S2}).
+Across the four core columns currently handled by `lotus curate` (`name`, `smiles`, `organism`, and `doi`), all 12 rows canonicalized their SMILES and InChIKeys, resolved their Wikidata compound and taxon items, verified the *found in taxon* (`wd:P703`) and *stated in* (`pr:P248`) statements, and returned status `existing_complete`, while the roadmap columns illustrate standardized `dwc:`/`OBI:`/`ih:`, `PO:`/`FAO:`/`UBERON:`/`BTO:`/`RO:`, and `CHMO:`/`ECO:` CURIEs (\textbf{Table S2}).
 
 ```{=latex}
 \begin{table}[!htbp]
@@ -98,20 +98,20 @@ Across the four core columns currently handled by `lotus curate` (`name`, `smile
 \scriptsize
 \begin{tabular}{p{0.35cm}p{2.15cm}p{0.80cm}p{2.10cm}p{2.65cm}p{2.45cm}p{2.20cm}p{1.65cm}}
 \toprule
-No. & Name & Status & Organism (\texttt{wd:P703}) & Voucher / strain (\texttt{dwc:}/\texttt{BCO:}/\texttt{ih:}) & Part / host (\texttt{PO:}/\texttt{FAO:}/\texttt{UBERON:}/\texttt{BTO:}) & Evidence (\texttt{CHMO:}/\texttt{ECO:}) & \texttt{lotus curate} \\
+No. & Name & Status & Organism (\texttt{wd:P703}) & Voucher / strain (\texttt{dwc:}/\texttt{OBI:}/\texttt{ih:}) & Part / host (\texttt{PO:}/\texttt{FAO:}/\texttt{UBERON:}/\texttt{BTO:}) & Evidence (\texttt{CHMO:}/\texttt{ECO:}) & \texttt{lotus curate} \\
 \midrule
-1 & Subtortin A & new & \emph{Cortinarius subtortus} & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000011} (basidioma) & \texttt{CHMO:0000591; CHMO:0000470; CHMO:0000795} & \texttt{existing\_complete} \\
-2 & Subtortin B & new & \emph{Cortinarius subtortus} & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000011} (basidioma) & \texttt{CHMO:0000591; CHMO:0000470; CHMO:0000795} & \texttt{existing\_complete} \\
-3 & Subtortin C & new & \emph{Cortinarius subtortus} & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000011} (basidioma) & \texttt{CHMO:0000591; CHMO:0000470; CHMO:0000795} & \texttt{existing\_complete} \\
-4 & Viduamanide & new & \emph{Amanita vidua} & \texttt{dwc:PreservedSpecimen (ih:LIP)} & \texttt{FAO:0000011} (basidioma) & \texttt{ECO:0000362; CHMO:0000705; CHMO:0000591} & \texttt{existing\_complete} \\
-5 & Nitidane & new & \emph{Heteromurus nitidus} & \texttt{dwc:LivingSpecimen (BCO:0000045)} & \texttt{UBERON:0001003} (cuticle) & \texttt{CHMO:0000591; CHMO:0000497} & \texttt{existing\_complete} \\
-6 & Endolide E & new & \emph{Stachylidium bicolor} & \texttt{dwc:LivingSpecimen (strain:293K04)} & \texttt{BTO:0000316; RO:0002454 wd:Q4122726} & \texttt{CHMO:0000705; CHMO:0000591} & \texttt{existing\_complete} \\
-7 & Endolide F & new & \emph{Stachylidium bicolor} & \texttt{dwc:LivingSpecimen (strain:293K04)} & \texttt{BTO:0000316; RO:0002454 wd:Q4122726} & \texttt{CHMO:0000705; CHMO:0000591} & \texttt{existing\_complete} \\
-8 & Criophylline & known & \emph{Callichilia inaequalis} & \texttt{dwc:MaterialSample (ih:LBV)} & \texttt{PO:0025025} (root bark) & \texttt{CHMO:0000591; CHMO:0000146; CHMO:0000705} & \texttt{existing\_complete} \\
-9 & 14$'$-$O$-sulfocriophylline & new & \emph{Callichilia inaequalis} & \texttt{dwc:PreservedSpecimen (ih:LBV)} & \texttt{PO:0025025} (root bark) & \texttt{CHMO:0000705; CHMO:0000591} & \texttt{existing\_complete} \\
-10 & 14$'$-hydroxycriophylline & new & \emph{Callichilia inaequalis} & \texttt{dwc:PreservedSpecimen (ih:LBV)} & \texttt{PO:0025025} (root bark) & \texttt{CHMO:0000705; CHMO:0000591} & \texttt{existing\_complete} \\
-11 & Corynoxine & known & \emph{Mitragyna speciosa} & \texttt{dwc:LivingSpecimen (BCO:0000045)} & \texttt{PO:0025034} (leaf) & \texttt{CHMO:0000705; CHMO:0000591} & \texttt{existing\_complete} \\
-12 & Corynantheidine & known & \emph{Mitragyna speciosa} & \texttt{dwc:LivingSpecimen (BCO:0000045)} & \texttt{PO:0025034} (leaf) & \texttt{CHMO:0000705; CHMO:0000591} & \texttt{existing\_complete} \\
+1 & Subtortin A & new & \emph{Cortinarius subtortus} & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000012} (basidiocarp) & \texttt{CHMO:0000591; CHMO:0000485; CHMO:0001926} & \texttt{existing\_complete} \\
+2 & Subtortin B & new & \emph{Cortinarius subtortus} & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000012} (basidiocarp) & \texttt{CHMO:0000591; CHMO:0000485; CHMO:0001926} & \texttt{existing\_complete} \\
+3 & Subtortin C & new & \emph{Cortinarius subtortus} & \texttt{dwc:PreservedSpecimen (ih:MPU)} & \texttt{FAO:0000012} (basidiocarp) & \texttt{CHMO:0000591; CHMO:0000485; CHMO:0001926} & \texttt{existing\_complete} \\
+4 & Viduamanide & new & \emph{Amanita vidua} & \texttt{dwc:PreservedSpecimen (ih:LIP)} & \texttt{FAO:0000012} (basidiocarp) & \texttt{ECO:0000177; CHMO:0000701; CHMO:0000591} & \texttt{existing\_complete} \\
+5 & Nitidane & new & \emph{Heteromurus nitidus} & \texttt{dwc:LivingSpecimen} & \texttt{UBERON:0001001} (cuticle) & \texttt{CHMO:0000591; CHMO:0000497} & \texttt{existing\_complete} \\
+6 & Endolide E & new & \emph{Stachylidium bicolor} & \texttt{dwc:LivingSpecimen (strain:293K04)} & \texttt{BTO:0000316; RO:0002454 wd:Q3461459} & \texttt{CHMO:0000701; CHMO:0000591} & \texttt{existing\_complete} \\
+7 & Endolide F & new & \emph{Stachylidium bicolor} & \texttt{dwc:LivingSpecimen (strain:293K04)} & \texttt{BTO:0000316; RO:0002454 wd:Q3461459} & \texttt{CHMO:0000701; CHMO:0000591} & \texttt{existing\_complete} \\
+8 & Criophylline & known & \emph{Callichilia inaequalis} & \texttt{dwc:MaterialSample (OBI:0000747; ih:LBV)} & \texttt{PO:0009005; PO:0004518} (root bark) & \texttt{CHMO:0000591; CHMO:0000159; CHMO:0000701} & \texttt{existing\_complete} \\
+9 & 14$'$-$O$-sulfocriophylline & new & \emph{Callichilia inaequalis} & \texttt{dwc:PreservedSpecimen (ih:LBV)} & \texttt{PO:0009005; PO:0004518} (root bark) & \texttt{CHMO:0000701; CHMO:0000591} & \texttt{existing\_complete} \\
+10 & 14$'$-hydroxycriophylline & new & \emph{Callichilia inaequalis} & \texttt{dwc:PreservedSpecimen (ih:LBV)} & \texttt{PO:0009005; PO:0004518} (root bark) & \texttt{CHMO:0000701; CHMO:0000591} & \texttt{existing\_complete} \\
+11 & Corynoxine & known & \emph{Mitragyna speciosa} & \texttt{dwc:LivingSpecimen} & \texttt{PO:0025034} (leaf) & \texttt{CHMO:0000701; CHMO:0000591} & \texttt{existing\_complete} \\
+12 & Corynantheidine & known & \emph{Mitragyna speciosa} & \texttt{dwc:LivingSpecimen} & \texttt{PO:0025034} (leaf) & \texttt{CHMO:0000701; CHMO:0000591} & \texttt{existing\_complete} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -129,9 +129,9 @@ The following draft addendum (`si/editorial_addendum_proposal.md`) is provided a
 > 1. **Core occurrence quartet (validated today by `lotus curate` at \url{https://lotus.nprod.net}):** `compound_number` and `name` (`rdfs:label`), stereo-complete `smiles` (`wd:P2017`, canonicalized locally to `wd:P235` InChIKey), plain-text `organism` (resolved automatically across accepted names, synonyms, basionyms, protonyms, and replacement names to `wd:Q...`, `ncbitaxon:`, `gbif:`, or `wfo:` for `wd:P703` *found in taxon*), and article `doi` (`wd:P356` $\rightarrow$ `pr:P248` *stated in*).
 > 2. **Linked Open Data context columns (standardized with Bioregistry and OBO Foundry CURIEs for upcoming qualifier ingestion):**
 >    - `status`: `new` or `known` (explicitly capturing re-isolated known compounds).
->    - `voucher_or_strain`: Darwin Core / Biological Collections Ontology basis of record (`dwc:PreservedSpecimen` [`BCO:0000046`], `dwc:LivingSpecimen` [`BCO:0000045`], or `dwc:MaterialSample` [`OBI:0000747`]) paired with a Bioregistry-prefixed institution or strain CURIE (`ih:<INSTITUTION>:<ID>`, `grscicoll:...`, `gbif.occ:...`, `dsmz:DSM...`, `atcc:...`, `cbs:...`, `wdcm:...`, `straininfo:...`; `wd:P195` / `wd:P217`).
->    - `part_or_condition`: OBO Foundry anatomical or environmental ontology CURIEs from the Plant Ontology (`PO:0025025` root bark, `PO:0025034` leaf), Fungal Anatomy Ontology (`FAO:0000011` basidioma, `FAO:0000018` mycelium), Uber-anatomy Ontology (`UBERON:0001003` cuticle), BRENDA Tissue Ontology (`BTO:0000316` culture medium), and Environment Ontology (`ENVO:01000320` marine environment) mapped to `wd:P518` / `wd:P2974`, plus Relation Ontology `RO:0002454` (*has host*, `wd:P2975`) with the host taxon CURIE for endophytes and marine holobionts.
->    - `evidence`: Chemical Methods Ontology (`CHMO`) and Evidence \& Conclusion Ontology (`ECO`) CURIEs mapped to `wd:P459` (*determination method*): `CHMO:0000591` / `ECO:0006008` (1D/2D NMR), `CHMO:0000604` (NOESY, relative configuration), `CHMO:0000795` / `ECO:0000062` (ECD, absolute configuration), `CHMO:0000146` / `ECO:0001823` (single-crystal X-ray diffraction), `CHMO:0000470` (HRESIMS), `CHMO:0000705` (LC-MS/MS), `CHMO:0000497` (GC-MS), and `ECO:0000362` (BGC genome mining).
+>    - `voucher_or_strain`: Specimen basis of record from Darwin Core and the Ontology for Biomedical Investigations (`dwc:PreservedSpecimen`, `dwc:LivingSpecimen`, or `dwc:MaterialSample` [`OBI:0000747`]) paired with a Bioregistry-prefixed institution or strain CURIE (`ih:<INSTITUTION>:<ID>`, `grscicoll:...`, `gbif.occ:...`, `dsmz:DSM...`, `atcc:...`, `cbs:...`, `wdcm:...`, `straininfo:...`; `wd:P195` / `wd:P217`).
+>    - `part_or_condition`: OBO Foundry anatomical or environmental ontology CURIEs from the Plant Ontology (`PO:0009005` root, `PO:0004518` bark, `PO:0025034` leaf), Fungal Anatomy Ontology (`FAO:0000012` basidiocarp, `FAO:0000011` mycelium), Uber-anatomy Ontology (`UBERON:0001001` chitin-based cuticle), BRENDA Tissue Ontology (`BTO:0000316` culture medium), and Environment Ontology (`ENVO:01000320` marine environment) mapped to `wd:P518` / `wd:P2974`, plus Relation Ontology `RO:0002454` (*has host*, `wd:P2975`) with the host taxon CURIE (e.g., `wd:Q3461459` *Callyspongia*) for endophytes and marine holobionts.
+>    - `evidence`: Chemical Methods Ontology (`CHMO`) and Evidence \& Conclusion Ontology (`ECO`) CURIEs mapped to `wd:P459` (*determination method*): `CHMO:0000591` / `ECO:0001105` (1D/2D NMR), `CHMO:0000607` (NOESY, relative configuration), `CHMO:0000610` (ROESY), `CHMO:0001926` / `ECO:0006200` (ECD, absolute configuration), `CHMO:0000159` / `ECO:0001823` (single-crystal X-ray diffraction), `CHMO:0000485` / `ECO:0001096` (HRESIMS), `CHMO:0000701` (LC-MS/MS), `CHMO:0000497` (GC-MS), and `ECO:0000177` (BGC genomic context).
 
 ## 5. Machine-Readable CiTO Annotations and Reproducible Pipeline Files
 

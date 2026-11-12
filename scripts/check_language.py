@@ -39,6 +39,24 @@ PROSE_FILES = [
 ]
 
 MAX_BODY_SENTENCE_WORDS = 85
+MAX_ABSTRACT_WORDS = 205
+
+# Known wrong/hallucinated OBO CURIEs or disambiguation QIDs caught during live OLS4/Wikidata verification
+BANNED_IDENTIFIERS: dict[str, str] = {
+    "Q4122726": "Wikimedia disambiguation page; use Q3461459 for sponge genus Callyspongia",
+    "BCO:0000045": "Non-existent BCO term; use dwc:LivingSpecimen directly",
+    "BCO:0000046": "BCO 'material target of observation role'; use dwc:PreservedSpecimen directly",
+    "FAO:0000018": "FAO 'unicellular structure'; use FAO:0000011 for mycelium or FAO:0000012 for basidiocarp",
+    "UBERON:0001003": "UBERON vertebrate 'skin epidermis'; use UBERON:0001001 for chitin-based arthropod cuticle",
+    "PO:0025025": "PO 'root system'; use PO:0009005 (root) + PO:0004518 (bark) for root bark",
+    "CHMO:0000146": "CHMO RHEED; use CHMO:0000159 for single-crystal X-ray diffraction",
+    "CHMO:0000604": "CHMO HSQC; use CHMO:0000607 for NOESY",
+    "CHMO:0000605": "CHMO TOCSY; use CHMO:0000610 for ROESY or CHMO:0000607 for NOESY",
+    "CHMO:0000705": "CHMO ESI-FTICR-MS; use CHMO:0000701 for LC-MS/MS",
+    "CHMO:0000795": "CHMO UHPLC; use CHMO:0001926 for electronic circular dichroism (ECD)",
+    "ECO:0006008": "ECO ChIP-exo evidence; use ECO:0001105 for NMR evidence",
+    "ECO:0000062": "ECO cRNA microarray evidence; use ECO:0006200 for circular dichroism evidence",
+}
 
 # Rules in LanguageTool that false-positive on scientific notation, chemical names, or line-per-sentence formatting
 LT_DISABLED_RULES = ",".join(
@@ -390,6 +408,61 @@ def check_no_em_dashes() -> int:
     return issues
 
 
+def check_abstract_word_count() -> int:
+    """Enforce ACS Journal of Natural Products abstract word-count guardrail."""
+    lines = (ROOT / "manuscript.qmd").read_text(encoding="utf-8").splitlines()
+    in_yaml = False
+    in_abstract = False
+    abs_sentences: list[str] = []
+    for idx, raw in enumerate(lines, start=1):
+        if idx == 1 and raw.strip() == "---":
+            in_yaml = True
+            continue
+        if in_yaml:
+            if raw.strip() == "---":
+                break
+            if raw.startswith("abstract:"):
+                in_abstract = True
+            elif in_abstract:
+                if re.match(r"^[a-zA-Z0-9_-]+:", raw):
+                    break
+                cleaned = render_prose_line(raw.strip())
+                if cleaned:
+                    abs_sentences.append(cleaned)
+    words = " ".join(abs_sentences).split()
+    wc = len(words)
+    print(f"  Rendered abstract length: {wc} words (ACS J. Nat. Prod. guardrail <= {MAX_ABSTRACT_WORDS}).")
+    if wc > MAX_ABSTRACT_WORDS:
+        print(f"  [AbstractLength:ERROR] Abstract has {wc} words (> {MAX_ABSTRACT_WORDS}).")
+        return 1
+    return 0
+
+
+def check_identifier_integrity() -> int:
+    """Ensure zero hallucinated OBO CURIEs or disambiguation Wikidata QIDs appear in manuscript, SI, or scripts."""
+    scan_paths = [
+        ROOT / "manuscript.qmd",
+        *sorted((ROOT / "si").glob("*.qmd")),
+        *sorted((ROOT / "si").glob("*.md")),
+        *sorted((ROOT / "si").glob("*.tsv")),
+        *sorted((ROOT / "scripts").glob("*.py")),
+    ]
+    issues = 0
+    self_path = pathlib.Path(__file__).resolve()
+    for path in scan_paths:
+        if not path.exists() or path.resolve() == self_path:
+            continue
+        rel = path.relative_to(ROOT)
+        for lno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            for bad_id, reason in BANNED_IDENTIFIERS.items():
+                if bad_id in line:
+                    issues += 1
+                    print(f"  [Identifier:ERROR] {rel}:{lno} contains wrong identifier `{bad_id}` -> {reason}")
+    if issues == 0:
+        print(f"  OK (0 banned/hallucinated OBO CURIEs or QIDs across {len(scan_paths) - 1} files)")
+    return issues
+
+
 def main() -> int:
     print("=== 1. Vale (ACS Style Guide + proselint + write-good) ===")
     vale_issues = run_vale()
@@ -415,11 +488,17 @@ def main() -> int:
     print("=== 6. Zero Em-Dash & Inline Triple-Dash Guardrail ===")
     dash_issues = check_no_em_dashes()
 
-    total = vale_issues + typos_issues + lt_issues + bib_issues + len_issues + dash_issues
+    print("=== 7. ACS Abstract Word-Count Guardrail ===")
+    abs_issues = check_abstract_word_count()
+
+    print("=== 8. Ontology CURIE & Wikidata QID Integrity ===")
+    id_issues = check_identifier_integrity()
+
+    total = vale_issues + typos_issues + lt_issues + bib_issues + len_issues + dash_issues + abs_issues + id_issues
     if total > 0:
-        print(f"\nFound {total} language/grammar/style/bibliography issue(s).")
+        print(f"\nFound {total} language/grammar/style/bibliography/identifier issue(s).")
         return 1
-    print("\nAll language, grammar, bibliography, and ACS style checks passed.")
+    print("\nAll language, grammar, bibliography, identifier, and ACS style checks passed.")
     return 0
 
 

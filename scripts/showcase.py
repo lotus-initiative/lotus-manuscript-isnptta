@@ -275,7 +275,7 @@ def build_figure1() -> None:
     axB.set_yticks(y_pos)
     axB.set_yticklabels(labels_b, fontsize=5.5, fontstyle="italic")
     axB.set_xlim(0, 56)
-    axB.set_xlabel("Similar compounds (Tanimoto >= 0.90)", fontsize=5.6)
+    axB.set_xlabel("Similar compounds (Tanimoto \u2265 0.90)", fontsize=5.6)
     axB.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
     axB.set_axisbelow(True)
 
@@ -396,7 +396,7 @@ def build_figure1() -> None:
     axD.set_yticks(y_d)
     axD.set_yticklabels(labels_d, fontsize=5.5, fontstyle="italic")
     axD.set_xlim(0, 56)
-    axD.set_xlabel("Similar compounds (Tanimoto >= 0.85)", fontsize=5.6)
+    axD.set_xlabel("Similar compounds (Tanimoto \u2265 0.85)", fontsize=5.6)
     axD.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
     axD.set_axisbelow(True)
 
