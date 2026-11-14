@@ -11,8 +11,12 @@ from __future__ import annotations
 
 import pathlib
 import re
+import sys
 import unicodedata
+
 import httpx
+
+from http_identity import USER_AGENT
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BIB_DIR = ROOT / "bib"
@@ -20,8 +24,6 @@ DOIS_FILE = BIB_DIR / "dois.txt"
 MANUAL_FILE = BIB_DIR / "manual.bib"
 OUT_BIB = BIB_DIR / "references.bib"
 OUT_KEYS = BIB_DIR / "keys.tsv"
-
-USER_AGENT = "lotus-manuscript-isnptta/0.1 (https://github.com/lotus-initiative/lotus-manuscript-isnptta; mailto:adrutz@ethz.ch)"
 
 KEY_OVERRIDES = {
     "1971": "PDB1971",
@@ -87,7 +89,11 @@ def ascii_alnum(text: str) -> str:
 
 def format_title_field(bib: str) -> str:
     """Protect acronyms and italicize Latin binomials inside the BibTeX title={...} field."""
-    m = re.search(r"(title\s*=\s*\{)(.*?)(\},\s*(?:volume|url|DOI|number|journal|booktitle|publisher|author|year|howpublished|pages|ISSN|ISBN))", bib, flags=re.S)
+    m = re.search(
+        r"(title\s*=\s*\{)(.*?)(\},\s*(?:volume|url|DOI|number|journal|booktitle|publisher|author|year|howpublished|pages|ISSN|ISBN))",
+        bib,
+        flags=re.S,
+    )
     if not m:
         return bib
     prefix, title, suffix = m.group(1), m.group(2), m.group(3)
@@ -106,13 +112,12 @@ def format_title_field(bib: str) -> str:
 
 def main() -> None:
     dois = [
-        line.strip()
-        for line in DOIS_FILE.read_text(encoding="utf-8").splitlines()
-        if line.strip() and not line.strip().startswith("#")
+        line.strip() for line in DOIS_FILE.read_text(encoding="utf-8").splitlines() if line.strip() and not line.strip().startswith("#")
     ]
     seen_keys: set[str] = set()
     entries: list[str] = []
     key_rows: list[str] = []
+    failed: list[str] = []
 
     headers = {"User-Agent": USER_AGENT}
     with httpx.Client(timeout=30.0, headers=headers, follow_redirects=True) as client:
@@ -121,10 +126,11 @@ def main() -> None:
             resp = client.get(url)
             bib = resp.text.strip()
             if not bib.startswith("@"):
-                print(f"[warn] Failed to resolve DOI: {doi}")
+                failed.append(doi)
                 continue
             m = re.match(r"^@([a-zA-Z]+)\{([^,]+),", bib)
             if not m:
+                failed.append(doi)
                 continue
             entry_type, raw_key = m.group(1), m.group(2)
             base_key = ascii_alnum(raw_key.replace("_", ""))
@@ -145,6 +151,13 @@ def main() -> None:
             bib = format_title_field(bib)
             entries.append(bib)
             key_rows.append(f"{doi}\t{new_key}")
+
+    if failed:
+        # Writing a partial bibliography would silently drop cited references.
+        for doi in failed:
+            print(f"[bib] ERROR: could not resolve DOI {doi}", file=sys.stderr)
+        print("[bib] bib/references.bib left unchanged.", file=sys.stderr)
+        sys.exit(1)
 
     if MANUAL_FILE.exists():
         entries.append(MANUAL_FILE.read_text(encoding="utf-8").strip())

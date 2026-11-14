@@ -16,7 +16,10 @@ import datetime as dt
 import hashlib
 import pathlib
 import time
+
 import httpx
+
+from http_identity import USER_AGENT
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -25,11 +28,10 @@ GALLERY_DIR = QUERIES_DIR / "gallery"
 
 QLEVER_ENDPOINT = "https://qlever.dev/api/wikidata"
 IDSM_ENDPOINT = "https://idsm.elixir-czech.cz/sparql/endpoint/wikidata"
-USER_AGENT = "lotus-manuscript-isnptta/0.1 (https://github.com/lotus-initiative/lotus-manuscript-isnptta; mailto:adrutz@ethz.ch)"
 
 
 def utc_now_iso() -> str:
-    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def sha256_short(path: pathlib.Path) -> str:
@@ -170,8 +172,6 @@ def main() -> None:
 
     if args.all or not args.gallery:
         for rq in sorted(QUERIES_DIR.glob("*.rq")):
-            if rq.name == "09_species_.rq":
-                continue
             run_sparql_query(rq, endpoint=args.endpoint, is_gallery=False)
             time.sleep(1.0)
 

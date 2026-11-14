@@ -16,11 +16,14 @@ import datetime as dt
 import json
 import pathlib
 import shutil
+import sys
+
 import httpx
+
+from http_identity import USER_AGENT
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
-USER_AGENT = "lotus-manuscript-isnptta/0.1 (https://github.com/lotus-initiative/lotus-manuscript-isnptta; mailto:adrutz@ethz.ch)"
 
 
 def fetch_crossref_jnp(start_year: int = 1978, end_year: int = 2026) -> pathlib.Path:
@@ -33,7 +36,7 @@ def fetch_crossref_jnp(start_year: int = 1978, end_year: int = 2026) -> pathlib.
             url = (
                 "https://api.crossref.org/works"
                 f"?filter=issn:0163-3864,type:journal-article,from-pub-date:{year},until-pub-date:{year}"
-                "&rows=0&mailto=adrutz@ethz.ch"
+                "&rows=0"
             )
             resp = client.get(url)
             resp.raise_for_status()
@@ -71,12 +74,22 @@ def fetch_catalogue_counts() -> pathlib.Path:
     return out_path
 
 
-def fetch_service_counts(snapshot_date: str | None = None) -> pathlib.Path:
-    """Query Wikipedia, PubChem, Mastodon, and Zenodo for downstream LOTUS service counts."""
-    out_path = RAW_DIR / "service_counts.tsv"
-    today = snapshot_date or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+# Not fetched: no API query for these is implemented. The values were read by hand
+# from the @daily_lotus Mastodon account and the LOTUS Zenodo community on the
+# date given, and are carried forward unchanged on every run.
+MANUAL_SERVICE_COUNTS: list[tuple[str, str, str, str]] = [
+    ("mastodon", "posts", "553", "2026-10-30"),
+    ("mastodon", "followers", "78", "2026-10-30"),
+    ("zenodo", "records", "17", "2026-10-30"),
+]
 
-    # Preserve existing snapshot values as fallback if an external service is unreachable
+
+def fetch_service_counts(snapshot_date: str | None = None) -> pathlib.Path:
+    """Query Wikipedia and PubChem for downstream LOTUS service counts; append the manual Mastodon/Zenodo counts."""
+    out_path = RAW_DIR / "service_counts.tsv"
+    today = snapshot_date or dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")
+
+    # Previous values, used only if PubChem is unreachable
     existing: dict[tuple[str, str], tuple[str, str]] = {}
     if out_path.exists():
         for line in out_path.read_text(encoding="utf-8").splitlines():
@@ -130,28 +143,19 @@ def fetch_service_counts(snapshot_date: str | None = None) -> pathlib.Path:
                 if any("LOTUS" in str(c) for c in cells):
                     lotus_row = dict(zip(cols, cells))
                     break
-            if lotus_row:
-                ann = str(lotus_row.get("Annotation Count", existing.get(("pubchem", "lotus_annotations"), ("219891", today))[0]))
-                cls_cnt = str(lotus_row.get("Classification Count", existing.get(("pubchem", "lotus_classifications"), ("2", today))[0]))
-                upd = str(lotus_row.get("Last Modified", existing.get(("pubchem", "lotus_last_updated"), ("2026/08/26", today))[0]))
-                rows.append(("pubchem", "lotus_annotations", ann, today))
-                rows.append(("pubchem", "lotus_classifications", cls_cnt, today))
-                rows.append(("pubchem", "lotus_last_updated", upd, today))
-            else:
+            if lotus_row is None:
                 raise KeyError("LOTUS row not found in PubChem sourcetable")
-        except Exception:
-            for m, default_v in [("lotus_annotations", "219891"), ("lotus_classifications", "2"), ("lotus_last_updated", "2026/08/26")]:
-                v, d = existing.get(("pubchem", m), (default_v, today))
+            rows.append(("pubchem", "lotus_annotations", str(lotus_row["Annotation Count"]), today))
+            rows.append(("pubchem", "lotus_classifications", str(lotus_row["Classification Count"]), today))
+            rows.append(("pubchem", "lotus_last_updated", str(lotus_row["Last Modified"]), today))
+        except (httpx.HTTPError, KeyError, ValueError) as exc:
+            # Keep the previous values with their original date so the file never claims a fresh fetch.
+            print(f"[services] WARNING: PubChem source table unavailable ({exc}); keeping previous values", file=sys.stderr)
+            for m in ("lotus_annotations", "lotus_classifications", "lotus_last_updated"):
+                v, d = existing[("pubchem", m)]
                 rows.append(("pubchem", m, v, d))
 
-        # 3. Mastodon (@daily_lotus) & 4. Zenodo snapshots
-        for svc, metric, default_val in [
-            ("mastodon", "posts", "553"),
-            ("mastodon", "followers", "78"),
-            ("zenodo", "records", "17"),
-        ]:
-            v, d = existing.get((svc, metric), (default_val, today))
-            rows.append((svc, metric, v, d))
+    rows.extend(MANUAL_SERVICE_COUNTS)
 
     out_path.write_text("\n".join("\t".join(r) for r in rows) + "\n", encoding="utf-8")
     print(f"[services] Wrote {len(rows)} rows -> {out_path.relative_to(ROOT)}")
@@ -182,13 +186,14 @@ def main() -> None:
     parser.add_argument("--catalogue", action="store_true", help="Count SPARQL examples in the Question Catalogue")
     parser.add_argument("--entities", action="store_true", help="Fetch Wikidata Q116482353 JSON and OPSIN stats")
     parser.add_argument("--all", action="store_true", help="Run all external fetches")
+    parser.add_argument("--snapshot-date", help="Date to record for fetched service counts (default: today, UTC)")
     args = parser.parse_args()
 
     run_all = args.all or not (args.crossref or args.services or args.catalogue or args.entities)
     if args.catalogue or run_all:
         fetch_catalogue_counts()
     if args.services or run_all:
-        fetch_service_counts(snapshot_date="2026-10-30")
+        fetch_service_counts(snapshot_date=args.snapshot_date)
     if args.entities or run_all:
         fetch_entities_and_opsin()
     if args.crossref or run_all:
