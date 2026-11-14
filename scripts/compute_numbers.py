@@ -322,13 +322,15 @@ def compute() -> dict[str, dict[str, Any]]:
     gC_rows = read_tsv_rows(RAW_DIR / "gallery_wd_nps_bioactivity_scholarly_subgraph.tsv")[1:]
     gD_rows = read_tsv_rows(RAW_DIR / "gallery_piperine_by_taxon.tsv")[1:]
     gD_taxa = [(unq(r[1]), int(r[2])) for r in gD_rows]
-    gD_anc = {unq(r[1]): int(r[3]) for r in gD_rows if len(r) > 3}
+    gD_anc = {unq(r[1]): int(r[3]) for r in gD_rows}
     gE = read_tsv_dicts(PROC_DIR / "gallery_E_rosemary.tsv")[0]
 
     cc_lines = (RAW_DIR / "gallery_compound_classes.tsv").read_text(encoding="utf-8").splitlines()[1:]
     classified_cpds = len({ln.split("\t", 1)[0] for ln in cc_lines if ln.strip()})
 
     g: dict[str, Any] = {
+        "A_lineages": len({r["lineage"] for r in gA}),
+        "A_chem_classes": len({r["chem"] for r in gA}),
         "A_time": f"{gtime_map['compound_classes'] + gtime_map['taxon_lineages']:.1f}",
         "A_classified": fmt(classified_cpds),
         "A_cnid_terp": gApct("Cnidarians", "terpenoid"),
@@ -351,10 +353,10 @@ def compute() -> dict[str, dict[str, Any]]:
         "D_piper": next(cnt for t, cnt in gD_taxa if t == "Piper"),
         "D_piperaceae": next(cnt for t, cnt in gD_taxa if t == "Piperaceae"),
         "D_other": [t for t, _ in gD_taxa if t not in ("Piper", "Piperaceae", "Peperomia")],
-        "D_anc_piper": gD_anc.get("Piper", 21),
-        "D_anc_fam": gD_anc.get("Piperaceae", 20),
-        "D_anc_eudicot": gD_anc.get("Aglaia", 17),
-        "D_anc_fungi": gD_anc.get("Pleosporales", 3),
+        "D_anc_piper": gD_anc["Piper"],
+        "D_anc_fam": gD_anc["Piperaceae"],
+        "D_anc_eudicot": gD_anc["Aglaia"],
+        "D_anc_fungi": gD_anc["Pleosporales"],
         "E_unified": int(gE["unified"]),
         "E_new": int(gE["new_name"]),
         "E_old_only": int(gE["old_name"]) - int(gE["shared"]),

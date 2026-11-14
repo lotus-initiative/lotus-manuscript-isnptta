@@ -29,6 +29,7 @@ n	vern_statement_names	101487
 n	vern_hidden_names	6335
 n	gentiana_truthy	1
 n	gentiana_statements	72
+n	gentiana_hidden	71
 n	basionym	8017
 n	basionym_pct	21
 n	synonym	2392
@@ -40,6 +41,7 @@ n	cpd_single_pct	73.0
 n	taxa_single	5892
 n	taxa_single_pct	15.7
 n	phytochem_pairs	152890
+n	top2_journal_pct	44.3
 n	phytochem_refs	15868
 n	cpb_pairs	38672
 n	planta_med_pairs	26186
@@ -60,11 +62,14 @@ n	fungi_pct	1.1
 n	fungi_inv	3502
 n	bacteria_pct	4.8
 n	bacteria_inv	1361
+n	fungi_bacteria_pct	1.4
 n	animals_pct	0.12
 n	animals_inv	2310
 n	qual_statements	65
+n	qual_pct	0.01
 n	qual_part	4
 n	medicinal_all	11132
+n	medicinal_fold	11
 n	medicinal_inv_pct	37
 n	bas_taxa	1998
 n	bas_other	30354
@@ -92,6 +97,7 @@ n	inula_shared	95
 n	dino_old	8
 n	dino_uni	10
 n	ros_genus_old	302
+n	ros_genus_new	2131
 n	ros_genus_uni	2261
 n	ligusticum_old	97
 n	ligusticum_new	7
@@ -135,9 +141,17 @@ n	rec_union_p	12
 n	rec_union_e	8
 n	rec_union_p_pct	54.5
 n	rec_union_e_pct	36.4
+n	si_rows	12
+n	curate_rows	12
+n	curate_complete	12
+n	curate_minutes	3
+n	curate_date	2026-11-14
+n	si_stereo_incomplete	6
 n	catalogue_total	85
 n	catalogue_np	35
 n	snapshot	2026-10-29
+g	A_lineages	21
+g	A_chem_classes	8
 g	A_time	6.8
 g	A_classified	138,808
 g	A_cnid_terp	70.4

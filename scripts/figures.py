@@ -49,10 +49,10 @@ def build_figure3() -> None:
         2,
         2,
         figure=fig,
-        width_ratios=[1.10, 1.04],
+        width_ratios=[1.05, 1.09],
         height_ratios=[1.05, 1.35],
         hspace=0.58,
-        wspace=0.74,
+        wspace=0.88,
     )
 
     # Panel A: Timeline of 15 milestones across 4 epistemological approaches (clean bracketed spine on white)
@@ -154,14 +154,24 @@ def build_figure3() -> None:
                 markersize=5.2,
                 label="Linked open commons",
             ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                markerfacecolor=WD_RED,
+                markeredgecolor="none",
+                color="none",
+                markersize=5.2,
+                label="2027 JNP SI mandate",
+            ),
         ],
         loc="upper center",
         bbox_to_anchor=(0.48, -0.01),
         ncol=2,
         frameon=False,
-        fontsize=5.1,
+        fontsize=4.9,
         handletextpad=0.3,
-        columnspacing=0.9,
+        columnspacing=0.85,
     )
     tag_axis(
         axA,
@@ -178,8 +188,18 @@ def build_figure3() -> None:
     metrics_b = [
         ("Referenced triplets (Wikidata)", int(n["triplets"]), WD_GREEN, f"{fmt(n['triplets'])} (cpd–taxon–DOI)"),
         ("Structure–organism pairs (P703)", int(n["pairs"]), WD_GREEN, f"{fmt(n['pairs'])} distinct pairs"),
-        ("Synced in PubChem (Sec. 13)", int(str(s["pubchem_annotations"]).replace(",", "")), WD_BLUE, f"{s['pubchem_annotations']} records ({s['pubchem_updated']})"),
-        ("Chemical structures (P235)", int(n["compounds"]), WD_GREEN, f"{fmt(n['compounds'])} stereo · {fmt(n['connectivities'])} planar"),
+        (
+            "Synced in PubChem (Sec. 13)",
+            int(str(s["pubchem_annotations"]).replace(",", "")),
+            WD_BLUE,
+            f"{s['pubchem_annotations']} records ({s['pubchem_updated']})",
+        ),
+        (
+            "Chemical structures (P235)",
+            int(n["compounds"]),
+            WD_GREEN,
+            f"{fmt(n['compounds'])} structures · {fmt(n['connectivities'])} planar",
+        ),
         ("Primary references & taxa", int(n["references"]), WD_GREY, f"{fmt(n['references'])} refs · {fmt(n['taxa'])} taxa"),
     ][::-1]
 
@@ -217,12 +237,18 @@ def build_figure3() -> None:
 
     n_rec = rec_rows["smiles_2027"]["n_total"]
     methods_c = [
-        ("Prototype 2027 SI SMILES", "smiles_2027", WD_GREEN, "22/22 stereo (100%, lotus curate)"),
-        ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, "8/22 stereo · 12/22 planar"),
-        ("ChEMBL v34 bioactivity lookup", "chembl", WD_BLUE, "4/22 stereo · 7/22 planar"),
-        ("DECIMER v2.7 OCSR (2D drawings)", "decimer", TOL_AMBER, "3/22 stereo · 6/22 planar"),
-        ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, "3/22 stereo · 6/22 planar"),
-        ("NCI CIR & OPSIN/STOUT parsers", "cir", WD_RED, f"1/22 CIR · 0/22 OPSIN ({n['opsin_fail_pct']}% fail on 1.34M)"),
+        ("Prototype 2027 SI SMILES (control)", "smiles_2027", WD_GREEN, f"{n_rec}/{n_rec} by construction"),
+        ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, _hits("union_posthoc")),
+        ("ChEMBL 37 bioactivity lookup", "chembl", WD_BLUE, _hits("chembl")),
+        ("DECIMER OCSR (2D drawings)", "decimer", TOL_AMBER, _hits("decimer")),
+        ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, _hits("pubchem")),
+        (
+            "NCI CIR & OPSIN name parsers",
+            "cir",
+            WD_RED,
+            f"{rec_rows['cir']['exact_hits']}/{n_rec} CIR · {rec_rows['opsin']['exact_hits']}/{n_rec} OPSIN "
+            f"({n['opsin_fail_pct']}% fail on {n['opsin_total'] / 1e6:.2f}M)",
+        ),
     ][::-1]
 
     y_c = np.arange(len(methods_c))
@@ -258,8 +284,8 @@ def build_figure3() -> None:
         )
 
     axC.set_yticks(y_c)
-    axC.set_yticklabels([m[0] for m in methods_c], fontsize=5.15, fontweight="bold")
-    axC.set_xlim(-2, 184)
+    axC.set_yticklabels([m[0] for m in methods_c], fontsize=5.05, fontweight="bold")
+    axC.set_xlim(-2, 202)
     axC.set_ylim(-0.55, len(methods_c) - 0.35)
     axC.set_xticks([0, 25, 50, 75, 100])
     axC.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.4)
@@ -302,7 +328,7 @@ def build_figure3() -> None:
         axC,
         "C",
         "Post-hoc recovery vs. prototype 2027 SI SMILES",
-        "22 recent JNP natural products (plus 1.34M Wikidata labels in OPSIN)",
+        f"{n['rec_n']} recent JNP natural products (plus {n['opsin_total'] / 1e6:.2f}M Wikidata labels in OPSIN)",
         x_tag=-0.52,
         y_title=1.18,
         y_sub=1.06,
@@ -367,7 +393,7 @@ def build_figure4() -> None:
     axA.legend(
         handles=[
             Patch(facecolor=WD_GREEN, label="All species in clade"),
-            Patch(facecolor=TOL_AMBER, label="Documented medicinal plants (10.9x enriched)"),
+            Patch(facecolor=TOL_AMBER, label="Documented medicinal plants (10.9\u00d7 enriched)"),
         ],
         loc="upper center",
         bbox_to_anchor=(0.45, -0.22),
@@ -589,7 +615,7 @@ def build_figure4() -> None:
 def build_figure5() -> None:
     apply_style()
     fig = plt.figure(figsize=(18.0 / 2.54, 7.0 / 2.54))
-    gs = gridspec.GridSpec(1, 3, figure=fig, width_ratios=[0.96, 1.06, 1.23], wspace=0.66)
+    gs = gridspec.GridSpec(1, 3, figure=fig, width_ratios=[0.96, 1.02, 1.22], wspace=0.72)
 
     # Panel A: New pairs by year of first report (clean leader lines, zero boxed text)
     axA = fig.add_subplot(gs[0, 0])
@@ -609,10 +635,10 @@ def build_figure5() -> None:
     axA.annotate(
         f"{peak_yr} peak\n({peak_val:,} pairs)",
         xy=(peak_yr, peak_val),
-        xytext=(1968, peak_val * 0.90),
-        ha="center",
+        xytext=(1952.5, peak_val * 0.90),
+        ha="left",
         va="center",
-        fontsize=4.7,
+        fontsize=4.6,
         fontweight="bold",
         color=INK,
         linespacing=1.12,
@@ -621,10 +647,10 @@ def build_figure5() -> None:
     axA.annotate(
         "20-yr curation lag\n(after 2002/2012)",
         xy=(2014.0, 7500),
-        xytext=(1967, peak_val * 0.62),
-        ha="center",
+        xytext=(1952.5, peak_val * 0.62),
+        ha="left",
         va="center",
-        fontsize=4.6,
+        fontsize=4.5,
         fontweight="bold",
         color=WD_GREY,
         linespacing=1.12,
@@ -633,10 +659,10 @@ def build_figure5() -> None:
     axA.annotate(
         f"Post-2022 halt:\n{n['pairs_2023_2026']} pairs (2023–26)",
         xy=(2024.0, 500),
-        xytext=(1967, peak_val * 0.34),
-        ha="center",
+        xytext=(1952.5, peak_val * 0.34),
+        ha="left",
         va="center",
-        fontsize=4.7,
+        fontsize=4.5,
         fontweight="bold",
         color=WD_RED,
         linespacing=1.12,
@@ -692,7 +718,17 @@ def build_figure5() -> None:
         caption_size=3.7,
     )
 
-    axB.text(1997.0, 93.5, f"1998–2010:\n{n['jnp_cov_9804']}–{n['jnp_cov_0610']}% cited", ha="right", va="center", fontsize=4.5, fontweight="bold", color=WD_GREEN, linespacing=1.15)
+    axB.text(
+        1997.0,
+        93.5,
+        f"1998–2010:\n{n['jnp_cov_9804']}–{n['jnp_cov_0610']}% cited",
+        ha="right",
+        va="center",
+        fontsize=4.5,
+        fontweight="bold",
+        color=WD_GREEN,
+        linespacing=1.15,
+    )
     axB.text(2014.5, 97, "2005 (>100%:\narchive dates)", ha="center", va="center", fontsize=4.3, color=WD_GREY)
     axB.annotate(
         f"2016–20: {n['jnp_cov_1620']}%\n(DB lag)",
@@ -732,7 +768,7 @@ def build_figure5() -> None:
     tag_axis(
         axB,
         "B",
-        "JNP articles cited in the commons",
+        "JNP coverage in the commons",
         f"{fmt(n['jnp_pairs'])} pairs in {fmt(n['jnp_refs'])} JNP articles ({n['jnp_pct']}%)",
         x_tag=-0.22,
         y_title=1.16,
@@ -776,7 +812,7 @@ def build_figure5() -> None:
         "C",
         "Top 10 journals in the commons",
         f"Phytochemistry & JNP supply {n['top2_journal_pct']}% of pairs",
-        x_tag=-0.34,
+        x_tag=-0.30,
         y_title=1.16,
         y_sub=1.06,
     )
@@ -856,8 +892,8 @@ def build_figure6() -> None:
     axA.text(
         0.05,
         5.26,
-        "SMILES \u2192 InChIKey (P235) \u00b7 Taxon + 4-switch synonyms (P225/P1843) \u00b7 DOI (P356)",
-        fontsize=4.0,
+        "SMILES \u2192 InChIKey (P235) \u00b7 4-switch taxon (P225/P1843) \u00b7 ORCID QuickStatements (P496)",
+        fontsize=3.95,
         color=WD_GREY,
         va="center",
     )

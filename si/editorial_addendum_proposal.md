@@ -1,4 +1,4 @@
-# Text S1: Proposed Author Guidelines Addendum for the January 2027 *Journal of Natural Products* SMILES Policy
+# Proposed Author Guidelines Addendum for the January 2027 *Journal of Natural Products* SMILES Policy
 
 ## Compound Structures, Source Organisms, and Linked Open Context in Supporting Information (Effective January 2027)
 
@@ -23,23 +23,23 @@ Today, the open-source **LOTUS Explorer** curation workspace (<https://lotus.npr
 
 Free-text notes such as `"herbarium voucher"`, `"fruiting body"`, or `"NMR"` cannot be queried across repositories without manual re-curation. To make biological material provenance, anatomical/symbiotic context, and analytical evidence machine-actionable (and ready for upcoming `lotus curate` qualifier support), the extended template columns use compact identifiers (**CURIEs**, `prefix:identifier`) registered in the **Bioregistry** (<https://bioregistry.io>):
 
-5. `status` *(recommended; controlled values: `new` | `known`)*: Distinguishes newly characterized natural products (`new`) from previously known structures re-isolated or re-identified in the study (`known`), directly addressing the single-taxon orphan bottleneck across the commons.
-6. `voucher_or_strain` *(recommended; Darwin Core / Biological Collections Ontology + Collection CURIE; maps to `wd:P195` collection & `wd:P217` inventory number)*:
-   - **Record class**: `dwc:PreservedSpecimen` (`BCO:0000046`, herbarium, fungarium, or museum voucher), `dwc:LivingSpecimen` (`BCO:0000045`, microbial culture strain or living accession), or `dwc:MaterialSample` (`OBI:0000747`, archived extract or reference collection).
+5. `status` *(recommended; controlled values: `new_structure; new_occurrence` | `known_structure; new_occurrence` | `known_structure; known_occurrence`, or shorthand `new` | `known`)*: Distinguishes structural novelty from occurrence novelty, explicitly capturing previously known structures re-isolated or re-identified in the study (`known`) to address the single-taxon orphan bottleneck across the commons.
+6. `voucher_or_strain` *(recommended; Darwin Core / Ontology for Biomedical Investigations + Collection CURIE; maps to `wd:P195` collection & `wd:P217` inventory number)*:
+   - **Record class**: `dwc:PreservedSpecimen` (herbarium, fungarium, or museum voucher, imported directly in the Biological Collections Ontology `BCO`), `dwc:LivingSpecimen` (microbial culture strain or living accession), or `dwc:MaterialSample` (`OBI:0000747`, archived extract or reference collection).
    - **Collection / strain identifier**: Index Herbariorum / GRSciColl institution code and voucher catalog number (`ih:<INSTITUTION>:<CATALOG_NO>` or `grscicoll:...`), GBIF occurrence ID (`gbif.occ:...`), IGSN (`igsn:...`), or microbial culture collection CURIE (`dsmz:DSM...`, `atcc:...`, `cbs:...`, `wdcm:...`, `straininfo:...`, `bacdive:...`).
 7. `part_or_condition` *(optional; OBO Foundry Anatomy, Environment, and Host Relation CURIEs; maps to `wd:P518` applies to part, `wd:P2974` habitat, and `wd:P2975` host)*:
-   - **Plant anatomy**: **Plant Ontology (`PO`)** (e.g., `PO:0025025` root bark, `PO:0025034` leaf, `PO:0009005` root, `PO:0009047` stem, `PO:0009010` seed).
-   - **Fungal anatomy**: **Fungal Anatomy Ontology (`FAO`)** (e.g., `FAO:0000011` basidioma / fruiting body, `FAO:0000018` mycelium).
-   - **Metazoan anatomy & tissue/culture sources**: **Uber-anatomy Ontology (`UBERON`)** (e.g., `UBERON:0001003` cuticle / integument) and **BRENDA Tissue Ontology (`BTO`)** (e.g., `BTO:0000316` culture medium).
-   - **Environment & symbiotic host**: **Environment Ontology (`ENVO`)** (e.g., `ENVO:01000320` marine environment) and **Relation Ontology (`RO`)** `RO:0002454` (*has host*, `wd:P2975`) paired with the host taxon CURIE (e.g., `RO:0002454 wd:Q4122726` for an endophyte or sponge-associated fungus isolated from *Callyspongia*).
+   - **Plant anatomy**: **Plant Ontology (`PO`)** (e.g., `PO:0009005` root, `PO:0004518` bark, `PO:0025034` leaf, `PO:0009047` stem, `PO:0009010` seed).
+   - **Fungal anatomy**: **Fungal Anatomy Ontology (`FAO`)** (e.g., `FAO:0000012` basidiocarp / fruiting body, `FAO:0000011` mycelium).
+   - **Metazoan anatomy & tissue/culture sources**: **Uber-anatomy Ontology (`UBERON`)** (e.g., `UBERON:0001001` chitin-based cuticle) and **BRENDA Tissue Ontology (`BTO`)** (e.g., `BTO:0000316` culture medium).
+   - **Environment & symbiotic host**: **Environment Ontology (`ENVO`)** (e.g., `ENVO:01000320` marine environment) and **Relation Ontology (`RO`)** `RO:0002454` (*has host*, `wd:P2975`) paired with the host taxon CURIE (e.g., `RO:0002454 wd:Q3461459` for an endophyte or sponge-associated fungus isolated from *Callyspongia*).
 8. `evidence` *(optional; Chemical Methods Ontology `CHMO` & Evidence and Conclusion Ontology `ECO` CURIEs; maps to `wd:P459` determination method or standard)*:
-   - `CHMO:0000591` / `ECO:0006008`: 1D/2D nuclear magnetic resonance spectroscopy (`1D/2D NMR`; `CHMO:0000604` `NOESY` / `CHMO:0000605` `ROESY` for relative configuration).
-   - `CHMO:0000795` / `ECO:0000062`: Electronic circular dichroism spectroscopy (`ECD`, for absolute configuration).
-   - `CHMO:0000146` / `ECO:0001823`: Single-crystal X-ray diffraction (`X-ray`, for absolute configuration).
-   - `CHMO:0000470` / `ECO:0001096`: High-resolution mass spectrometry (`HRESIMS`).
-   - `CHMO:0000705`: Liquid chromatography–tandem mass spectrometry (`LC-MS/MS` / `UPLC-MS/MS`).
+   - `CHMO:0000591` / `ECO:0001105`: 1D/2D nuclear magnetic resonance spectroscopy (`1D/2D NMR`; `CHMO:0000607` `NOESY` / `CHMO:0000610` `ROESY` for relative configuration).
+   - `CHMO:0001926` / `ECO:0006200`: Electronic circular dichroism spectroscopy (`ECD`, for absolute configuration).
+   - `CHMO:0000159` / `ECO:0001823`: Single-crystal X-ray diffraction (`X-ray`, for absolute configuration).
+   - `CHMO:0000485` / `ECO:0001096`: High-resolution electrospray ionization mass spectrometry (`HRESIMS`).
+   - `CHMO:0000701`: Liquid chromatography–tandem mass spectrometry (`LC-MS/MS` / `UPLC-MS/MS`).
    - `CHMO:0000497`: Gas chromatography–mass spectrometry (`GC-MS`).
-   - `ECO:0000362`: Biosynthetic gene cluster (`BGC`) genome mining.
+   - `ECO:0000177`: Biosynthetic gene cluster (`BGC`) genomic context evidence.
 
 ---
 
