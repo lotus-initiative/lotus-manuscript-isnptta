@@ -16,6 +16,7 @@ import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 import numpy as np
 
+from metrics import fmt, n
 from palette import (
     CMAP_WD_GREEN,
     INK,
@@ -110,7 +111,15 @@ def build_toc() -> None:
         sp.set_visible(False)
 
     ax1.text(0.0, 1.17, "TREE OF LIFE", transform=ax1.transAxes, fontsize=4.9, fontweight="bold", color=INK)
-    ax1.text(0.0, 1.05, "543,779 pairs · 37,509 taxa", transform=ax1.transAxes, fontsize=3.9, fontweight="bold", color=WD_GREEN)
+    ax1.text(
+        0.0,
+        1.05,
+        f"{fmt(n['pairs'])} pairs · {fmt(n['taxa'])} taxa",
+        transform=ax1.transAxes,
+        fontsize=3.9,
+        fontweight="bold",
+        color=WD_GREEN,
+    )
 
     # ------------------------------------------------------------------
     # Panel 2 (Center): Linked Open Data hub (clean vector layout, zero rounded cards)

@@ -229,14 +229,14 @@ def build_figure3() -> None:
 
     def _hits(key: str) -> str:
         r = rec_rows[key]
-        return f"{r['exact_hits']}/{r['n_total']} stereo · {r['planar_hits']}/{r['n_total']} planar"
+        return f"{r['exact_hits']}/{r['n_total']} full · {r['planar_hits']}/{r['n_total']} planar"
 
     n_rec = rec_rows["smiles_2027"]["n_total"]
     methods_c = [
         ("Deposited SMILES (control)", "smiles_2027", WD_GREEN, f"{n_rec}/{n_rec} by construction"),
         ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, _hits("union_posthoc")),
-        ("ChEMBL v34 bioactivity lookup", "chembl", WD_BLUE, _hits("chembl")),
-        ("DECIMER v2.7 OCSR (2D drawings)", "decimer", TOL_AMBER, _hits("decimer")),
+        ("ChEMBL 37 bioactivity lookup", "chembl", WD_BLUE, _hits("chembl")),
+        ("DECIMER OCSR (2D drawings)", "decimer", TOL_AMBER, _hits("decimer")),
         ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, _hits("pubchem")),
         (
             "NCI CIR & OPSIN name parsers",
@@ -252,7 +252,7 @@ def build_figure3() -> None:
         r_m = rec_rows[m_key]
         p_pct = float(r_m["planar_pct"])
         e_pct = float(r_m["exact_pct"])
-        # Light track to planar recovery, solid stem to stereo-complete recovery
+        # Light track to planar recovery, solid stem to full-InChIKey recovery
         if p_pct > e_pct:
             axC.plot([e_pct, p_pct], [idx, idx], color=m_col, lw=1.1, ls="--", alpha=0.65, zorder=2)
             axC.scatter(
@@ -298,7 +298,7 @@ def build_figure3() -> None:
                 markerfacecolor=WD_BLUE,
                 markeredgecolor="white",
                 markersize=5.2,
-                label="Stereo-complete InChIKey (27-char)",
+                label="Full InChIKey (27-char)",
             ),
             Line2D(
                 [0],
@@ -587,7 +587,7 @@ def build_figure4() -> None:
         1.55,
         f"{fmt(n['vern_statement_names'])} names vs. {fmt(n['vern_truthy_names'])} truthy\n"
         f"Rescues {fmt(n['vern_hidden_names'])} rank-masked names\n"
-        "(e.g., Gentiana lutea: 72 names vs. 1)",
+        f"(e.g., Gentiana lutea: {n['gentiana_statements']} names vs. {n['gentiana_truthy']})",
         ha="left",
         va="center",
         fontsize=4.7,
@@ -793,7 +793,7 @@ def build_figure5() -> None:
         axC,
         "C",
         "Top 10 journals in the commons",
-        "Phytochemistry & JNP supply 44.3% of pairs",
+        f"Phytochemistry & JNP supply {n['top2_journal_pct']}% of pairs",
         x_tag=-0.34,
         y_title=1.16,
         y_sub=1.06,
@@ -881,7 +881,7 @@ def build_figure6() -> None:
     )
 
     states = [
-        ("existing_complete", "12/12 JNP demo", WD_GREEN),
+        ("existing_complete", f"{n['curate_complete']}/{n['curate_rows']} JNP demo", WD_GREEN),
         ("existing_updates", "add P703 / P248", WD_BLUE),
         ("new_compound", "mint item + P235", "#996600"),
         ("pending_deps", "await taxon QID", WD_GREY),

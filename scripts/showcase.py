@@ -20,6 +20,7 @@ import numpy as np
 from matplotlib.patches import Patch, Rectangle
 from PIL import Image
 
+from metrics import g
 from palette import (
     CMAP_WD_GREEN,
     INK,
@@ -52,9 +53,8 @@ def load_timings() -> dict[str, float]:
             continue
         q, _dt, _ep, rows_s, time_s = parts[:5]
         rows = int(rows_s)
-        if rows < 0 or q in ("pathways_by_kingdom_class", "hyperelodione_d"):
-            continue
-        if q == "taxon_lineages" and rows < 100:
+        # Append-only log: later lines override earlier ones; rows == -1 marks a failed run.
+        if rows < 0:
             continue
         latest[q] = float(time_s)
     return latest
@@ -190,7 +190,7 @@ def build_figure1() -> None:
         sp.set_visible(False)
 
     cbar = fig.colorbar(im, ax=axA, orientation="horizontal", fraction=0.040, pad=0.26, aspect=24)
-    cbar.set_label("Share of classified compounds in lineage (%)", fontsize=5.2, color=INK)
+    cbar.set_label("Share of all compounds reported from the lineage (%)", fontsize=5.2, color=INK)
     cbar.ax.tick_params(labelsize=4.9, length=2.0)
     cbar.outline.set_linewidth(0.4)
 
@@ -199,7 +199,7 @@ def build_figure1() -> None:
         axA,
         "A",
         "Tree of life",
-        f"Which biosynthetic classes occur where?\n138,808 classified compounds \u00b7 {t_a:.1f} s",
+        f"Which biosynthetic classes occur where?\n{g['A_classified']} classified compounds \u00b7 {t_a:.1f} s",
         x_tag=-0.26,
         y_title=1.21,
         y_sub=1.12,

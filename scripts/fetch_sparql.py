@@ -164,7 +164,9 @@ def main() -> None:
 
     if args.gallery or args.all:
         for rq in sorted(GALLERY_DIR.glob("*.rq")):
-            if rq.stem in ("piperine_similarity", "wd_nps_simillarity_to_classes"):
+            # Similarity queries time out on WDQS and are replaced by the IDSM two-step search below,
+            # which also regenerates the *_by_taxon.rq files; running the old copies first is wasted work.
+            if rq.stem in ("piperine_similarity", "wd_nps_simillarity_to_classes") or rq.stem.endswith("_by_taxon"):
                 continue
             run_sparql_query(rq, endpoint=QLEVER_ENDPOINT, is_gallery=True)
         run_similarity_by_taxon("quillaja", RAW_DIR / "gallery_quillaja_seeds.tsv", 0.9)

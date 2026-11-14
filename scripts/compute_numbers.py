@@ -15,6 +15,8 @@ import json
 import pathlib
 from typing import Any
 
+from rdkit import Chem
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 PROC_DIR = ROOT / "data" / "processed"
@@ -55,6 +57,14 @@ def fmt(x: int | float) -> str:
     return f"{round(float(x)):,}"
 
 
+def unassigned_stereo_count(smiles: str) -> int:
+    """Number of stereocenters and stereo double bonds that RDKit finds but the SMILES leaves unassigned."""
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        raise ValueError(f"unparsable SMILES: {smiles}")
+    return sum(1 for si in Chem.FindPotentialStereo(mol) if si.specified == Chem.StereoSpecified.Unspecified)
+
+
 def compute() -> dict[str, dict[str, Any]]:
     """Return the {n, g, s} metric dictionaries without writing anything."""
     nom = read_tsv_dicts(RAW_DIR / "02_taxa_nomenclature.tsv")[0]
@@ -92,6 +102,11 @@ def compute() -> dict[str, dict[str, Any]]:
         refs = sum(jnp_lt.get(y, 0) for y in range(a, b + 1) if y != 2005 and jnp_cr.get(y, 0) > 0)
         arts = sum(jnp_cr.get(y, 0) for y in range(a, b + 1) if y != 2005 and jnp_cr.get(y, 0) > 0)
         return pct(refs, arts, digits)
+
+    si_rows = read_tsv_dicts(ROOT / "si" / "jnp_example_2027_submission.tsv")
+    curate = read_tsv_dicts(RAW_DIR / "lotus_curate_si_example.tsv")
+    curate_meta = {r["key"]: r["value"] for r in read_tsv_dicts(RAW_DIR / "lotus_curate_si_example_meta.tsv")}
+    si_unassigned = [unassigned_stereo_count(r["smiles"]) for r in si_rows]
 
     cat_q = {r["category"]: int(r["queries"]) for r in read_tsv_dicts(RAW_DIR / "catalogue_counts.tsv")}
 
@@ -137,6 +152,7 @@ def compute() -> dict[str, dict[str, Any]]:
         "vern_hidden_names": int(vern_stmt["?investigated_statement_names"]) - int(vern_stmt["?investigated_truthy_names"]),
         "gentiana_truthy": int(vern_stmt["?gentiana_truthy"]),
         "gentiana_statements": int(vern_stmt["?gentiana_statements"]),
+        "gentiana_hidden": int(vern_stmt["?gentiana_statements"]) - int(vern_stmt["?gentiana_truthy"]),
         "basionym": int(nom["?with_basionym"]),
         "basionym_pct": pct(int(nom["?with_basionym"]), int(nom["?taxa"]), 0),
         "synonym": int(nom["?with_synonym"]),
@@ -160,6 +176,9 @@ def compute() -> dict[str, dict[str, Any]]:
             1,
         ),
         "phytochem_pairs": int(jour_by_name["Phytochemistry"]["pairs"]),
+        "top2_journal_pct": pct(
+            int(jour_by_name["Phytochemistry"]["pairs"]) + int(jour_by_name["Journal of Natural Products"]["pairs"]), int(exp["pairs"])
+        ),
         "phytochem_refs": int(jour_by_name["Phytochemistry"]["references_"]),
         "cpb_pairs": int(jour_by_name["Chemical & Pharmaceutical Bulletin"]["pairs"]),
         "planta_med_pairs": int(jour_by_name["Planta Medica"]["pairs"]),
@@ -189,6 +208,7 @@ def compute() -> dict[str, dict[str, Any]]:
         "qual_pct": pct(sum(int(r["?statements"]) for r in qual), int(exp["pairs"]), 2),
         "qual_part": next(int(r["?statements"]) for r in qual if "P518>" in r["?q"]),
         "medicinal_all": int(medc["?medicinal"]),
+        "medicinal_fold": round((int(medc["?investigated"]) / int(medc["?medicinal"])) / (int(pl["?investigated"]) / int(pl["?species"]))),
         "medicinal_inv_pct": pct(int(medc["?investigated"]), int(medc["?medicinal"]), 0),
         "bas_taxa": int(split_other["basionym"]["?taxa"]),
         "bas_other": bas_other_val,
@@ -222,6 +242,7 @@ def compute() -> dict[str, dict[str, Any]]:
         "dino_old": int(nom_ex["3_dinoflagellate"]["?queried_compounds"]),
         "dino_uni": int(nom_ex["3_dinoflagellate"]["?unified_compounds"]),
         "ros_genus_old": int(nom_ex["5_genus_rosmarinus"]["?queried_compounds"]),
+        "ros_genus_new": int(nom_ex["5_genus_rosmarinus"]["?linked_compounds"]),
         "ros_genus_uni": int(nom_ex["5_genus_rosmarinus"]["?unified_compounds"]),
         "ligusticum_old": int(bas_splits["Oreocome striata"]["?only_o"]),
         "ligusticum_new": int(bas_splits["Oreocome striata"]["?only_t"]),
@@ -262,6 +283,12 @@ def compute() -> dict[str, dict[str, Any]]:
         "rec_union_e": int(rec_sum["union_posthoc"]["exact_hits"]),
         "rec_union_p_pct": rec_sum["union_posthoc"]["planar_pct"],
         "rec_union_e_pct": rec_sum["union_posthoc"]["exact_pct"],
+        "si_rows": len(si_rows),
+        "curate_rows": len(curate),
+        "curate_complete": sum(1 for r in curate if r["status"] == "existing_complete"),
+        "curate_minutes": f"{float(curate_meta['wall_seconds']) / 60:.0f}",
+        "curate_date": curate_meta["run_start_utc"][:10],
+        "si_stereo_incomplete": sum(1 for k in si_unassigned if k > 0),
         "catalogue_total": sum(cat_q.values()),
         "catalogue_np": cat_q["NPs"],
         "snapshot": "2026-10-29",
@@ -272,7 +299,8 @@ def compute() -> dict[str, dict[str, Any]]:
     gtime_map: dict[str, float] = {}
     for r in gt_rows:
         q_name, _, _, rows_s, time_s = r[0], r[1], r[2], int(r[3]), float(r[4])
-        if rows_s >= 100 or q_name in ("rosemary_both_names", "piperine_seed", "quillaja_seeds"):
+        # The log is append-only: keep the latest successful run of each query (rows == -1 marks a failed run).
+        if rows_s >= 0:
             gtime_map[q_name] = time_s
 
     gs_rows = {r[0]: (int(r[1]), float(r[2]), float(r[3])) for r in read_tsv_rows(RAW_DIR / "_gallery_similarity.tsv")}

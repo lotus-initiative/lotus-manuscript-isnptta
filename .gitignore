@@ -16,7 +16,6 @@ manuscript_files/
 /natmove.sty
 /acs-manuscript.bib
 
-# build artifacts
-/manuscript.tex
+
 # local agent ledger
 /.agent-work/
