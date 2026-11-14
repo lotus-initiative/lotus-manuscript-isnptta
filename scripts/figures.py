@@ -226,13 +226,25 @@ def build_figure3() -> None:
     # Panel C: Multi-tool post-hoc structure recovery vs. 2027 SI SMILES on 22 recent JNP compounds
     axC = fig.add_subplot(gs[1, 1])
     rec_rows = {r["method"]: r for r in read_tsv("data/raw/structure_recovery_summary.tsv")}
+
+    def _hits(key: str) -> str:
+        r = rec_rows[key]
+        return f"{r['exact_hits']}/{r['n_total']} stereo · {r['planar_hits']}/{r['n_total']} planar"
+
+    n_rec = rec_rows["smiles_2027"]["n_total"]
     methods_c = [
-        ("2027 SI SMILES + lotus curate", "smiles_2027", WD_GREEN, "22/22 stereo (100%)"),
-        ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, "8/22 stereo · 12/22 planar"),
-        ("ChEMBL v34 bioactivity lookup", "chembl", WD_BLUE, "4/22 stereo · 7/22 planar"),
-        ("DECIMER v2.7 OCSR (2D drawings)", "decimer", TOL_AMBER, "3/22 stereo · 6/22 planar"),
-        ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, "3/22 stereo · 6/22 planar"),
-        ("NCI CIR & OPSIN/STOUT parsers", "cir", WD_RED, f"1/22 CIR · 0/22 OPSIN ({n['opsin_fail_pct']}% fail on 1.34M)"),
+        ("Deposited SMILES (control)", "smiles_2027", WD_GREEN, f"{n_rec}/{n_rec} by construction"),
+        ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, _hits("union_posthoc")),
+        ("ChEMBL v34 bioactivity lookup", "chembl", WD_BLUE, _hits("chembl")),
+        ("DECIMER v2.7 OCSR (2D drawings)", "decimer", TOL_AMBER, _hits("decimer")),
+        ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, _hits("pubchem")),
+        (
+            "NCI CIR & OPSIN name parsers",
+            "cir",
+            WD_RED,
+            f"{rec_rows['cir']['exact_hits']}/{n_rec} CIR · {rec_rows['opsin']['exact_hits']}/{n_rec} OPSIN "
+            f"({n['opsin_fail_pct']}% fail on {n['opsin_total'] / 1e6:.2f}M)",
+        ),
     ][::-1]
 
     y_c = np.arange(len(methods_c))
@@ -312,7 +324,7 @@ def build_figure3() -> None:
         axC,
         "C",
         "Post-hoc structure recovery vs. 2027 SI SMILES",
-        "22 recent JNP natural products (plus 1.34M Wikidata labels in OPSIN)",
+        f"{n['rec_n']} recent JNP natural products (plus {n['opsin_total'] / 1e6:.2f}M Wikidata labels in OPSIN)",
         x_tag=-0.52,
         y_title=1.18,
         y_sub=1.06,
@@ -390,7 +402,7 @@ def build_figure4() -> None:
         axA,
         "A",
         "Taxonomic coverage across clades",
-        f"{fmt(n['taxa'])} studied taxa · {n['iso_pct']}% stereodefined · 0.01% with organ",
+        f"{fmt(n['taxa'])} studied taxa · {n['iso_pct']}% stereodefined · {n['qual_pct']}% with a context qualifier",
         x_tag=-0.24,
     )
 
@@ -907,10 +919,10 @@ def build_figure6() -> None:
 
     doors_out = [
         ("LOTUS Explorer", "4-switch search & RDF", WD_GREEN, 0.05, 1.58),
-        ("PubChem Sec. 13", "219,891 synced links", WD_BLUE, 3.45, 1.58),
+        ("PubChem Sec. 13", f"{s['pubchem_annotations']} synced links", WD_BLUE, 3.45, 1.58),
         ("NP Graphs & MS", "ENPKG, METRIN, TIS", WD_GREEN, 6.85, 1.58),
         ("Direct SPARQL", "QLever & WDQS endpoints", WD_GREY, 0.05, 0.82),
-        ("SPARQL Catalogue", "85 SHACL templates", WD_RED, 3.45, 0.82),
+        ("SPARQL Catalogue", f"{n['catalogue_total']} SHACL templates", WD_RED, 3.45, 0.82),
         ("Living Curation", "revisions P2241 & P1843", TOL_AMBER, 6.85, 0.82),
     ]
     for d_title, d_sub, d_col, xx, yy in doors_out:
@@ -945,18 +957,18 @@ def build_figure6() -> None:
     axB = fig.add_subplot(gs[0, 1])
     metrics_lbl = [
         "Recent JNP articles\nin commons (2023–2026)",
-        "Occurrences with organ /\ncontext qualifier (P518)",
+        "Occurrences with any\ncontext qualifier",
         "Vascular plant species\nchemically represented",
         "Fungi & bacteria species\nchemically represented",
         "Compounds with full\n3D stereochemistry",
     ][::-1]
-    base_pct = [0.5, 0.01, 3.4, 1.5, 76.0][::-1]
+    base_pct = [float(x) for x in (n["jnp_cov_2326"], n["qual_pct"], n["plant_pct"], n["fungi_bacteria_pct"], n["iso_pct"])][::-1]
     targ_pct = [90.0, 50.0, 15.0, 10.0, 95.0][::-1]
     base_short = [
         f"{n['jnp_cov_2326']}% ({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])})",
-        f"0.01% ({n['qual_statements']} pairs)",
+        f"{n['qual_pct']}% ({n['qual_statements']} pairs)",
         f"{n['plant_pct']}% ({fmt(n['plant_investigated'])} spp.)",
-        f"{n['fungi_pct']}–{n['bacteria_pct']}% ({fmt(int(n['fungi_inv']) + int(n['bacteria_inv']))} spp.)",
+        f"{n['fungi_bacteria_pct']}% ({fmt(int(n['fungi_inv']) + int(n['bacteria_inv']))} spp.)",
         f"{n['iso_pct']}% ({fmt(n['iso_compounds'])} cpds)",
     ][::-1]
     targ_short = [

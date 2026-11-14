@@ -179,9 +179,14 @@ def compute() -> dict[str, dict[str, Any]]:
         "fungi_inv": int(grp["fungi"]["?investigated"]),
         "bacteria_pct": pct(int(grp["bacteria"]["?investigated"]), int(grp["bacteria"]["?species"])),
         "bacteria_inv": int(grp["bacteria"]["?investigated"]),
+        "fungi_bacteria_pct": pct(
+            int(grp["fungi"]["?investigated"]) + int(grp["bacteria"]["?investigated"]),
+            int(grp["fungi"]["?species"]) + int(grp["bacteria"]["?species"]),
+        ),
         "animals_pct": pct(int(grp["animals"]["?investigated"]), int(grp["animals"]["?species"]), 2),
         "animals_inv": int(grp["animals"]["?investigated"]),
         "qual_statements": sum(int(r["?statements"]) for r in qual),
+        "qual_pct": pct(sum(int(r["?statements"]) for r in qual), int(exp["pairs"]), 2),
         "qual_part": next(int(r["?statements"]) for r in qual if "P518>" in r["?q"]),
         "medicinal_all": int(medc["?medicinal"]),
         "medicinal_inv_pct": pct(int(medc["?investigated"]), int(medc["?medicinal"]), 0),
@@ -291,6 +296,8 @@ def compute() -> dict[str, dict[str, Any]]:
     classified_cpds = len({ln.split("\t", 1)[0] for ln in cc_lines if ln.strip()})
 
     g: dict[str, Any] = {
+        "A_lineages": len({r["lineage"] for r in gA}),
+        "A_chem_classes": len({r["chem"] for r in gA}),
         "A_time": f"{gtime_map['compound_classes'] + gtime_map['taxon_lineages']:.0f}",
         "A_classified": fmt(classified_cpds),
         "A_cnid_terp": gApct("Cnidarians", "terpenoid"),

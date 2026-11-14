@@ -60,9 +60,11 @@
     "fungi_inv": 3502,
     "bacteria_pct": "4.8",
     "bacteria_inv": 1361,
+    "fungi_bacteria_pct": "1.4",
     "animals_pct": "0.12",
     "animals_inv": 2310,
     "qual_statements": 65,
+    "qual_pct": "0.01",
     "qual_part": 4,
     "medicinal_all": 11132,
     "medicinal_inv_pct": "37",
@@ -137,6 +139,8 @@
     "snapshot": "2026-10-29"
   },
   "g": {
+    "A_lineages": 20,
+    "A_chem_classes": 8,
     "A_time": "7",
     "A_classified": "138,808",
     "A_cnid_terp": 70.4,

@@ -59,9 +59,11 @@ n	fungi_pct	1.1
 n	fungi_inv	3502
 n	bacteria_pct	4.8
 n	bacteria_inv	1361
+n	fungi_bacteria_pct	1.4
 n	animals_pct	0.12
 n	animals_inv	2310
 n	qual_statements	65
+n	qual_pct	0.01
 n	qual_part	4
 n	medicinal_all	11132
 n	medicinal_inv_pct	37
@@ -134,6 +136,8 @@ n	rec_union_e_pct	36.4
 n	catalogue_total	85
 n	catalogue_np	35
 n	snapshot	2026-10-29
+g	A_lineages	20
+g	A_chem_classes	8
 g	A_time	7
 g	A_classified	138,808
 g	A_cnid_terp	70.4
