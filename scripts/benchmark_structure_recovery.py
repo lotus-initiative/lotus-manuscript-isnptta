@@ -9,8 +9,8 @@ and full stereochemical recovery (complete 27-character InChIKey) across:
   2. Hybrid chemical name resolver (NCI/CADD Chemical Identifier Resolver, CIR)
   3. Curated bioactivity registry lookup (ChEMBL REST API)
   4. Public chemical archive lookup (PubChem PUG REST API by compound name)
-  5. Deep-learning Optical Chemical Structure Recognition (DECIMER v2.7 via
-     api.naturalproducts.net/latest/ocsr/process-upload on 300-DPI 2D depictions)
+  5. Deep-learning Optical Chemical Structure Recognition (DECIMER via
+     api.naturalproducts.net/latest/ocsr/process-upload on 600 x 600 pixel 2D depictions)
   6. Author-deposited SMILES + lotus curate (2027 JNP SI mandate)
 
 Outputs:
@@ -172,6 +172,23 @@ def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[
         return "", [], True
 
 
+def record_service_versions(out_path: Path) -> None:
+    """Write the run date and the versions the services report, so the text can cite what was actually queried."""
+    import datetime as dt
+
+    rows = [("run_date_utc", dt.datetime.now(dt.UTC).strftime("%Y-%m-%d"))]
+    try:
+        req = urllib.request.Request("https://www.ebi.ac.uk/chembl/api/data/status.json", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            status = json.loads(r.read().decode())
+        rows += [("chembl_db_version", status.get("chembl_db_version", "")), ("chembl_release_date", status.get("chembl_release_date", ""))]
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        rows.append(("chembl_db_version", f"unavailable: {exc}"))
+    # OPSIN, CIR, PubChem and the DECIMER endpoint of the Cheminformatics Microservice do not report a version.
+    rows += [(k, "not reported by service") for k in ("opsin_version", "cir_version", "pubchem_version", "decimer_version")]
+    out_path.write_text("key\tvalue\n" + "".join(f"{k}\t{v}\n" for k, v in rows), encoding="utf-8")
+
+
 def main() -> None:
     rows = list(csv.DictReader((PROC_DIR / "export_jnp_recent_7.tsv").open(), delimiter="\t"))
     labels: dict[str, str] = {}
@@ -297,7 +314,8 @@ def main() -> None:
                     errors[k],
                 ]
             )
-    print(f"Wrote {out_detail} and {out_sum}")
+    record_service_versions(RAW_DIR / "structure_recovery_versions.tsv")
+    print(f"Wrote {out_detail}, {out_sum} and structure_recovery_versions.tsv")
     n_err = sum(errors.values())
     if n_err:
         # A request error is recorded as a miss in the hit counts; the percentages are not usable as published numbers.
