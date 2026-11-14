@@ -32,7 +32,9 @@ This repository is a journal manuscript (Quarto + LaTeX). The Python and SQL cod
 ## Pitfalls found in the audit
 - Hand-written counts drift: the SI CiTO table (pinned by a test), "N lineages", "N queries", the Figure 3C labels.
 - The `smiles_2027` benchmark arm is circular (truth = InChIKey of the same SMILES). Present it as a control only.
-- `_gallery_timing.tsv` and `_provenance.tsv` are append-only. `compute_numbers.py` and `showcase.py` filter stale rows with heuristics (rows >= 100).
+- `_gallery_timing.tsv` and `_provenance.tsv` are append-only. `compute_numbers.py` and `showcase.py` use the latest successful row per query (`rows == -1` marks a failed run).
+- `lotus curate` (built from ../lotus-explore-rs) is network-bound: ~3 min for 12 rows, transient per-row `error`s happen; rerun before trusting an error. `--offline` reports every row `not_checked`.
+- The benchmark's "exact" match is a full 27-char InChIKey match; do not call it stereo-complete (6/12 SI example SMILES lack full stereo).
 - `pct()` in the manuscript takes counts. Many `n[...]` values are already percentage strings.
 
 ## Done means
