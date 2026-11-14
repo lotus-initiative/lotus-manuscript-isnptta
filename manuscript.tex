@@ -229,7 +229,7 @@ synchronized with PubChem, reused by metabolomics and ecological
 knowledge graphs, and paired with plain-language SPARQL templates.
 Placing this commons within four generations of pharmacognosy also shows
 where shared memory breaks down: only 3.4\% of vascular plant species
-and \texttt{1.1–4.8\%} of fungal and bacterial species have a referenced
+and 1.1--4.8\% of fungal and bacterial species have a referenced
 molecule, 73.0\% of compounds appear in one organism, context qualifiers
 appear on 0.01\% of occurrences, and revisions split species across four
 nomenclatural relationships. Moreover, literature inflow has nearly
@@ -401,7 +401,7 @@ demonstrates how the LOTUS Explorer and linked open commons answer
 everyday chemical and biological questions in seconds across six scales,
 from kingdom-wide biosynthesis to a single reassigned stereocenter. We
 then detail the new capabilities of the \texttt{lotus-explore-rs}
-platform (four-input structure and element filtering, two-stage
+platform (five-input structure and element filtering, two-stage
 scientific and vernacular taxon resolution, four-switch nomenclatural
 closure, human-in-the-loop curation via \texttt{lotus\ curate}, and
 standards-compliant Bioschemas and RDF exports) and show how a single
@@ -734,20 +734,20 @@ Querying chemical registries by name recovers stereo-complete InChIKeys
 for only 1/22 (4.5\%) in the NCI/CADD Chemical Identifier Resolver (3/22
 planar), 3/22 (13.6\%) in PubChem PUG REST (6/22 planar), and 4/22
 (18.2\%) in ChEMBL (7/22 planar). Meanwhile, deep-learning optical
-chemical structure recognition (\texttt{DECIMER\ v2.7})
+chemical structure recognition (\texttt{DECIMER})
 \citep{Rajan2021decimer}, evaluated under best-case upper-bound
-conditions on clean, isolated 300-DPI 2D depictions free of Markush
-R-group tables or overlaid 2D NMR (\texttt{HMBC}/\texttt{NOESY}) arrows,
-recovers 6/22 (27.3\%) planar skeletons and 3/22 (13.6\%)
-stereo-complete InChIKeys, reconstructing the planar constitutions of
-\emph{subtortin A} and \emph{criophylline} while scrambling their
-stereochemical blocks and failing on bicyclic \emph{Amanita} peptides.
-Even combining all five post-hoc methods together recovers at most 12/22
-(54.5\%) planar skeletons and 8/22 (36.4\%) stereo-complete structures,
-whereas a SMILES string deposited with the article yields its InChIKey
-directly, without any recovery step (the 22/22 control in
-\textbf{Figure 3}C holds by construction, because the reference
-InChIKeys were computed from the deposited SMILES).
+conditions on clean, isolated 600 × 600 pixel 2D depictions free of
+Markush R-group tables or overlaid 2D NMR (\texttt{HMBC}/\texttt{NOESY})
+arrows, recovers 6/22 (27.3\%) planar skeletons and 3/22 (13.6\%) full
+InChIKeys (stereodescriptors included), reconstructing the planar
+constitutions of \emph{subtortin A} and \emph{criophylline} while
+scrambling their stereochemical blocks and failing on bicyclic
+\emph{Amanita} peptides. Even combining all five post-hoc methods
+together recovers at most 12/22 (54.5\%) planar skeletons and 8/22
+(36.4\%) full InChIKeys, whereas a SMILES string deposited with the
+article yields its InChIKey directly, without any recovery step (the
+22/22 control in \textbf{Figure 3}C holds by construction, because the
+reference InChIKeys were computed from the deposited SMILES).
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure2_doors.pdf}
 
@@ -796,15 +796,15 @@ on 2026-10-30. (C) Multi-tool structure recovery benchmark across 22
 natural products reported in the \emph{Journal of Natural Products}
 (2023--2026; \texttt{scripts/benchmark\_structure\_recovery.py}) and
 1,341,787 Wikidata chemical labels \citep{Rutz2025wdlabels}, comparing
-stereo-complete InChIKey recovery (27-character match, filled circles)
-and planar constitution recovery (first-block match, open circles)
-across the \texttt{OPSIN} and \texttt{NCI\ CIR} name parsers (1/22
-stereo for CIR; 37.5\% OPSIN failure on 1,341,787 labels),
-\texttt{PubChem\ PUG\ REST} (3/22), \texttt{DECIMER\ v2.7} optical
-chemical structure recognition on 2D drawings (3/22 stereo, 6/22
-planar), \texttt{ChEMBL\ v34} (4/22), the ensemble union of all five
-post-hoc tools (8/22 stereo, 12/22 planar), and, as a control, the
-deposited SMILES themselves (22/22 by construction).
+full InChIKey recovery (27-character match including stereodescriptors,
+filled circles) and planar constitution recovery (first-block match,
+open circles) across the \texttt{OPSIN} and \texttt{NCI\ CIR} name
+parsers (1/22 stereo for CIR; 37.5\% OPSIN failure on 1,341,787 labels),
+\texttt{PubChem\ PUG\ REST} (3/22), \texttt{DECIMER} optical chemical
+structure recognition on 2D drawings (3/22 stereo, 6/22 planar),
+\texttt{ChEMBL\ 37} (4/22), the ensemble union of all five post-hoc
+tools (8/22 stereo, 12/22 planar), and, as a control, the deposited
+SMILES themselves (22/22 by construction).
 
 \subsection{What Is Known, and What Is
 Missing}\label{what-is-known-and-what-is-missing}
@@ -825,7 +825,7 @@ fourth-generation pharmacognosy (\textbf{Figure 4}).
 molecule, alongside 1.1\% (3,502) of fungi, 4.8\% (1,361) of bacteria,
 and 0.12\% (2,310) of animals. By contrast, 37\% (4,125 of 11,132) of
 taxa documented as medicinal plants have been chemically investigated,
-representing an 11-fold enrichment over vascular plants overall. Reading
+representing 11-fold enrichment over vascular plants overall. Reading
 the current occurrence graph as an unbiased census of nature is
 therefore a sampling fallacy: whether a metabolite is recorded in a
 species reflects ethnomedical interest, accessibility, extraction
@@ -875,8 +875,11 @@ nomenclatural relationships (\textbf{Figure 4}C; \textbf{Table 1}).}
 Across 1,998 studied taxa linked directly to a basionym
 (\href{https://www.wikidata.org/wiki/P566}{\texttt{P566}}), 30,354
 compound occurrences (81.8\%) reside solely on the basionym item
-compared with 6,747 on the accepted name. In designing
-\texttt{lotus-explore-rs}, we kept \emph{taxonomic judgment}
+compared with 6,747 on the accepted name; this counts one direction of
+one property only, whereas Table 1 counts both directions of
+\texttt{P566} and its inverse \texttt{P12766} (148,374 occurrences
+across 9,582 taxa). In designing \texttt{lotus-explore-rs}, we kept
+\emph{taxonomic judgment}
 (\href{https://www.wikidata.org/wiki/P1420}{\texttt{P1420}} /
 \href{https://www.wikidata.org/wiki/P12763}{\texttt{P12763}} accepted
 name \(\leftrightarrow\) synonym, which carries no chronology and can
@@ -1140,8 +1143,13 @@ The 7 \emph{Journal of Natural Products} articles published in
 2023--2026 already in the commons (22 pairs across 9 organisms;
 \texttt{si/jnp\_example\_2027\_submission.tsv}) illustrate how compact
 this table is across fungi, arthropods, and plants (\textbf{Table 2}).
-They span the malabaricane triterpenoids subtortins A--C from the
-basidiomycete
+The same rows also show why the SMILES column should be stereo-complete:
+as currently recorded in Wikidata, 6 of the 12 SMILES leave at least one
+stereocenter or stereogenic double bond unassigned (RDKit
+\texttt{FindPotentialStereo}); the record alone cannot tell whether
+these configurations were undetermined in the original study or lost on
+the way into the commons. They span the malabaricane triterpenoids
+subtortins A--C from the basidiomycete
 \emph{\href{https://www.wikidata.org/wiki/Q10475342}{Cortinarius
 subtortus}} (Pers.) Fr.~(\textbf{Figure 5}B inset) \citep{Ozga2026}, the
 cycloamanide peptide viduamanide from
@@ -1164,14 +1172,15 @@ inaequalis}} Stapf \citep{OtogoNNang2023} and
 (Korth.) Havil \citep{Laforest2023}. Running \texttt{lotus\ curate} on
 \texttt{si/jnp\_example\_2027\_submission.tsv} verifies the core quartet
 (\texttt{name}, \texttt{smiles}, \texttt{organism}, and \texttt{doi})
-and resolves all 12 representative rows to \texttt{existing\_complete}
-against Wikidata
-\textbf{[TODO: archive the lotus curate output for si/jnp\_example\_2027\_submission.tsv and state the measured run time]}
-(with local RDKit WebAssembly canonicalization in the browser Explorer
-eliminating remote structure-conversion round-trips), turning every
-Supporting Information file into a linked open occurrence record that
-the Natural Products Atlas \citep{Poynton2024}, PubChem \citep{Kim2024},
-COCONUT \citep{Chandrasekhar2024}, ENPKG \citep{Gaudry2024}, METRIN-KG
+and resolved 12 of 12 rows to \texttt{existing\_complete} against
+Wikidata on 2026-11-14 in about 3 minutes, nearly all of it spent
+waiting on remote services
+(\texttt{data/raw/lotus\_curate\_si\_example.tsv}) (with local RDKit
+WebAssembly canonicalization in the browser Explorer eliminating remote
+structure-conversion round-trips), turning every Supporting Information
+file into a linked open occurrence record that the Natural Products
+Atlas \citep{Poynton2024}, PubChem \citep{Kim2024}, COCONUT
+\citep{Chandrasekhar2024}, ENPKG \citep{Gaudry2024}, METRIN-KG
 \citep{Tandon2026}, and Wikidata/LOTUS can harvest on the day of
 publication.
 
@@ -1290,9 +1299,9 @@ responsibility for amending their margins. Recording both new and known
 re-isolated compounds as stereo-complete SMILES paired with their source
 organism in the 2027 Supporting Information spreadsheet, while checking
 the core occurrence quartet (\texttt{name}, \texttt{smiles},
-\texttt{organism}, and \texttt{doi}) in seconds with
-\texttt{lotus\ curate} and encoding specimen vouchers, anatomical parts,
-and analytical evidence with standardized Bioregistry and OBO Foundry
+\texttt{organism}, and \texttt{doi}) with \texttt{lotus\ curate} before
+submission and encoding specimen vouchers, anatomical parts, and
+analytical evidence with standardized Bioregistry and OBO Foundry
 CURIEs, converts a static PDF into a permanent, linked discovery record.
 We invite readers to explore their own organisms and scaffolds in the
 LOTUS Explorer, and we look forward to working with the Editors of the
@@ -1408,15 +1417,18 @@ census of 22 distinct natural products from all 7 \emph{Journal of
 Natural Products} articles published in 2023--2026 present in the
 commons at the snapshot date
 (\texttt{scripts/benchmark\_structure\_recovery.py})
-\citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026}
-using OPSIN, the NCI/CADD Chemical Identifier Resolver, ChEMBL v34 REST,
-PubChem PUG REST, and DECIMER v2.7 optical chemical structure
-recognition \citep{Rajan2021decimer} via the Cheminformatics
-Microservice (\url{https://api.naturalproducts.net}) on clean 300-DPI
-single-molecule depictions
-(\texttt{data/raw/structure\_recovery\_benchmark.tsv} and
-\texttt{data/raw/structure\_recovery\_summary.tsv}). All manuscript
-statistics were compiled into \texttt{data/processed/numbers.json} by
+\citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026}.
+In November 2026, each compound was queried by name in OPSIN, the
+NCI/CADD Chemical Identifier Resolver, the ChEMBL REST API (ChEMBL 37),
+and PubChem PUG REST, and a clean 600 × 600 pixel RDKit depiction of it
+was read by DECIMER optical chemical structure recognition
+\citep{Rajan2021decimer} via the Cheminformatics Microservice
+(\url{https://api.naturalproducts.net})
+(\texttt{data/raw/structure\_recovery\_benchmark.tsv},
+\texttt{data/raw/structure\_recovery\_summary.tsv}, and the service
+versions in \texttt{data/raw/structure\_recovery\_versions.tsv}). All
+manuscript statistics were compiled into
+\texttt{data/processed/numbers.json} by
 \texttt{scripts/compute\_numbers.py} in a unified Python 3.13
 environment managed by \texttt{uv} (\texttt{pyproject.toml} and
 \texttt{uv.lock}), and read directly into Quarto

@@ -73,7 +73,7 @@ Column header & Scope \& status & Ontology / RDF mapping & Description and CURIE
 \midrule
 \texttt{compound\_number} & Required (JNP 2027) & Manuscript label & Bold compound number in article text (e.g., \texttt{1}, \texttt{8}) \\
 \texttt{name} & Implemented (\texttt{lotus curate}) & \texttt{rdfs:label} / \texttt{skos:altLabel} & Trivial or semi-systematic name (e.g., \texttt{Subtortin A}) \\
-\texttt{smiles} & Required (JNP 2027); \texttt{lotus curate} & \texttt{wd:P2017} (isomeric) / \texttt{wd:P233} + \texttt{wd:P235} & Stereo-complete isomeric SMILES (canonicalized locally to InChI and InChIKey) \\
+\texttt{smiles} & Required (JNP 2027); \texttt{lotus curate} & \texttt{wd:P2017} (isomeric) / \texttt{wd:P233} + \texttt{wd:P235} & Stereo-complete isomeric SMILES (converted to InChI and InChIKey with RDKit.js in the browser, or by the Cheminformatics Microservice in the CLI) \\
 \texttt{organism} & Proposed (JNP 2027); \texttt{lotus curate} & \texttt{wd:P703} (\emph{found in taxon}) & Plain-text scientific binomial resolved automatically across 4 nomenclatural switches to \texttt{taxon\_id} (\texttt{wd:Q10475342}) \\
 \texttt{doi} & Implemented (\texttt{lotus curate}) & \texttt{pr:P248} (\emph{stated in}) / \texttt{wd:P356} & Article DOI resolved to reference QID (e.g., \texttt{10.1021/acs.jnatprod.6c00850}) \\
 \midrule
@@ -126,7 +126,7 @@ The following draft addendum (`si/editorial_addendum_proposal.md`) is provided a
 > **Compound Structures, Source Organisms, and Linked Open Context in Supporting Information (Effective January 2027).**
 > For all numbered compounds (both newly characterized natural products and known compounds re-isolated or re-identified in the study), authors should provide a machine-readable table (TSV, CSV, or XLSX; `si/structure_organism_template.tsv`) in the Supporting Information containing:
 >
-> 1. **Core occurrence quartet (validated today by `lotus curate` at \url{https://lotus.nprod.net}):** `compound_number` and `name` (`rdfs:label`), stereo-complete `smiles` (`wd:P2017`, canonicalized locally to `wd:P235` InChIKey), plain-text `organism` (resolved automatically across accepted names, synonyms, basionyms, protonyms, and replacement names to `wd:Q...`, `ncbitaxon:`, `gbif:`, or `wfo:` for `wd:P703` *found in taxon*), and article `doi` (`wd:P356` $\rightarrow$ `pr:P248` *stated in*).
+> 1. **Core occurrence quartet (validated today by `lotus curate` at \url{https://lotus.nprod.net}):** `compound_number` and `name` (`rdfs:label`), stereo-complete `smiles` (`wd:P2017`, converted to a `wd:P235` InChIKey with RDKit.js in the browser or by the Cheminformatics Microservice in the CLI), plain-text `organism` (resolved automatically across accepted names, synonyms, basionyms, protonyms, and replacement names to `wd:Q...`, `ncbitaxon:`, `gbif:`, or `wfo:` for `wd:P703` *found in taxon*), and article `doi` (`wd:P356` $\rightarrow$ `pr:P248` *stated in*).
 > 2. **Linked Open Data context columns (standardized with Bioregistry and OBO Foundry CURIEs for upcoming qualifier ingestion):**
 >    - `status`: `new` or `known` (explicitly capturing re-isolated known compounds).
 >    - `voucher_or_strain`: Specimen basis of record from Darwin Core and the Ontology for Biomedical Investigations (`dwc:PreservedSpecimen`, `dwc:LivingSpecimen`, or `dwc:MaterialSample` [`OBI:0000747`]) paired with a Bioregistry-prefixed institution or strain CURIE (`ih:<INSTITUTION>:<ID>`, `grscicoll:...`, `gbif.occ:...`, `dsmz:DSM...`, `atcc:...`, `cbs:...`, `wdcm:...`, `straininfo:...`; `wd:P195` / `wd:P217`).
@@ -141,7 +141,7 @@ All Supporting Information files, reproducible SPARQL queries, and Citation Typi
 - `si/jnp_example_2027_submission.tsv`: Worked 12-row 2027 Supporting Information submission table.
 - `si/editorial_addendum_proposal.md`: Full text of the editorial proposal to the *Journal of Natural Products* Editors.
 - `data/processed/cito_annotations.tsv`: Machine-readable table of all 59 Citation Typing Ontology (CiTO) reference annotations across 10 semantic predicates connecting the manuscript to cited works, extracted automatically during Quarto compilation by `_extensions/cito/cito.lua`.
-- `data/raw/structure_recovery_benchmark.tsv` and `data/raw/structure_recovery_summary.tsv`: Multi-tool structure recovery benchmark across 22 recent *Journal of Natural Products* compounds (OPSIN, NCI CIR, ChEMBL v34, PubChem PUG REST, DECIMER v2.7 OCSR, with the deposited SMILES as a control that recovers every structure by construction). Per-tool `*_error` columns, added after these data were produced, separate network failures from misses when the benchmark is rerun.
+- `data/raw/structure_recovery_benchmark.tsv` and `data/raw/structure_recovery_summary.tsv`: Multi-tool structure recovery benchmark across 22 recent *Journal of Natural Products* compounds (OPSIN, NCI CIR, ChEMBL 37, PubChem PUG REST, DECIMER OCSR, with the deposited SMILES as a control that recovers every structure by construction). Per-tool `*_error` columns, added after these data were produced, separate network failures from misses when the benchmark is rerun.
 - `data/raw/_provenance.tsv`, `data/raw/_gallery_timing.tsv`, and `data/raw/_gallery_similarity.tsv`: SHA-256 query hashes, row counts, and execution timings for all SPARQL and Sachem queries.
 
 ```{=latex}

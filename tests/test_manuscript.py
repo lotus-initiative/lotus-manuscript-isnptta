@@ -52,3 +52,20 @@ def test_si_cito_counts_match_annotations():
     assert f"all {sum(counts.values())} Citation Typing Ontology" in si
     for predicate, k in counts.items():
         assert re.search(rf"\\texttt\{{{re.escape(predicate)}\}} & {k} &", si), predicate
+
+
+def test_si_literal_counts_match_data():
+    """The SI has no inline metrics, so its hand-typed counts are checked against the data here."""
+    import json
+
+    si = (ROOT / "si" / "supporting_information.qmd").read_text(encoding="utf-8")
+    n = json.loads((ROOT / "data" / "processed" / "numbers.json").read_text(encoding="utf-8"))["n"]
+    timeline = (ROOT / "data" / "raw" / "timeline.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    words = {15: "Fifteen"}
+    assert f"{words[len(timeline)]} historical milestones" in si
+    eras = {line.split("\t")[1] for line in timeline}
+    assert len(eras) == 3 and "three eras of knowledge transmission" in si
+    assert f"Worked {n['si_rows']}-row" in si
+    assert f"across {n['rec_n']} recent *Journal of Natural Products* compounds" in si
+    n_queries = len(list((ROOT / "queries").glob("*.rq")))
+    assert rf"\texttt{{16\_*.rq}} & {n_queries} &" in si
