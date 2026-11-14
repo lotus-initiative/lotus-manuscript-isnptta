@@ -19,6 +19,7 @@ import numpy as np
 from palette import (
     CMAP_WD_GREEN,
     INK,
+    PDF_METADATA,
     ROOT,
     TINT_GREEN,
     TINT_GREY,
@@ -181,16 +182,8 @@ def build_toc() -> None:
     # Panel 3 (Right): Reopen the flow (JNP coverage)
     # ------------------------------------------------------------------
     ax3 = fig.add_subplot(gs[0, 2])
-    cr_map = {
-        int(r["year"]): int(r["articles"])
-        for r in read_tsv("data/raw/crossref_jnp_articles_by_year.tsv")
-        if r["year"].strip()
-    }
-    lt_map = {
-        int(r["year"]): int(r["jnp_references"])
-        for r in read_tsv("data/processed/export_jnp_refs_by_year.tsv")
-        if r["year"].strip()
-    }
+    cr_map = {int(r["year"]): int(r["articles"]) for r in read_tsv("data/raw/crossref_jnp_articles_by_year.tsv") if r["year"].strip()}
+    lt_map = {int(r["year"]): int(r["jnp_references"]) for r in read_tsv("data/processed/export_jnp_refs_by_year.tsv") if r["year"].strip()}
     yrs = sorted(y for y, art in cr_map.items() if 1982 <= y <= 2026 and art > 0)
     cov = [min(100.0, 100.0 * lt_map.get(y, 0) / cr_map[y]) for y in yrs]
 
@@ -229,7 +222,7 @@ def build_toc() -> None:
 
     toc_dir = ROOT / "toc"
     toc_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(toc_dir / "toc.pdf", format="pdf")
+    fig.savefig(toc_dir / "toc.pdf", format="pdf", metadata=PDF_METADATA)
     fig.savefig(toc_dir / "toc.png", format="png", dpi=400)
     plt.close(fig)
     print("[fig] Wrote toc/toc.pdf and toc/toc.png")

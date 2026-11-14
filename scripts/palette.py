@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import csv
 import pathlib
+
 import cmcrameri.cm as cmc
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -29,10 +30,10 @@ from matplotlib.colors import LinearSegmentedColormap
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Exact official Wikidata brand palette (https://commons.wikimedia.org/wiki/File:Wikidata-logo-en.svg)
-WD_RED = "#990000"    # RGB (153, 0, 0)
+WD_RED = "#990000"  # RGB (153, 0, 0)
 WD_GREEN = "#339966"  # RGB (51, 153, 102)
-WD_BLUE = "#006699"   # RGB (0, 102, 153)
-WD_GREY = "#484848"   # RGB (72, 72, 72)
+WD_BLUE = "#006699"  # RGB (0, 102, 153)
+WD_GREY = "#484848"  # RGB (72, 72, 72)
 
 # Dark text ink & subtle neutral surfaces derived from Wikidata Grey
 INK = "#222222"
@@ -124,13 +125,17 @@ def qid_of(uri: str) -> str:
     return s.rsplit("/", 1)[-1]
 
 
+# Drop the PDF creation timestamp so rebuilding an unchanged figure leaves the file byte-identical.
+PDF_METADATA = {"CreationDate": None}
+
+
 def save_figure(fig: plt.Figure, stem: str, out_dir: pathlib.Path | None = None, dpi: int = 300) -> None:
     """Save figure as both vector PDF and 300 DPI PNG."""
     target_dir = out_dir or (ROOT / "figures")
     target_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = target_dir / f"{stem}.pdf"
     png_path = target_dir / f"{stem}.png"
-    fig.savefig(pdf_path, format="pdf", bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(pdf_path, format="pdf", bbox_inches="tight", pad_inches=0.04, metadata=PDF_METADATA)
     fig.savefig(png_path, format="png", dpi=dpi, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
     print(f"[fig] Wrote {pdf_path.relative_to(ROOT)} and {png_path.relative_to(ROOT)}")
@@ -199,6 +204,7 @@ def _parse_svg_style(style_str: str) -> dict[str, str]:
 
 def _parse_svg_path_d(d_str: str) -> mpl.path.Path:
     import re
+
     from matplotlib.path import Path
 
     tokens = re.findall(r"[MLQZ]|[-+]?\d*\.?\d+", d_str)
@@ -264,6 +270,7 @@ def draw_rdkit_svg_on_axes(
     preserving exact ACS 1996 bond-to-glyph proportions and disabling path simplification so
     atom labels (O, H, N, subscript 2) never lose horizontal crossbars."""
     import xml.etree.ElementTree as ET
+
     from matplotlib.patches import Ellipse, PathPatch
 
     tree = ET.parse(svg_path)
