@@ -22,19 +22,23 @@ from __future__ import annotations
 
 import csv
 import json
-from pathlib import Path
 import subprocess
 import tempfile
+import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Callable
+from pathlib import Path
 
 from rdkit import Chem
 from rdkit.Chem import AllChem, Draw
 
+from http_identity import USER_AGENT
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 PROC_DIR = ROOT / "data" / "processed"
-UA = "lotus-manuscript-isnptta/1.0 (https://github.com/lotus-initiative/lotus-manuscript-isnptta; mailto:adrutz@ethz.ch)"
+UA = USER_AGENT
 
 
 def smiles_to_inchikey(smiles: str) -> str:
@@ -65,65 +69,71 @@ def check_match(pred_iks: list[str], true_ik: str) -> tuple[bool, bool]:
     return planar, exact
 
 
+# A 400/404 from a name resolver means "name not understood": a genuine miss.
+# Anything else (timeouts, 5xx, connection errors) is an infrastructure failure
+# and must not be counted as the tool failing to recover the structure.
+NOT_FOUND_CODES = {400, 404}
+
+
+def run_query(fn: Callable[[str], list[str]], arg: str) -> tuple[list[str], bool]:
+    """Return (predicted InChIKeys, errored)."""
+    try:
+        return fn(arg), False
+    except urllib.error.HTTPError as exc:
+        if exc.code in NOT_FOUND_CODES:
+            return [], False
+        print(f"  [error] {fn.__name__}({arg!r}): HTTP {exc.code}")
+        return [], True
+    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        print(f"  [error] {fn.__name__}({arg!r}): {exc}")
+        return [], True
+
+
 def query_opsin(name: str) -> list[str]:
     url = f"https://opsin.ch.cam.ac.uk/opsin/{urllib.parse.quote(name)}.json"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read().decode())
-            if data.get("status") == "SUCCESS":
-                ik = data.get("stdinchikey", "")
-                if not ik and data.get("smiles"):
-                    ik = smiles_to_inchikey(data["smiles"])
-                return [ik] if ik else []
-    except Exception:
-        pass
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        data = json.loads(r.read().decode())
+        if data.get("status") == "SUCCESS":
+            ik = data.get("stdinchikey", "")
+            if not ik and data.get("smiles"):
+                ik = smiles_to_inchikey(data["smiles"])
+            return [ik] if ik else []
     return []
 
 
 def query_cir(name: str) -> list[str]:
     url = f"https://cactus.nci.nih.gov/chemical/structure/{urllib.parse.quote(name)}/stdinchikey"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            txt = r.read().decode().strip().replace("InChIKey=", "")
-            return [line.strip() for line in txt.splitlines() if line.strip()]
-    except Exception:
-        pass
-    return []
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        txt = r.read().decode().strip().replace("InChIKey=", "")
+        return [line.strip() for line in txt.splitlines() if line.strip()]
 
 
 def query_chembl(name: str) -> list[str]:
     url = f"https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q={urllib.parse.quote(name)}"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read().decode())
-            iks = []
-            for m in data.get("molecules", []):
-                st = m.get("molecule_structures") or {}
-                cik = st.get("standard_inchi_key", "")
-                if cik:
-                    iks.append(cik)
-            return iks
-    except Exception:
-        pass
-    return []
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        data = json.loads(r.read().decode())
+        iks = []
+        for m in data.get("molecules", []):
+            st = m.get("molecule_structures") or {}
+            cik = st.get("standard_inchi_key", "")
+            if cik:
+                iks.append(cik)
+        return iks
 
 
 def query_pubchem(name: str) -> list[str]:
     url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{urllib.parse.quote(name)}/property/InChIKey/JSON"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            data = json.loads(r.read().decode())
-            return [p["InChIKey"] for p in data.get("PropertyTable", {}).get("Properties", []) if "InChIKey" in p]
-    except Exception:
-        pass
-    return []
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        data = json.loads(r.read().decode())
+        return [p["InChIKey"] for p in data.get("PropertyTable", {}).get("Properties", []) if "InChIKey" in p]
 
 
-def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[str]]:
+def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[str], bool]:
+    """Return (first predicted SMILES, predicted InChIKeys, errored)."""
     png_path = tmp_dir / f"{qid}.png"
     render_2d_png(smiles, png_path)
     try:
@@ -131,6 +141,7 @@ def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[
             [
                 "curl",
                 "-s",
+                "--fail",
                 "-X",
                 "POST",
                 "https://api.naturalproducts.net/latest/ocsr/process-upload?hand_drawn=false",
@@ -155,9 +166,10 @@ def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[
             ik = smiles_to_inchikey(s)
             if ik:
                 iks.append(ik)
-        return first_smi, iks
-    except Exception:
-        return "", []
+        return first_smi, iks, False
+    except (subprocess.SubprocessError, OSError, json.JSONDecodeError, AttributeError) as exc:
+        print(f"  [error] DECIMER({qid}): {exc}")
+        return "", [], True
 
 
 def main() -> None:
@@ -196,16 +208,23 @@ def main() -> None:
         "union_posthoc": [0, 0],
         "smiles_2027": [0, 0],
     }
+    errors = dict.fromkeys(counts, 0)
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         for c in compounds:
             qid, name, ik, smi = c["qid"], c["name"], c["inchikey"], c["smiles"]
-            op_p, op_e = check_match(query_opsin(name), ik)
-            ci_p, ci_e = check_match(query_cir(name), ik)
-            ch_p, ch_e = check_match(query_chembl(name), ik)
-            pc_p, pc_e = check_match(query_pubchem(name), ik)
-            dec_smi, dec_iks = query_decimer_ocsr(smi, tmp_dir, qid)
+            op_iks, op_err = run_query(query_opsin, name)
+            ci_iks, ci_err = run_query(query_cir, name)
+            ch_iks, ch_err = run_query(query_chembl, name)
+            pc_iks, pc_err = run_query(query_pubchem, name)
+            _dec_smi, dec_iks, de_err = query_decimer_ocsr(smi, tmp_dir, qid)
+            for k, err in [("opsin", op_err), ("cir", ci_err), ("chembl", ch_err), ("pubchem", pc_err), ("decimer", de_err)]:
+                errors[k] += int(err)
+            op_p, op_e = check_match(op_iks, ik)
+            ci_p, ci_e = check_match(ci_iks, ik)
+            ch_p, ch_e = check_match(ch_iks, ik)
+            pc_p, pc_e = check_match(pc_iks, ik)
             de_p, de_e = check_match(dec_iks, ik)
             un_p = any([op_p, ci_p, ch_p, pc_p, de_p])
             un_e = any([op_e, ci_e, ch_e, pc_e, de_e])
@@ -228,6 +247,11 @@ def main() -> None:
                     "compound_qid": qid,
                     "name": name,
                     "true_inchikey": ik,
+                    "opsin_error": int(op_err),
+                    "cir_error": int(ci_err),
+                    "chembl_error": int(ch_err),
+                    "pubchem_error": int(pc_err),
+                    "decimer_error": int(de_err),
                     "opsin_planar": int(op_p),
                     "opsin_exact": int(op_e),
                     "cir_planar": int(ci_p),
@@ -259,7 +283,7 @@ def main() -> None:
     out_sum = RAW_DIR / "structure_recovery_summary.tsv"
     with out_sum.open("w", newline="") as f:
         w = csv.writer(f, delimiter="\t")
-        w.writerow(["method", "n_total", "planar_hits", "planar_pct", "exact_hits", "exact_pct"])
+        w.writerow(["method", "n_total", "planar_hits", "planar_pct", "exact_hits", "exact_pct", "n_errors"])
         for k in ["opsin", "cir", "chembl", "pubchem", "decimer", "union_posthoc", "smiles_2027"]:
             p_hits, e_hits = counts[k]
             w.writerow(
@@ -270,9 +294,14 @@ def main() -> None:
                     f"{100.0 * p_hits / n_total:.1f}",
                     e_hits,
                     f"{100.0 * e_hits / n_total:.1f}",
+                    errors[k],
                 ]
             )
     print(f"Wrote {out_detail} and {out_sum}")
+    n_err = sum(errors.values())
+    if n_err:
+        # A request error is recorded as a miss in the hit counts; the percentages are not usable as published numbers.
+        raise SystemExit(f"{n_err} tool queries failed with network/service errors (see n_errors); rerun before using these numbers.")
 
 
 if __name__ == "__main__":
