@@ -1,25 +1,30 @@
 #!/usr/bin/env python3
-"""Automated scholarly language, grammar, ACS style, and bibliography checker.
+"""Language, style, citation, and identifier checks for the manuscript (`./mk check`).
 
-Combines five complementary quality gates:
-1. Quarto-aware prose renderer: Evaluates inline `{python}` expressions via
-   `scripts/metrics.py` so grammar checkers inspect the exact rendered numbers
-   and strings as they appear in the compiled article (e.g., checking 'a' vs 'an'
-   before rendered numbers, subject-verb agreement after counts, and punctuation
-   around stripped CiTO citations).
-2. Vale (`vale`): Syntax-aware prose linter enforcing custom ACS / JNP style rules
-   (`styles/ACS/`), `proselint`, and `write-good`.
-3. LanguageTool (`languagetool -l en-US`): Deep POS and syntax-tree English
-   grammar, determiner, agreement, hyphenation, confused-word, and style checker.
-4. Typos (`typos`): Fast Rust spell and typo checker across prose, SQL, and scripts.
-5. Bibliography & Readability Integrity: Verifies that every cited key in
-   `manuscript.qmd` is present in `bib/references.bib` and backed by `bib/dois.txt`
-   or `bib/manual.bib`, and enforces the maximum body-sentence length guardrail.
+Prose is first rendered roughly as it will appear in the PDF: inline `{python}`
+metric expressions are evaluated through scripts/metrics.py and citations and
+markup are stripped, so the grammar checker sees real numbers instead of code.
+Then these gates run, and the script exits non-zero if any reports an issue:
+
+1. Vale with the ACS, proselint, and write-good styles in styles/.
+2. typos over the manuscript, SI, scripts, and README.
+3. LanguageTool (en-US) over the rendered prose.
+4. Every cited key is CiTO-annotated and present in bib/references.bib and in
+   bib/dois.txt (via keys.tsv) or bib/manual.bib.
+5. No body sentence longer than MAX_BODY_SENTENCE_WORDS.
+6. No em dashes or inline `---`.
+7. Abstract no longer than MAX_ABSTRACT_WORDS.
+8. None of the known-wrong ontology CURIEs or QIDs in BANNED_IDENTIFIERS.
+9. Every inline `{python}` expression evaluates without error.
+
+A missing external tool (vale, typos, languagetool) is an error. Set
+LOTUS_SKIP_TOOLS=vale,typos,languagetool to skip one deliberately.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -77,13 +82,28 @@ LT_DISABLED_RULES = ",".join(
 )
 
 
+# Inline expressions that failed to evaluate; reported as errors by main().
+INLINE_ERRORS: set[tuple[str, str]] = set()
+
+
 def evaluate_inline_python(expr: str) -> str:
     """Evaluate a Quarto `{python} <expr>` snippet against manuscript metrics."""
     try:
         val = eval(expr, {"__builtins__": __builtins__, "n": n, "g": g, "s": s, "fmt": fmt, "pct": pct, "round": round})
         return str(val)
-    except Exception:
+    except (KeyError, NameError, TypeError, ValueError, SyntaxError, ZeroDivisionError) as exc:
+        INLINE_ERRORS.add((expr, f"{type(exc).__name__}: {exc}"))
         return "10"
+
+
+def missing_tool(name: str, hint: str) -> int:
+    """A missing checker is a failure, not a pass. Set LOTUS_SKIP_TOOLS=name1,name2 to skip deliberately."""
+    skipped = {x.strip() for x in os.environ.get("LOTUS_SKIP_TOOLS", "").split(",") if x.strip()}
+    if name in skipped:
+        print(f"  [SKIP] {name} skipped via LOTUS_SKIP_TOOLS.")
+        return 0
+    print(f"  [Tool:ERROR] {name} not found ({hint}). Set LOTUS_SKIP_TOOLS={name} to skip deliberately.")
+    return 1
 
 
 def render_prose_line(line: str) -> str:
@@ -189,10 +209,9 @@ def extract_rendered_lines(path: pathlib.Path) -> list[tuple[int, str]]:
 
 def run_vale() -> int:
     """Run Vale with ACS, proselint, and write-good styles."""
-    vale_bin = shutil.which("vale") or "/opt/homebrew/bin/vale"
-    if not pathlib.Path(vale_bin).exists():
-        print("[WARN] vale not found on PATH; skipping Vale check.")
-        return 0
+    vale_bin = shutil.which("vale")
+    if vale_bin is None:
+        return missing_tool("vale", "brew install vale")
     cmd = [vale_bin, "--output=JSON", *[str(p.relative_to(ROOT)) for p in PROSE_FILES]]
     proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
     try:
@@ -216,10 +235,9 @@ def run_vale() -> int:
 
 def run_typos() -> int:
     """Run Typos CLI across manuscript, SI, scripts, and README."""
-    typos_bin = shutil.which("typos") or str(pathlib.Path.home() / ".cargo" / "bin" / "typos")
-    if not pathlib.Path(typos_bin).exists():
-        print("[WARN] typos not found on PATH; skipping Typos check.")
-        return 0
+    typos_bin = shutil.which("typos")
+    if typos_bin is None:
+        return missing_tool("typos", "brew install typos-cli")
     cmd = [
         typos_bin,
         "--format",
@@ -247,10 +265,9 @@ def run_typos() -> int:
 
 def run_languagetool() -> int:
     """Run LanguageTool in a single batched JVM call across all rendered prose files."""
-    lt_bin = shutil.which("languagetool") or "/opt/homebrew/opt/languagetool/bin/languagetool"
-    if not pathlib.Path(lt_bin).exists():
-        print("[WARN] languagetool not found; install with `brew install languagetool`.")
-        return 0
+    lt_bin = shutil.which("languagetool")
+    if lt_bin is None:
+        return missing_tool("languagetool", "brew install languagetool")
 
     chunks: list[str] = []
     offsets: list[tuple[int, int, pathlib.Path, int]] = []
@@ -315,11 +332,17 @@ def run_languagetool() -> int:
     return issues
 
 
+def find_unannotated_citations(text: str) -> list[str]:
+    """Return keys cited as `[@Key]` / `; @Key` without a `cito_<property>:` prefix."""
+    return sorted(set(re.findall(r"(?:\[|;\s*)-?@(?!cito_)([A-Za-z][A-Za-z0-9_]*)\b", text)))
+
+
 def check_bibliography_integrity() -> int:
     """Verify all cited keys in manuscript.qmd exist in references.bib and upstream sources."""
     ms_text = (ROOT / "manuscript.qmd").read_text(encoding="utf-8")
     cited_keys = set(re.findall(r"@cito_[A-Za-z]+:([A-Za-z0-9_]+)", ms_text))
     cited_keys.update(re.findall(r"\\cite\{([A-Za-z0-9_]+)\}", ms_text))
+    bare = find_unannotated_citations(ms_text)
 
     ref_text = (ROOT / "bib" / "references.bib").read_text(encoding="utf-8")
     ref_keys = set(re.findall(r"^@[A-Za-z]+\{([^,]+),", ref_text, flags=re.M))
@@ -332,6 +355,9 @@ def check_bibliography_integrity() -> int:
     upstream_keys = manual_keys | doi_keys
 
     issues = 0
+    for k in bare:
+        issues += 1
+        print(f"  [Bib:ERROR] Citation `@{k}` has no CiTO annotation; write `@cito_<property>:{k}`.")
     for k in sorted(cited_keys):
         if k not in ref_keys:
             issues += 1
@@ -340,7 +366,9 @@ def check_bibliography_integrity() -> int:
             issues += 1
             print(f"  [Bib:ERROR] Cited key `{k}` is missing from upstream `bib/dois.txt` (`keys.tsv`) and `bib/manual.bib`.")
     if issues == 0:
-        print(f"  Verified {len(cited_keys)} unique cited keys across `bib/references.bib` and upstream sources (`dois.txt` + `manual.bib`).")
+        print(
+            f"  Verified {len(cited_keys)} unique cited keys across `bib/references.bib` and upstream sources (`dois.txt` + `manual.bib`)."
+        )
     return issues
 
 
@@ -350,8 +378,7 @@ def check_readability_and_sentence_length() -> int:
     body_pairs = [
         (lno, text)
         for lno, text in pairs
-        if len(text.split()) >= 4
-        and not text.startswith(("Figure ", "Table ", "(A) ", "(B) ", "(C) ", "(D) ", "(E) ", "(F) "))
+        if len(text.split()) >= 4 and not text.startswith(("Figure ", "Table ", "(A) ", "(B) ", "(C) ", "(D) ", "(E) ", "(F) "))
     ]
     word_counts = [len(s.split()) for _, s in body_pairs]
     total_words = sum(word_counts)
@@ -368,10 +395,7 @@ def check_readability_and_sentence_length() -> int:
         wc = len(text.split())
         if wc > MAX_BODY_SENTENCE_WORDS:
             issues += 1
-            print(
-                f"  [SentenceLength:WARN] manuscript.qmd:{lno} has {wc} words "
-                f"(> {MAX_BODY_SENTENCE_WORDS}): {text[:90]}..."
-            )
+            print(f"  [SentenceLength:WARN] manuscript.qmd:{lno} has {wc} words (> {MAX_BODY_SENTENCE_WORDS}): {text[:90]}...")
     return issues
 
 
@@ -494,7 +518,16 @@ def main() -> int:
     print("=== 8. Ontology CURIE & Wikidata QID Integrity ===")
     id_issues = check_identifier_integrity()
 
-    total = vale_issues + typos_issues + lt_issues + bib_issues + len_issues + dash_issues + abs_issues + id_issues
+    print("=== 9. Inline Python Metric Expressions ===")
+    for path in PROSE_FILES:
+        extract_rendered_lines(path)
+    for expr, err in sorted(INLINE_ERRORS):
+        print(f"  [Inline:ERROR] `{{python}} {expr}` -> {err}")
+    if not INLINE_ERRORS:
+        print("  OK (all inline expressions evaluate)")
+    inline_issues = len(INLINE_ERRORS)
+
+    total = inline_issues + vale_issues + typos_issues + lt_issues + bib_issues + len_issues + dash_issues + abs_issues + id_issues
     if total > 0:
         print(f"\nFound {total} language/grammar/style/bibliography/identifier issue(s).")
         return 1
