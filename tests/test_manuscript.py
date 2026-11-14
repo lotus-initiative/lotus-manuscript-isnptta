@@ -40,3 +40,15 @@ def test_unannotated_citation_detection():
 def test_manuscript_citations_are_all_annotated():
     text = (ROOT / "manuscript.qmd").read_text(encoding="utf-8")
     assert check_language.find_unannotated_citations(text) == []
+
+
+def test_si_cito_counts_match_annotations():
+    """The SI summary table hand-lists CiTO counts; keep them equal to the extracted annotations."""
+    from collections import Counter
+
+    rows = (ROOT / "data" / "processed" / "cito_annotations.tsv").read_text(encoding="utf-8").splitlines()[1:]
+    counts = Counter(r.split("\t")[1] for r in rows if r.strip())
+    si = (ROOT / "si" / "supporting_information.qmd").read_text(encoding="utf-8")
+    assert f"all {sum(counts.values())} Citation Typing Ontology" in si
+    for predicate, k in counts.items():
+        assert re.search(rf"\\texttt\{{{re.escape(predicate)}\}} & {k} &", si), predicate

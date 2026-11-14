@@ -230,14 +230,14 @@ knowledge graphs, and paired with plain-language SPARQL templates.
 Placing this commons within four generations of pharmacognosy also shows
 where shared memory breaks down: only 3.4\% of vascular plant species
 and \texttt{1.1–4.8\%} of fungal and bacterial species have a referenced
-molecule, 73.0\% of compounds appear in one organism, anatomical context
-is recorded on \texttt{0.01\%} of occurrences, and revisions split
-species across four nomenclatural relationships. Moreover, literature
-inflow has nearly halted since 2022: only 0.5\% of post-2023 articles in
-this Journal entered the commons, versus 76\% for 1998--2004. Pairing
-the January 2027 Supporting Information SMILES requirement with the
-source organism and our human-in-the-loop auditor
-(\texttt{lotus\ curate}) enables day-one open deposition.
+molecule, 73.0\% of compounds appear in one organism, context qualifiers
+appear on 0.01\% of occurrences, and revisions split species across four
+nomenclatural relationships. Moreover, literature inflow has nearly
+halted since 2022: only 0.5\% of 2023--2026 articles in this Journal
+entered the commons, versus 76\% for 1998--2004. Pairing the January
+2027 Supporting Information SMILES requirement with the source organism
+and our human-in-the-loop auditor (\texttt{lotus\ curate}) enables
+day-one open deposition.
 \end{abstract}
 
 
@@ -287,7 +287,6 @@ source organism and our human-in-the-loop auditor
 \expandafter\gdef\csname cito@Jagora2025\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
 \expandafter\gdef\csname cito@Jagora2026\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
 \expandafter\gdef\csname cito@Ozga2026\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
-\expandafter\gdef\csname cito@Rajan2024stout\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Rajan2021decimer\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Bisson2015\endcsname{\space \mbox{\textbf{[cito:citesAsAuthority]}}}
 \expandafter\gdef\csname cito@CamaraLeret2021\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
@@ -434,7 +433,7 @@ Catalogue.
 At the broadest evolutionary scale, joining occurrence records with
 chemical class annotations (138,808 classified molecules) and with the
 taxonomic hierarchy of their producers yields a quantitative map of
-biosynthetic classes across nineteen major lineages in 7 s
+biosynthetic classes across 20 major lineages in 7 s
 (\textbf{Figure 1}A). Metabolic specializations stand out immediately:
 terpenoids account for 70.4\% of compounds reported from cnidarians and
 53.8\% of those from liverworts, steroids represent 56.5\% of echinoderm
@@ -560,9 +559,9 @@ original isolation proposal and the synthetic proof that revised it.
 
 \textbf{Figure 1. Six everyday natural products questions answered in
 seconds across scales, from the tree of life to a single stereocenter.}
-(A) Distribution of eight major biosynthetic classes across 19
-organismal lineages (138,808 classified compounds, 7 s). (B) Genera
-outside \emph{Quillaja} enriched in triterpenoids similar (Tanimoto
+(A) Distribution of 8 major biosynthetic classes across 20 organismal
+lineages (138,808 classified compounds, 7 s). (B) Genera outside
+\emph{Quillaja} enriched in triterpenoids similar (Tanimoto
 \(\ge 0.90\)) to
 \emph{\href{https://www.wikidata.org/wiki/Q2382775}{Quillaja saponaria}}
 Molina oleananes (597 compounds across 716 taxa, 1.9 s;
@@ -728,9 +727,7 @@ across all 7 \emph{Journal of Natural Products} articles published in
 2023--2026 currently in the commons
 (\texttt{scripts/benchmark\_structure\_recovery.py})
 \citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026},
-both \texttt{OPSIN} and sequence-to-sequence transformer IUPAC
-translators (\texttt{STOUT\ v2}) \citep{Rajan2024stout} recover
-\texttt{0}/22 (\texttt{0.0\%}) from the published trivial names
+\texttt{OPSIN} recovers 0/22 structures from the published trivial names
 (\emph{subtortin A}, \emph{viduamanide}, \emph{nitidane}) because
 organism-derived trivial names encode no molecular connectivity.
 Querying chemical registries by name recovers stereo-complete InChIKeys
@@ -747,10 +744,10 @@ stereo-complete InChIKeys, reconstructing the planar constitutions of
 stereochemical blocks and failing on bicyclic \emph{Amanita} peptides.
 Even combining all five post-hoc methods together recovers at most 12/22
 (54.5\%) planar skeletons and 8/22 (36.4\%) stereo-complete structures,
-whereas author-deposited 2027 \emph{Journal of Natural Products}
-Supporting Information SMILES validated by \texttt{lotus\ curate}
-resolve 22/22 (\texttt{100\%}) stereo-complete InChIKeys in
-\texttt{\textless{}\ 0.05\ s} (\textbf{Figure 3}C).
+whereas a SMILES string deposited with the article yields its InChIKey
+directly, without any recovery step (the 22/22 control in
+\textbf{Figure 3}C holds by construction, because the reference
+InChIKeys were computed from the deposited SMILES).
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure2_doors.pdf}
 
@@ -801,14 +798,13 @@ natural products reported in the \emph{Journal of Natural Products}
 1,341,787 Wikidata chemical labels \citep{Rutz2025wdlabels}, comparing
 stereo-complete InChIKey recovery (27-character match, filled circles)
 and planar constitution recovery (first-block match, open circles)
-across \texttt{OPSIN}/\texttt{STOUT\ v2}/\texttt{NCI\ CIR} name parsers
-(1/22 stereo; 37.5\% OPSIN failure on 1.34M labels),
+across the \texttt{OPSIN} and \texttt{NCI\ CIR} name parsers (1/22
+stereo for CIR; 37.5\% OPSIN failure on 1,341,787 labels),
 \texttt{PubChem\ PUG\ REST} (3/22), \texttt{DECIMER\ v2.7} optical
 chemical structure recognition on 2D drawings (3/22 stereo, 6/22
 planar), \texttt{ChEMBL\ v34} (4/22), the ensemble union of all five
-post-hoc tools (8/22 stereo, 12/22 planar), and author-deposited 2027
-Supporting Information SMILES validated by \texttt{lotus\ curate}
-(22/22, \texttt{100\%}).
+post-hoc tools (8/22 stereo, 12/22 planar), and, as a control, the
+deposited SMILES themselves (22/22 by construction).
 
 \subsection{What Is Known, and What Is
 Missing}\label{what-is-known-and-what-is-missing}
@@ -845,8 +841,8 @@ have five or fewer reported compounds, and 5,892 taxa (15.7\%) have just
 one. On the compound side, the concentration is even steeper:
 \textbf{73.0\% (165,998 of 227,302) of all natural products in the
 commons are linked to only a single organism (\texttt{n\_taxa\ =\ 1})}.
-While many specialized metabolites are genuinely lineage-specific, much
-of this singleton excess is an artifact of publication practice: when an
+While many specialized metabolites are genuinely lineage-specific, part
+of this singleton excess likely reflects publication practice: when an
 isolation study characterizes three new derivatives alongside ten known
 compounds from a newly studied species, the known compounds are often
 mentioned only in passing in the Experimental Section without
@@ -863,8 +859,8 @@ ecological context is almost absent (\textbf{Figure 4}A;
 isomeric SMILES
 (\href{https://www.wikidata.org/wiki/P2017}{\texttt{P2017}}) specifying
 3D stereochemistry, biological context on literature occurrences remains
-largely unrecorded: only 65 occurrence statements (\texttt{0.01\%})
-carry any context qualifier and just 4 specify an anatomical part
+largely unrecorded: only 65 occurrence statements (0.01\%) carry any
+context qualifier and just 4 specify an anatomical part
 (\href{https://www.wikidata.org/wiki/P518}{\texttt{P518}}, such as root,
 leaf, or fruiting body). Because specialized metabolites are partitioned
 sharply across organs, developmental stages, and microbial symbionts,
@@ -996,11 +992,11 @@ A chronological analysis of the commons exposes a steep recent decline
 in literature inflow (\textbf{Figure 5}). Plotting newly referenced
 organism--structure pairs by the year of their earliest supporting
 publication shows a climb from the 1950s to a 2002 peak (32,468 new
-pairs), followed by a sharp drop immediately after the 2022 LOTUS bulk
-import (\textbf{Figure 5}A): 6,020 pairs first reported in 2019 entered
-the commons, compared with just 260 pairs in total across 2023--2026.
-Benchmarking the commons against Crossref publication counts for the
-\emph{Journal of Natural Products} pinpoints the bottleneck
+pairs), followed by a sharp drop for publications after the 2022 LOTUS
+bulk import (\textbf{Figure 5}A): 6,020 pairs first reported in 2019
+entered the commons, compared with just 260 pairs in total across
+2023--2026. Benchmarking the commons against Crossref publication counts
+for the \emph{Journal of Natural Products} pinpoints the bottleneck
 (\textbf{Figure 5}B): 76\% of articles published in this Journal between
 1998 and 2004 are cited as the source of at least one occurrence in the
 commons, 25\% in 2016--2020, and only \textbf{0.5\% (7 of 1,280
@@ -1009,8 +1005,8 @@ articles) in 2023--2026}. Meanwhile, just two journals,
 Products} (88,059 pairs), supply 44.3\% of all referenced pairs in the
 commons (\textbf{Figure 5}C), ahead of \emph{Chemical \& Pharmaceutical
 Bulletin} (38,672), \emph{Planta Medica} (26,186), and \emph{Chemistry
-of Natural Compounds} (20,200). This decline reflects the end of the
-2022 retrospective bulk import rather than any slowdown in natural
+of Natural Compounds} (20,200). This decline is consistent with the end
+of the 2022 retrospective bulk import rather than a slowdown in natural
 products discovery \citep{Rutz2026}.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure5_flow.pdf}
@@ -1036,8 +1032,8 @@ the errors and omissions of retrospective PDF scraping
 \citep{Steffen2025}. Beginning in January 2027, every manuscript in the
 \emph{Journal of Natural Products} must include a Supporting Information
 spreadsheet listing the compound number and machine-readable SMILES
-string for each numbered compound \citep{Linington2026}, placing every
-newly published structure into the public domain on day one
+string for each numbered compound \citep{Linington2026}, making every
+newly published structure openly available on the day of publication
 \citep{Steffen2025, Linington2026}.
 
 To turn a chemical structure into a natural products occurrence record,
@@ -1167,19 +1163,20 @@ inaequalis}} Stapf \citep{OtogoNNang2023} and
 \emph{\href{https://www.wikidata.org/wiki/Q139698}{Mitragyna speciosa}}
 (Korth.) Havil \citep{Laforest2023}. Running \texttt{lotus\ curate} on
 \texttt{si/jnp\_example\_2027\_submission.tsv} verifies the core quartet
-(\texttt{name}, \texttt{smiles}, \texttt{organism}, and \texttt{doi}) in
-\texttt{\textless{}\ 0.05\ s} offline (\texttt{-\/-offline}) and
-resolves all 12 representative rows to \texttt{existing\_complete}
-against Wikidata (with local RDKit WebAssembly canonicalization in the
-browser Explorer eliminating remote structure-conversion round-trips),
-turning every Supporting Information file into a linked open occurrence
-record that the Natural Products Atlas \citep{Poynton2024}, PubChem
-\citep{Kim2024}, COCONUT \citep{Chandrasekhar2024}, ENPKG
-\citep{Gaudry2024}, METRIN-KG \citep{Tandon2026}, and Wikidata/LOTUS can
-harvest on the day of publication.
+(\texttt{name}, \texttt{smiles}, \texttt{organism}, and \texttt{doi})
+and resolves all 12 representative rows to \texttt{existing\_complete}
+against Wikidata
+\textbf{[TODO: archive the lotus curate output for si/jnp\_example\_2027\_submission.tsv and state the measured run time]}
+(with local RDKit WebAssembly canonicalization in the browser Explorer
+eliminating remote structure-conversion round-trips), turning every
+Supporting Information file into a linked open occurrence record that
+the Natural Products Atlas \citep{Poynton2024}, PubChem \citep{Kim2024},
+COCONUT \citep{Chandrasekhar2024}, ENPKG \citep{Gaudry2024}, METRIN-KG
+\citep{Tandon2026}, and Wikidata/LOTUS can harvest on the day of
+publication.
 
 \begin{table}[!htbp]
-\caption{\textbf{From chemical structures to linked open natural products: core \texttt{lotus curate} fields and ontology-backed context in the 2027 Supporting Information spreadsheet.} Combining the January 2027 \emph{J.\ Nat.\ Prod.}\ requirements (\texttt{compound\_number}, \texttt{smiles}) \cite{Linington2026} with the plain-text source \texttt{organism} and \texttt{doi} (the four core fields validated today by \texttt{lotus curate}) and roadmap Linked Open Data qualifiers standardized with Bioregistry \cite{Hoyt2022} and OBO Foundry CURIEs (\texttt{dwc:}/\texttt{OBI:}/\texttt{ih:} for specimens, \texttt{PO:}/\texttt{FAO:}/\texttt{UBERON:}/\texttt{BTO:}/\texttt{RO:} for anatomy and hosts, and \texttt{CHMO:}/\texttt{ECO:} for evidence) turns each Supporting Information file into a machine-actionable occurrence record (computed from \texttt{si/jnp\_example\_2027\_submission.tsv}).}
+\caption{\textbf{From chemical structures to linked open natural products: core \texttt{lotus curate} fields and ontology-backed context in the 2027 Supporting Information spreadsheet.} Combining the January 2027 \emph{J.\ Nat.\ Prod.}\ requirements (\texttt{compound\_number}, \texttt{smiles}) \cite{Linington2026} with the plain-text source \texttt{organism} and \texttt{doi} (\texttt{name}, \texttt{smiles}, \texttt{organism}, and \texttt{doi} are the four core fields validated today by \texttt{lotus curate}) and roadmap Linked Open Data qualifiers standardized with Bioregistry \cite{Hoyt2022} and OBO Foundry CURIEs (\texttt{dwc:}/\texttt{OBI:}/\texttt{ih:} for specimens, \texttt{PO:}/\texttt{FAO:}/\texttt{UBERON:}/\texttt{BTO:}/\texttt{RO:} for anatomy and hosts, and \texttt{CHMO:}/\texttt{ECO:} for evidence) turns each Supporting Information file into a machine-actionable occurrence record (computed from \texttt{si/jnp\_example\_2027\_submission.tsv}).}
 \label{tab:si2027}
 \footnotesize
 \begin{tabular}{p{1.85cm}p{2.25cm}p{2.35cm}p{2.60cm}p{2.30cm}p{2.25cm}}
@@ -1276,16 +1273,17 @@ four nomenclatural relationships, and trace stereochemical reassignments
 with full bibliographic provenance. Because a single curated statement
 feeds PubChem, specialized metabolomics and ecological knowledge graphs
 (ENPKG, METRIN-KG), MS/MS and NMR dereplication priors (TIS, NAP),
-multilingual vernacular and chemical search across 330 languages, and a
-catalog of plain-language questions that ground SPARQL query generation,
-every addition or correction strengthens the entire discipline at once.
+vernacular name search across 330 languages and chemical label search,
+and a catalog of plain-language questions that ground SPARQL query
+generation, every addition or correction strengthens the entire
+discipline at once.
 
 Yet our audit also demonstrates how quickly a commons stagnates when it
 depends on one-off retrospective imports: only 3.4\% of vascular plant
 species have a referenced compound, 73.0\% of all recorded molecules
-appear as single-organism orphans, anatomical context is present on
-\texttt{0.01\%} of occurrences, and the share of \emph{Journal of
-Natural Products} articles entering the commons has fallen from 76\%
+appear as single-organism orphans, context qualifiers are present on
+0.01\% of occurrences, and the share of \emph{Journal of Natural
+Products} articles entering the commons has fallen from 76\%
 (1998--2004) to 0.5\% since 2023. The Renaissance herbals endured
 because every physician and botanist who consulted them also took
 responsibility for amending their margins. Recording both new and known
@@ -1411,11 +1409,11 @@ Natural Products} articles published in 2023--2026 present in the
 commons at the snapshot date
 (\texttt{scripts/benchmark\_structure\_recovery.py})
 \citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026}
-using OPSIN, STOUT v2 \citep{Rajan2024stout}, the NCI/CADD Chemical
-Identifier Resolver, ChEMBL v34 REST, PubChem PUG REST, and DECIMER v2.7
-optical chemical structure recognition \citep{Rajan2021decimer} via the
-Cheminformatics Microservice (\url{https://api.naturalproducts.net}) on
-clean 300-DPI single-molecule depictions
+using OPSIN, the NCI/CADD Chemical Identifier Resolver, ChEMBL v34 REST,
+PubChem PUG REST, and DECIMER v2.7 optical chemical structure
+recognition \citep{Rajan2021decimer} via the Cheminformatics
+Microservice (\url{https://api.naturalproducts.net}) on clean 300-DPI
+single-molecule depictions
 (\texttt{data/raw/structure\_recovery\_benchmark.tsv} and
 \texttt{data/raw/structure\_recovery\_summary.tsv}). All manuscript
 statistics were compiled into \texttt{data/processed/numbers.json} by
@@ -1423,10 +1421,10 @@ statistics were compiled into \texttt{data/processed/numbers.json} by
 environment managed by \texttt{uv} (\texttt{pyproject.toml} and
 \texttt{uv.lock}), and read directly into Quarto
 (\texttt{jupyter:\ python3}, \texttt{scripts/metrics.py}) and PDF
-compilation (\texttt{./mk\ all}) with no manual entry. Every citation
-carries an explicit Citation Typing Ontology (CiTO) annotation
-\citep{Peroni2012}, extracted at render time by
-\texttt{\_extensions/cito/cito.lua} into
+compilation (\texttt{./mk\ all}); \texttt{tests/} checks that the
+committed numbers match their inputs. Every citation carries an explicit
+Citation Typing Ontology (CiTO) annotation \citep{Peroni2012}, extracted
+at render time by \texttt{\_extensions/cito/cito.lua} into
 \texttt{data/processed/cito\_annotations.tsv} and rendered in the
 bibliography. All code, SPARQL queries, RDKit chemical depictions,
 \texttt{matplotlib} figures (none of which use generative image

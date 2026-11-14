@@ -54,13 +54,13 @@ format:
 ![](../figures/figureS1_timeline.pdf){width=100%}
 
 **Figure S1. Two millennia of natural products knowledge infrastructure (ca. 60 CE – 2027).**
-Fifteen historical milestones from Dioscorides' *De materia medica* (ca. 60 CE) to the 2027 *Journal of Natural Products* Supporting Information SMILES mandate, organized across the four epistemological generations of pharmacognosy (Allard et al., 2018) and five regimes of knowledge transmission.
+Fifteen historical milestones from Dioscorides' *De materia medica* (ca. 60 CE) to the 2027 *Journal of Natural Products* Supporting Information SMILES mandate, organized across the four epistemological generations of pharmacognosy (Allard et al., 2018) and three eras of knowledge transmission (shared by copying, enclosed by volume, opened by deposition).
 
 \newpage
 
 ## 2. Ready-to-Use 2027 Supporting Information Spreadsheet Schema
 
-The 2027 Supporting Information template (`si/structure_organism_template.tsv`, \textbf{Table S1}) separates the **four core occurrence fields already parsed and validated by `lotus curate` today** (`name`, `smiles`, `organism`, and `doi` in `crates/lotus-curation/src/input.rs`) from **proposed linked open data context columns** (`status`, `voucher_or_strain`, `part_or_condition`, `observation`, and `evidence`). Rather than leaving specimen vouchers, biological parts, and analytical methods as unindexed free text, the roadmap columns use Bioregistry-compliant compact identifiers (\url{https://bioregistry.io}, `prefix:identifier`) and OBO Foundry / Darwin Core ontologies (`dwc:`, `OBI:`, `ih:`, `dsmz:`, `PO:`, `FAO:`, `UBERON:`, `BTO:`, `ENVO:`, `RO:`, `CHMO:`, and `ECO:`).
+The 2027 Supporting Information template (`si/structure_organism_template.tsv`, \textbf{Table S1}) separates the **four core occurrence fields already parsed and validated by `lotus curate` today** (`name`, `smiles`, `organism`, and `doi` in `crates/lotus-curation/src/input.rs` of the `lotus-explore-rs` repository) from **proposed linked open data context columns** (`status`, `voucher_or_strain`, `part_or_condition`, `observation`, and `evidence`). Rather than leaving specimen vouchers, biological parts, and analytical methods as unindexed free text, the roadmap columns use Bioregistry-compliant compact identifiers (\url{https://bioregistry.io}, `prefix:identifier`) and OBO Foundry / Darwin Core ontologies (`dwc:`, `OBI:`, `ih:`, `dsmz:`, `PO:`, `FAO:`, `UBERON:`, `BTO:`, `ENVO:`, `RO:`, `CHMO:`, and `ECO:`).
 
 ```{=latex}
 \begin{table}[!htbp]
@@ -140,8 +140,8 @@ All Supporting Information files, reproducible SPARQL queries, and Citation Typi
 - `si/structure_organism_template.tsv`: Blank 2027 Supporting Information spreadsheet template.
 - `si/jnp_example_2027_submission.tsv`: Worked 12-row 2027 Supporting Information submission table.
 - `si/editorial_addendum_proposal.md`: Full text of the editorial proposal to the *Journal of Natural Products* Editors.
-- `data/processed/cito_annotations.tsv`: Machine-readable table of all 60 Citation Typing Ontology (CiTO) reference annotations across 10 semantic predicates connecting the manuscript to cited works, extracted automatically during Quarto compilation by `_extensions/cito/cito.lua`.
-- `data/raw/structure_recovery_benchmark.tsv` and `data/raw/structure_recovery_summary.tsv`: Multi-tool structure recovery benchmark across 22 recent *Journal of Natural Products* compounds (OPSIN, NCI CIR, ChEMBL v34, PubChem PUG REST, DECIMER v2.7 OCSR, and 2027 Supporting Information SMILES + `lotus curate`).
+- `data/processed/cito_annotations.tsv`: Machine-readable table of all 59 Citation Typing Ontology (CiTO) reference annotations across 10 semantic predicates connecting the manuscript to cited works, extracted automatically during Quarto compilation by `_extensions/cito/cito.lua`.
+- `data/raw/structure_recovery_benchmark.tsv` and `data/raw/structure_recovery_summary.tsv`: Multi-tool structure recovery benchmark across 22 recent *Journal of Natural Products* compounds (OPSIN, NCI CIR, ChEMBL v34, PubChem PUG REST, DECIMER v2.7 OCSR, with the deposited SMILES as a control that recovers every structure by construction). Per-tool `*_error` columns, added after these data were produced, separate network failures from misses when the benchmark is rerun.
 - `data/raw/_provenance.tsv`, `data/raw/_gallery_timing.tsv`, and `data/raw/_gallery_similarity.tsv`: SHA-256 query hashes, row counts, and execution timings for all SPARQL and Sachem queries.
 
 ```{=latex}
@@ -153,7 +153,7 @@ All Supporting Information files, reproducible SPARQL queries, and Citation Typi
 \toprule
 Artifact / CiTO predicate & Count & Scope and representative targets \\
 \midrule
-\texttt{cito:usesMethodIn} & 20 & Algorithms, software, ontologies, and palettes (QLever, Sachem, OPSIN, DECIMER, STOUT, LOTUS Explorer, Bioregistry, CiTO, Tol/Crameri) \\
+\texttt{cito:usesMethodIn} & 19 & Algorithms, software, ontologies, and palettes (QLever, Sachem, OPSIN, DECIMER, LOTUS Explorer, Bioregistry, CiTO, Tol/Crameri) \\
 \texttt{cito:usesDataFrom} & 13 & Knowledge bases and primary 2023--2026 \emph{J.\ Nat.\ Prod.}\ isolation studies (Wikidata, PubChem, NAPRALERT, \emph{Cortinarius}, \emph{Amanita}, \emph{Callichilia}, \emph{Mitragyna}, \emph{Stachylidium}, \emph{Heteromurus}) \\
 \texttt{cito:obtainsBackgroundFrom} & 7 & Historical pharmacognosy and biodiversity baselines (de Candolle, PDB, NAPRALERT, Sorokina, GNPS, Cámara-Leret) \\
 \texttt{cito:extends} & 5 & Prior LOTUS, dereplication, and \emph{J.\ Nat.\ Prod.}\ policy milestones (Allard 2017/2018, Rutz 2022/2026, Linington 2026) \\
@@ -164,7 +164,7 @@ Artifact / CiTO predicate & Count & Scope and representative targets \\
 \texttt{cito:citesAsEvidence} & 1 & Structural biology milestone enabled by open data (AlphaFold / Jumper 2021) \\
 \texttt{cito:corrects} & 1 & Structural revision propagated in the open graph (hyperelodione D / Franov 2022) \\
 \midrule
-\texttt{queries/01\_*.rq} -- \texttt{16\_*.rq} & 16 & Live SPARQL queries executed against the QLever Wikidata endpoint (\texttt{scripts/fetch\_sparql.py}), logged with SHA-256 hashes in \texttt{data/raw/\_provenance.tsv} \\
+\texttt{queries/01\_*.rq} -- \texttt{16\_*.rq} & 22 & Live SPARQL queries executed against the QLever Wikidata endpoint (\texttt{scripts/fetch\_sparql.py}), logged with SHA-256 hashes in \texttt{data/raw/\_provenance.tsv} \\
 \bottomrule
 \end{tabular}
 \end{table}
