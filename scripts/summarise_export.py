@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import pathlib
+
 import duckdb
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,11 +31,11 @@ def run_sql_script(sql_path: pathlib.Path) -> None:
     print(f"[duckdb] Executed {sql_path.relative_to(ROOT)}")
 
 
-def build_si_2027_example() -> pathlib.Path:
+def build_si_2027_example(out_path: pathlib.Path | None = None) -> pathlib.Path:
     """Build si/jnp_example_2027_submission.tsv from export_jnp_recent_7.tsv and 14_jnp_recent_compounds.tsv."""
     rec_path = PROC_DIR / "export_jnp_recent_7.tsv"
     lbl_path = RAW_DIR / "14_jnp_recent_compounds.tsv"
-    out_path = SI_DIR / "jnp_example_2027_submission.tsv"
+    out_path = out_path or SI_DIR / "jnp_example_2027_submission.tsv"
 
     labels: dict[str, str] = {}
     for line in lbl_path.read_text(encoding="utf-8").splitlines()[1:]:
@@ -169,7 +170,7 @@ def build_si_2027_example() -> pathlib.Path:
         )
 
     out_path.write_text("\n".join(out_rows) + "\n", encoding="utf-8")
-    print(f"[si] Wrote {len(out_rows) - 1} worked 2027 SI rows -> {out_path.relative_to(ROOT)}")
+    print(f"[si] Wrote {len(out_rows) - 1} worked 2027 SI rows -> {out_path}")
     return out_path
 
 

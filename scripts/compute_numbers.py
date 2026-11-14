@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compute every manuscript statistic from data/raw/ and data/processed/.
 
-Writes data/processed/numbers.json and data/processed/numbers_summary.tsv so that
-both Python and R/Quarto read the exact same pre-computed dictionary with zero
-duplicated logic.
+Writes data/processed/numbers.json and data/processed/numbers_summary.tsv. The
+figure scripts and the Quarto inline expressions both read numbers.json through
+scripts/metrics.py, so every number has one definition.
 
 Run via uv:
     uv run python scripts/compute_numbers.py
@@ -11,7 +11,6 @@ Run via uv:
 
 from __future__ import annotations
 
-import csv
 import json
 import pathlib
 from typing import Any
@@ -34,11 +33,7 @@ def read_tsv_dicts(path: pathlib.Path) -> list[dict[str, str]]:
 
 
 def read_tsv_rows(path: pathlib.Path) -> list[list[str]]:
-    return [
-        ln.split("\t")
-        for ln in path.read_text(encoding="utf-8").splitlines()
-        if ln.strip()
-    ]
+    return [ln.split("\t") for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
 
 def unq(val: str) -> str:
@@ -57,10 +52,11 @@ def pct(a: float | int, b: float | int, digits: int = 1) -> str:
 
 
 def fmt(x: int | float) -> str:
-    return f"{int(round(float(x))):,}"
+    return f"{round(float(x)):,}"
 
 
-def main() -> None:
+def compute() -> dict[str, dict[str, Any]]:
+    """Return the {n, g, s} metric dictionaries without writing anything."""
     nom = read_tsv_dicts(RAW_DIR / "02_taxa_nomenclature.tsv")[0]
     lang = read_tsv_dicts(RAW_DIR / "03_vernacular_languages.tsv")
     ster = read_tsv_dicts(RAW_DIR / "04_stereo.tsv")[0]
@@ -76,10 +72,7 @@ def main() -> None:
     ros = read_tsv_dicts(RAW_DIR / "08_rosemary.tsv")
     opsin = json.loads((RAW_DIR / "wd_labels_to_iupac_statistics.json").read_text(encoding="utf-8"))["summary"]
 
-    grp = {
-        g_name: read_tsv_dicts(RAW_DIR / f"09_species_{g_name}.tsv")[0]
-        for g_name in ("fungi", "bacteria", "animals")
-    }
+    grp = {g_name: read_tsv_dicts(RAW_DIR / f"09_species_{g_name}.tsv")[0] for g_name in ("fungi", "bacteria", "animals")}
     qual = read_tsv_dicts(RAW_DIR / "10_occurrence_qualifiers.tsv")
     medc = read_tsv_dicts(RAW_DIR / "11_medicinal_coverage.tsv")[0]
     split_other = {unq(r["?link"]): r for r in read_tsv_dicts(RAW_DIR / "12_nomenclature_split.tsv")}
@@ -106,7 +99,9 @@ def main() -> None:
         for r in use:
             if f"/{qid}>" in r["?use"]:
                 return int(r["?taxa"])
-        return 0
+        raise KeyError(f"use {qid} not found in 07_taxon_uses.tsv")
+
+    jour_by_name = {r["journal"]: r for r in jour}
 
     bas_other_val = int(split_other["basionym"]["?compound_occurrences_only_under_other_name"])
     bas_cur_val = int(split_cur["basionym"]["?compound_occurrences_under_current_name"])
@@ -164,11 +159,11 @@ def main() -> None:
             sum(int(r["taxa"]) for r in cpt),
             1,
         ),
-        "phytochem_pairs": int(jour[0]["pairs"]),
-        "phytochem_refs": int(jour[0]["references_"]),
-        "cpb_pairs": int(jour[2]["pairs"]),
-        "planta_med_pairs": int(jour[3]["pairs"]),
-        "cnc_pairs": int(jour[4]["pairs"]),
+        "phytochem_pairs": int(jour_by_name["Phytochemistry"]["pairs"]),
+        "phytochem_refs": int(jour_by_name["Phytochemistry"]["references_"]),
+        "cpb_pairs": int(jour_by_name["Chemical & Pharmaceutical Bulletin"]["pairs"]),
+        "planta_med_pairs": int(jour_by_name["Planta Medica"]["pairs"]),
+        "cnc_pairs": int(jour_by_name["Chemistry of Natural Compounds"]["pairs"]),
         "pairs_peak_year": int(max(yr, key=lambda r: int(r["new_pairs"]))["year"]),
         "pairs_peak_val": int(max(yr, key=lambda r: int(r["new_pairs"]))["new_pairs"]),
         "pairs_2019": next(int(r["new_pairs"]) for r in yr if int(r["year"]) == 2019),
@@ -282,7 +277,7 @@ def main() -> None:
         for r in gA:
             if r["lineage"] == lin_name and r["chem"] == chem_name:
                 return float(r["pct"])
-        return 0.0
+        raise KeyError(f"{lin_name}/{chem_name} not found in gallery_A_classes.tsv")
 
     gB_rows = read_tsv_rows(RAW_DIR / "gallery_quillaja_by_taxon.tsv")[1:]
     gB_filtered = [(unq(r[1]), int(r[2])) for r in gB_rows if unq(r[1]) != "Quillaja"]
@@ -337,7 +332,12 @@ def main() -> None:
         "date": sc_rows[0][3],
     }
 
-    payload = {"n": n, "g": g, "s": s}
+    return {"n": n, "g": g, "s": s}
+
+
+def main() -> None:
+    payload = compute()
+    n, g, s = payload["n"], payload["g"], payload["s"]
     out_json = PROC_DIR / "numbers.json"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
