@@ -1,37 +1,61 @@
-name: Manuscript Quality Gate
+name: check
 
 on:
   push:
     branches: [main]
   pull_request:
 
+env:
+  VALE_VERSION: "3.27.0"
+  LANGUAGETOOL_VERSION: "6.8"
+
 jobs:
   check:
-    name: Metrics, Bibliography, Language & ACS Style Audit
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up uv (Python 3.13)
-        uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v5
 
       - name: Install Python dependencies
         run: uv sync --frozen
 
-      - name: Install Vale and Typos
+      - name: Lint and format
+        run: |
+          uv run ruff check scripts tests
+          uv run ruff format --check scripts tests
+
+      - name: Tests
+        run: uv run pytest
+
+      - name: Metrics regenerate without drift
+        run: |
+          ./mk numbers
+          git diff --exit-code -- data/processed/numbers.json data/processed/numbers_summary.tsv
+
+      - name: Install typos
         uses: taiki-e/install-action@v2
         with:
           tool: typos-cli
 
-      - name: Install Vale CLI
-        uses: errata-ai/vale-action@v2
+      - name: Install Vale
+        run: |
+          curl -fsSL "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" vale
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-java@v4
         with:
-          files: 'manuscript.qmd'
-          version: '3.26.0'
+          distribution: temurin
+          java-version: "21"
 
-      - name: Verify computed manuscript metrics (168 metrics)
-        run: ./mk numbers
+      - name: Install LanguageTool
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/lt.zip" "https://languagetool.org/download/LanguageTool-${LANGUAGETOOL_VERSION}.zip"
+          unzip -q "$RUNNER_TEMP/lt.zip" -d "$RUNNER_TEMP"
+          printf '#!/bin/sh\nexec java -jar %s/LanguageTool-%s/languagetool-commandline.jar "$@"\n' \
+            "$RUNNER_TEMP" "$LANGUAGETOOL_VERSION" > "$RUNNER_TEMP/languagetool"
+          chmod +x "$RUNNER_TEMP/languagetool"
 
-      - name: Run scholarly language, ACS style, and bibliography checks
+      - name: Language, citation, and identifier checks
         run: ./mk check

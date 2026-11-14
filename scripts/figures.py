@@ -14,17 +14,14 @@ Run via uv:
 from __future__ import annotations
 
 import matplotlib.gridspec as gridspec
-from matplotlib.lines import Line2D
-from matplotlib.patches import Patch, Rectangle
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 from metrics import fmt, g, n, s
 from palette import (
     INK,
-    MUTE,
-    ROOT,
-    TINT_BLUE,
     TINT_GREEN,
     TINT_GREY,
     TINT_RED,
@@ -124,10 +121,39 @@ def build_figure3() -> None:
 
     axA.legend(
         handles=[
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=TOL_AMBER, markeredgecolor="none", markersize=5.2, label="Shared by copying"),
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_GREY, markeredgecolor="none", markersize=5.2, label="Enclosed by volume"),
-            Line2D([0], [0], marker="o", markerfacecolor=WD_BLUE, markeredgecolor="none", color="none", markersize=5.2, label="Open repository"),
-            Line2D([0], [0], marker="o", markerfacecolor=WD_GREEN, markeredgecolor="none", color="none", markersize=5.2, label="Linked open commons"),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=TOL_AMBER,
+                markeredgecolor="none",
+                markersize=5.2,
+                label="Shared by copying",
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=WD_GREY,
+                markeredgecolor="none",
+                markersize=5.2,
+                label="Enclosed by volume",
+            ),
+            Line2D(
+                [0], [0], marker="o", markerfacecolor=WD_BLUE, markeredgecolor="none", color="none", markersize=5.2, label="Open repository"
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                markerfacecolor=WD_GREEN,
+                markeredgecolor="none",
+                color="none",
+                markersize=5.2,
+                label="Linked open commons",
+            ),
         ],
         loc="upper center",
         bbox_to_anchor=(0.48, -0.01),
@@ -210,7 +236,7 @@ def build_figure3() -> None:
     ][::-1]
 
     y_c = np.arange(len(methods_c))
-    for idx, (m_lbl, m_key, m_col, m_note) in enumerate(methods_c):
+    for idx, (_m_lbl, m_key, m_col, m_note) in enumerate(methods_c):
         r_m = rec_rows[m_key]
         p_pct = float(r_m["planar_pct"])
         e_pct = float(r_m["exact_pct"])
@@ -252,8 +278,27 @@ def build_figure3() -> None:
     axC.set_axisbelow(True)
     axC.legend(
         handles=[
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_BLUE, markeredgecolor="white", markersize=5.2, label="Stereo-complete InChIKey (27-char)"),
-            Line2D([0], [0], marker="o", color="none", markerfacecolor="white", markeredgecolor=WD_BLUE, markeredgewidth=1.1, markersize=5.0, label="Planar constitution only (1st block)"),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=WD_BLUE,
+                markeredgecolor="white",
+                markersize=5.2,
+                label="Stereo-complete InChIKey (27-char)",
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor="white",
+                markeredgecolor=WD_BLUE,
+                markeredgewidth=1.1,
+                markersize=5.0,
+                label="Planar constitution only (1st block)",
+            ),
         ],
         loc="upper center",
         bbox_to_anchor=(0.45, -0.22),
@@ -616,16 +661,8 @@ def build_figure5() -> None:
 
     # Panel B: JNP coverage in the commons (empirical data only, no projection)
     axB = fig.add_subplot(gs[0, 1])
-    cr_map = {
-        int(r["year"]): int(r["articles"])
-        for r in read_tsv("data/raw/crossref_jnp_articles_by_year.tsv")
-        if r["year"].strip()
-    }
-    lt_map = {
-        int(r["year"]): int(r["jnp_references"])
-        for r in read_tsv("data/processed/export_jnp_refs_by_year.tsv")
-        if r["year"].strip()
-    }
+    cr_map = {int(r["year"]): int(r["articles"]) for r in read_tsv("data/raw/crossref_jnp_articles_by_year.tsv") if r["year"].strip()}
+    lt_map = {int(r["year"]): int(r["jnp_references"]) for r in read_tsv("data/processed/export_jnp_refs_by_year.tsv") if r["year"].strip()}
     j_years = sorted(y for y, art in cr_map.items() if y >= 1979 and art > 0)
     j_cov = [min(1.05, lt_map.get(y, 0) / cr_map[y]) * 100.0 for y in j_years]
 
@@ -651,7 +688,17 @@ def build_figure5() -> None:
         caption_size=3.7,
     )
 
-    axB.text(1997.0, 94.5, f"1998–2004:\n{n['jnp_cov_9804']}% cited", ha="right", va="center", fontsize=4.6, fontweight="bold", color=WD_GREEN, linespacing=1.18)
+    axB.text(
+        1997.0,
+        94.5,
+        f"1998–2004:\n{n['jnp_cov_9804']}% cited",
+        ha="right",
+        va="center",
+        fontsize=4.6,
+        fontweight="bold",
+        color=WD_GREEN,
+        linespacing=1.18,
+    )
     axB.text(2014.5, 97, "2005 (>100%:\narchive dates)", ha="center", va="center", fontsize=4.4, color=WD_GREY)
     axB.annotate(
         f"2016–20: {n['jnp_cov_1620']}%\n(DB lag)",
@@ -973,8 +1020,26 @@ def build_figure6() -> None:
     axB.set_axisbelow(True)
     axB.legend(
         handles=[
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_RED, markeredgecolor="none", markersize=5.5, label="2026 empirical baseline"),
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_GREEN, markeredgecolor="none", markersize=5.5, label="2030 target with SI deposition"),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=WD_RED,
+                markeredgecolor="none",
+                markersize=5.5,
+                label="2026 empirical baseline",
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=WD_GREEN,
+                markeredgecolor="none",
+                markersize=5.5,
+                label="2030 target with SI deposition",
+            ),
         ],
         loc="upper center",
         bbox_to_anchor=(0.45, -0.18),

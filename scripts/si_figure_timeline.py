@@ -9,8 +9,8 @@ Run via uv:
 
 from __future__ import annotations
 
-from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 
 from palette import (
     INK,
@@ -112,11 +112,49 @@ def build_si_timeline() -> None:
 
     ax.legend(
         handles=[
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=TOL_AMBER, markeredgecolor="none", markersize=5.8, label="Shared by copying"),
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_GREY, markeredgecolor="none", markersize=5.8, label="Enclosed by volume"),
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_BLUE, markeredgecolor="none", markersize=5.8, label="Open repository"),
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_GREEN, markeredgecolor="none", markersize=5.8, label="Linked open commons"),
-            Line2D([0], [0], marker="o", color="none", markerfacecolor=WD_RED, markeredgecolor="none", markersize=5.8, label="2027 JNP SI mandate"),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=TOL_AMBER,
+                markeredgecolor="none",
+                markersize=5.8,
+                label="Shared by copying",
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=WD_GREY,
+                markeredgecolor="none",
+                markersize=5.8,
+                label="Enclosed by volume",
+            ),
+            Line2D(
+                [0], [0], marker="o", color="none", markerfacecolor=WD_BLUE, markeredgecolor="none", markersize=5.8, label="Open repository"
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=WD_GREEN,
+                markeredgecolor="none",
+                markersize=5.8,
+                label="Linked open commons",
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=WD_RED,
+                markeredgecolor="none",
+                markersize=5.8,
+                label="2027 JNP SI mandate",
+            ),
         ],
         loc="lower center",
         bbox_to_anchor=(0.48, -0.04),

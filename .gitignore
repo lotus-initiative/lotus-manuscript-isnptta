@@ -18,3 +18,5 @@ manuscript_files/
 
 # build artifacts
 /manuscript.tex
+# local agent ledger
+/.agent-work/

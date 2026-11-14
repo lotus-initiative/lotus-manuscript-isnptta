@@ -13,22 +13,18 @@ Run via uv:
 from __future__ import annotations
 
 from collections import defaultdict
+
 import matplotlib.gridspec as gridspec
-from matplotlib.patches import FancyBboxPatch, Patch, Rectangle
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import Patch, Rectangle
 from PIL import Image
 
-from metrics import fmt, g, n, s
 from palette import (
     CMAP_WD_GREEN,
     INK,
     MUTE,
     ROOT,
-    TINT_BLUE,
-    TINT_GREEN,
-    TINT_GREY,
-    TINT_RED,
     TOL_AMBER,
     WD_BLUE,
     WD_GREEN,
@@ -267,11 +263,7 @@ def build_figure1() -> None:
     # Panel C: Literature (Bioactive actinomycete metabolites, 2014-2019)
     # ------------------------------------------------------------------
     axC = fig.add_subplot(gs[0, 2])
-    rows_c = (
-        (ROOT / "data" / "raw" / "gallery_wd_nps_bioactivity_scholarly_subgraph.tsv")
-        .read_text(encoding="utf-8")
-        .splitlines()[1:]
-    )
+    rows_c = (ROOT / "data" / "raw" / "gallery_wd_nps_bioactivity_scholarly_subgraph.tsv").read_text(encoding="utf-8").splitlines()[1:]
     act_cpds: dict[str, set[str]] = defaultdict(set)
     all_cpds_c: set[str] = set()
     all_taxa_c: set[str] = set()
@@ -611,7 +603,7 @@ def build_figure1() -> None:
         axF,
         "F",
         "Constitution & stereocenter",
-        f"Hyperelodione D, structure revised\n2 structures on wd:Q116482353 with provenance",
+        "Hyperelodione D, structure revised\n2 structures on wd:Q116482353 with provenance",
         x_tag=-0.16,
         y_title=1.21,
         y_sub=1.12,

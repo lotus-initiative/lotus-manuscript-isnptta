@@ -18,6 +18,7 @@ import math
 import pathlib
 import re
 import xml.etree.ElementTree as ET
+
 import numpy as np
 from PIL import Image
 from rdkit import Chem
@@ -30,11 +31,7 @@ RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "figures" / "structures"
 
 # Standard JNP / ACS functional group abbreviations for crowded natural product cores
-NP_ABBREVS = [
-    d
-    for d in rdAbbreviations.GetDefaultAbbreviations()
-    if d.label in ("CO2H", "CHO", "OAc")
-]
+NP_ABBREVS = [d for d in rdAbbreviations.GetDefaultAbbreviations() if d.label in ("CO2H", "CHO", "OAc")]
 
 
 def _get_xy(mol: Chem.Mol) -> np.ndarray:
@@ -163,14 +160,12 @@ def relieve_exocyclic_leaf_clashes(mol: Chem.Mol, shorten_h: float = 0.82) -> No
                         pts_to_check.append(pt + np.array([-0.42 * mean_bl, 0.0]))
                     if math.cos(ang_rad) >= -0.15:
                         pts_to_check.append(pt + np.array([0.42 * mean_bl, 0.0]))
-                da = min(
-                    float(np.min(np.hypot(other_pts[:, 0] - p[0], other_pts[:, 1] - p[1])))
-                    for p in pts_to_check
+                da = min(float(np.min(np.hypot(other_pts[:, 0] - p[0], other_pts[:, 1] - p[1]))) for p in pts_to_check)
+                db = (
+                    min(float(np.min(np.hypot(bond_samples[:, 0] - p[0], bond_samples[:, 1] - p[1]))) for p in pts_to_check)
+                    if len(bond_samples)
+                    else mean_bl
                 )
-                db = min(
-                    float(np.min(np.hypot(bond_samples[:, 0] - p[0], bond_samples[:, 1] - p[1])))
-                    for p in pts_to_check
-                ) if len(bond_samples) else mean_bl
                 return da, db
 
             cur_ang = math.atan2(l_pos[1] - p_pos[1], l_pos[0] - p_pos[0])
@@ -198,15 +193,8 @@ def relieve_exocyclic_leaf_clashes(mol: Chem.Mol, shorten_h: float = 0.82) -> No
             if not in_any_ring and d_atoms >= 0.72 * mean_bl and d_mids >= 0.58 * mean_bl and not misaligned_bridgehead_h:
                 continue
 
-            other_nbs = [
-                n.GetIdx()
-                for n in mol.GetAtomWithIdx(parent_idx).GetNeighbors()
-                if n.GetIdx() != leaf_idx
-            ]
-            nb_angles = [
-                math.atan2(xy[n_i, 1] - p_pos[1], xy[n_i, 0] - p_pos[0])
-                for n_i in other_nbs
-            ]
+            other_nbs = [n.GetIdx() for n in mol.GetAtomWithIdx(parent_idx).GetNeighbors() if n.GetIdx() != leaf_idx]
+            nb_angles = [math.atan2(xy[n_i, 1] - p_pos[1], xy[n_i, 0] - p_pos[0]) for n_i in other_nbs]
 
             best_ang = cur_ang
             best_score = -1e9
@@ -216,10 +204,7 @@ def relieve_exocyclic_leaf_clashes(mol: Chem.Mol, shorten_h: float = 0.82) -> No
                 cand_angles.extend([j_ang, j_ang + math.radians(15), j_ang - math.radians(15)])
 
             for ang in cand_angles:
-                min_ang_sep = min(
-                    abs((ang - na + math.pi) % (2 * math.pi) - math.pi)
-                    for na in nb_angles
-                )
+                min_ang_sep = min(abs((ang - na + math.pi) % (2 * math.pi) - math.pi) for na in nb_angles)
                 if min_ang_sep < math.radians(22):
                     continue
 
@@ -362,7 +347,7 @@ def draw_mol_acs1996(
     d_svg = rdMolDraw2D.MolDraw2DSVG(-1, -1)
     sopts = d_svg.drawOptions()
     rdMolDraw2D.SetACS1996Mode(sopts, mean_bl / scale)
-    sopts.fixedFontSize = int(round(10 * scale))
+    sopts.fixedFontSize = round(10 * scale)
     sopts.bondLineWidth = 0.65 * scale
     sopts.multipleBondOffset = 0.18
     sopts.clearBackground = False
@@ -383,7 +368,7 @@ def draw_mol_acs1996(
     d_png = rdMolDraw2D.MolDraw2DCairo(-1, -1)
     popts = d_png.drawOptions()
     rdMolDraw2D.SetACS1996Mode(popts, mean_bl / scale)
-    popts.fixedFontSize = int(round(10 * scale))
+    popts.fixedFontSize = round(10 * scale)
     popts.bondLineWidth = 0.65 * scale
     popts.multipleBondOffset = 0.18
     popts.clearBackground = True
@@ -404,10 +389,7 @@ def draw_mol_acs1996(
 
 def main() -> None:
     # 1. Quillaic acid (wd:Q27108137, CID 101810, pentacyclic olean-12-ene triterpenoid aglycone of Quillaja saponaria)
-    quillaic_smi = (
-        "C[C@]12CC[C@@H]([C@@]([C@@H]1CC[C@@]3([C@@H]2CC=C4[C@]3(C[C@H]"
-        "([C@@]5([C@H]4CC(CC5)(C)C)C(=O)O)O)C)C)(C)C=O)O"
-    )
+    quillaic_smi = "C[C@]12CC[C@@H]([C@@]([C@@H]1CC[C@@]3([C@@H]2CC=C4[C@]3(C[C@H]([C@@]5([C@H]4CC(CC5)(C)C)C(=O)O)O)C)C)(C)C=O)O"
     mol_quillaic = prepare_np_mol(
         quillaic_smi,
         prefer_coordgen=True,
@@ -428,10 +410,7 @@ def main() -> None:
     draw_mol_acs1996(mol_piperine, "piperine")
 
     # 3. Amarogentin (wd:Q3613679, CID 115149), carnosic acid (wd:Q412827, CID 65126), and subtortin A (wd:Q141671552, JNP 2026)
-    amarogentin_smi = (
-        "C=C[C@@H]1[C@@H]2CCOC(=O)C2=CO[C@H]1O[C@H]3[C@@H]([C@H]([C@@H]"
-        "([C@H](O3)CO)O)O)OC(=O)C4=C(C=C(C=C4C5=CC(=CC=C5)O)O)O"
-    )
+    amarogentin_smi = "C=C[C@@H]1[C@@H]2CCOC(=O)C2=CO[C@H]1O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)OC(=O)C4=C(C=C(C=C4C5=CC(=CC=C5)O)O)O"
     carnosic_smi = "CC(C)C1=C(C(=C2C(=C1)CC[C@@H]3[C@@]2(CCCC3(C)C)C(=O)O)O)O"
     subtortin_smi = (
         r"CC(=O)O[C@@H]1CC[C@]2(C)[C@H]3CC(=O)/C(=C(\C(=O)O)[C@@H](O)"
@@ -536,26 +515,10 @@ def main() -> None:
             mset.discard(sub[0])
 
     # Keep explicit Hs inside match_dep/match_norm so only the revised heavy-atom moiety is highlighted
-    diff_dep = [
-        a.GetIdx()
-        for a in mol_dep.GetAtoms()
-        if a.GetIdx() not in match_dep and a.GetSymbol() != "H"
-    ]
-    diff_norm = [
-        a.GetIdx()
-        for a in mol_norm.GetAtoms()
-        if a.GetIdx() not in match_norm and a.GetSymbol() != "H"
-    ]
-    bonds_dep = [
-        b.GetIdx()
-        for b in mol_dep.GetBonds()
-        if b.GetBeginAtomIdx() in diff_dep and b.GetEndAtomIdx() in diff_dep
-    ]
-    bonds_norm = [
-        b.GetIdx()
-        for b in mol_norm.GetBonds()
-        if b.GetBeginAtomIdx() in diff_norm and b.GetEndAtomIdx() in diff_norm
-    ]
+    diff_dep = [a.GetIdx() for a in mol_dep.GetAtoms() if a.GetIdx() not in match_dep and a.GetSymbol() != "H"]
+    diff_norm = [a.GetIdx() for a in mol_norm.GetAtoms() if a.GetIdx() not in match_norm and a.GetSymbol() != "H"]
+    bonds_dep = [b.GetIdx() for b in mol_dep.GetBonds() if b.GetBeginAtomIdx() in diff_dep and b.GetEndAtomIdx() in diff_dep]
+    bonds_norm = [b.GetIdx() for b in mol_norm.GetBonds() if b.GetBeginAtomIdx() in diff_norm and b.GetEndAtomIdx() in diff_norm]
 
     wd_red_rgba = (153 / 255.0, 0.0, 0.0, 0.25)
     wd_green_rgba = (51 / 255.0, 153 / 255.0, 102 / 255.0, 0.28)
@@ -577,4 +540,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

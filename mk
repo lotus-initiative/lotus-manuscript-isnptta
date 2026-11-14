@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
-# Unified build entry point: ./mk data | external | summarise | structures | numbers | figs | bib | check | pdf | all
-# Environments:
-#   - Rust (cargo / lotus-cli): `lotus export` and `lotus curate`
-#   - Python (uv, pyproject.toml + uv.lock): SPARQL queries, external APIs, DuckDB summaries, RDKit depictions, manuscript numbers, and all vector figures
-#   - Language & Grammar Quality Gate (Vale + LanguageTool + Typos): `./mk check` (or `./mk lint`)
-#   - Quarto + LaTeX (using uv's .venv/bin/python): ACS PDF rendering with CiTO extraction
+# Build entry point. Run `./mk` with no argument for check + figs + pdf.
+# Targets that need the network: data (also needs the `lotus` CLI), external, bib.
 set -euo pipefail
 cd "$(dirname "$0")"
 if [ -d "$HOME/Library/TinyTeX/bin/universal-darwin" ]; then
@@ -30,11 +26,14 @@ case "${1:-all}" in
               uv run python scripts/si_figure_timeline.py ;;
   bib)        uv run python scripts/dois2bib.py ;;
   check|lint) uv run python scripts/check_language.py ;;
+  test)       uv run ruff check scripts tests
+              uv run ruff format --check scripts tests
+              uv run pytest ;;
   pdf)        uv run python scripts/compute_numbers.py
-              python_site=$(uv run python -c "import site; print(site.getsitepackages()[0])")
-              printf "%s/scripts\nimport sitecustomize\n" "$PWD" > "$python_site/lotus-manuscript-isnptta.pth"
+              # PYTHONPATH (above) puts scripts/ on the kernel's path, so Python imports
+              # scripts/sitecustomize.py at startup and n/g/s/fmt/pct become builtins.
               quarto render manuscript.qmd --to acs-pdf --execute-daemon-restart
               quarto render si/supporting_information.qmd --to pdf ;;
   all)        "$0" check && "$0" figs && "$0" pdf ;;
-  *)          echo "usage: ./mk data|external|summarise|structures|numbers|figs|bib|check|pdf|all" >&2; exit 2 ;;
+  *)          echo "usage: ./mk data|external|summarise|structures|numbers|figs|bib|check|test|pdf|all" >&2; exit 2 ;;
 esac
