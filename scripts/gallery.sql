@@ -24,4 +24,3 @@ COPY (
          count(DISTINCT compound_qid) FILTER (WHERE taxon_name = 'Rosmarinus officinalis' AND compound_qid IN (SELECT compound_qid FROM f WHERE taxon_name='Salvia rosmarinus')) AS shared
   FROM f
 ) TO 'data/processed/gallery_E_rosemary.tsv' (DELIMITER '\t', HEADER);
--- Panel C: summary of the actinomycetes question.
