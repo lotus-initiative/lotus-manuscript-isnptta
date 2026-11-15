@@ -12,7 +12,7 @@ from svg_logo import draw_svg
 
 # Colors of the LOTUS logo petals (left red, center green, right blue) and its grey wordmark.
 LOGO_RED, LOGO_GREEN, LOGO_BLUE, LOGO_GREY = "#990000", "#339966", "#006699", "#484848"
-NODES = (("compound", LOGO_RED, (12, 66)), ("article", LOGO_BLUE, (88, 66)), ("organism", LOGO_GREEN, (50, 10)))
+NODES = (("compound", LOGO_RED, (14, 68)), ("article", LOGO_BLUE, (86, 68)), ("organism", LOGO_GREEN, (50, 21)))
 
 
 def build_toc() -> None:
@@ -29,7 +29,7 @@ def build_toc() -> None:
     # The LOTUS logo sits at the center of the statement it links: compound, organism, article.
     cx, cy = (sum(node[2][0] for node in NODES) / 3, sum(node[2][1] for node in NODES) / 3)
     fx, fy = 0.52 + 0.48 * cx / 100, cy / 100
-    logo = fig.add_axes((fx - 0.095, fy - 0.15, 0.19, 0.30))
+    logo = fig.add_axes((fx - 0.075, fy - 0.12, 0.15, 0.24))
     draw_svg(logo, ROOT / "toc" / "lotus_logo.svg")
     title = ax.text(50, 96, "Names change, links remain", fontsize=6.6, fontweight="bold", color=LOGO_GREY, ha="center", va="top")
     for (_, _c1, (x, y)), (_, _c2, (x2, y2)) in ((NODES[0], NODES[1]), (NODES[0], NODES[2]), (NODES[1], NODES[2])):
@@ -37,8 +37,12 @@ def build_toc() -> None:
     for label, col, (x, y) in NODES:
         ax.scatter([x], [y], s=150, color=col, zorder=3)
         ax.text(x, y - 12 if y < 30 else y + 11, label, fontsize=6.0, color=col, ha="center", va="center", fontweight="bold")
-    box = title.get_window_extent(fig.canvas.get_renderer())
-    assert box.x0 >= 0 and box.x1 <= fig.bbox.x1, "TOC title must fit on one line inside the graphic"
+    renderer = fig.canvas.get_renderer()
+    for txt in ax.texts:
+        box = txt.get_window_extent(renderer)
+        assert fig.bbox.x0 <= box.x0 and box.x1 <= fig.bbox.x1 and fig.bbox.y0 <= box.y0 and box.y1 <= fig.bbox.y1, (
+            f"TOC text {txt.get_text()!r} must stay inside the graphic"
+        )
     save_figure(fig, "toc", out_dir=ROOT / "toc")
 
 
