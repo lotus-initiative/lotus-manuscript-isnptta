@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Table of contents graphic (8.25 cm x 4.45 cm): the tree of life and one linked statement."""
+"""Table of contents graphic (8.25 cm x 4.45 cm): the tree of life and one linked statement in the colors of the LOTUS logo."""
 
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
 
-from palette import INK, ROOT, SLATE_SUB, apply_style, save_figure
+from palette import ROOT, apply_style, save_figure
 from showcase import draw_tree
 from svg_logo import draw_svg
 
-NODES = (("structure", "#990000", (12, 62)), ("organism", "#339966", (88, 62)), ("article", "#006699", (50, 8)))
+# Colors of the LOTUS logo petals (left red, center green, right blue) and its grey wordmark.
+LOGO_RED, LOGO_GREEN, LOGO_BLUE, LOGO_GREY = "#990000", "#339966", "#006699", "#484848"
+NODES = (("compound", LOGO_RED, (12, 66)), ("article", LOGO_BLUE, (88, 66)), ("organism", LOGO_GREEN, (50, 10)))
 
 
 def build_toc() -> None:
@@ -24,17 +26,19 @@ def build_toc() -> None:
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
-    # The LOTUS logo sits at the center of the statement it links: structure, organism, article.
+    # The LOTUS logo sits at the center of the statement it links: compound, organism, article.
     cx, cy = (sum(node[2][0] for node in NODES) / 3, sum(node[2][1] for node in NODES) / 3)
     fx, fy = 0.52 + 0.48 * cx / 100, cy / 100
     logo = fig.add_axes((fx - 0.095, fy - 0.15, 0.19, 0.30))
     draw_svg(logo, ROOT / "toc" / "lotus_logo.svg")
-    ax.text(4, 97, "Names change,\nlinks remain", fontsize=7.2, fontweight="bold", color=INK, ha="left", va="top", linespacing=1.1)
+    title = ax.text(50, 96, "Names change, links remain", fontsize=6.6, fontweight="bold", color=LOGO_GREY, ha="center", va="top")
     for (_, _c1, (x, y)), (_, _c2, (x2, y2)) in ((NODES[0], NODES[1]), (NODES[0], NODES[2]), (NODES[1], NODES[2])):
-        ax.add_patch(FancyArrowPatch((x, y), (x2, y2), arrowstyle="-", color=SLATE_SUB, lw=0.9, shrinkA=9, shrinkB=9))
+        ax.add_patch(FancyArrowPatch((x, y), (x2, y2), arrowstyle="-", color=LOGO_GREY, lw=0.9, shrinkA=9, shrinkB=9))
     for label, col, (x, y) in NODES:
         ax.scatter([x], [y], s=150, color=col, zorder=3)
         ax.text(x, y - 12 if y < 30 else y + 11, label, fontsize=6.0, color=col, ha="center", va="center", fontweight="bold")
+    box = title.get_window_extent(fig.canvas.get_renderer())
+    assert box.x0 >= 0 and box.x1 <= fig.bbox.x1, "TOC title must fit on one line inside the graphic"
     save_figure(fig, "toc", out_dir=ROOT / "toc")
 
 
