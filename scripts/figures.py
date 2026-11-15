@@ -18,7 +18,6 @@ from newick import parse_newick
 from palette import (
     INK,
     KINGDOM_COLORS,
-    KINGDOM_ORDER,
     ROOT,
     SLATE_BODY,
     SLATE_GRID,
@@ -163,8 +162,8 @@ def _edge(ax, a, b, label, curve=0.0, color=SLATE_SUB, ls="-", lpos=0.5, dy=1.6)
 
 def build_figure2() -> None:
     apply_style()
-    fig = plt.figure(figsize=(17.8 / 2.54, 12.4 / 2.54))
-    ax = fig.add_axes((0.0, 0.33, 0.64, 0.64))
+    fig = plt.figure(figsize=(17.8 / 2.54, 8.4 / 2.54))
+    ax = fig.add_axes((0.0, 0.02, 0.6, 0.92))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 70)
     ax.axis("off")
@@ -204,31 +203,7 @@ def build_figure2() -> None:
         )
         ax.plot([x, 66], [y - 1.5, 51.5], color=SLATE_RING, lw=0.5)
 
-    # B: the heart of the query the LOTUS Explorer generates for this search.
-    axB = fig.add_axes((0.66, 0.33, 0.33, 0.64))
-    axB.set_xlim(0, 100)
-    axB.set_ylim(0, 100)
-    axB.axis("off")
-    panel(axB, "B", "A query that follows the links", x=0.0, y=1.0)
-    axB.add_patch(FancyBboxPatch((1, 3), 97, 86, boxstyle="round,pad=0.5,rounding_size=2", fc="#F7F8FA", ec=SLATE_RING, lw=0.5))
-    code = [
-        ("# organisms in which carnosol is recorded", SLATE_SUB),
-        ("wd:Q16634054 p:P703/ps:P703 ?organism .", INK),
-        ("", INK),
-        ("# the genus of each organism", SLATE_SUB),
-        ("?organism wdt:P171* ?genus .", INK),
-        ("?genus wdt:P105 wd:Q34740 .", INK),
-        ("", INK),
-        ("# other compounds from the same organisms", SLATE_SUB),
-        ("?other p:P703/ps:P703 ?organism .", INK),
-        ("", INK),
-        ("# count organisms per genus and compound", SLATE_SUB),
-        ("SELECT ?genus (COUNT(?organism) AS ?n) …", INK),
-    ]
-    for k, (line, col) in enumerate(code):
-        axB.text(4, 84 - k * 6.4, line, fontsize=5.3, family="monospace", color=SLATE_BODY if col == SLATE_SUB else col, va="top")
-
-    # C: following the links of the statement: carnosol's organisms and their other compounds.
+    # B, C: following the links of the statement: carnosol's organisms and their other compounds.
     nb = read_tsv("data/raw/24_carnosol_neighborhood.tsv")
     genera = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) == "genus"]
     comps_all = [
@@ -238,7 +213,7 @@ def build_figure2() -> None:
     for r in read_tsv("data/processed/npclassifier_compound_classes.tsv"):
         npc[r["inchikey"]] = r["superclass"]
     n_org = sum(c for _, c in genera)
-    axC1 = fig.add_axes((0.12, 0.05, 0.22, 0.17))
+    axC1 = fig.add_axes((0.74, 0.62, 0.2, 0.27))
     yy = np.arange(len(genera))[::-1]
     axC1.barh(yy, [c for _, c in genera], height=0.65, color=NODE["taxon"])
     axC1.set_yticks(yy)
@@ -246,13 +221,13 @@ def build_figure2() -> None:
     axC1.set_xlabel("Organisms with carnosol", fontsize=5.6)
     axC1.xaxis.set_major_locator(MaxNLocator(integer=True))
     clean(axC1)
-    panel(axC1, "C", f"Following the links: carnosol in {n_org} organisms", x=-0.48, y=1.08)
+    panel(axC1, "B", f"Carnosol in {n_org} organisms", x=-0.48, y=1.08)
     comp_org = {r["inchikey"]: int(r["organisms"]) for r in read_tsv("data/processed/companion_organisms.tsv")}
     spec = sorted(
         ((c / comp_org[ik], c, comp_org[ik], lab, ik) for lab, ik, c in comps_all if c >= 8 and comp_org.get(ik)),
         reverse=True,
     )[:8]
-    axC2 = fig.add_axes((0.6, 0.05, 0.2, 0.17))
+    axC2 = fig.add_axes((0.78, 0.13, 0.14, 0.3))
     yy = np.arange(len(spec))[::-1]
     cols = [NODE["compound"] if "Diterpen" in npc.get(ik, "") else "#C9A3A3" for *_, ik in spec]
     axC2.barh(yy, [100 * s_ for s_, *_ in spec], height=0.65, color=cols)
@@ -262,9 +237,8 @@ def build_figure2() -> None:
     axC2.set_yticklabels([lab for _, _, _, lab, _ in spec], fontsize=5.0)
     axC2.set_xlim(0, 100)
     axC2.set_xlabel("Organisms with this compound\nthat also contain carnosol (%)", fontsize=5.6)
-    axC2.text(1.2, 0.95, "diterpenoids", transform=axC2.transAxes, fontsize=5.0, color=NODE["compound"], va="top")
-    axC2.text(1.2, 0.82, "other classes", transform=axC2.transAxes, fontsize=5.0, color="#B08A8A", va="top")
     clean(axC2)
+    panel(axC2, "C", "Compounds recorded with it", x=-1.3, y=1.08)
     save_figure(fig, "figure2_statement")
 
 
@@ -399,7 +373,7 @@ def build_figure3() -> None:
     axA.text(
         86,
         -1.6,
-        "linked names, Wikidata classification;\ncompounds without → with links",
+        "linked names, Wikidata classification;\nspecies–compound pairs without → with links",
         fontsize=5.0,
         ha="center",
         va="bottom",
@@ -552,8 +526,8 @@ def build_figure_s2() -> None:
 # ---------------------------------------------------------------------------
 def build_figure4() -> None:
     apply_style()
-    fig = plt.figure(figsize=(17.8 / 2.54, 12.0 / 2.54))
-    gs = gridspec.GridSpec(2, 2, figure=fig, left=0.13, right=0.98, bottom=0.08, top=0.93, hspace=0.62, wspace=0.42)
+    fig = plt.figure(figsize=(17.8 / 2.54, 6.2 / 2.54))
+    gs = gridspec.GridSpec(1, 2, figure=fig, left=0.13, right=0.98, bottom=0.18, top=0.86, wspace=0.42)
 
     # A: species with at least one recorded structure.
     axA = fig.add_subplot(gs[0, 0])
@@ -575,25 +549,8 @@ def build_figure4() -> None:
     clean(axA)
     panel(axA, "A", "Species with recorded chemistry", x=-0.36)
 
-    # B: new structure-organism pairs by year of first report.
-    axB = fig.add_subplot(gs[0, 1])
-    by_year: dict[int, dict[str, int]] = defaultdict(dict)
-    for r in read_tsv("data/processed/export_pairs_by_year_kingdom.tsv"):
-        if int(r["year"]) >= 1950:
-            by_year[int(r["year"])][r["kingdom_group"]] = int(r["new_pairs"])
-    years = sorted(by_year)
-    series = [np.array([by_year[yr].get(kg, 0) for yr in years], float) / 1000 for kg, _ in KINGDOM_ORDER]
-    labels = ["plants", "fungi", "bacteria", "animals", "algae and other"]
-    axB.stackplot(years, series, colors=[KINGDOM_COLORS[kg] for kg, _ in KINGDOM_ORDER], labels=labels, lw=0)
-    axB.set_xlim(1950, 2026)
-    axB.set_ylabel("New pairs per year (thousands)", fontsize=6)
-    axB.set_xlabel("Year of first report", fontsize=6)
-    axB.legend(loc="upper left", fontsize=5.0, frameon=False, handlelength=0.8)
-    clean(axB, "y")
-    panel(axB, "B", "New pairs by year of first report", x=-0.2)
-
-    # C: share of Journal of Natural Products articles cited in the record.
-    axC = fig.add_subplot(gs[1, 0])
+    # B: share of Journal of Natural Products articles cited in the record.
+    axC = fig.add_subplot(gs[0, 1])
     cr = {int(r["year"]): int(r["articles"]) for r in read_tsv("data/raw/crossref_jnp_articles_by_year.tsv") if r["year"].strip()}
     lt = {int(r["year"]): int(r["jnp_references"]) for r in read_tsv("data/processed/export_jnp_refs_by_year.tsv") if r["year"].strip()}
     yrs = [yr for yr in range(n["jnp_cov_first_year"], 2027) if cr.get(yr)]
@@ -615,13 +572,58 @@ def build_figure4() -> None:
         arrowprops={"arrowstyle": "-", "color": BAD, "lw": 0.6},
     )
     clean(axC, "y")
-    panel(axC, "C", "J. Nat. Prod. articles in the record", x=-0.36)
+    panel(axC, "B", "J. Nat. Prod. articles in the record", x=-0.2)
 
-    # D: full structures recovered after publication, older literature vs the latest articles.
-    axD = fig.add_subplot(gs[1, 1])
+    save_figure(fig, "figure4_missing")
+
+
+# ---------------------------------------------------------------------------
+# Figure S1: per-compound recovery matrix
+# ---------------------------------------------------------------------------
+def build_figure_s1() -> None:
+    apply_style()
+    rows = read_tsv("data/raw/structure_recovery_benchmark.tsv")
+    arms = [("opsin", "OPSIN"), ("cir", "NCI\nresolver"), ("chembl", "ChEMBL"), ("pubchem", "PubChem"), ("decimer", "DECIMER")]
+    mat = np.array([[2 if int(r[f"{a}_exact"]) else int(r[f"{a}_planar"]) for a, _ in arms] for r in rows])
+    fig, ax = plt.subplots(figsize=(9.0 / 2.54, 12.5 / 2.54))
+    ax.imshow(mat, aspect="auto", cmap=ListedColormap([NONE, WARN, GOOD]), vmin=0, vmax=2, interpolation="nearest")
+    ax.set_xticks(range(len(arms)))
+    ax.set_xticklabels([lbl for _, lbl in arms], fontsize=6)
+    ax.xaxis.tick_top()
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r["name"] for r in rows], fontsize=6)
+    ax.set_xticks(np.arange(-0.5, len(arms)), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(rows)), minor=True)
+    ax.grid(which="minor", color="white", lw=1.0)
+    ax.tick_params(which="both", length=0)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.legend(
+        handles=[
+            Patch(color=NONE, label="not recovered"),
+            Patch(color=WARN, label="constitution only"),
+            Patch(color=GOOD, label="full structure"),
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.01),
+        ncol=3,
+        fontsize=5.6,
+        frameon=False,
+        handlelength=0.9,
+    )
+    save_figure(fig, "figureS1_recovery")
+
+
+# ---------------------------------------------------------------------------
+# Figure S3: structure recovery control
+# ---------------------------------------------------------------------------
+def build_figure_s3() -> None:
+    apply_style()
+    fig, axD = plt.subplots(figsize=(9.0 / 2.54, 7.0 / 2.54))
+    fig.subplots_adjust(left=0.36, right=0.97, bottom=0.3, top=0.95)
     keys = ("opsin", "cir", "chembl", "pubchem", "decimer")
     groups = [
-        (read_tsv("data/raw/structure_recovery_sample_benchmark.tsv"), "random from the commons, all years", "#2F6DB5", "o", "#2F6DB5"),
+        (read_tsv("data/raw/structure_recovery_sample_benchmark.tsv"), "random from the record, all years", "#2F6DB5", "o", "#2F6DB5"),
         (read_tsv("data/raw/structure_recovery_benchmark.tsv"), "all compounds of 2023–2026", BAD, "o", "white"),
     ]
     tools = [
@@ -654,46 +656,7 @@ def build_figure4() -> None:
     axD.set_xlabel("Full structures recovered (%)", fontsize=6)
     axD.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=5.0, frameon=False, handletextpad=0.3)
     clean(axD)
-    panel(axD, "D", "Recovery after publication", x=-0.42)
-
-    save_figure(fig, "figure4_missing")
-
-
-# ---------------------------------------------------------------------------
-# Figure S1: per-compound recovery matrix
-# ---------------------------------------------------------------------------
-def build_figure_s1() -> None:
-    apply_style()
-    rows = read_tsv("data/raw/structure_recovery_benchmark.tsv")
-    arms = [("opsin", "OPSIN"), ("cir", "NCI\nresolver"), ("chembl", "ChEMBL"), ("pubchem", "PubChem"), ("decimer", "DECIMER")]
-    mat = np.array([[2 if int(r[f"{a}_exact"]) else int(r[f"{a}_planar"]) for a, _ in arms] for r in rows])
-    fig, ax = plt.subplots(figsize=(9.0 / 2.54, 12.5 / 2.54))
-    ax.imshow(mat, aspect="auto", cmap=ListedColormap([NONE, WARN, GOOD]), vmin=0, vmax=2, interpolation="nearest")
-    ax.set_xticks(range(len(arms)))
-    ax.set_xticklabels([lbl for _, lbl in arms], fontsize=6)
-    ax.xaxis.tick_top()
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r["name"] for r in rows], fontsize=6)
-    ax.set_xticks(np.arange(-0.5, len(arms)), minor=True)
-    ax.set_yticks(np.arange(-0.5, len(rows)), minor=True)
-    ax.grid(which="minor", color="white", lw=1.0)
-    ax.tick_params(which="both", length=0)
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    ax.legend(
-        handles=[
-            Patch(color=NONE, label="not recovered"),
-            Patch(color=WARN, label="skeleton only"),
-            Patch(color=GOOD, label="full structure"),
-        ],
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.01),
-        ncol=3,
-        fontsize=5.6,
-        frameon=False,
-        handlelength=0.9,
-    )
-    save_figure(fig, "figureS1_recovery")
+    save_figure(fig, "figureS3_recovery_control")
 
 
 if __name__ == "__main__":
@@ -702,4 +665,5 @@ if __name__ == "__main__":
     build_figure4()
     build_figure_s1()
     build_figure_s2()
+    build_figure_s3()
     _ = g  # gallery metrics are read by the manuscript, not by these figures

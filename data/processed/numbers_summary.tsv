@@ -171,6 +171,7 @@ n	si_stereo_incomplete	6
 n	catalogue_total	85
 n	catalogue_np	35
 n	snapshot	2026-10-29
+n	snapshot_long	October 29, 2026
 n	fungi_species	320512
 n	bacteria_species	28337
 n	animals_species	1991473
@@ -283,6 +284,14 @@ n	derep_same_skeleton	3
 n	derep_same_skeleton_incomplete	2
 n	jnp_cov_first_year	2006
 n	jnp_cov_first_pct	78
+n	year_checked	22158
+n	year_off_pct	42
+n	year_2002_checked	3302
+n	year_2002_off_pct	72
+n	v_rdkit	2026.9.1
+n	v_duckdb	2.0.0
+n	v_matplotlib	3.11.2
+n	v_lotus_commit	d429a36
 n	smp_n	200
 n	smp_opsin_n	200
 n	smp_opsin_e	57

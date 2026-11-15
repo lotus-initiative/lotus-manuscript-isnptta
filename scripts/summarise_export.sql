@@ -47,3 +47,15 @@ COPY (
     AND try_cast(substr(reference_date,1,4) AS INTEGER) >= 2023
   ORDER BY pub_date DESC, taxon_name, compound_qid
 ) TO 'data/processed/export_jnp_recent_7.tsv' (DELIMITER '\t', HEADER);
+-- Publication dates checked against the year embedded in older Elsevier DOIs, e.g. 10.1016/0021-9673(94)80582-2.
+COPY (
+  WITH r AS (
+    SELECT DISTINCT reference_qid, try_cast(substr(reference_date,1,4) AS INTEGER) AS y,
+           try_cast(regexp_extract(reference_doi, '\((\d\d)\)', 1) AS INTEGER) AS yy
+    FROM f WHERE regexp_matches(reference_doi, '^10\.1016/.*\(\d\d\)')
+  ), d AS (SELECT y, CASE WHEN yy >= 30 THEN 1900 + yy ELSE 2000 + yy END AS doi_year FROM r WHERE y IS NOT NULL)
+  SELECT count(*) AS checked,
+         count(*) FILTER (WHERE abs(y - doi_year) > 1) AS off_by_more_than_one,
+         count(*) FILTER (WHERE y = 2002) AS dated_2002,
+         count(*) FILTER (WHERE y = 2002 AND abs(y - doi_year) > 1) AS dated_2002_off
+  FROM d) TO 'data/processed/export_year_check.tsv' (DELIMITER '\t', HEADER);

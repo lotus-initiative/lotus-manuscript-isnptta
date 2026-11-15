@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 from typing import Any
 
 from rdkit import Chem
@@ -47,6 +48,12 @@ def unq(val: str) -> str:
     elif v.endswith('"'):
         v = v[:-1]
     return v
+
+
+def curate_meta_commit() -> str:
+    """Commit of lotus-explore-rs that produced the archived `lotus curate` run."""
+    meta = {r["key"]: r["value"] for r in read_tsv_dicts(RAW_DIR / "lotus_curate_si_example_meta.tsv")}
+    return meta["lotus_explore_rs_commit"]
 
 
 def pct(a: float | int, b: float | int, digits: int = 1) -> str:
@@ -330,6 +337,7 @@ def compute() -> dict[str, dict[str, Any]]:
         "catalogue_total": sum(cat_q.values()),
         "catalogue_np": cat_q["NPs"],
         "snapshot": "2026-10-29",
+        "snapshot_long": "October 29, 2026",
     }
 
     # Gallery metrics (Figure 1)
@@ -669,6 +677,17 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "jnp_cov_first_year": cov_first,
         "jnp_cov_first_pct": pct(jnp_lt.get(cov_first, 0), jnp_cr[cov_first], 0),
     }
+    yc = read_tsv_dicts(PROC_DIR / "export_year_check.tsv")[0]
+    out["year_checked"] = int(yc["checked"])
+    out["year_off_pct"] = pct(int(yc["off_by_more_than_one"]), int(yc["checked"]), 0)
+    out["year_2002_checked"] = int(yc["dated_2002"])
+    out["year_2002_off_pct"] = pct(int(yc["dated_2002_off"]), int(yc["dated_2002"]), 0)
+    # Software versions, read from the lockfile (the newest pin where a package has two).
+    lock = (ROOT / "uv.lock").read_text(encoding="utf-8")
+    for pkg in ("rdkit", "duckdb", "matplotlib"):
+        pins = re.findall(rf'name = "{pkg}"\nversion = "([^"]+)"', lock)
+        out[f"v_{pkg}"] = max(pins, key=lambda v: [int(x) for x in v.split(".")])
+    out["v_lotus_commit"] = curate_meta_commit()
     smp_path = RAW_DIR / "structure_recovery_sample_benchmark.tsv"
     if smp_path.exists():
         smp = read_tsv_dicts(smp_path)

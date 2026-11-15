@@ -1,5 +1,5 @@
 ---
-title: "Supporting Information for: Names Change, Links Remain: Natural Products as Linked Open Data in Wikidata"
+title: "Supporting Information for: Natural Product Occurrences as Open Data in Wikidata: What the Record Holds, Where It Is Thin, and How to Search It"
 author:
   - Pierre-Marie Allard (University of Fribourg & SIB Swiss Institute of Bioinformatics)
   - Jonathan Bisson (Collaborative Drug Discovery)
@@ -37,23 +37,23 @@ def rows(rel):
 
 ## Contents
 
-1. Figure S1. Per-compound results of the structure recovery pilot.
+1. Figure S1. Per-compound results of the structure recovery control for recent articles.
 2. Figure S2. Curator flags and the 5-fluorouracil records.
-3. Table S1. Columns of the proposed Supporting Information spreadsheet.
-4. Table S2. Worked example from recent articles of the *Journal of Natural Products*.
-5. Table S3. Occurrences stored only under a linked taxon name.
-6. Text S1. Draft addendum to the Author Guidelines.
+3. Figure S3. Structure recovery by tool.
+4. Table S1. Columns of a structure–organism spreadsheet.
+5. Table S2. Worked example from recent articles of the *Journal of Natural Products*.
+6. Table S3. Occurrences stored only under a linked taxon name.
 7. Table S4. Citation annotations.
 
 \newpage
 
-## Figure S1. Structure Recovery Pilot
+## Figure S1. Structure Recovery, Recent Articles
 
 ![](../figures/figureS1_recovery.pdf){width=55%}
 
 **Figure S1. Structures recovered after publication across `{python} n['rec_n']` recent *Journal of Natural Products* compounds.**
 Each compound was looked up by name in OPSIN, the NCI/CADD Chemical Identifier Resolver, ChEMBL and PubChem, and a clean depiction of the correct structure was read by DECIMER.
-A skeleton match agrees on the first InChIKey block, a full match on the complete InChIKey.
+A constitution match agrees on the first InChIKey block, a full match on the complete InChIKey.
 The correct structures are those recorded in Wikidata; `{python} n['si_stereo_incomplete']` of the `{python} n['si_rows']` worked rows in Table S2 leave at least one stereocenter undefined, so a full match is a match to the recorded structure, not proof of complete stereochemistry.
 
 ## Figure S2. Curator Flags and Assay Controls
@@ -65,16 +65,26 @@ The correct structures are those recorded in Wikidata; `{python} n['si_stereo_in
 (B) Occurrences flagged as deprecated by curators, by stated reason (`{python} n['dep_p703_stmts']` in total).
 (C) Share of linked organisms by kingdom for six structures reported from more than one kingdom; numbers give the total of linked organisms.
 
+## Figure S3. Structure Recovery by Tool
+
+![](../figures/figureS3_recovery_control.pdf){width=60%}
+
+**Figure S3. Recorded structures returned by each tool.**
+Filled points: `{python} n['smp_n']` compounds drawn at random from *Journal of Natural Products* articles in the record, one per article.
+Open points: the `{python} n['rec_n']` compounds of its 2023–2026 articles in the record, `{python} n['rec_amanita_n']` of them from `{python} n['rec_amanita_articles']` articles.
+Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test.
+Failed queries are left out per tool (n next to each point) and counted as misses for the combined result; the image reader worked from clean depictions of the recorded structure.
+
 \newpage
 
-## Table S1. Proposed Spreadsheet Columns
+## Table S1. Spreadsheet Columns
 
 The blank template is `si/structure_organism_template.tsv`.
 Tab- or comma-separated files are accepted by `lotus curate`; Excel workbooks should be saved as CSV first.
 
 ```{=latex}
 \begin{table}[!htbp]
-\caption{\textbf{Columns of the proposed Supporting Information spreadsheet.}}
+\caption{\textbf{Columns of a structure--organism spreadsheet.} The first three are required by the Journal from 2027; the others are what a structure--organism record needs.}
 \small
 \begin{tabular}{p{3.2cm}p{3.6cm}p{7.6cm}}
 \toprule
@@ -83,11 +93,11 @@ Column & Status & Content \\
 \texttt{compound\_number} & Required from 2027 & Compound number as in the article \\
 \texttt{name} & Required from 2027 & Trivial or systematic name \\
 \texttt{smiles} & Required from 2027 & Isomeric SMILES with all assigned stereocenters \\
-\texttt{organism} & Proposed & Scientific name of the source organism, with or without authority \\
-\texttt{status} & Proposed & \texttt{new}, \texttt{known} or \texttt{revised} \\
-\texttt{host} & Recommended & Host of an isolated microorganism, as a scientific name \\
-\texttt{voucher\_or\_strain} & Recommended & Herbarium voucher or culture collection number (e.g., DSM 1234) \\
-\texttt{part} & Recommended & Organ, tissue or culture condition \\
+\texttt{organism} & Needed & Scientific name of the source organism, with or without authority \\
+\texttt{status} & Needed & \texttt{new}, \texttt{known} or \texttt{revised} \\
+\texttt{host} & Useful & Host of an isolated microorganism, as a scientific name \\
+\texttt{voucher\_or\_strain} & Useful & Herbarium voucher or culture collection number (e.g., DSM 1234) \\
+\texttt{part} & Useful & Organ, tissue or culture condition \\
 \texttt{doi} & Added at publication & Article DOI, added by the Journal \\
 \bottomrule
 \end{tabular}
@@ -144,19 +154,6 @@ Replacement name & {fmt(n['sw_nov_occ'])} & {fmt(n['sw_nov_taxa'])} & \emph{{Sal
 ```
 
 \newpage
-
-## Text S1. Draft Addendum to the Author Guidelines
-
-The text below is also provided as `si/editorial_addendum_proposal.md`.
-
-> **Source organisms in the Supporting Information spreadsheet.**
-> The spreadsheet of numbered compounds required from January 2027 should also give, for each compound, the scientific name of the source organism and whether the compound is new, known or revised.
-> Known compounds isolated or identified in the study should be listed as well.
-> For a microorganism isolated from a host, the host should be given in a separate column.
-> A voucher or culture collection number and the organ or culture condition are recommended.
-> The spreadsheet should be a CSV or TSV file with the headers of the template, published as the first Supporting Information file under a CC0 waiver or terms that allow unrestricted reuse of its content.
-> Where access and benefit-sharing or traditional knowledge terms apply, the organism or organ may be generalized or left blank; an empty cell means withheld.
-> Authors can check the spreadsheet before submission with the free LOTUS Explorer (https://lotus-initiative.github.io/lotus-explore-rs).
 
 ## Table S4. Citation Annotations
 

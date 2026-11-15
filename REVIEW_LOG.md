@@ -1,0 +1,133 @@
+# Review log
+
+Adversarial review rounds for the submission to the *Journal of Natural Products* special issue "Informatics Strategies in Natural Products: Tools, Technologies, and Applications" (deadline 2026-11-30).
+Five reviewers per round: NP chemist (R1), open science advocate (R2), cheminformatician (R3), anti-hype skeptic (R4), editor-in-chief (R5).
+Each row: reviewer, point, response, change.
+
+## Step 0: fit brief (2026-11-15)
+
+Sources read: the call for papers on ACS Axial and the JNP Author Guidelines (researcher-resources.acs.org, `coden=jnprdf`), plus the ACS TOC/abstract graphic guidelines (February 2024).
+
+**Hard requirements**
+
+| Item | Rule |
+|---|---|
+| Abstract | 200 words for Articles and Reviews, 100 for Notes and Perspectives; one paragraph: problem, approach, findings, conclusions |
+| Length | No limit for Articles; Perspectives at most 9,000 words; Notes are abbreviated and narrower |
+| Title | Clear, concise, no jargon or special abbreviations; no "new" or "novel" |
+| Sections | Untitled introduction, Results and Discussion, Experimental Section, Acknowledgments, References |
+| Software | Make and version of all software with settings; repository with install instructions, environment file, example dataset |
+| Databases | Download option on the website or a full download file |
+| Data availability | Permanent link (DOI or accession number) |
+| AI use | Disclosed in Acknowledgments with when and how; substantial use detailed in Methods; AI tools are not authors |
+| TOC graphic | At most 3.25 × 1.75 in; sans serif 6 to 8 pt; original; text limited to labels; not a figure from the paper |
+| Submission | Cover letter states the category; up to 4 suggested reviewers; preprints allowed; SI files described with file type |
+| Special issue | Reviews and Perspectives need a pre-submission inquiry to eic@jnp.acs.org; Articles and Notes do not |
+
+Not verified: open access licence terms (the guidelines point to the ACS Open Science site).
+
+**Fit**
+
+- Topic: Databases (exploration, data accuracy and consistency, literature curation). Dereplication is touched, not carried. Not an AI paper.
+- Type: Article, cut to the discipline of a Note (target about 3,500 words of main text). A Note's 100-word abstract cannot hold a resource audit and a tool; a Perspective would need an inquiry with 15 days left.
+- What the draft got wrong for JNP readers at the start: opens with history instead of a chemist's question; three papers in one (audit, tool, policy proposal with an open TODO); the tool has four sentences and no screenshot; two evaluations are circular; "the commons" is never defined; the app landing page needs a click and uses jargon before any search box appears.
+
+## Round 1 (2026-11-15)
+
+Verdicts: R1 major revision, R2 major revision, R3 major revision, R4 major revision, R5 return for revision before review.
+Status column: **fixed** (changed in this round), **app** (queued for the app pass of this round, see the end of the section), **author** (needs a decision or fact only the authors have; marked `[TODO]` in the manuscript), **rebutted**.
+
+### R5, editor-in-chief
+
+| # | Point | Response | Change |
+|---|---|---|---|
+| 1 | Four papers in one | Accepted. It is now an audit of the record with the Explorer as its instrument | Rewritten; body 4,500 to 3,000 words |
+| 2 | Policy proposal and draft guideline addendum do not belong in an Article | Accepted | Text S1 and `si/editorial_addendum_proposal.md` deleted; Table 1 removed; "Joining the Commons" reduced to one section that states what a record needs, without a proposal to the Journal |
+| 3 | Six TODO placeholders, the harvesting one being the whole proposal | Harvesting TODO removed with the proposal (no commitment is claimed any more). Others remain | **author**: Zenodo DOI, CRediT, competing interests, funding, AI tools |
+| 4 | Title is a slogan | Accepted | "Natural Product Occurrences as Open Data in Wikidata: What the Record Holds, Where It Is Thin, and How to Search It" (**author** to confirm) |
+| 5 | Abstract lacks approach and findings | Accepted | Rewritten as problem, approach, findings, limits, conclusion; 198 words; gate lowered from 205 to 200 |
+| 6 | First paragraph makes nobody care | Accepted, but opens with the rosemary search instead of the coverage drop, per the brief (start from a chemist's question) | de Candolle, four approaches, herbals, PDB all cut |
+| 7 | Recovery benchmark circular | Accepted | Bold claim deleted; Figure 4D moved to SI as Figure S3, labelled a control; two sentences in the main text |
+| 8 | No NPAtlas or COCONUT coverage | Rebutted in part: it cannot be measured before the deadline without new data. The text now says so and narrows the claim to the record | "This describes the record, not the field" |
+| 9 | No version, tag or DOI; curate demo circular | Versions now computed from `uv.lock`; curate described as a check of the tool on rows taken from the record, with its transient errors | Experimental "Software"; tag and DOI are **author** |
+| 10 | Figures too small; 2B is code | 2B removed; Figure 4 reduced to two panels | Figure 1 and 3A label size: open for round 2 |
+| 11 | TOC reuses Figure 1 and carries the title | Accepted | Open for round 2 |
+| 12 | Section names, keywords, ISO dates, undefined "commons" | Accepted | Introduction untitled; Conclusions folded into Results; dates written out; "commons" removed (0 uses); keyword "Supporting Information" removed |
+| 12b | CiTO tags will be stripped | Rebutted for now: the annotations live in the source and Table S4, and are an author choice | **author** to decide whether to keep them in the reference list |
+| 13 | Unsent email disagrees with the paper and offers editors co-authorship | Accepted | Replaced by the cover letter (later round); flagged to the authors |
+| 14 | Genus *Michelia* resolves to a homonym, 0 results | Accepted | **app** |
+| 15 | Landing page is a paragraph about SPARQL | Accepted | **app** |
+
+### R1, natural products chemist
+
+| # | Point | Response | Change |
+|---|---|---|---|
+| 1 | Publication years wrong; the 2002 peak is an artefact | Confirmed with data: of 22,158 cited articles whose DOI contains the year, 42% are dated more than a year off, 72% of those dated 2002 | Figure 4B and the peak sentence deleted; the check is a new result (`export_year_check.tsv`, "What the Record Cannot Tell") |
+| 2 | No accuracy audit of triplets | Accepted as a limitation; a 200-triplet manual audit cannot be done or invented before the deadline | Stated in abstract and limits; the "42 flags" sentence now reads as how little was checked |
+| 3 | Isolation, detection, culture not distinguished; first report missing | Accepted | Stated in abstract and limits; evidence type added to what a record needs |
+| 4 | Carnosol is an oxidation artefact | Accepted | Text now says the list reflects oxidation chemistry and work-up as much as chemotaxonomy. **author**: cite the primary literature (reviewer's names were from memory and not verified) |
+| 5 | "Skeleton" is the wrong word | Accepted | "constitution" throughout, figure legends included |
+| 6 | Hyperelodione D revision not visible in the app; one anecdote | Sentence about the search deleted; text says we did not count revisions | **app**: show rank and deprecation |
+| 7 | What is new versus DNP, SciFinder, Reaxys | Accepted in one paragraph; no comparison table, since we measured none of them | Introduction, third paragraph |
+| 8 | Proposal lacks rigor (voucher, authority, part) | Proposal withdrawn (R5-2); voucher, part and evidence type named as what a record needs | "Depositing Occurrences with the Article" |
+| 9 | Throat-clearing introduction; which *Magnolia* treatment | Introduction cut. Treatment: the text says both views are kept and takes no side | |
+| 10 | Duplicate compounds with useless names | Accepted | **app** |
+| 11 | Silent name substitution | Accepted | **app** |
+| 12 | Unreadable rows, jargon | Accepted | **app** |
+| 13 | No way to report a wrong record | Accepted | **app** |
+| 14 | Enter key, example chips, curation columns | Accepted | **app** |
+
+### R3, cheminformatician
+
+| # | Point | Response | Change |
+|---|---|---|---|
+| 1, 2 | "Exact" search is fingerprint identity; stereo ignored | Accepted; the manuscript no longer claims exact structure search | **app** |
+| 3 | Similarity undocumented and unranked | Accepted | **app**; manuscript names the service in Experimental |
+| 4 | Salts dead-end | Accepted | **app** |
+| 5 | Homonym picked silently | Same as R5-14 | **app** |
+| 6 | Deprecated occurrences possibly returned unmarked | To verify | **app** |
+| 7 | Figure 4D unsupported | Same as R5-7 | Moved to SI; names are stated to be Wikidata labels; per-tool n shown. DECIMER arm kept in the SI with its n; rebutted that deleting it is needed once it is a control |
+| 8 | Wilson interval on clustered pilot | Accepted | Interval removed; "8 of 22" with the *Amanita* note |
+| 9 | 864 is a sum over species | Accepted | "species–compound pairs" in text and Figure 3A |
+| 10 | Carnosol "specificity" | Accepted | Called a share; caveats on small counts, recorded genera and co-reporting; "recovered from the links alone" deleted. Merging the three carnosol items: not done, would change the query; open |
+| 11 | Leakage paragraph | Accepted | Deleted |
+| 12 | Stereo audit says nothing on racemates; 227,364 against 227,302 | Racemate caveat added. The two counts differ because one counts InChIKeys and one items | Text; the count note is open for round 2 |
+| 13 | Coverage denominators count names; 2005 at 248% | Accepted | "species names in Wikidata, synonyms included"; "times more likely" deleted; year artefact explained |
+| 14 | `lotus curate` circular | Accepted | Reworded as a tool check with its errors; perturbed rows not added (no new runs this round) |
+| 15 | No comparison | Same as R5-8 | |
+
+### R2, open science
+
+| # | Point | Response | Change |
+|---|---|---|---|
+| 1 | No DOI in Data Availability | Accepted | **author**: mint one Zenodo record (repo tag, app tag, frozen export, NPClassifier file, checksums). TODO rewritten to say exactly that |
+| 2 | "Every number is computed" false without the export | Accepted | Sentence now says "from the archived export and query results"; true once item 1 is done |
+| 3 | `npclassifier_lotus.tsv` has no producing script | Accepted, cannot be fixed without the authors | **author** TODO in Experimental |
+| 4 | "Wikidata content is CC0" too broad; no LICENSE | Accepted | Licence sentence split by source; LICENSE and CITATION for this repo are **author** |
+| 5 | No software versions; ChEMBL 37 inferred | Accepted | RDKit, DuckDB, matplotlib and the `lotus` commit computed from `uv.lock` and the run metadata; ChEMBL version claim deleted |
+| 6 | Upstream resources uncited; curators anonymous | Partly: Wikidata editors thanked. New references need `./mk bib` (network), not run without the authors | **author** |
+| 7 | Sustainability absent | Partly: fallback and archived export stated. Who maintains and on what funding is **author** | Data and Code Availability |
+| 8 | Harvesting TODO | Removed with the proposal | |
+| 9 | "17 versioned snapshots" hand-read | Accepted | Sentence deleted |
+| 10 | README stale; `01_headline.tsv` is an error body | README fixed (title, 46 queries, SI metrics). The error file: open for round 2 | |
+| 11 to 16 | App: no tag or DOI, `lotusnprod` URLs, citing a result, rank not shown, CLI metadata, licence footer | Accepted | **app** and **author** (tag, DOI, authors in CITATION.cff) |
+
+### R4, anti-hype
+
+| # | Point | Response | Change |
+|---|---|---|---|
+| 1, 2 | AI disclosure inaccurate and understated | Accepted. The disclosure is an author statement, so it stays a TODO, but it now says what the commit histories show and sits in the Experimental Section plus Acknowledgments, as ACS asks | "Use of Language Models"; **author** to confirm, including the translations |
+| 3 | "Grounding examples" claim untested | Accepted | Deleted |
+| 4 | "shows each query it runs" not strictly true | Accepted | "displays the query of each completed search" |
+| 5 | "commons" undefined | Accepted | Defined once as "the record"; 0 uses of "commons" |
+| 6, 7, 8 | Ornament, metaphors, PDB generalisation | Accepted | All cut |
+| 9 | "long known to phytochemists"; "on the day it appears" | Accepted | Both deleted |
+| 10 to 15 | FAQ contradicts UI; 25 s against 30 s; hype on landing; wording; translations; agent extras | Accepted | **app** |
+
+### Cut this round
+
+Introduction history (four paragraphs), PDB analogy, uniqueness paragraph, Figure 2B, Figure 4B, Figure 4D (to SI), leakage paragraph, Table 1, Text S1, Conclusions section, Zenodo and Mastodon counts, ChEMBL version, 46 uses of "commons".
+
+### Gates
+
+`./mk test` 21 passed. `./mk check` passed. `./mk numbers` and `./mk figs` reproduce the committed outputs.

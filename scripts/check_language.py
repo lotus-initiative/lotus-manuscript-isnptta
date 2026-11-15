@@ -40,11 +40,10 @@ from metrics import fmt, g, n, pct, s  # noqa: E402
 PROSE_FILES = [
     ROOT / "manuscript.qmd",
     ROOT / "si" / "supporting_information.qmd",
-    ROOT / "si" / "editorial_addendum_proposal.md",
 ]
 
 MAX_BODY_SENTENCE_WORDS = 85
-MAX_ABSTRACT_WORDS = 205
+MAX_ABSTRACT_WORDS = 200
 
 # Known wrong/hallucinated OBO CURIEs or disambiguation QIDs caught during live OLS4/Wikidata verification
 BANNED_IDENTIFIERS: dict[str, str] = {
