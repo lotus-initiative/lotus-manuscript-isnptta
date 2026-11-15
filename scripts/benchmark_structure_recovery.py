@@ -21,13 +21,16 @@ Outputs:
 from __future__ import annotations
 
 import csv
+import http.client
 import json
 import subprocess
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from rdkit import Chem
@@ -75,18 +78,20 @@ def check_match(pred_iks: list[str], true_ik: str) -> tuple[bool, bool]:
 NOT_FOUND_CODES = {400, 404}
 
 
-def run_query(fn: Callable[[str], list[str]], arg: str) -> tuple[list[str], bool]:
-    """Return (predicted InChIKeys, errored)."""
-    try:
-        return fn(arg), False
-    except urllib.error.HTTPError as exc:
-        if exc.code in NOT_FOUND_CODES:
-            return [], False
-        print(f"  [error] {fn.__name__}({arg!r}): HTTP {exc.code}")
-        return [], True
-    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
-        print(f"  [error] {fn.__name__}({arg!r}): {exc}")
-        return [], True
+def run_query(fn: Callable[[str], list[str]], arg: str, attempts: int = 3) -> tuple[list[str], bool]:
+    """Return (predicted InChIKeys, errored), retrying transient failures."""
+    for attempt in range(attempts):
+        try:
+            return fn(arg), False
+        except urllib.error.HTTPError as exc:
+            if exc.code in NOT_FOUND_CODES:
+                return [], False
+            err = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, http.client.HTTPException) as exc:
+            err = str(exc)
+        time.sleep(2 + 3 * attempt)
+    print(f"  [error] {fn.__name__}({arg!r}): {err}")
+    return [], True
 
 
 def query_opsin(name: str) -> list[str]:
@@ -113,7 +118,7 @@ def query_cir(name: str) -> list[str]:
 def query_chembl(name: str) -> list[str]:
     url = f"https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q={urllib.parse.quote(name)}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=8) as r:
+    with urllib.request.urlopen(req, timeout=25) as r:
         data = json.loads(r.read().decode())
         iks = []
         for m in data.get("molecules", []):
@@ -133,7 +138,17 @@ def query_pubchem(name: str) -> list[str]:
 
 
 def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[str], bool]:
-    """Return (first predicted SMILES, predicted InChIKeys, errored)."""
+    """Return (first predicted SMILES, predicted InChIKeys, errored), retrying transient failures."""
+    for attempt in range(3):
+        result = _decimer_once(smiles, tmp_dir, qid)
+        if not result[2]:
+            return result
+        time.sleep(3 + 3 * attempt)
+    print(f"  [error] DECIMER({qid}) failed after retries")
+    return result
+
+
+def _decimer_once(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[str], bool]:
     png_path = tmp_dir / f"{qid}.png"
     render_2d_png(smiles, png_path)
     try:
@@ -152,7 +167,7 @@ def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[
                 "-F",
                 f"file=@{png_path};type=image/png",
             ],
-            timeout=30,
+            timeout=60,
         ).decode()
         data = json.loads(out)
         pred_smiles_list = data.get("smiles") or []
@@ -167,8 +182,7 @@ def query_decimer_ocsr(smiles: str, tmp_dir: Path, qid: str) -> tuple[str, list[
             if ik:
                 iks.append(ik)
         return first_smi, iks, False
-    except (subprocess.SubprocessError, OSError, json.JSONDecodeError, AttributeError) as exc:
-        print(f"  [error] DECIMER({qid}): {exc}")
+    except (subprocess.SubprocessError, OSError, json.JSONDecodeError, AttributeError):
         return "", [], True
 
 
@@ -189,7 +203,34 @@ def record_service_versions(out_path: Path) -> None:
     out_path.write_text("key\tvalue\n" + "".join(f"{k}\t{v}\n" for k, v in rows), encoding="utf-8")
 
 
+def load_sample() -> list[dict[str, str]]:
+    """The random sample drawn by scripts/recovery_sample.py: one compound per JNP article."""
+    rows = csv.DictReader((RAW_DIR / "recovery_sample.tsv").open(encoding="utf-8"), delimiter="\t")
+    return [
+        {
+            "qid": r["compound_qid"],
+            "name": r["name"],
+            "inchikey": r["inchikey"],
+            "smiles": r["isomeric_smiles"],
+            "doi": r["doi"],
+            "taxon": r["taxon_name"],
+        }
+        for r in rows
+    ]
+
+
+def has_stereo(smiles: str) -> int:
+    mol = Chem.MolFromSmiles(smiles)
+    return int(mol is not None and len(Chem.FindPotentialStereo(mol)) > 0)
+
+
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sample", action="store_true", help="Benchmark the random one-compound-per-article sample instead.")
+    args = parser.parse_args()
+    prefix = "structure_recovery_sample" if args.sample else "structure_recovery"
     rows = list(csv.DictReader((PROC_DIR / "export_jnp_recent_7.tsv").open(), delimiter="\t"))
     labels: dict[str, str] = {}
     for r in csv.DictReader((RAW_DIR / "14_jnp_recent_compounds.tsv").open(), delimiter="\t"):
@@ -215,6 +256,9 @@ def main() -> None:
                 }
             )
 
+    if args.sample:
+        compounds = load_sample()
+
     detail_rows: list[dict[str, str | int]] = []
     counts = {
         "opsin": [0, 0],
@@ -227,15 +271,23 @@ def main() -> None:
     }
     errors = dict.fromkeys(counts, 0)
 
+    def lookups(c: dict[str, str], tmp_dir: Path) -> tuple:
+        name, smi, qid = c["name"], c["smiles"], c["qid"]
+        return (
+            run_query(query_opsin, name),
+            run_query(query_cir, name),
+            run_query(query_chembl, name),
+            run_query(query_pubchem, name),
+            query_decimer_ocsr(smi, tmp_dir, qid),
+        )
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
-        for c in compounds:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            results = list(pool.map(lambda c: lookups(c, tmp_dir), compounds))
+        for c, res in zip(compounds, results, strict=True):
             qid, name, ik, smi = c["qid"], c["name"], c["inchikey"], c["smiles"]
-            op_iks, op_err = run_query(query_opsin, name)
-            ci_iks, ci_err = run_query(query_cir, name)
-            ch_iks, ch_err = run_query(query_chembl, name)
-            pc_iks, pc_err = run_query(query_pubchem, name)
-            _dec_smi, dec_iks, de_err = query_decimer_ocsr(smi, tmp_dir, qid)
+            (op_iks, op_err), (ci_iks, ci_err), (ch_iks, ch_err), (pc_iks, pc_err), (_dec_smi, dec_iks, de_err) = res
             for k, err in [("opsin", op_err), ("cir", ci_err), ("chembl", ch_err), ("pubchem", pc_err), ("decimer", de_err)]:
                 errors[k] += int(err)
             op_p, op_e = check_match(op_iks, ik)
@@ -264,6 +316,7 @@ def main() -> None:
                     "compound_qid": qid,
                     "name": name,
                     "true_inchikey": ik,
+                    "has_stereo": has_stereo(smi),
                     "opsin_error": int(op_err),
                     "cir_error": int(ci_err),
                     "chembl_error": int(ch_err),
@@ -290,14 +343,14 @@ def main() -> None:
                 f"PubChem={int(pc_p)}/{int(pc_e)} | DECIMER={int(de_p)}/{int(de_e)}"
             )
 
-    out_detail = RAW_DIR / "structure_recovery_benchmark.tsv"
+    out_detail = RAW_DIR / f"{prefix}_benchmark.tsv"
     with out_detail.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(detail_rows[0].keys()), delimiter="\t")
         w.writeheader()
         w.writerows(detail_rows)
 
     n_total = len(compounds)
-    out_sum = RAW_DIR / "structure_recovery_summary.tsv"
+    out_sum = RAW_DIR / f"{prefix}_summary.tsv"
     with out_sum.open("w", newline="") as f:
         w = csv.writer(f, delimiter="\t")
         w.writerow(["method", "n_total", "planar_hits", "planar_pct", "exact_hits", "exact_pct", "n_errors"])
@@ -314,7 +367,7 @@ def main() -> None:
                     errors[k],
                 ]
             )
-    record_service_versions(RAW_DIR / "structure_recovery_versions.tsv")
+    record_service_versions(RAW_DIR / f"{prefix}_versions.tsv")
     print(f"Wrote {out_detail}, {out_sum} and structure_recovery_versions.tsv")
     n_err = sum(errors.values())
     if n_err:

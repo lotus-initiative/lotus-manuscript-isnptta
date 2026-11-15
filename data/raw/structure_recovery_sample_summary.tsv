@@ -1,0 +1,8 @@
+method	n_total	planar_hits	planar_pct	exact_hits	exact_pct	n_errors
+opsin	200	58	29.0	57	28.5	0
+cir	200	109	54.5	94	47.0	88
+chembl	200	118	59.0	103	51.5	3
+pubchem	200	131	65.5	127	63.5	0
+decimer	200	29	14.5	26	13.0	111
+union_posthoc	200	189	94.5	184	92.0	0
+smiles_2027	200	200	100.0	200	100.0	0

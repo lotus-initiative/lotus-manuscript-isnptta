@@ -512,7 +512,135 @@ def compute() -> dict[str, dict[str, Any]]:
         "date": sc_rows[0][3],
     }
 
+    n.update(audit_metrics(jnp_lt, jnp_cr, rec_sum))
     return {"n": n, "g": g, "s": s}
+
+
+def wilson(k: int, total: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for k successes out of total, as fractions."""
+    p = k / total
+    den = 1 + z * z / total
+    mid = (p + z * z / (2 * total)) / den
+    half = z * ((p * (1 - p) / total + z * z / (4 * total * total)) ** 0.5) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[str, dict[str, str]]) -> dict[str, Any]:
+    """Metrics from scripts/audit_export.py outputs and the JNP coverage series."""
+    st_rows = read_tsv_dicts(PROC_DIR / "audit_stereo_summary.tsv")
+    st = {r["status"]: int(r["structures"]) for r in st_rows}
+    sa = {r["status"]: int(r["structures_atoms_only"]) for r in st_rows}
+    chiral = st["full"] + st["partial"] + st["none"]
+    chiral_atoms = sa["full"] + sa["partial"] + sa["none"]
+    tol = read_tsv_dicts(PROC_DIR / "tree_of_life_clades.tsv")
+    npc_pw: dict[str, dict[str, int]] = {}
+    for r in read_tsv_dicts(PROC_DIR / "tree_npclassifier_clades.tsv"):
+        d = npc_pw.setdefault(r["clade_id"], {})
+        d[r["pathway"]] = d.get(r["pathway"], 0) + int(r["compound_count"])
+    plant_clades = [r["clade_id"] for r in tol if r["kingdom_group"] == "Plantae"]
+    terp_lead = sum(1 for c in plant_clades if max(npc_pw[c], key=npc_pw[c].get) == "Terpenoids")
+    animals = sorted((r for r in tol if r["kingdom_group"] == "Animalia"), key=lambda r: -int(r["n_compounds"]))
+    uq = read_tsv_dicts(PROC_DIR / "tree_clade_unique.tsv")
+    uq_share = {r["clade_id"]: 100 * int(r["n_unique"]) / int(r["n_compounds"]) for r in uq}
+    uq_lab = {r["clade_id"]: r["clade_label"] for r in tol}
+    uq_sorted = sorted(uq_share, key=lambda c: -uq_share[c])
+    mag = read_tsv_dicts(RAW_DIR / "23_magnoliaceae_name_links.tsv")
+    mag_first: dict[str, tuple[str, int, str]] = {}
+    for r in mag:
+        name, lg = unq(r["?taxon_name"]), unq(r["?link_genus"])
+        if lg and lg != "Liriodendron" and name not in mag_first:
+            mag_first[name] = (lg, int(r["?n_taxon"]), r["?n_link"])
+    nb = read_tsv_dicts(RAW_DIR / "24_carnosol_neighborhood.tsv")
+    nb_gen = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) == "genus"]
+    nb_cmp = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) != "genus"]
+    jnp7 = read_tsv_dicts(PROC_DIR / "export_jnp_recent_7.tsv")
+    amanita = [r for r in jnp7 if r["taxon_name"].startswith("Amanita")]
+    lk = {r["metric"]: r["value"] for r in read_tsv_dicts(PROC_DIR / "audit_leakage.tsv")}
+    case = read_tsv_dicts(PROC_DIR / "audit_derep_case.tsv")
+    labels = {r["qid"]: r["label"] for r in read_tsv_dicts(RAW_DIR / "derep_case_labels.tsv")}
+    top = case[0]
+    same_skel = [r for r in case if r["inchikey"][:14] == top["inchikey"][:14]]
+
+    # JNP coverage per year. Wikidata dates about 700 older JNP articles to 2005 (the
+    # online-archive date), so the annual series starts in 2006.
+    cov_years = [y for y in range(2006, 2027) if jnp_cr.get(y, 0) > 0]
+    cov_first = cov_years[0]
+
+    rec_n = int(rec_sum["smiles_2027"]["n_total"])
+    union = rec_sum["union_posthoc"]
+    out: dict[str, Any] = {
+        "st_structures": fmt(sum(st.values())),
+        "st_achiral": fmt(st["achiral"]),
+        "st_chiral": fmt(chiral),
+        "st_full": fmt(st["full"]),
+        "st_full_pct": pct(st["full"], chiral),
+        "st_incomplete": fmt(st["partial"] + st["none"]),
+        "st_incomplete_pct": pct(st["partial"] + st["none"], chiral),
+        "st_none": fmt(st["none"]),
+        "st_none_pct": pct(st["none"], chiral),
+        "st_partial": fmt(st["partial"]),
+        "plant_clades": len(plant_clades),
+        "plant_clades_terp_lead": terp_lead,
+        "animal_top1": animals[0]["clade_label"],
+        "animal_top2": animals[1]["clade_label"],
+        "uniq_top": [uq_lab[c] for c in uq_sorted[:4]],
+        "uniq_top_pct": f"{min(uq_share[c] for c in uq_sorted[:4]):.0f}",
+        "uniq_low": [uq_lab[c] for c in uq_sorted[-6:] if c in {"Poaceae", "Anacardiaceae", "Polygonaceae"}],
+        "uniq_low_pct": f"{max(uq_share[c] for c in uq_sorted[-6:] if c in {'Poaceae', 'Anacardiaceae', 'Polygonaceae'}):.0f}",
+        "mag_species": len(mag_first),
+        "mag_genera": len({v[0] for v in mag_first.values()}),
+        "mag_compounds_linked": sum(v[1] for v in mag_first.values()),
+        "mag_compounds_on_links": sum(int(v[2] or 0) for v in mag_first.values()),
+        "carnosol_organisms": sum(c for _, c in nb_gen),
+        "carnosol_genera": len(nb_gen),
+        "carnosol_top_companions": [lab for lab, _ in nb_cmp[:3]],
+        "carnosol_top_companion_n": [c for _, c in nb_cmp[:3]],
+        "st_incomplete_atoms_pct": pct(sa["partial"] + sa["none"], chiral_atoms),
+        "st_unparsed": st["unparsed"],
+        "st_incomplete_with_full": fmt(int(lk["incomplete_with_full_twin"])),
+        "st_incomplete_with_full_pct": pct(int(lk["incomplete_with_full_twin"]), st["partial"] + st["none"], 0),
+        "leak_twin_mixed_pct": pct(int(lk["twin_group_has_incomplete"]), int(lk["structures_with_twin"]), 0),
+        "rec_amanita_n": len({r["compound_qid"] for r in amanita}),
+        "rec_amanita_articles": len({r["doi"] for r in amanita}),
+        "leak_twin_pct": f"{100 * float(lk['random_split_twin_share']):.0f}",
+        "leak_test_pct": f"{100 * float(lk['test_fraction']):.0f}",
+        "matrix_density_pct": f"{100 * float(lk['matrix_density']):.4f}",
+        "derep_formula": "C20H26O4",
+        "derep_current_hits": sum(int(r["current"]) for r in case),
+        "derep_former_hits": sum(int(r["former"]) for r in case),
+        "derep_top_label": labels[top["qid"]],
+        "derep_top_refs": int(top["references"]),
+        "derep_same_skeleton": len(same_skel),
+        "derep_same_skeleton_incomplete": sum(1 for r in same_skel if r["stereo"] != "full"),
+        "jnp_cov_first_year": cov_first,
+        "jnp_cov_first_pct": pct(jnp_lt.get(cov_first, 0), jnp_cr[cov_first], 0),
+    }
+    smp_path = RAW_DIR / "structure_recovery_sample_benchmark.tsv"
+    if smp_path.exists():
+        smp = read_tsv_dicts(smp_path)
+        tools = ("opsin", "cir", "chembl", "pubchem", "decimer")
+        out["smp_n"] = len(smp)
+        for tool in tools:
+            ok = [r for r in smp if r[f"{tool}_error"] == "0"]
+            out[f"smp_{tool}_n"] = len(ok)
+            out[f"smp_{tool}_e"] = sum(int(r[f"{tool}_exact"]) for r in ok)
+            out[f"smp_{tool}_p"] = sum(int(r[f"{tool}_planar"]) for r in ok)
+
+        # Combined result, conservative: a failed query counts as a miss here.
+        for kind, key in (("exact", "e"), ("planar", "p")):
+            k_hits = sum(any(r[f"{t_}_{kind}"] == "1" for t_ in tools) for r in smp)
+            out[f"smp_any_{key}"] = k_hits
+            out[f"smp_any_{key}_pct"] = pct(k_hits, len(smp), 0)
+            lo, hi = wilson(k_hits, len(smp))
+            out[f"smp_any_{key}_ci"] = f"{100 * lo:.0f}–{100 * hi:.0f}"
+        for tool in tools:
+            out[f"smp_{tool}_e_pct"] = pct(out[f"smp_{tool}_e"], out[f"smp_{tool}_n"], 0)
+        out["smp_errors"] = sum(int(r[f"{t_}_error"]) for r in smp for t_ in tools)
+        out["smp_queries"] = len(smp) * len(tools)
+    for key, col in (("p", "planar_hits"), ("e", "exact_hits")):
+        lo, hi = wilson(int(union[col]), rec_n)
+        out[f"rec_union_{key}_ci"] = f"{100 * lo:.0f}–{100 * hi:.0f}"
+    return out
 
 
 def main() -> None:

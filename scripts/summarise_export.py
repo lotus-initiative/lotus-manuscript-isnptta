@@ -450,80 +450,20 @@ def build_si_2027_example(out_path: pathlib.Path | None = None) -> pathlib.Path:
         if raw_label.endswith("@en"):
             labels[qid] = raw_label[:-3].strip('"')
 
-    # Context annotations curated from the primary JNP articles using Bioregistry / OBO Foundry / Darwin Core CURIEs
-    article_context: dict[tuple[str, str], tuple[str, str, str, str]] = {
-        ("10.1021/ACS.JNATPROD.6C00850", "Q141671552"): (
-            "new",
-            "dwc:PreservedSpecimen (ih:MPU)",
-            "FAO:0000012 (basidiocarp)",
-            "CHMO:0000591 (1D/2D NMR); CHMO:0000485 (HRESIMS); CHMO:0001926 (ECD)",
-        ),
-        ("10.1021/ACS.JNATPROD.6C00850", "Q141671553"): (
-            "new",
-            "dwc:PreservedSpecimen (ih:MPU)",
-            "FAO:0000012 (basidiocarp)",
-            "CHMO:0000591 (1D/2D NMR); CHMO:0000485 (HRESIMS); CHMO:0001926 (ECD)",
-        ),
-        ("10.1021/ACS.JNATPROD.6C00850", "Q141671554"): (
-            "new",
-            "dwc:PreservedSpecimen (ih:MPU)",
-            "FAO:0000012 (basidiocarp)",
-            "CHMO:0000591 (1D/2D NMR); CHMO:0000485 (HRESIMS); CHMO:0001926 (ECD)",
-        ),
-        ("10.1021/ACS.JNATPROD.6C00782", "Q141169213"): (
-            "new",
-            "dwc:PreservedSpecimen (ih:LIP)",
-            "FAO:0000012 (basidiocarp)",
-            "ECO:0000177 (BGC genomic context); CHMO:0000701 (LC-MS/MS); CHMO:0000591 (NMR)",
-        ),
-        ("10.1021/ACS.JNATPROD.4C00258", "Q125704760"): (
-            "new",
-            "dwc:LivingSpecimen",
-            "UBERON:0001001 (chitin-based cuticle)",
-            "CHMO:0000591 (1D/2D NMR); CHMO:0000497 (GC-MS)",
-        ),
-        ("10.1021/ACS.JNATPROD.3C00750", "Q124636245"): (
-            "new",
-            "dwc:LivingSpecimen (strain:293K04)",
-            "BTO:0000316 (culture medium); RO:0002454 wd:Q3461459 (Callyspongia)",
-            "CHMO:0000701 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
-        ),
-        ("10.1021/ACS.JNATPROD.3C00750", "Q124636246"): (
-            "new",
-            "dwc:LivingSpecimen (strain:293K04)",
-            "BTO:0000316 (culture medium); RO:0002454 wd:Q3461459 (Callyspongia)",
-            "CHMO:0000701 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
-        ),
-        ("10.1021/ACS.JNATPROD.2C01084", "Q106045488"): (
-            "known",
-            "dwc:MaterialSample (OBI:0000747; ih:LBV)",
-            "PO:0009005; PO:0004518 (root bark)",
-            "CHMO:0000591 (1D/2D NMR); CHMO:0000159 (X-ray); CHMO:0000701 (LC-MS/MS)",
-        ),
-        ("10.1021/ACS.JNATPROD.2C01084", "Q118233688"): (
-            "new",
-            "dwc:PreservedSpecimen (ih:LBV)",
-            "PO:0009005; PO:0004518 (root bark)",
-            "CHMO:0000701 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
-        ),
-        ("10.1021/ACS.JNATPROD.2C01084", "Q118233689"): (
-            "new",
-            "dwc:PreservedSpecimen (ih:LBV)",
-            "PO:0009005; PO:0004518 (root bark)",
-            "CHMO:0000701 (LC-MS/MS); CHMO:0000591 (1D/2D NMR)",
-        ),
-        ("10.1021/ACS.JNATPROD.3C00092", "Q27138410"): (
-            "known",
-            "dwc:LivingSpecimen",
-            "PO:0025034 (leaf)",
-            "CHMO:0000701 (UPLC-MS/MS); CHMO:0000591 (NMR)",
-        ),
-        ("10.1021/ACS.JNATPROD.3C00092", "Q27138411"): (
-            "known",
-            "dwc:LivingSpecimen",
-            "PO:0025034 (leaf)",
-            "CHMO:0000701 (UPLC-MS/MS); CHMO:0000591 (NMR)",
-        ),
+    # new/known status as stated in each primary article
+    article_status: dict[tuple[str, str], str] = {
+        ("10.1021/ACS.JNATPROD.6C00850", "Q141671552"): "new",
+        ("10.1021/ACS.JNATPROD.6C00850", "Q141671553"): "new",
+        ("10.1021/ACS.JNATPROD.6C00850", "Q141671554"): "new",
+        ("10.1021/ACS.JNATPROD.6C00782", "Q141169213"): "new",
+        ("10.1021/ACS.JNATPROD.4C00258", "Q125704760"): "new",
+        ("10.1021/ACS.JNATPROD.3C00750", "Q124636245"): "new",
+        ("10.1021/ACS.JNATPROD.3C00750", "Q124636246"): "new",
+        ("10.1021/ACS.JNATPROD.2C01084", "Q106045488"): "known",
+        ("10.1021/ACS.JNATPROD.2C01084", "Q118233688"): "new",
+        ("10.1021/ACS.JNATPROD.2C01084", "Q118233689"): "new",
+        ("10.1021/ACS.JNATPROD.3C00092", "Q27138410"): "known",
+        ("10.1021/ACS.JNATPROD.3C00092", "Q27138411"): "known",
     }
 
     with rec_path.open("r", encoding="utf-8") as fh:
@@ -531,46 +471,17 @@ def build_si_2027_example(out_path: pathlib.Path | None = None) -> pathlib.Path:
         by_key: dict[tuple[str, str], dict[str, str]] = {}
         for row in reader:
             k = (row["doi"].upper(), row["compound_qid"])
-            if k in article_context and k not in by_key:
+            if k in article_status and k not in by_key:
                 by_key[k] = row
 
-    ordered_keys = list(article_context.keys())
-    header = [
-        "compound_number",
-        "name",
-        "smiles",
-        "inchikey",
-        "status",
-        "organism",
-        "taxon_id",
-        "voucher_or_strain",
-        "part_or_condition",
-        "observation",
-        "evidence",
-        "doi",
-    ]
+    ordered_keys = list(article_status.keys())
+    header = ["compound_number", "name", "smiles", "organism", "status", "doi"]
     out_rows = ["\t".join(header)]
     for idx, k in enumerate(ordered_keys, start=1):
         row = by_key[k]
-        status, voucher, part, evidence = article_context[k]
         cqid = row["compound_qid"]
         out_rows.append(
-            "\t".join(
-                [
-                    str(idx),
-                    labels.get(cqid, cqid),
-                    row["isomeric_smiles"],
-                    row["inchikey"],
-                    status,
-                    row["taxon_name"],
-                    f"wd:{row['taxon_qid']}",
-                    voucher,
-                    part,
-                    "isolated",
-                    evidence,
-                    row["doi"].lower(),
-                ]
-            )
+            "\t".join([str(idx), labels.get(cqid, cqid), row["isomeric_smiles"], row["taxon_name"], article_status[k], row["doi"].lower()])
         )
 
     out_path.write_text("\n".join(out_rows) + "\n", encoding="utf-8")
@@ -751,6 +662,19 @@ def summarise_lod_and_npclassifier() -> None:
         QUALIFY ROW_NUMBER() OVER (PARTITION BY f.taxon_qid ORDER BY c.ord DESC) = 1
         """
     )
+
+    # Lineage-specific chemistry: structures recorded in this clade and in no other of the 96 clades
+    uniq_rows = con.execute(
+        """
+        WITH cc AS (SELECT DISTINCT f.compound_qid, ct.ord, ct.clade_id FROM f JOIN clade_taxa ct USING (taxon_qid)),
+             nclades AS (SELECT compound_qid, COUNT(*) AS k FROM cc GROUP BY 1)
+        SELECT cc.ord, cc.clade_id, COUNT(*) AS n_compounds, COUNT(*) FILTER (WHERE nclades.k = 1) AS n_unique
+        FROM cc JOIN nclades USING (compound_qid)
+        GROUP BY 1, 2 ORDER BY 1
+        """
+    ).fetchall()
+    uniq_lines = ["ord\tclade_id\tn_compounds\tn_unique"] + [f"{o}\t{c}\t{nc}\t{nu}" for o, c, nc, nu in uniq_rows]
+    (PROC_DIR / "tree_clade_unique.tsv").write_text("\n".join(uniq_lines) + "\n", encoding="utf-8")
 
     clade_npc_raw = con.execute(
         """

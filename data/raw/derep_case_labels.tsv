@@ -1,0 +1,6 @@
+qid	label	source
+Q16634054	carnosol	wbgetentities en label, 2026-11-15
+Q104667593	carnosol, stereo undefined	same skeleton as Q16634054
+Q104667294	carnosol, stereo partly defined	same skeleton as Q16634054
+Q110076829	6,7-didehydrocarnosolic acid	wbgetentities en label, 2026-11-15
+Q105161300	carnosol regioisomer, stereo undefined	different 14-character InChIKey block

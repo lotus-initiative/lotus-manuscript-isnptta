@@ -526,3 +526,16 @@ def add_rdkit_svg_inset(
             zorder=6,
         )
     return ax_in
+
+
+# One color per NPClassifier pathway (Figure 1 ring and legend), unclassified in grey.
+PATHWAY_COLORS: dict[str, str] = {
+    "Terpenoids": "#3A8F5C",
+    "Alkaloids": "#2F6DB5",
+    "Shikimates and Phenylpropanoids": "#C04A7E",
+    "Polyketides": "#E0872F",
+    "Fatty acids": "#E6C34A",
+    "Amino acids and Peptides": "#35A9A3",
+    "Carbohydrates": "#8A70B9",
+    "Unclassified": "#C9CED6",
+}

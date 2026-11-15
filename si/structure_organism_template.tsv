@@ -1,2 +1,1 @@
-compound_number	name	smiles	inchikey	status	organism	taxon_id	voucher_or_strain	part_or_condition	observation	evidence	doi	host_taxon	collection_place	collection_date	abs_permit_or_tk_notice
-# Example: 1	Subtortin A	CC(=O)O[C@@H]...	LACYYJVGDRMRLJ-NURYUBLFSA-N	new	Cortinarius subtortus	wd:Q10475342	dwc:PreservedSpecimen (ih:MPU:12345)	FAO:0000012 (basidiocarp)	isolated | detected_ms | searched_not_detected	CHMO:0000591 (1D/2D NMR); CHMO:0001926 (ECD)	10.1021/acs.jnatprod.xxxxxxx	RO:0002454 wd:Q3461459 (optional host)	FR-OCC (redact precise GPS if CITES/sensitive)	2024-09	abs:IRCC-... / tk_notice (optional; keep restricted records out of CC0 Wikidata)
+compound_number	name	smiles	organism	status	host	voucher_or_strain	part	doi

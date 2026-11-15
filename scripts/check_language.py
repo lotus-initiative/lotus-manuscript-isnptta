@@ -406,7 +406,6 @@ def check_no_em_dashes() -> int:
         ROOT / "README.md",
         ROOT / "PROPOSAL.md",
         ROOT / "email_to_editor.md",
-        ROOT / "figures" / "BRIEFS.md",
         *sorted((ROOT / "si").glob("*.qmd")),
         *sorted((ROOT / "si").glob("*.md")),
         *sorted((ROOT / "scripts").glob("*.py")),

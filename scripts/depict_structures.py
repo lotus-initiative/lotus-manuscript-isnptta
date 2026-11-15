@@ -24,7 +24,8 @@ from PIL import Image
 from rdkit import Chem
 from rdkit.Chem import rdAbbreviations, rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
-from rdkit.Geometry import Point3D
+from rdkit.Chem.Scaffolds import MurckoScaffold
+from rdkit.Geometry import Point2D, Point3D
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -552,6 +553,50 @@ def main() -> None:
         highlight_bonds=bonds_norm,
         highlight_color=tol_teal_rgba,
     )
+
+    depict_derep_case()
+
+
+def depict_derep_case() -> None:
+    """Draw every structure of the rosemary dereplication case on one shared 2D frame.
+
+    Stereocentres that RDKit finds but the record leaves undefined are highlighted.
+    """
+    rows = [ln.split("\t") for ln in (ROOT / "data" / "processed" / "audit_derep_case.tsv").read_text(encoding="utf-8").splitlines()]
+    head, body = rows[0], rows[1:]
+    recs = [dict(zip(head, r)) for r in body]
+    ref = Chem.MolFromSmiles(recs[0]["smiles"])
+    rdDepictor.SetPreferCoordGen(True)
+    rdDepictor.Compute2DCoords(ref)
+    rotate_mol_2d(ref, 180.0)
+    # Try the whole skeleton first (duplicates get the identical layout), then smaller shared cores.
+    skeleton = Chem.MolFromSmiles(Chem.MolToSmiles(ref, isomericSmiles=False))
+    patterns = [
+        Chem.MolFromSmarts(Chem.MolToSmarts(skeleton)),
+        Chem.MolFromSmarts(Chem.MolToSmarts(MurckoScaffold.GetScaffoldForMol(skeleton))),
+    ]
+    undefined_rgba = (0.87, 0.67, 0.20, 0.45)
+    for rec in recs:
+        mol = Chem.MolFromSmiles(rec["smiles"])
+        ref_conf = ref.GetConformer()
+        for patt in patterns:
+            if mol.HasSubstructMatch(patt) and ref.HasSubstructMatch(patt):
+                pairs = zip(mol.GetSubstructMatch(patt), ref.GetSubstructMatch(patt))
+                coord_map = {mi: Point2D(ref_conf.GetAtomPosition(ri).x, ref_conf.GetAtomPosition(ri).y) for mi, ri in pairs}
+                rdDepictor.SetPreferCoordGen(False)
+                rdDepictor.Compute2DCoords(mol, coordMap=coord_map)
+                rdDepictor.SetPreferCoordGen(True)
+                break
+        else:
+            rdDepictor.Compute2DCoords(mol)
+            flip_mol_2d(mol, horizontal=True)
+        undefined = [
+            si.centeredOn
+            for si in Chem.FindPotentialStereo(mol)
+            if si.specified == Chem.StereoSpecified.Unspecified and si.type == Chem.StereoType.Atom_Tetrahedral
+        ]
+        mol = rdMolDraw2D.PrepareMolForDrawing(mol, addChiralHs=True)
+        draw_mol_acs1996(mol, f"derep_{rec['qid']}", highlight_atoms=undefined, highlight_color=undefined_rgba)
 
 
 if __name__ == "__main__":
