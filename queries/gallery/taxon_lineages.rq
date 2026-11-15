@@ -1,6 +1,0 @@
-# Investigated taxa and the scientific names of all their ancestors (filtered to broad lineages locally).
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-SELECT DISTINCT ?t ?anc_name WHERE {
-  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
-  ?t wdt:P171* ?anc . ?anc wdt:P225 ?anc_name .
-}

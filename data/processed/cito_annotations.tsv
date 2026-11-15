@@ -20,12 +20,14 @@ Kim2024	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
 Galgonek2021	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Blin2025	cito:citesAsRelated	http://purl.org/spar/cito/citesAsRelated
 Rutz2025	cito:citesAsRelated	http://purl.org/spar/cito/citesAsRelated
+Kim2021npclassifier	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Rutz2026lotus	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Rutz2026	cito:extends	http://purl.org/spar/cito/extends
-Proteau2023	cito:agreesWith	http://purl.org/spar/cito/agreesWith
-Moore2025	cito:agreesWith	http://purl.org/spar/cito/agreesWith
 Linington2026	cito:extends	http://purl.org/spar/cito/extends
 BenderHanna2025	cito:agreesWith	http://purl.org/spar/cito/agreesWith
+Crameri2020	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
+Dahl2022microshades	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
+Tol2021	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Rutz2025a	cito:citesAsRelated	http://purl.org/spar/cito/citesAsRelated
 Qiu2021	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
 Franov2022	cito:corrects	http://purl.org/spar/cito/corrects
@@ -55,6 +57,4 @@ Nagoya2010	cito:citesAsAuthority	http://purl.org/spar/cito/citesAsAuthority
 Goodman2021	cito:citesAsAuthority	http://purl.org/spar/cito/citesAsAuthority
 Hoyt2022	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Schymanski2021	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
-Crameri2020	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
-Tol2021	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
 Peroni2012	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn

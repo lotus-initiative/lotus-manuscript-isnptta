@@ -1,0 +1,373 @@
+year	kingdom_group	new_pairs
+1950	Algae, Protists & Other	1
+1950	Animalia	9
+1950	Bacteria & Archaea	7
+1950	Fungi	9
+1950	Plantae	108
+1951	Animalia	2
+1951	Bacteria & Archaea	5
+1951	Fungi	13
+1951	Plantae	117
+1952	Animalia	1
+1952	Bacteria & Archaea	3
+1952	Fungi	25
+1952	Plantae	164
+1953	Algae, Protists & Other	2
+1953	Animalia	4
+1953	Bacteria & Archaea	5
+1953	Fungi	24
+1953	Plantae	300
+1954	Algae, Protists & Other	6
+1954	Animalia	7
+1954	Bacteria & Archaea	16
+1954	Fungi	23
+1954	Plantae	191
+1955	Algae, Protists & Other	5
+1955	Animalia	5
+1955	Bacteria & Archaea	8
+1955	Fungi	18
+1955	Plantae	139
+1956	Algae, Protists & Other	4
+1956	Animalia	5
+1956	Bacteria & Archaea	7
+1956	Fungi	14
+1956	Plantae	197
+1957	Algae, Protists & Other	3
+1957	Animalia	23
+1957	Bacteria & Archaea	5
+1957	Fungi	23
+1957	Plantae	234
+1958	Algae, Protists & Other	8
+1958	Animalia	1
+1958	Bacteria & Archaea	17
+1958	Fungi	33
+1958	Plantae	154
+1959	Algae, Protists & Other	5
+1959	Animalia	8
+1959	Bacteria & Archaea	10
+1959	Fungi	34
+1959	Plantae	245
+1960	Algae, Protists & Other	4
+1960	Animalia	28
+1960	Bacteria & Archaea	8
+1960	Fungi	54
+1960	Plantae	518
+1961	Algae, Protists & Other	6
+1961	Animalia	10
+1961	Bacteria & Archaea	13
+1961	Fungi	20
+1961	Plantae	532
+1962	Algae, Protists & Other	1
+1962	Animalia	16
+1962	Bacteria & Archaea	2
+1962	Fungi	41
+1962	Plantae	468
+1963	Algae, Protists & Other	2
+1963	Animalia	10
+1963	Bacteria & Archaea	26
+1963	Fungi	38
+1963	Plantae	596
+1964	Animalia	10
+1964	Bacteria & Archaea	12
+1964	Fungi	49
+1964	Plantae	1407
+1965	Algae, Protists & Other	2
+1965	Animalia	11
+1965	Bacteria & Archaea	20
+1965	Fungi	89
+1965	Plantae	799
+1966	Algae, Protists & Other	16
+1966	Animalia	21
+1966	Bacteria & Archaea	38
+1966	Fungi	105
+1966	Plantae	1248
+1967	Algae, Protists & Other	2
+1967	Animalia	36
+1967	Bacteria & Archaea	49
+1967	Fungi	65
+1967	Plantae	1477
+1968	Algae, Protists & Other	22
+1968	Animalia	26
+1968	Bacteria & Archaea	39
+1968	Fungi	103
+1968	Plantae	1583
+1969	Algae, Protists & Other	7
+1969	Animalia	25
+1969	Bacteria & Archaea	116
+1969	Fungi	101
+1969	Plantae	2071
+1970	Algae, Protists & Other	30
+1970	Animalia	58
+1970	Bacteria & Archaea	147
+1970	Fungi	454
+1970	Plantae	1702
+1971	Algae, Protists & Other	9
+1971	Animalia	30
+1971	Bacteria & Archaea	94
+1971	Fungi	155
+1971	Plantae	2000
+1972	Algae, Protists & Other	19
+1972	Animalia	72
+1972	Bacteria & Archaea	65
+1972	Fungi	211
+1972	Plantae	2833
+1973	Algae, Protists & Other	14
+1973	Animalia	45
+1973	Bacteria & Archaea	98
+1973	Fungi	181
+1973	Plantae	2376
+1974	Algae, Protists & Other	59
+1974	Animalia	79
+1974	Bacteria & Archaea	83
+1974	Fungi	156
+1974	Plantae	2320
+1975	Algae, Protists & Other	74
+1975	Animalia	140
+1975	Bacteria & Archaea	146
+1975	Fungi	314
+1975	Plantae	2890
+1976	Algae, Protists & Other	89
+1976	Animalia	55
+1976	Bacteria & Archaea	125
+1976	Fungi	219
+1976	Plantae	2504
+1977	Algae, Protists & Other	113
+1977	Animalia	77
+1977	Bacteria & Archaea	147
+1977	Fungi	210
+1977	Plantae	2610
+1978	Algae, Protists & Other	48
+1978	Animalia	128
+1978	Bacteria & Archaea	112
+1978	Fungi	143
+1978	Plantae	2203
+1979	Algae, Protists & Other	73
+1979	Animalia	85
+1979	Bacteria & Archaea	153
+1979	Fungi	203
+1979	Plantae	2884
+1980	Algae, Protists & Other	145
+1980	Animalia	205
+1980	Bacteria & Archaea	172
+1980	Fungi	274
+1980	Plantae	4710
+1981	Algae, Protists & Other	150
+1981	Animalia	224
+1981	Bacteria & Archaea	150
+1981	Fungi	324
+1981	Plantae	4722
+1982	Algae, Protists & Other	257
+1982	Animalia	385
+1982	Bacteria & Archaea	178
+1982	Fungi	234
+1982	Plantae	6221
+1983	Algae, Protists & Other	81
+1983	Animalia	446
+1983	Bacteria & Archaea	280
+1983	Fungi	345
+1983	Plantae	7516
+1984	Algae, Protists & Other	202
+1984	Animalia	276
+1984	Bacteria & Archaea	199
+1984	Fungi	489
+1984	Plantae	8492
+1985	Algae, Protists & Other	310
+1985	Animalia	517
+1985	Bacteria & Archaea	241
+1985	Fungi	443
+1985	Plantae	8360
+1986	Algae, Protists & Other	126
+1986	Animalia	408
+1986	Bacteria & Archaea	342
+1986	Fungi	448
+1986	Plantae	6784
+1987	Algae, Protists & Other	101
+1987	Animalia	410
+1987	Bacteria & Archaea	322
+1987	Fungi	493
+1987	Plantae	7177
+1988	Algae, Protists & Other	218
+1988	Animalia	531
+1988	Bacteria & Archaea	373
+1988	Fungi	459
+1988	Plantae	8428
+1989	Algae, Protists & Other	196
+1989	Animalia	526
+1989	Bacteria & Archaea	407
+1989	Fungi	587
+1989	Plantae	7876
+1990	Algae, Protists & Other	222
+1990	Animalia	515
+1990	Bacteria & Archaea	407
+1990	Fungi	423
+1990	Plantae	9094
+1991	Algae, Protists & Other	309
+1991	Animalia	628
+1991	Bacteria & Archaea	410
+1991	Fungi	467
+1991	Plantae	9667
+1992	Algae, Protists & Other	134
+1992	Animalia	845
+1992	Bacteria & Archaea	452
+1992	Fungi	627
+1992	Plantae	9547
+1993	Algae, Protists & Other	203
+1993	Animalia	796
+1993	Bacteria & Archaea	501
+1993	Fungi	591
+1993	Plantae	8244
+1994	Algae, Protists & Other	166
+1994	Animalia	676
+1994	Bacteria & Archaea	536
+1994	Fungi	761
+1994	Plantae	8115
+1995	Algae, Protists & Other	135
+1995	Animalia	646
+1995	Bacteria & Archaea	688
+1995	Fungi	832
+1995	Plantae	9400
+1996	Algae, Protists & Other	115
+1996	Animalia	631
+1996	Bacteria & Archaea	532
+1996	Fungi	751
+1996	Plantae	8181
+1997	Algae, Protists & Other	265
+1997	Animalia	859
+1997	Bacteria & Archaea	503
+1997	Fungi	738
+1997	Plantae	8752
+1998	Algae, Protists & Other	127
+1998	Animalia	747
+1998	Bacteria & Archaea	552
+1998	Fungi	681
+1998	Plantae	11018
+1999	Algae, Protists & Other	249
+1999	Animalia	1008
+1999	Bacteria & Archaea	449
+1999	Fungi	1096
+1999	Plantae	10675
+2000	Algae, Protists & Other	98
+2000	Animalia	1067
+2000	Bacteria & Archaea	566
+2000	Fungi	1067
+2000	Plantae	11564
+2001	Algae, Protists & Other	193
+2001	Animalia	927
+2001	Bacteria & Archaea	563
+2001	Fungi	660
+2001	Plantae	11005
+2002	Algae, Protists & Other	516
+2002	Animalia	1199
+2002	Bacteria & Archaea	615
+2002	Fungi	1392
+2002	Plantae	28746
+2003	Algae, Protists & Other	523
+2003	Animalia	1084
+2003	Bacteria & Archaea	500
+2003	Fungi	1275
+2003	Plantae	19833
+2004	Algae, Protists & Other	294
+2004	Animalia	939
+2004	Bacteria & Archaea	476
+2004	Fungi	1256
+2004	Plantae	15904
+2005	Algae, Protists & Other	248
+2005	Animalia	1190
+2005	Bacteria & Archaea	607
+2005	Fungi	1424
+2005	Plantae	22174
+2006	Algae, Protists & Other	228
+2006	Animalia	953
+2006	Bacteria & Archaea	509
+2006	Fungi	1203
+2006	Plantae	13808
+2007	Algae, Protists & Other	283
+2007	Animalia	949
+2007	Bacteria & Archaea	596
+2007	Fungi	1430
+2007	Plantae	14097
+2008	Algae, Protists & Other	318
+2008	Animalia	1100
+2008	Bacteria & Archaea	615
+2008	Fungi	1388
+2008	Plantae	13319
+2009	Algae, Protists & Other	313
+2009	Animalia	779
+2009	Bacteria & Archaea	684
+2009	Fungi	1570
+2009	Plantae	12627
+2010	Algae, Protists & Other	257
+2010	Animalia	1045
+2010	Bacteria & Archaea	731
+2010	Fungi	1233
+2010	Plantae	13134
+2011	Algae, Protists & Other	229
+2011	Animalia	967
+2011	Bacteria & Archaea	1381
+2011	Fungi	1758
+2011	Plantae	12928
+2012	Algae, Protists & Other	29
+2012	Animalia	551
+2012	Bacteria & Archaea	1039
+2012	Fungi	1193
+2012	Plantae	14468
+2013	Algae, Protists & Other	55
+2013	Animalia	1534
+2013	Bacteria & Archaea	988
+2013	Fungi	1166
+2013	Plantae	3637
+2014	Algae, Protists & Other	34
+2014	Animalia	235
+2014	Bacteria & Archaea	991
+2014	Fungi	1805
+2014	Plantae	4013
+2015	Algae, Protists & Other	41
+2015	Animalia	211
+2015	Bacteria & Archaea	798
+2015	Fungi	1824
+2015	Plantae	3557
+2016	Algae, Protists & Other	32
+2016	Animalia	238
+2016	Bacteria & Archaea	880
+2016	Fungi	1609
+2016	Plantae	2121
+2017	Algae, Protists & Other	50
+2017	Animalia	303
+2017	Bacteria & Archaea	1167
+2017	Fungi	1628
+2017	Plantae	2212
+2018	Algae, Protists & Other	11
+2018	Animalia	447
+2018	Bacteria & Archaea	1364
+2018	Fungi	2157
+2018	Plantae	3975
+2019	Algae, Protists & Other	15
+2019	Animalia	25
+2019	Bacteria & Archaea	1230
+2019	Fungi	2771
+2019	Plantae	1979
+2020	Algae, Protists & Other	19
+2020	Animalia	113
+2020	Bacteria & Archaea	892
+2020	Fungi	1797
+2020	Plantae	1261
+2021	Algae, Protists & Other	4
+2021	Animalia	16
+2021	Bacteria & Archaea	207
+2021	Fungi	430
+2021	Plantae	381
+2022	Animalia	15
+2022	Bacteria & Archaea	179
+2022	Fungi	353
+2022	Plantae	185
+2023	Bacteria & Archaea	3
+2023	Fungi	42
+2023	Plantae	139
+2024	Animalia	1
+2024	Bacteria & Archaea	6
+2024	Fungi	2
+2024	Plantae	22
+2025	Bacteria & Archaea	4
+2025	Fungi	12
+2025	Plantae	24
+2026	Fungi	5

@@ -1,0 +1,40 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:20_clinical_drugs_in_taxa a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Clinical drugs with MedlinePlus ID (P10245) or on the WHO Model List of Essential Medicines (Q35456) linked to non-human producer taxa in Wikidata."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pr: <http://www.wikidata.org/prop/reference/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?cohort (COUNT(DISTINCT ?drug) AS ?compounds) (COUNT(DISTINCT ?taxon) AS ?taxa) WHERE {
+  {
+    ?drug wdt:P235 ?ik ; wdt:P10245 ?medline ; p:P703 ?stmt .
+    ?stmt ps:P703 ?taxon ; wikibase:rank ?rank ; prov:wasDerivedFrom/pr:P248 ?ref .
+    FILTER(?taxon != wd:Q15978631 && ?rank != wikibase:DeprecatedRank)
+    BIND("MedlinePlus clinical drugs (P10245)" AS ?cohort)
+  }
+  UNION
+  {
+    ?drug wdt:P235 ?ik ; wdt:P2868 wd:Q35456 ; p:P703 ?stmt .
+    ?stmt ps:P703 ?taxon ; wikibase:rank ?rank ; prov:wasDerivedFrom/pr:P248 ?ref .
+    FILTER(?taxon != wd:Q15978631 && ?rank != wikibase:DeprecatedRank)
+    BIND("WHO Essential Medicines (Q35456)" AS ?cohort)
+  }
+}
+GROUP BY ?cohort
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "clinical drugs, natural products, drug discovery" ;
+    dc:creator "LOTUS Contributors" .

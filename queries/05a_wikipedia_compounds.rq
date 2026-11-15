@@ -1,9 +1,0 @@
-# Compounds with occurrences that have at least one Wikipedia article, and total articles.
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-PREFIX schema: <http://schema.org/>
-SELECT (COUNT(DISTINCT ?x) AS ?with_article) (COUNT(?a) AS ?articles) WHERE {
-  { SELECT DISTINCT ?x WHERE { ?x wdt:P703 ?t . ?x wdt:P235 ?ik . } }
-  ?a schema:about ?x ; schema:isPartOf ?wiki .
-
-  FILTER(CONTAINS(STR(?wiki), "wikipedia.org"))
-}

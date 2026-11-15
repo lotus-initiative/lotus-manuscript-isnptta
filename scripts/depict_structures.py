@@ -395,7 +395,7 @@ def main() -> None:
         prefer_coordgen=True,
         condense_abbrevs=True,
         align_junctions=True,
-        flip_v=True,
+        flip_v=False,
     )
     draw_mol_acs1996(mol_quillaic, "quillaic_acid")
 
@@ -447,13 +447,28 @@ def main() -> None:
     draw_mol_acs1996(mol_carnosic, "carnosic_acid")
     draw_mol_acs1996(mol_subtortin, "subtortin_a")
 
+    # 4. Figure 2 missing-link exemplars (canonical/isomeric SMILES verified on QLever)
+    fig2_specs = [
+        ("camptothecin", "CC[C@@]1(C2=C(COC1=O)C(=O)N3CC4=CC5=CC=CC=C5N=C4C3=C2)O"),
+        ("ergometrine", "C[C@@H](CO)NC(=O)[C@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C"),
+        ("emodin", "CC1=CC(=C2C(=C1)C(=O)C3=CC(=CC(=C3C2=O)O)O)O"),
+        ("fluorouracil", "C1=C(C(=O)NC(=O)N1)F"),
+    ]
+    for stem, smi in fig2_specs:
+        draw_mol_acs1996(prepare_np_mol(smi), stem)
+
     # 4. Hyperelodione D (deprecated 2020 vs. normal 2022 from gallery_hyperelodione_d.tsv)
     hyp_rows: dict[str, str] = {}
     for line in (RAW_DIR / "gallery_hyperelodione_d.tsv").read_text(encoding="utf-8").splitlines()[1:]:
         if not line.strip():
             continue
         parts = line.split("\t")
-        hyp_rows[parts[0]] = parts[1]
+        if len(parts) >= 2 and "Rank" in parts[1]:
+            smi = parts[0].strip().strip('"')
+            rank_key = "deprecated" if "DeprecatedRank" in parts[1] else "normal"
+            hyp_rows[rank_key] = smi
+        elif len(parts) >= 2:
+            hyp_rows[parts[0].strip()] = parts[1].strip().strip('"')
 
     mol_dep_raw = Chem.RemoveHs(Chem.MolFromSmiles(hyp_rows["deprecated"]))
     mol_norm_raw = Chem.RemoveHs(Chem.MolFromSmiles(hyp_rows["normal"]))
@@ -491,11 +506,11 @@ def main() -> None:
                         and x.GetIdx() != a.GetIdx()
                     ]
                     if other_sp3_oh and c_pos[0] < xy[other_sp3_oh[0], 0]:
-                        # Left tertiary -OH (C36): point +72 deg UP into the open 7-membered ring pocket
-                        ang_deg, scale_len = 72.0, 0.72
+                        # Left tertiary -OH (C36): point +92 deg UP-LEFT into the open 7-membered ring pocket
+                        ang_deg, scale_len = 92.0, 0.78
                     else:
-                        # Right tertiary -OH (C38): point +12 deg RIGHT into the open 6-membered ring pocket
-                        ang_deg, scale_len = 12.0, 0.80
+                        # Right tertiary -OH (C38): point -18 deg RIGHT into the open right pocket away from upper bridge
+                        ang_deg, scale_len = -18.0, 0.74
                     rad = math.radians(ang_deg)
                     xy[a.GetIdx()] = c_pos + scale_len * mean_bl * np.array([math.cos(rad), math.sin(rad)])
             elif a.GetSymbol() == "H" and a.GetDegree() == 1:
@@ -520,21 +535,22 @@ def main() -> None:
     bonds_dep = [b.GetIdx() for b in mol_dep.GetBonds() if b.GetBeginAtomIdx() in diff_dep and b.GetEndAtomIdx() in diff_dep]
     bonds_norm = [b.GetIdx() for b in mol_norm.GetBonds() if b.GetBeginAtomIdx() in diff_norm and b.GetEndAtomIdx() in diff_norm]
 
-    wd_red_rgba = (153 / 255.0, 0.0, 0.0, 0.25)
-    wd_green_rgba = (51 / 255.0, 153 / 255.0, 102 / 255.0, 0.28)
+    # Paul Tol colorblind-safe highlights (TOL_CRIMSON vs TOL_TEAL)
+    tol_crimson_rgba = (187 / 255.0, 85 / 255.0, 102 / 255.0, 0.26)
+    tol_teal_rgba = (68 / 255.0, 170 / 255.0, 153 / 255.0, 0.28)
     draw_mol_acs1996(
         mol_dep,
         "hyperelodione_d_deprecated",
         highlight_atoms=diff_dep,
         highlight_bonds=bonds_dep,
-        highlight_color=wd_red_rgba,
+        highlight_color=tol_crimson_rgba,
     )
     draw_mol_acs1996(
         mol_norm,
         "hyperelodione_d_normal",
         highlight_atoms=diff_norm,
         highlight_bonds=bonds_norm,
-        highlight_color=wd_green_rgba,
+        highlight_color=tol_teal_rgba,
     )
 
 

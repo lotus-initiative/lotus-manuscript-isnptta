@@ -1,40 +1,8 @@
-# Figure briefs
+# Figure Briefs
 
-Rule for every panel: one question a natural products chemist actually asks, in plain words. Then the door it was answered through, the catalogue entry that reproduces it, and the answer itself: a count, a time, and one clear finding. Each panel should make a reader think "I need this for my next paper", not "so what".
-
-## Figure 1: From the tree of life to a single stereocentre (gallery, 6 panels)
-
-**Drafted from measured answers** (`scripts/showcase.R`; data in `data/raw/gallery_*`, timings in `data/raw/_gallery_timing.tsv` and `_gallery_similarity.tsv`). Remaining polish: A as a circular tree instead of a heatmap; B and D with 2–3 example structures; C with a thumbnail of a published review table for comparison.
-
-| Panel | Question | Door / catalogue | Final visual | Punchline to look for |
-|---|---|---|---|---|
-| A, Tree of life | Where in life have alkaloids, terpenoids, polyketides… been reported? | `wd_nps_families` + NPClassifier pathways (export-pubchem-tree) | Circular family-level tree with pathway rings (the LOTUS "magicTree", updated) | Clades rich in one pathway and empty in another; reporting gaps visible as white sectors |
-| B, Order | Which plants outside *Quillaja* produce oleanane saponins similar to those of *Q. saponaria* (QS-21 adjuvant family)? | `wd_nps_simillarity_to_classes` (IDSM similarity, federated) | Ranked bar of parent taxa + 3 example structures | Alternative sources for a vaccine-adjuvant scaffold, found in seconds |
-| C, Literature | Rebuild a review table: bioactive compounds from actinomycetes, 2014–2019, with taxa and references | `wd_nps_bioactivity_scholarly_subgraph` | Side by side: thumbnail of the published table vs. query result table (row counts) | Weeks of reading reproduced in seconds, and kept up to date |
-| D, Chemical space | Which genera contain compounds similar to piperine? | `wd_nps_similarity` adapted (IDSM Sachem) | Top-5 genera with similarity distribution | Pungency chemistry beyond *Piper*; link to SAPID taste work |
-| E, Species | Everything reported from rosemary, under both names | LOTUS explorer with nomenclatural links on/off | Two Venn circles: 302 (*R. officinalis*) vs 25 (*S. rosmarinus*) → unified | One switch recovers what a name-only search misses |
-| F, Stereocentre | A revised configuration, corrected once | Wikidata edit history + PubChem + Wikipedia module + annotation tool | Before/after structure with the changed stereocentre highlighted; four logos where it propagated | One curation reaches every downstream place, with provenance |
-
-F done: hyperelodione D (Q116482353). Original structure from Qiu et al. 2021 (Bioorg Chem, 10.1016/j.bioorg.2020.104578) is deprecated with reason *structural reassignment* (Q116482192). The revised structure is from Franov et al. 2022 (Angew Chem, 10.1002/anie.202200420). Depictions come from CDK Depict (`figures/structures/`).
-
-## Figure 2: Doors for every reader
-
-**Built from screenshots** (`figures/doors/`, headless Chrome on 2026-10-30; composed in `scripts/showcase.R`). The fact is amarogentin in *Swertia* and *Gentiana*. TODO: (B) PubChem showed a bot check, so capture the Taxonomy section of CID 115149 by hand. (D) Shows the generic 'compounds found in a taxon' entry; consider a catalogue entry that explicitly names *Swertia*. (E) Uses WDQS because QLever was returning 502 at capture time; recapture on QLever if preferred. Original brief: Final: a screenshot strip of five real screens (Wikipedia module on a compound page; PubChem taxonomy section; LOTUS explorer result with a shareable link; one catalogue page with its plain-language question; QLever query), all showing **the same compound–organism fact**, e.g. a *Quassia* quassinoid. Skill needed is shown above each screenshot.
-
-## Figure 3: One curation, everywhere (TikZ in the manuscript)
-
-Hub and spokes: statements in Wikidata at the centre. Coming in: authors' Supporting Information spreadsheet, curators, bots. Going out: PubChem (aligned identifiers, taxonomy trees), Wikipedia modules (en/fr/de/it), Scholia, LOTUS explorer, question catalogue (humans and query-generation systems), annotation tools (TIMA), bulk exports (Zenodo), daily dissemination (Mastodon). **Counts done** (`scripts/service_counts.sh` + PubChem source table, Zenodo community, Mastodon account → `data/raw/service_counts.tsv`; the TikZ is generated from them). Finding: the Wikipedia modules are used on only 2 articles (Amarogentin, en; Quassine, fr). Adopting them in the infoboxes is proposed on the template talk pages, which turns this into a milestone.
-
-## Figure 4: What is known, and what is missing (measured)
-
-`scripts/figures.R` → `figure4_known`. Panels: (A) coverage per group; (B) context, reach, and transmission indicators; (C) occurrences split across names; (D) vernacular-name languages.
-
-## Figure 5: The flow has stopped (measured)
-
-`figure5_flow`. Panels: (A) new pairs by year of first report; (B) share of JNP articles cited in the commons, by year.
-
-## Figure 6: The virtuous circle (TikZ)
-
-## SI: timeline
-
-`figure1_timeline` moves to the Supporting Information. It gives the historical framing, but it doesn't earn a main-text slot.
+- **Figure 1 (`figures/figure1_gallery.{pdf,png}`, generated by `scripts/showcase.py`):** Linked Open Natural Products vignettes across six biological scales on QLever. Panel A builds a 96-clade Tree of Life anchored to Open Tree of Life clades (`wdt:P9157`), colored along branches by documented medicinal and ethnobotanical use share among studied species (`wdt:P366`, Crameri `batlow` sequential scale, zero slate `#CBD5E1` for 0%) with 12 enriched Plantae clade markers, aligned outer `log1p`-scaled concentric rings showing two-level NPClassifier Pathway x Superclass profiles (`microshades` adapted from `ethnobotaphywr`), and Paul Tol qualitative kingdom arcs. Panel B recovers triterpenoid analogues of *Quillaja saponaria* (`>= 0.90`) outside *Quillaja* with quillaic acid inset. Panel C uses a Cleveland lollipop plot on a `log10` axis to trace cross-kingdom piperine amide analogues (`>= 0.85`) across angiosperm genera (navy), *Piperaceae* rollups (teal), and *Pleosporales*/*Pleosporaceae* fungi (amber). Panel D summarizes a unified Actinomycetota bioactivity and literature subgraph on native QLever. Panel E contrasts deprecated 2020 and normal-rank 2022 statements on hyperelodione D (`Q116482353`) preserving constitutional and C-2 stereochemical revision provenance. Panel F benchmarks all 12 gallery queries natively on QLever (`0.12` to `7.91` s, zero timeouts).
+- **Figure 2 (`figures/figure2_links.{pdf,png}`, generated by `scripts/showcase.py`):** Four subtle RDF missing links that reconnect fragmented natural products knowledge. Panel A traces cross-kingdom shared 27-character InChIKeys (`P235`) across Plantae, Fungi, Bacteria, and Animalia exemplars (emodin, resveratrol, hypericin, paclitaxel, camptothecin, ergometrine). Panel B follows a single RDF hop (`Molecule -> P703 -> Taxon` paired with `P10245` / `WHO Q35456`) connecting non-human organisms to MedlinePlus and WHO Essential Medicines. Panel C reunifies split literature across seven pharmacopeial and botanical name pairs via wikidata's four bidirectional taxonomic switches (`P1420`, `P566`, `P1403`, `P694`). Panel D separates 42 deprecated `P703` provenance failure modes (`pq:P2241`) and uncaught retracted links alongside a decoupled 5-fluorouracil (`wd:Q238512`) positive-control audit separating marine sponge *Phakellia fusca* from scraped assay-control contaminants.
+- **Figure 3 (`figures/figure3_generations.{pdf,png}`, generated by `scripts/figures.py`):** Generational propagation of one curated statement (PubChem Section 13, Zenodo, Mastodon, QLever `.ttl` queries, and companion knowledge graphs) contrasted with post-hoc structure extraction across 22 recent *J. Nat. Prod.* natural products (`CMAP_RECOVERY_3` ordered recovery scale and Paul Tol qualitative categories).
+- **Figure 4 (`figures/figure4_known.{pdf,png}`, generated by `scripts/figures.py`):** What is known and what is missing in the natural products commons: clade-level taxonomic completeness (`0.12%` Animals vs. 10.7-fold enriched medicinal plants), stereoisomer multiplicity per 14-character planar InChIKey skeleton with singleton skew inset, occurrence splits across the four bidirectional nomenclatural switches, and statement-level vernacular language reach (`p:P1843/ps:P1843` vs. `wdt:P1843`).
+- **Figure 5 (`figures/figure5_flow.{pdf,png}`, generated by `scripts/figures.py`):** Chronological occurrence waves by kingdom (1950 to 2026), unclipped *J. Nat. Prod.* literature coverage against Crossref (highlighting the post-2022 decline to `0.5%` with subtortin A inset), and top contributing natural products journals.
+- **Figure 6 (`figures/figure6_circle.{pdf,png}`, generated by `scripts/figures.py`):** Closing the circle at publication time: pairing one plain-text source `organism` column (`+1 ORGANISM COLUMN`) alongside 2027 SMILES and article DOI through `lotus curate` (`QLever / Wikidata & RDKit` -> `QuickStatements V1`), benchmarked against 2030 community targets for recent literature coverage, biological qualifiers, clade completeness, and stereochemical completeness.

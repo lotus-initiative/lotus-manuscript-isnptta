@@ -1,0 +1,26 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:07_taxon_uses a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Ethnobotanical context: investigated taxa with a stated use (P366) - top uses."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?use ?useLabel (COUNT(DISTINCT ?t) AS ?taxa) WHERE {
+  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t . ?c wdt:P235 ?ik . } }
+  ?t wdt:P366 ?use .
+  OPTIONAL { ?use rdfs:label ?useLabel . FILTER(LANG(?useLabel) = "en") }
+}
+GROUP BY ?use ?useLabel ORDER BY DESC(?taxa) LIMIT 30
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "ethnobotany, medicinal uses" ;
+    dc:creator "LOTUS Contributors" .

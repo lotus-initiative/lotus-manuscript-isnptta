@@ -1,6 +1,0 @@
-# Oleanane triterpenoids (Q108544891, direct subclass) found in Quillaja saponaria (Q2382775) or its children: seed SMILES.
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-SELECT DISTINCT ?compound ?smiles WHERE {
-  ?compound wdt:P703/wdt:P171* wd:Q2382775 ; wdt:P279 wd:Q108544891 ; wdt:P233 ?smiles .
-}

@@ -1,347 +1,310 @@
 #!/usr/bin/env python3
-"""Generate Figures 3, 4, 5, and 6 in pure Python using matplotlib, exact Wikidata
-brand colors (#990000, #339966, #006699, #484848), and Paul Tol / Fabio Crameri
-colorblind-safe palettes.
-
-Designed with Tufte/Wilke restraint: zero colored-card clutter, direct leader-line
-annotations on data points, native vector chemical structures, and Cleveland
-lollipop / dumbbell plots.
-
-Run via uv:
-    uv run python scripts/figures.py
-"""
+"""Build Figures 3 to 6 for the main manuscript (Paul Tol categorical, Crameri sequential)."""
 
 from __future__ import annotations
+
+from collections import defaultdict
 
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
+from matplotlib.patches import FancyBboxPatch, Patch
 
 from metrics import fmt, g, n, s
 from palette import (
+    BORDER,
+    CMAP_RECOVERY_3,
     INK,
+    KINGDOM_COLORS,
+    KINGDOM_ORDER,
+    ROOT,
+    SLATE_BG,
+    SLATE_MUTE,
+    SLATE_RING,
     TINT_GREEN,
-    TINT_GREY,
+    TINT_NAVY,
+    TINT_OCHER,
     TINT_RED,
     TOL_AMBER,
-    WD_BLUE,
-    WD_GREEN,
-    WD_GREY,
-    WD_RED,
-    add_rdkit_svg_inset,
+    TOL_BLUE,
+    TOL_CRIMSON,
+    TOL_NAVY,
+    TOL_ROSE,
+    TOL_TEAL,
     apply_style,
+    draw_rdkit_svg_on_axes,
     read_tsv,
     save_figure,
     tag_axis,
-    unq,
 )
 
 
-# ---------------------------------------------------------------------------
-# Figure 3: Four generations of pharmacognosy, downstream reach, and multi-tool recovery benchmark
-# ---------------------------------------------------------------------------
 def build_figure3() -> None:
+    """Create Figure 3: Downstream reach (A), 22 x 6 JNP recovery matrix (B), and aggregate recovery (C)."""
     apply_style()
-    fig = plt.figure(figsize=(18.0 / 2.54, 11.6 / 2.54))
+    fig = plt.figure(figsize=(18.0 / 2.54, 12.2 / 2.54))
     gs = gridspec.GridSpec(
         2,
         2,
         figure=fig,
-        width_ratios=[1.10, 1.04],
-        height_ratios=[1.05, 1.35],
-        hspace=0.58,
-        wspace=0.74,
+        width_ratios=[0.98, 1.32],
+        height_ratios=[0.92, 1.08],
+        hspace=0.52,
+        wspace=0.42,
     )
 
-    # Panel A: Timeline of 15 milestones across 4 generations (clean bracketed spine on white)
-    axA = fig.add_subplot(gs[:, 0])
-    axA.set_xlim(-2.05, 3.12)
-    axA.set_ylim(0.4, 15.6)
-    axA.axis("off")
-
-    brackets = [
-        (12.65, 15.35, "Gen. I\nHerbals &\nbinomials", TOL_AMBER),
-        (8.65, 12.35, "Gen. II\nIsolation &\nvolumes", WD_GREY),
-        (4.65, 8.35, "Gen. III\nDatabases &\nMS/NMR omics", WD_BLUE),
-        (0.65, 4.35, "Gen. IV\nLinked open\ncommons", WD_GREEN),
-    ]
-    for ymin, ymax, label, col in brackets:
-        # Clean vertical generation bar on the left margin
-        axA.plot([-1.98, -1.98], [ymin, ymax], color=col, lw=2.4, solid_capstyle="butt")
-        axA.plot([-1.98, -1.86], [ymin, ymin], color=col, lw=0.8)
-        axA.plot([-1.98, -1.86], [ymax, ymax], color=col, lw=0.8)
-        axA.text(
-            -1.82,
-            0.5 * (ymin + ymax),
-            label,
-            ha="left",
-            va="center",
-            fontsize=5.0,
-            fontweight="bold",
-            color=col,
-            linespacing=1.15,
-        )
-    for y_sep in (4.5, 8.5, 12.5):
-        axA.plot([-1.98, 3.06], [y_sep, y_sep], color="#E0E0E0", lw=0.5, ls=":")
-
-    milestones = [
-        ("ca. 60", "Dioscorides, De materia medica", TOL_AMBER),
-        ("1544", "Mattioli's annotated Dioscorides", TOL_AMBER),
-        ("1753", "Linnaeus, Species Plantarum (binomials)", TOL_AMBER),
-        ("1804", "Sertürner isolates morphine", WD_GREY),
-        ("1813", "de Candolle: chemotaxonomic guide", WD_GREY),
-        ("1938", "Lloydia (J. Nat. Prod. from 1979)", WD_GREY),
-        ("1971", "Protein Data Bank (PDB) opens", WD_GREEN),
-        ("1975", "NAPRALERT relational compilation", WD_GREY),
-        ("2004", "PubChem open chemical repository", WD_BLUE),
-        ("2012", "Wikidata collaborative knowledge graph", WD_GREEN),
-        ("2016", "FAIR principles & GNPS networking", WD_BLUE),
-        ("2020", "CARE Indigenous governance principles", WD_GREEN),
-        ("2021", "AlphaFold (built on 50 years of PDB)", WD_GREEN),
-        ("2022", "LOTUS on Wikidata (>500,000 pairs)", WD_GREEN),
-        ("2026", "JNP: 2027 SMILES + SI data mandate", WD_RED),
-    ]
-    axA.plot([0.22, 0.22], [0.9, 15.1], color="#BBBBBB", lw=0.8, zorder=1)
-    for idx, (yr_lbl, event_lbl, col) in enumerate(milestones):
-        y = 15 - idx
-        axA.scatter([0.22], [y], color=col, edgecolor="white", linewidth=0.5, s=28, zorder=3)
-        axA.text(0.06, y, yr_lbl, ha="right", va="center", fontsize=5.2, fontweight="bold", color=INK)
-        axA.text(
-            0.36,
-            y,
-            event_lbl,
-            ha="left",
-            va="center",
-            fontsize=5.2,
-            fontweight="bold" if idx in (13, 14) else "normal",
-            color=WD_RED if idx == 14 else INK,
-        )
-
-    axA.legend(
-        handles=[
-            Line2D(
-                [0],
-                [0],
-                marker="o",
-                color="none",
-                markerfacecolor=TOL_AMBER,
-                markeredgecolor="none",
-                markersize=5.2,
-                label="Shared by copying",
-            ),
-            Line2D(
-                [0],
-                [0],
-                marker="o",
-                color="none",
-                markerfacecolor=WD_GREY,
-                markeredgecolor="none",
-                markersize=5.2,
-                label="Enclosed by volume",
-            ),
-            Line2D(
-                [0], [0], marker="o", markerfacecolor=WD_BLUE, markeredgecolor="none", color="none", markersize=5.2, label="Open repository"
-            ),
-            Line2D(
-                [0],
-                [0],
-                marker="o",
-                markerfacecolor=WD_GREEN,
-                markeredgecolor="none",
-                color="none",
-                markersize=5.2,
-                label="Linked open commons",
-            ),
-        ],
-        loc="upper center",
-        bbox_to_anchor=(0.48, -0.01),
-        ncol=2,
-        frameon=False,
-        fontsize=5.1,
-        handletextpad=0.3,
-        columnspacing=0.9,
-    )
-    tag_axis(
-        axA,
-        "A",
-        "Four generations of pharmacognosy",
-        "15 milestones from Dioscorides (ca. 60 CE) to 2027 JNP SI deposition",
-        x_tag=-0.06,
-        y_title=1.07,
-        y_sub=1.02,
-    )
-
-    # Panel B: Downstream reach of one curated statement (Cleveland lollipop plot on log10 scale)
-    axB = fig.add_subplot(gs[0, 1])
+    # Panel A (top-left): Downstream reach of one curated statement
+    axA = fig.add_subplot(gs[0, 0])
     services = [
         "NP graphs & MS/NMR priors",
         "LOTUS Explorer & Scholia",
-        "PubChem Literature & Taxonomy",
+        "PubChem Sec. 13 Taxonomy",
         "Zenodo & Mastodon daily QC",
-        "SPARQL Question Catalogue",
+        "Executable SPARQL (.ttl)",
     ][::-1]
-    vals_b = [
+    pubchem_n = int(s["pubchem_annotations"].replace(",", ""))
+    vals_a = [
         int(n["pairs"]),
         int(n["compounds"]),
-        219891,
+        pubchem_n,
         int(s["mastodon_posts"]),
-        int(n["catalogue_total"]),
+        int(n["sparql_ttl_total"]),
     ][::-1]
-    lbls_b = [
+    lbls_a = [
         f"{fmt(n['pairs'])} pairs (ENPKG, METRIN, TIS)",
-        f"{fmt(n['compounds'])} structures ({fmt(n['connectivities'])} planar)",
-        f"{s['pubchem_annotations']} records ({s['pubchem_updated']})",
+        f"{fmt(n['compounds'])} cpds ({fmt(n['connectivities'])} planar)",
+        f"{s['pubchem_annotations']} links ({s['pubchem_updated']})",
         f"{s['zenodo_records']} Zenodo releases · {fmt(s['mastodon_posts'])} posts",
-        f"{n['catalogue_total']} templates ({n['catalogue_np']} NP-specific)",
+        f"{n['sparql_ttl_total']} QLever .ttl ({n['sparql_ttl_manuscript']} + {n['sparql_ttl_gallery']})",
     ][::-1]
-    cols_b = [WD_GREEN, WD_GREEN, WD_BLUE, WD_GREY, WD_BLUE][::-1]
+    cols_a = [TOL_NAVY, TOL_TEAL, TOL_AMBER, TOL_ROSE, SLATE_MUTE][::-1]
 
-    y_b = np.arange(len(services))
-    log_vals = np.log10(np.array(vals_b, dtype=float))
-    for idx, (lv, col, txt) in enumerate(zip(log_vals, cols_b, lbls_b)):
-        axB.plot([0, lv], [idx, idx], color=col, lw=1.5, zorder=2)
-        axB.scatter([lv], [idx], color=col, edgecolor="white", linewidth=0.5, s=30, zorder=3)
-        axB.text(lv + 0.48, idx, txt, va="center", ha="left", fontsize=5.0, color=INK)
-    axB.set_yticks(y_b)
-    axB.set_yticklabels(services, fontsize=5.3, fontweight="bold")
-    axB.set_xlim(0, 14.8)
-    axB.set_ylim(-0.45, len(services) - 0.40)
-    axB.set_xticks([2, 4, 6])
-    axB.set_xticklabels(["100", "10k", "1M"], fontsize=5.4)
-    axB.set_xlabel("Measured records propagated (log10 scale)", fontsize=5.6)
-    axB.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
-    axB.set_axisbelow(True)
+    y_a = np.arange(len(services))
+    log_vals = [np.log10(max(1, v)) for v in vals_a]
+    for idx, (lv, col, txt) in enumerate(zip(log_vals, cols_a, lbls_a, strict=True)):
+        axA.plot([0, lv], [idx, idx], color=col, lw=1.7, solid_capstyle="butt", zorder=2)
+        axA.scatter([lv], [idx], color=col, edgecolor="white", linewidth=0.6, s=34, zorder=3)
+        axA.text(lv + 0.25, idx, txt, va="center", ha="left", fontsize=4.75, color=INK)
+
+    axA.set_yticks(y_a)
+    axA.set_yticklabels(services, fontsize=5.15, fontweight="bold")
+    axA.set_xlim(0, 14.5)
+    axA.set_ylim(-0.48, len(services) - 0.38)
+    axA.set_xticks([2, 4, 6])
+    axA.set_xticklabels(["100", "10k", "1M"], fontsize=5.3)
+    axA.set_xlabel("Measured records propagated (log10)", fontsize=5.5)
+    axA.xaxis.grid(True, color="#E2E8F0", linewidth=0.45)
+    axA.set_axisbelow(True)
+    tag_axis(
+        axA,
+        "A",
+        "Downstream reach of one statement",
+        "Compound (P235) · taxon (P703) · reference (P248)",
+        x_tag=-0.46,
+        y_title=1.20,
+        y_sub=1.07,
+    )
+
+    # Panel B (right, full height): 22 x 6 compound-by-tool post-hoc recovery matrix
+    axB = fig.add_subplot(gs[:, 1])
+    raw_bench_rows = read_tsv("data/raw/structure_recovery_benchmark.tsv")
+    order_idx = [0, 1, 2, 14, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21]
+    bench_rows = [raw_bench_rows[i] for i in order_idx]
+    arms_cols = [
+        ("opsin", "OPSIN"),
+        ("cir", "CIR"),
+        ("chembl", "ChEMBL"),
+        ("pubchem", "PubChem"),
+        ("decimer", "DECIMER"),
+        ("smiles_2027", "SMILES\n(ctrl)"),
+    ]
+    mat = np.zeros((len(bench_rows), len(arms_cols)), dtype=int)
+    for r_i, row in enumerate(bench_rows):
+        for c_i, (prefix, _) in enumerate(arms_cols):
+            p_hit = int(row[f"{prefix}_planar"])
+            e_hit = int(row[f"{prefix}_exact"])
+            mat[r_i, c_i] = 2 if e_hit else (1 if p_hit else 0)
+
+    axB.imshow(mat, aspect="auto", cmap=CMAP_RECOVERY_3, vmin=0, vmax=2, interpolation="nearest")
+    axB.set_xticks(np.arange(len(arms_cols)))
+    axB.set_xticklabels([lbl for _, lbl in arms_cols], fontsize=4.65, fontweight="bold")
+    axB.xaxis.tick_top()
+    axB.set_yticks(np.arange(len(bench_rows)))
+    row_labels = [row["name"].replace("O-acetyl-", "O-Ac-") for row in bench_rows]
+    axB.set_yticklabels(row_labels, fontsize=5.0)
+    axB.tick_params(axis="both", length=0, pad=2.2)
+
+    # White cell borders and chemotype group separators
+    axB.set_xticks(np.arange(-0.5, len(arms_cols), 1), minor=True)
+    axB.set_yticks(np.arange(-0.5, len(bench_rows), 1), minor=True)
+    axB.grid(which="minor", color="white", linestyle="-", linewidth=1.1)
+    axB.tick_params(which="minor", bottom=False, left=False, top=False)
+    for sp in axB.spines.values():
+        sp.set_edgecolor(SLATE_RING)
+        sp.set_linewidth(0.6)
+
+    # Visual separator before the circular SMILES control column
+    axB.axvline(4.5, color=SLATE_MUTE, lw=1.1, ls="--", zorder=5)
+    # Group boundary horizontal lines between Terpenoids (0..3), Cyclic peptides (4..16), Alkaloids (17..21)
+    for y_sep in (3.5, 16.5):
+        axB.axhline(y_sep, color=SLATE_MUTE, lw=0.75, zorder=4)
+
+    group_tags = [
+        (1.5, "Terpenoids"),
+        (10.0, "Cyclic peptides"),
+        (19.0, "Alkaloids"),
+    ]
+    for y_g, g_lbl in group_tags:
+        axB.text(
+            5.65,
+            y_g,
+            g_lbl,
+            va="center",
+            ha="left",
+            fontsize=4.7,
+            fontweight="bold",
+            color=SLATE_MUTE,
+        )
+    axB.set_xlim(-0.5, 7.15)
+
+    # Annotate hit quality glyphs cleanly inside non-zero cells
+    for r_i in range(len(bench_rows)):
+        for c_i in range(len(arms_cols)):
+            val = mat[r_i, c_i]
+            if val == 2:
+                axB.text(c_i, r_i, "27", ha="center", va="center", fontsize=4.3, fontweight="bold", color="white")
+            elif val == 1:
+                axB.text(c_i, r_i, "14", ha="center", va="center", fontsize=4.3, fontweight="bold", color=INK)
+
+    rec_14_col = CMAP_RECOVERY_3(1)
+    rec_27_col = CMAP_RECOVERY_3(2)
+    axB.legend(
+        handles=[
+            Patch(facecolor=CMAP_RECOVERY_3(0), edgecolor=BORDER, label="Miss (0)"),
+            Patch(facecolor=rec_14_col, edgecolor="none", label="Planar 14-char (14)"),
+            Patch(facecolor=rec_27_col, edgecolor="none", label="Full 27-char InChIKey (27)"),
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.45, -0.025),
+        ncol=3,
+        frameon=False,
+        fontsize=4.9,
+        handlelength=1.0,
+        columnspacing=0.9,
+    )
     tag_axis(
         axB,
         "B",
-        "Downstream reach of one curated statement",
-        "Compound (InChIKey) · found in taxon (P703) · stated in reference (P248)",
-        x_tag=-0.52,
-        y_title=1.22,
-        y_sub=1.09,
+        f"Per-compound recovery matrix (n = {n['rec_n']} JNP compounds)",
+        "OPSIN misses all 22 trivial names; bicyclic peptides lose 27-char stereo across all 5 tools",
+        x_tag=-0.30,
+        y_title=1.14,
+        y_sub=1.08,
     )
 
-    # Panel C: Multi-tool post-hoc structure recovery vs. 2027 SI SMILES on 22 recent JNP compounds
-    axC = fig.add_subplot(gs[1, 1])
+    # Panel C (bottom-left): Aggregate planar vs exact dumbbell with circular control separated
+    axC = fig.add_subplot(gs[1, 0])
     rec_rows = {r["method"]: r for r in read_tsv("data/raw/structure_recovery_summary.tsv")}
+    n_rec = int(rec_rows["smiles_2027"]["n_total"])
 
     def _hits(key: str) -> str:
         r = rec_rows[key]
-        return f"{r['exact_hits']}/{r['n_total']} full · {r['planar_hits']}/{r['n_total']} planar"
+        if int(r["planar_hits"]) == int(r["exact_hits"]):
+            return f"{r['exact_hits']}/{n_rec}"
+        return f"{r['exact_hits']}/{n_rec} ({r['planar_hits']})"
 
-    n_rec = rec_rows["smiles_2027"]["n_total"]
     methods_c = [
-        ("Deposited SMILES (control)", "smiles_2027", WD_GREEN, f"{n_rec}/{n_rec} by construction"),
-        ("All 5 post-hoc tools combined", "union_posthoc", WD_BLUE, _hits("union_posthoc")),
-        ("ChEMBL 37 bioactivity lookup", "chembl", WD_BLUE, _hits("chembl")),
-        ("DECIMER OCSR (2D drawings)", "decimer", TOL_AMBER, _hits("decimer")),
-        ("PubChem PUG REST name lookup", "pubchem", WD_BLUE, _hits("pubchem")),
-        (
-            "NCI CIR & OPSIN name parsers",
-            "cir",
-            WD_RED,
-            f"{rec_rows['cir']['exact_hits']}/{n_rec} CIR · {rec_rows['opsin']['exact_hits']}/{n_rec} OPSIN "
-            f"({n['opsin_fail_pct']}% fail on {n['opsin_total'] / 1e6:.2f}M)",
-        ),
+        ("Author SMILES\n(circular ctrl)", "smiles_2027", f"{n_rec}/{n_rec} circular baseline"),
+        ("Combined union\n(name / PDF tools)", "union_posthoc", f"{_hits('union_posthoc')} across 5 tools"),
+        ("ChEMBL lookup\n(triv. names)", "chembl", f"{_hits('chembl')} alkaloids/pept."),
+        ("DECIMER vision\n(PDF schemes)", "decimer", f"{_hits('decimer')} vector/scheme"),
+        ("PubChem PUG\n(triv. names)", "pubchem", f"{_hits('pubchem')} + stereoloss"),
+        ("NCI / CIR\n(name resolver)", "cir", f"{_hits('cir')} resolver"),
+        ("OPSIN IUPAC\n(name-to-struct)", "opsin", f"0/{n_rec} ({n['opsin_fail_pct']}% fail on WD)"),
     ][::-1]
 
-    y_c = np.arange(len(methods_c))
-    for idx, (_m_lbl, m_key, m_col, m_note) in enumerate(methods_c):
+    ctrl_idx = len(methods_c) - 1
+    axC.axhspan(ctrl_idx - 0.48, ctrl_idx + 0.48, color=TINT_NAVY, alpha=0.85, zorder=0)
+    axC.axhline(ctrl_idx - 0.48, color=SLATE_MUTE, lw=0.75, ls="--", zorder=1)
+
+    for idx, (_lbl, m_key, note_txt) in enumerate(methods_c):
         r_m = rec_rows[m_key]
-        p_pct = float(r_m["planar_pct"])
-        e_pct = float(r_m["exact_pct"])
-        # Light track to planar recovery, solid stem to full-InChIKey recovery
-        if p_pct > e_pct:
-            axC.plot([e_pct, p_pct], [idx, idx], color=m_col, lw=1.1, ls="--", alpha=0.65, zorder=2)
-            axC.scatter(
-                [p_pct],
-                [idx],
-                facecolor="white",
-                edgecolor=m_col,
-                linewidth=1.1,
-                s=26,
-                zorder=3,
-            )
-        axC.plot([0, e_pct], [idx, idx], color=m_col, lw=1.7, zorder=2)
-        axC.scatter([e_pct], [idx], color=m_col, edgecolor="white", linewidth=0.5, s=34, zorder=4)
+        pl = float(r_m["planar_pct"])
+        ex = float(r_m["exact_pct"])
+        is_ctrl = m_key == "smiles_2027"
+        col_ex = SLATE_MUTE if is_ctrl else rec_27_col
+        col_pl = rec_14_col
+        axC.plot([0, 100], [idx, idx], color="#EDF2F7", lw=2.0, zorder=1)
+        if pl > ex:
+            axC.plot([ex, pl], [idx, idx], color=col_pl, lw=1.7, zorder=2)
+            axC.scatter([pl], [idx], color=col_pl, edgecolor="white", linewidth=0.5, s=30, zorder=3)
+        axC.scatter([ex], [idx], color=col_ex, edgecolor="white", linewidth=0.55, s=36, zorder=4)
+        axC.text(max(pl, ex) + 3.5, idx, note_txt, va="center", ha="left", fontsize=4.7, color=INK if not is_ctrl else SLATE_MUTE)
 
-        x_txt = max(p_pct, e_pct) + 6.5
-        axC.text(
-            x_txt,
-            idx,
-            m_note,
-            va="center",
-            ha="left",
-            fontsize=4.75,
-            fontweight="bold" if m_key in ("smiles_2027", "union_posthoc") else "normal",
-            color=WD_GREEN if m_key == "smiles_2027" else (WD_RED if m_key == "cir" else INK),
-        )
-
-    axC.set_yticks(y_c)
-    axC.set_yticklabels([m[0] for m in methods_c], fontsize=5.15, fontweight="bold")
-    axC.set_xlim(-2, 174)
-    axC.set_ylim(-0.55, len(methods_c) - 0.35)
+    axC.set_yticks(np.arange(len(methods_c)))
+    axC.set_yticklabels([m[0] for m in methods_c], fontsize=4.85, fontweight="bold")
+    axC.set_xlim(-3, 185)
+    axC.set_ylim(-0.52, len(methods_c) - 0.35)
     axC.set_xticks([0, 25, 50, 75, 100])
-    axC.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.4)
-    axC.set_xlabel("Recovery across 22 recent JNP compounds (2023–2026)", fontsize=5.5)
-    axC.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    axC.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.2)
+    axC.set_xlabel(f"Recovery rate across {n_rec} JNP natural products (%)", fontsize=5.4)
+    axC.xaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axC.set_axisbelow(True)
     axC.legend(
         handles=[
             Line2D(
-                [0],
-                [0],
-                marker="o",
-                color="none",
-                markerfacecolor=WD_BLUE,
-                markeredgecolor="white",
-                markersize=5.2,
-                label="Full InChIKey (27-char)",
+                [0], [0], marker="o", color="none", markerfacecolor=rec_27_col, markeredgecolor="white", markersize=5.2, label="Full 27-ch"
             ),
             Line2D(
                 [0],
                 [0],
                 marker="o",
                 color="none",
-                markerfacecolor="white",
-                markeredgecolor=WD_BLUE,
-                markeredgewidth=1.1,
-                markersize=5.0,
-                label="Planar constitution only (1st block)",
+                markerfacecolor=rec_14_col,
+                markeredgecolor="white",
+                markersize=5.2,
+                label="Planar 14-ch",
+            ),
+            Line2D(
+                [0],
+                [0],
+                marker="o",
+                color="none",
+                markerfacecolor=SLATE_MUTE,
+                markeredgecolor="white",
+                markersize=5.2,
+                label="Circular ctrl",
             ),
         ],
         loc="upper center",
-        bbox_to_anchor=(0.45, -0.22),
-        ncol=2,
+        bbox_to_anchor=(0.42, -0.25),
+        ncol=3,
         frameon=False,
-        fontsize=4.9,
-        handletextpad=0.3,
+        fontsize=4.8,
+        handletextpad=0.25,
         columnspacing=0.8,
     )
     tag_axis(
         axC,
         "C",
-        "Post-hoc structure recovery vs. 2027 SI SMILES",
-        f"{n['rec_n']} recent JNP natural products (plus {n['opsin_total'] / 1e6:.2f}M Wikidata labels in OPSIN)",
-        x_tag=-0.52,
+        "Post-hoc aggregate recovery",
+        f"Combined 5-tool union reaches {n['rec_union_e_pct']}% full vs {n['rec_union_p_pct']}% planar",
+        x_tag=-0.46,
         y_title=1.18,
-        y_sub=1.06,
+        y_sub=1.05,
     )
 
     save_figure(fig, "figure3_generations")
 
 
-# ---------------------------------------------------------------------------
-# Figure 4: What is known and what is missing (4 panels)
-# ---------------------------------------------------------------------------
 def build_figure4() -> None:
+    """Create Figure 4: Coverage gaps, stereoisomer & scaffold-split skew, 4-switch, and vernaculars."""
     apply_style()
-    fig = plt.figure(figsize=(18.0 / 2.54, 13.4 / 2.54))
-    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.56, wspace=0.46)
+    fig = plt.figure(figsize=(18.0 / 2.54, 13.6 / 2.54))
+    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.58, wspace=0.46)
 
-    # Panel A: Clade coverage vs medicinal plants
+    # Panel A: Taxonomic coverage across clades & medicinal enrichment
     axA = fig.add_subplot(gs[0, 0])
     groups = ["Vascular plants", "Fungi", "Bacteria", "Animals", "Medicinal plants"][::-1]
     pcts = [
@@ -351,133 +314,145 @@ def build_figure4() -> None:
         float(n["animals_pct"]),
         float(n["medicinal_inv_pct"]),
     ][::-1]
-    invs = [
+    obs_counts = [
         int(n["plant_investigated"]),
         int(n["fungi_inv"]),
         int(n["bacteria_inv"]),
         int(n["animals_inv"]),
         int(n["medicinal"]),
     ][::-1]
-    tots = [
+    exp_counts = [
         int(n["plant_species"]),
-        155600,
-        43800,
-        1580000,
+        int(n["fungi_species"]),
+        int(n["bacteria_species"]),
+        int(n["animals_species"]),
         int(n["medicinal_all"]),
     ][::-1]
-    cols_a = [TOL_AMBER if g_lbl == "Medicinal plants" else WD_GREEN for g_lbl in groups]
+    cols_a = [TOL_AMBER if gr == "Medicinal plants" else TOL_NAVY for gr in groups]
+
     y_a = np.arange(len(groups))
-    axA.barh(y_a, pcts, height=0.58, color=cols_a)
-    for idx, (p_val, inv_val, tot_val) in enumerate(zip(pcts, invs, tots)):
-        axA.text(
-            p_val + 0.9,
-            idx,
-            f"{p_val}% ({inv_val:,} / {tot_val:,} spp.)",
-            va="center",
-            ha="left",
-            fontsize=5.1,
-            color=INK,
-        )
+    axA.barh(y_a, pcts, height=0.58, color=cols_a, edgecolor="none")
+    for idx, (p, o, t_exp) in enumerate(zip(pcts, obs_counts, exp_counts, strict=True)):
+        if t_exp >= 1_000_000:
+            t_str = f"{t_exp / 1e6:.2f}M"
+        elif t_exp >= 1000:
+            t_str = f"{t_exp / 1e3:.0f}k"
+        else:
+            t_str = f"{t_exp:,}"
+        pct_str = f"{p:.2f}%" if p < 0.2 else f"{p:.1f}%"
+        axA.text(p + 1.0, idx, f"{pct_str} ({o:,} / {t_str})", va="center", ha="left", fontsize=4.85, color=INK)
+
     axA.set_yticks(y_a)
-    axA.set_yticklabels(groups, fontsize=5.6)
-    axA.set_xlim(0, 66)
+    axA.set_yticklabels(groups, fontsize=5.5)
+    axA.set_xlim(0, 68)
     axA.set_xticks([0, 10, 20, 30, 40, 50])
-    axA.set_xticklabels([f"{x}%" for x in [0, 10, 20, 30, 40, 50]], fontsize=5.5)
-    axA.set_xlabel("Species chemically investigated in the commons", fontsize=5.8)
-    axA.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    axA.set_xticklabels([f"{x}%" for x in [0, 10, 20, 30, 40, 50]], fontsize=5.4)
+    axA.set_xlabel("Species chemically investigated in LOTUS", fontsize=5.6)
+    axA.xaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axA.set_axisbelow(True)
     axA.legend(
         handles=[
-            Patch(facecolor=WD_GREEN, label="All species in clade"),
-            Patch(facecolor=TOL_AMBER, label="Documented medicinal plants (10.9x enriched)"),
+            Patch(facecolor=TOL_NAVY, label="All species in clade"),
+            Patch(facecolor=TOL_AMBER, label=f"Medicinal plants ({n['medicinal_enrichment_fold']}x enriched)"),
         ],
         loc="upper center",
         bbox_to_anchor=(0.45, -0.22),
         ncol=2,
         frameon=False,
-        fontsize=5.1,
+        fontsize=5.0,
         handlelength=1.0,
+        columnspacing=0.9,
     )
     tag_axis(
         axA,
         "A",
-        "Taxonomic coverage across clades",
-        f"{fmt(n['taxa'])} studied taxa · {n['iso_pct']}% stereodefined · {n['qual_pct']}% with a context qualifier",
-        x_tag=-0.24,
+        "Taxonomic completeness across clades",
+        f"{fmt(n['taxa'])} studied taxa · medicinal plants {n['medicinal_enrichment_fold']}x enriched",
+        x_tag=-0.34,
+        y_title=1.14,
+        y_sub=1.05,
     )
 
-    # Panel B: Two power-law tails (log-log) with direct leader-line pointers to k=1 singletons
+    # Panel B: Stereoisomer multiplicity (k=1..24 isomers per 14-char skeleton) + Taxa/skeleton skew inset
     axB = fig.add_subplot(gs[0, 1])
-    cpt = read_tsv("data/processed/export_compounds_per_taxon.tsv")
-    tpc = read_tsv("data/processed/export_taxa_per_compound.tsv")
-    x_cpt = np.array([float(r["n_compounds"]) for r in cpt])
-    y_cpt = np.array([float(r["taxa"]) for r in cpt])
-    x_tpc = np.array([float(r["n_taxa"]) for r in tpc])
-    y_tpc = np.array([float(r["compounds"]) for r in tpc])
-
-    axB.scatter(x_cpt, y_cpt, s=9, color=WD_BLUE, alpha=0.72, label="Compounds/taxon (48% \u2264 5)")
-    axB.scatter(x_tpc, y_tpc, s=9, color=WD_RED, alpha=0.72, label="Taxa/compound (73% in 1 taxon)")
-
-    # Highlight the two k=1 singleton points with larger ringed markers
-    axB.scatter([1.0], [float(n["cpd_single"])], s=28, facecolor=WD_RED, edgecolor="white", linewidth=0.6, zorder=5)
-    axB.scatter([1.0], [float(n["taxa_single"])], s=28, facecolor=WD_BLUE, edgecolor="white", linewidth=0.6, zorder=5)
-
-    # Log-log linear fits
-    for xv, yv, col in [(x_cpt, y_cpt, WD_BLUE), (x_tpc, y_tpc, WD_RED)]:
-        m, b = np.polyfit(np.log10(xv), np.log10(yv), 1)
-        x_line = np.logspace(np.log10(xv.min()), np.log10(xv.max()), 50)
-        y_line = (10**b) * (x_line**m)
-        axB.plot(x_line, y_line, color=col, ls="--", lw=0.85)
-
-    axB.set_xscale("log")
+    iso_rows = read_tsv("data/processed/export_isomers_per_skeleton.tsv")
+    k_iso = np.array([int(r["n_isomers"]) for r in iso_rows])
+    sk_cnt = np.array([int(r["skeletons"]) for r in iso_rows])
+    bar_cols = [SLATE_RING if k == 1 else TOL_NAVY for k in k_iso]
+    axB.bar(k_iso, sk_cnt, width=0.78, color=bar_cols, edgecolor="none", zorder=2)
     axB.set_yscale("log")
-    axB.set_xticks([1, 10, 100, 1000, 5000])
-    axB.set_xticklabels(["1", "10", "100", "1,000", "5,000"], fontsize=5.5)
+    axB.set_xlim(0.2, 24.8)
+    axB.set_ylim(0.7, 2500000)
+    axB.set_xticks([1, 4, 8, 12, 16, 20, 24])
+    axB.set_xticklabels(["1", "4", "8", "12", "16", "20", "24"], fontsize=5.3)
     axB.set_yticks([1, 10, 100, 1000, 10000, 100000])
-    axB.set_yticklabels(["1", "10", "100", "1,000", "10,000", "100,000"], fontsize=5.5)
-    axB.set_xlabel("Degree k (compounds/taxon or taxa/compound, log10)", fontsize=5.8)
-    axB.set_ylabel("Count (log10)", fontsize=5.8)
-    axB.grid(True, which="major", color="#EBEBEB", linewidth=0.45)
+    axB.set_yticklabels(["1", "10", "100", "1k", "10k", "100k"], fontsize=5.3)
+    axB.set_xlabel("Distinct stereoisomers sharing 14-char planar skeleton", fontsize=5.5)
+    axB.set_ylabel("Planar skeletons (log10)", fontsize=5.5)
+    axB.yaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axB.set_axisbelow(True)
 
-    # Direct leader-line pointers to the exact k=1 points
-    axB.annotate(
-        f"k = 1: {fmt(n['cpd_single'])} compounds ({n['cpd_single_pct']}%)\nreported in only 1 organism",
-        xy=(1.08, float(n["cpd_single"])),
-        xytext=(3.8, 52000),
-        fontsize=5.1,
-        fontweight="bold",
-        color=WD_RED,
-        linespacing=1.12,
-        arrowprops=dict(arrowstyle="->", color=WD_RED, lw=0.65),
+    # Annotate key stereochemical & ML scaffold skew findings
+    axB.text(
+        1.0,
+        float(sk_cnt[0]) * 1.15,
+        f"k=1:\n{fmt(int(sk_cnt[0]))}",
+        ha="center",
+        va="bottom",
+        fontsize=4.2,
+        color=SLATE_MUTE,
+        linespacing=1.05,
     )
     axB.annotate(
-        f"k = 1: {fmt(n['taxa_single'])} taxa ({n['taxa_single_pct']}%) have 1 cpd;\n{n['taxa_le5_pct']}% have \u2264 5 compounds",
-        xy=(1.08, float(n["taxa_single"])),
-        xytext=(12.0, 1100),
-        fontsize=5.0,
+        f"k>=2: {fmt(n['multi_iso_skeletons'])} cores\n({n['multi_iso_pct']}% of cpds)\n+ {n['uhfffaoysa_pct']}% planar.",
+        xy=(3.0, int(sk_cnt[k_iso == 3][0])),
+        xytext=(2.6, 52000),
+        fontsize=4.3,
         fontweight="bold",
-        color=WD_BLUE,
-        linespacing=1.12,
-        arrowprops=dict(arrowstyle="->", color=WD_BLUE, lw=0.65),
+        color=TOL_NAVY,
+        linespacing=1.08,
+        arrowprops=dict(arrowstyle="->", color=TOL_NAVY, lw=0.6),
     )
-    axB.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.48, -0.22),
-        ncol=2,
-        frameon=False,
-        fontsize=5.1,
-        handletextpad=0.3,
+
+    # Compact inset: Scaffold/compound taxonomic locality skew (k taxa per compound)
+    axB_in = axB.inset_axes([0.52, 0.42, 0.46, 0.40])
+    tpc = read_tsv("data/processed/export_taxa_per_compound.tsv")
+    x_tpc = np.array([float(r["n_taxa"]) for r in tpc])
+    y_tpc = np.array([float(r["compounds"]) for r in tpc])
+    axB_in.scatter(x_tpc, y_tpc, s=5.0, color=TOL_AMBER, alpha=0.82, zorder=3)
+    axB_in.scatter([1.0], [float(n["cpd_single"])], s=18, color=TOL_CRIMSON, edgecolor="white", lw=0.45, zorder=4)
+    axB_in.set_xscale("log")
+    axB_in.set_yscale("log")
+    axB_in.set_xlim(0.7, 2500)
+    axB_in.set_ylim(0.7, 400000)
+    axB_in.set_xticks([1, 10, 100, 1000])
+    axB_in.set_xticklabels(["1", "10", "100", "1k"], fontsize=4.2)
+    axB_in.set_yticks([1, 100, 10000])
+    axB_in.set_yticklabels(["1", "100", "10k"], fontsize=4.2)
+    axB_in.tick_params(length=1.8, pad=1.2)
+    axB_in.set_facecolor(SLATE_BG)
+    for sp in axB_in.spines.values():
+        sp.set_edgecolor(BORDER)
+        sp.set_linewidth(0.45)
+    axB_in.set_title(
+        f"Taxa / cpd ({n['cpd_single_pct']}% singleton;\n{n['skel_single_taxon_pct']}% skeletons in 1 taxon)",
+        fontsize=4.25,
+        color=INK,
+        pad=2.0,
+        linespacing=1.05,
     )
+
     tag_axis(
         axB,
         "B",
-        "Two power-law tails of natural products knowledge",
-        "Why reporting known compounds alongside new ones matters",
-        x_tag=-0.20,
+        "Stereoisomer multiplicity & scaffold skew",
+        f"{fmt(n['connectivities'])} skeletons: {n['multi_iso_pct']}% compounds in multi-isomer cores",
+        x_tag=-0.16,
+        y_title=1.14,
+        y_sub=1.05,
     )
 
-    # Panel C: Four bidirectional nomenclatural switches
+    # Panel C: Four orthogonal nomenclatural switches
     axC = fig.add_subplot(gs[1, 0])
     sw_rows = read_tsv("data/raw/15_nomenclature_four_switches.tsv")
     sw_labels = [
@@ -487,111 +462,105 @@ def build_figure4() -> None:
         "Replacement name\n(P694 / P12764)",
     ][::-1]
     sw_ex = [
-        f"e.g., Leontopodium nivale (0 \u2192 {n['edelweiss_uni']} cpds)",
-        f"e.g., Houpoea officinalis (0 \u2192 {n['magnolia_bas']} cpds)",
-        f"e.g., Gonyaulax tamarensis ({n['dino_old']} \u2192 {n['dino_uni']} cpds)",
-        f"e.g., Salvia rosmarinus ({g['E_new']} \u2192 {g['E_unified']} cpds)",
+        f"e.g., Leontopodium nivale (0 -> {n['edelweiss_uni']} cpds)",
+        f"e.g., Houpoea officinalis (0 -> {n['magnolia_bas']} cpds)",
+        f"e.g., Gonyaulax tamarensis ({n['dino_old']} -> {n['dino_uni']} cpds)",
+        f"e.g., Salvia rosmarinus ({g['E_new']} -> {g['E_unified']} cpds)",
     ][::-1]
     sw_occ = [int(r["?occurrences_only_under_linked_name"]) for r in sw_rows][::-1]
     sw_tax = [int(r["?taxa"]) for r in sw_rows][::-1]
+
     y_c = np.arange(len(sw_labels))
-    axC.barh(y_c, sw_occ, height=0.56, color=WD_BLUE)
-    for idx, (occ_v, tax_v, ex_txt) in enumerate(zip(sw_occ, sw_tax, sw_ex)):
+    axC.barh(y_c, sw_occ, height=0.56, color=TOL_TEAL)
+    for idx, (occ_v, tax_v, ex_txt) in enumerate(zip(sw_occ, sw_tax, sw_ex, strict=True)):
         axC.text(
             occ_v + 4200,
             idx + 0.11,
             f"{occ_v:,} occ. ({tax_v:,} taxa)",
             va="center",
             ha="left",
-            fontsize=5.2,
+            fontsize=5.0,
             fontweight="bold",
             color=INK,
         )
         axC.text(
             occ_v + 4200,
-            idx - 0.15,
+            idx - 0.14,
             ex_txt,
             va="center",
             ha="left",
-            fontsize=4.7,
+            fontsize=4.45,
             fontstyle="italic",
-            color=WD_GREY,
+            color=SLATE_MUTE,
         )
+
     axC.set_yticks(y_c)
-    axC.set_yticklabels(sw_labels, fontsize=5.4)
-    axC.set_xlim(0, 385000)
-    axC.set_xticks([0, 100000, 200000])
-    axC.set_xticklabels(["0", "100,000", "200,000"], fontsize=5.5)
-    axC.set_xlabel("Compound occurrences stored only under linked name", fontsize=5.8)
-    axC.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    axC.set_yticklabels(sw_labels, fontsize=5.3)
+    axC.set_xlim(0, 395000)
+    axC.set_xticks([0, 50000, 100000, 150000, 200000])
+    axC.set_xticklabels(["0", "50k", "100k", "150k", "200k"], fontsize=5.3)
+    axC.set_xlabel("Occurrences missed under accepted name alone", fontsize=5.5)
+    axC.xaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axC.set_axisbelow(True)
     tag_axis(
         axC,
         "C",
-        "Four bidirectional nomenclatural switches",
-        "Occurrences missed without 8-predicate synonym closure",
-        x_tag=-0.24,
+        "Nomenclatural split rescued by graph traversal",
+        "Four orthogonal properties reunite literature split across name changes",
+        x_tag=-0.34,
+        y_title=1.14,
+        y_sub=1.05,
     )
 
-    # Panel D: Vernacular reach across 330 languages (clean unboxed annotation)
+    # Panel D: Vernacular language reach + statement vs truthy graph fidelity
     axD = fig.add_subplot(gs[1, 1])
     lang_rows = read_tsv("data/raw/03_vernacular_languages.tsv")[:10]
     lang_map = {
-        "en": "English",
-        "zh": "Chinese",
-        "zh-hans": "Chinese (Simplified)",
-        "de": "German",
-        "fr": "French",
-        "sv": "Swedish",
-        "nl": "Dutch",
-        "fi": "Finnish",
-        "ru": "Russian",
-        "pl": "Polish",
-        "es": "Spanish",
-        "ja": "Japanese",
-        "pt": "Portuguese",
-        "cs": "Czech",
-        "sl": "Slovene",
-        "cy": "Welsh",
+        "zh": "Chinese (zh)",
+        "en": "English (en)",
+        "zh-hans": "Simplified Chinese",
+        "fi": "Finnish (fi)",
+        "fr": "French (fr)",
+        "de": "German (de)",
+        "sv": "Swedish (sv)",
+        "nl": "Dutch (nl)",
+        "ru": "Russian (ru)",
+        "es": "Spanish (es)",
+        "cs": "Czech (cs)",
+        "sl": "Slovenian (sl)",
+        "cy": "Welsh (cy)",
     }
     l_keys = list(lang_rows[0].keys())
-    l_names = [lang_map.get(unq(r[l_keys[0]]), unq(r[l_keys[0]])) for r in lang_rows][::-1]
+    l_names = [lang_map.get(r[l_keys[0]].strip('"'), r[l_keys[0]].strip('"')) for r in lang_rows][::-1]
     l_vals = [int(r[l_keys[1]]) for r in lang_rows][::-1]
+    l_cols = [TOL_NAVY if idx >= 7 else TOL_TEAL for idx in range(len(l_names))]
+
     y_d = np.arange(len(l_names))
-    axD.barh(y_d, l_vals, height=0.58, color=WD_GREEN)
-    for idx, v in enumerate(l_vals):
-        axD.text(v + 280, idx, f"{v:,}", va="center", ha="left", fontsize=5.2, color=INK)
+    axD.barh(y_d, l_vals, height=0.60, color=l_cols)
+    for idx, lv in enumerate(l_vals):
+        axD.text(lv + 200, idx, f"{lv:,}", va="center", ha="left", fontsize=4.85, color=INK)
     axD.set_yticks(y_d)
-    axD.set_yticklabels(l_names, fontsize=5.4)
-    axD.set_xlim(0, 23000)
-    axD.set_xticks([0, 5000, 10000, 15000, 20000])
-    axD.set_xticklabels(["0", "5,000", "10,000", "15,000", "20,000"], fontsize=5.5)
-    axD.set_xlabel("Chemically investigated taxa with vernacular names", fontsize=5.8)
-    axD.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    axD.set_yticklabels(l_names, fontsize=5.15)
+    axD.set_xlim(0, 13800)
+    axD.set_xticks([0, 3000, 6000, 9000, 12000])
+    axD.set_xticklabels(["0", "3k", "6k", "9k", "12k"], fontsize=5.3)
+    axD.set_xlabel("Studied taxa with vernacular name (P1843)", fontsize=5.5)
+    axD.xaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axD.set_axisbelow(True)
 
-    # Clean, unboxed quantitative comparison in the lower-right open canvas of Panel D
-    axD.plot([7600, 7600], [0.15, 3.35], color=WD_RED, lw=1.6, solid_capstyle="butt")
     axD.text(
-        8050,
-        2.95,
-        "Statement query (p:P1843/ps:P1843):",
-        ha="left",
-        va="center",
-        fontsize=4.9,
-        fontweight="bold",
-        color=WD_RED,
-    )
-    axD.text(
-        8050,
-        1.55,
-        f"{fmt(n['vern_statement_names'])} names vs. {fmt(n['vern_truthy_names'])} truthy\n"
-        f"Rescues {fmt(n['vern_hidden_names'])} rank-masked names\n"
-        f"(e.g., Gentiana lutea: {n['gentiana_statements']} names vs. {n['gentiana_truthy']})",
-        ha="left",
-        va="center",
-        fontsize=4.7,
-        color=INK,
+        0.98,
+        0.06,
+        f"p:P1843 vs wdt:P1843\n"
+        f"{fmt(n['vern_statement_names'])} names vs {fmt(n['vern_truthy_names'])} truthy\n"
+        f"Rescues {fmt(n['vern_hidden_names'])} rank-masked\n"
+        f"(Gentiana lutea: {n['gentiana_statements']} vs {n['gentiana_truthy']})",
+        transform=axD.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=4.65,
+        color=TOL_NAVY,
+        bbox=dict(boxstyle="round,pad=0.30", facecolor=TINT_OCHER, edgecolor=TOL_AMBER, linewidth=0.55),
         linespacing=1.18,
     )
     tag_axis(
@@ -599,202 +568,266 @@ def build_figure4() -> None:
         "D",
         f"Vernacular reach across {n['vern_langs']} languages (top 10)",
         f"{fmt(n['vern_taxa'])} studied taxa ({n['vern_pct']}%) carry vernacular names (P1843)",
-        x_tag=-0.20,
+        x_tag=-0.30,
+        y_title=1.14,
+        y_sub=1.05,
     )
 
     save_figure(fig, "figure4_known")
 
 
-# ---------------------------------------------------------------------------
-# Figure 5: The flow stops, JNP coverage & recovery, and Top 10 journals
-# ---------------------------------------------------------------------------
 def build_figure5() -> None:
+    """Create Figure 5: Kingdom-stacked literature waves (A), JNP coverage without clipping (B), and top journals (C)."""
     apply_style()
-    fig = plt.figure(figsize=(18.0 / 2.54, 7.0 / 2.54))
-    gs = gridspec.GridSpec(1, 3, figure=fig, width_ratios=[0.96, 1.06, 1.23], wspace=0.66)
+    fig = plt.figure(figsize=(18.0 / 2.54, 7.6 / 2.54))
+    gs = gridspec.GridSpec(1, 3, figure=fig, width_ratios=[1.02, 1.02, 1.15], wspace=0.72)
 
-    # Panel A: New pairs by year of first report (clean leader lines, zero boxed text)
+    # Panel A: Kingdom-stacked annual new pairs (1950-2026) from export_pairs_by_year_kingdom.tsv
     axA = fig.add_subplot(gs[0, 0])
-    yr_rows = [r for r in read_tsv("data/processed/export_pairs_by_year.tsv") if int(r["year"]) >= 1950]
-    years_a = [int(r["year"]) for r in yr_rows]
-    pairs_a = [int(r["new_pairs"]) for r in yr_rows]
-    peak_idx = int(np.argmax(pairs_a))
-    peak_yr = years_a[peak_idx]
-    peak_val = pairs_a[peak_idx]
+    yr_kg_rows = read_tsv("data/processed/export_pairs_by_year_kingdom.tsv")
+    by_year: dict[int, dict[str, int]] = defaultdict(dict)
+    for r in yr_kg_rows:
+        y = int(r["year"])
+        if y >= 1950:
+            by_year[y][r["kingdom_group"]] = int(r["new_pairs"])
+    years_a = sorted(by_year.keys())
+    axA.axvspan(2022.0, 2026.8, color=TINT_RED, alpha=0.75, zorder=0)
 
-    axA.axvspan(2022.5, 2026.8, color=TINT_RED, alpha=0.85, zorder=0)
-    axA.bar(years_a, pairs_a, width=0.82, color=WD_GREEN, zorder=2)
-    axA.axvline(2022.0, color=WD_RED, ls="--", lw=0.75, zorder=3)
+    stack_series = [np.array([by_year[y].get(kg, 0) for y in years_a], dtype=float) for kg, _ in KINGDOM_ORDER]
+    stack_cols = [KINGDOM_COLORS[kg] for kg, _ in KINGDOM_ORDER]
+    stack_lbls = [kg if kg != "Algae, Protists & Other" else "Algae/Prot./Other" for kg, _ in KINGDOM_ORDER]
+    axA.stackplot(years_a, stack_series, labels=stack_lbls, colors=stack_cols, edgecolor="white", linewidth=0.2, zorder=2)
 
+    tot_series = np.sum(stack_series, axis=0)
+    peak_val = float(n["pairs_peak_val"])
+    peak_yr = int(n["pairs_peak_year"])
     axA.annotate(
-        f"{peak_yr} peak\n({peak_val:,} pairs)",
+        f"{peak_yr}: {fmt(n['pairs_peak_val'])}\n({n['yr_2002_plantae_pct']}% Plantae)",
         xy=(peak_yr, peak_val),
-        xytext=(1970, peak_val * 0.86),
+        xytext=(2009.5, 38200),
         ha="center",
-        va="center",
-        fontsize=4.9,
+        fontsize=4.35,
         fontweight="bold",
-        color=INK,
-        linespacing=1.12,
-        arrowprops=dict(arrowstyle="->", color=WD_GREY, lw=0.55),
-    )
-    axA.annotate(
-        f"Post-2022 drought:\n{n['pairs_2023_2026']} pairs (2023–26)",
-        xy=(2024.0, 600),
-        xytext=(1978, peak_val * 0.46),
-        ha="center",
-        va="center",
-        fontsize=4.9,
-        fontweight="bold",
-        color=WD_RED,
-        linespacing=1.12,
-        arrowprops=dict(arrowstyle="->", color=WD_RED, lw=0.6),
+        color=TOL_TEAL,
+        linespacing=1.08,
+        arrowprops=dict(arrowstyle="->", color=TOL_TEAL, lw=0.6),
     )
 
-    axA.set_xlim(1949, 2028)
-    axA.set_ylim(0, peak_val * 1.10)
-    axA.set_xticks([1950, 1965, 1980, 1995, 2010, 2025])
-    axA.set_xticklabels(["1950", "1965", "1980", "1995", "2010", "2025"], fontsize=5.2)
-    axA.set_yticks([0, 10000, 20000, 30000])
-    axA.set_yticklabels(["0", "10,000", "20,000", "30,000"], fontsize=5.2)
-    axA.set_xlabel("Year of first report", fontsize=5.6)
-    axA.set_ylabel("New referenced pairs", fontsize=5.6)
-    axA.yaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    yr_2019_idx = years_a.index(2019) if 2019 in years_a else -8
+    v2019 = float(tot_series[yr_2019_idx])
+    axA.annotate(
+        f"2014-20 microbial\n({n['yr_2019_microbial_pct']}% in 2019)",
+        xy=(2019, v2019),
+        xytext=(1991, 21500),
+        ha="right",
+        fontsize=4.3,
+        fontweight="bold",
+        color=TOL_NAVY,
+        linespacing=1.08,
+        arrowprops=dict(arrowstyle="->", color=TOL_NAVY, lw=0.6),
+    )
+    axA.annotate(
+        f"2023-26 drought:\n{n['pairs_2023_2026']} pairs",
+        xy=(2024.5, 400),
+        xytext=(2014, 24000),
+        ha="center",
+        fontsize=4.3,
+        fontweight="bold",
+        color=TOL_CRIMSON,
+        linespacing=1.08,
+        arrowprops=dict(arrowstyle="->", color=TOL_CRIMSON, lw=0.6),
+    )
+
+    axA.set_xlim(1950, 2027)
+    axA.set_ylim(0, 44500)
+    axA.set_yticks([0, 10000, 20000, 30000, 40000])
+    axA.set_yticklabels(["0", "10k", "20k", "30k", "40k"], fontsize=5.1)
+    axA.set_xticks([1950, 1970, 1990, 2010, 2026])
+    axA.set_xticklabels(["1950", "1970", "1990", "2010", "2026"], fontsize=5.1)
+    axA.set_xlabel("Publication year", fontsize=5.4)
+    axA.set_ylabel("New organism-structure pairs / yr", fontsize=5.4)
+    axA.yaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axA.set_axisbelow(True)
+    axA.legend(
+        loc="upper left",
+        bbox_to_anchor=(0.01, 0.99),
+        frameon=True,
+        facecolor="white",
+        edgecolor=BORDER,
+        fontsize=3.9,
+        handlelength=0.80,
+        borderpad=0.20,
+    )
     tag_axis(
         axA,
         "A",
-        "New organism–structure pairs",
+        "Discovery waves by kingdom",
         f"{fmt(n['pairs'])} pairs across {fmt(n['taxa'])} taxa",
         x_tag=-0.28,
         y_title=1.16,
         y_sub=1.06,
     )
 
-    # Panel B: JNP coverage in the commons (empirical data only, no projection)
+    # Panel B: JNP coverage (1979-2026) WITHOUT silent clipping; explicit 2005 break marker
     axB = fig.add_subplot(gs[0, 1])
     cr_map = {int(r["year"]): int(r["articles"]) for r in read_tsv("data/raw/crossref_jnp_articles_by_year.tsv") if r["year"].strip()}
     lt_map = {int(r["year"]): int(r["jnp_references"]) for r in read_tsv("data/processed/export_jnp_refs_by_year.tsv") if r["year"].strip()}
-    j_years = sorted(y for y, art in cr_map.items() if y >= 1979 and art > 0)
-    j_cov = [min(1.05, lt_map.get(y, 0) / cr_map[y]) * 100.0 for y in j_years]
+    yrs_b = sorted(y for y in cr_map if y >= 1979 and cr_map[y] > 0)
+    cov_raw = [100.0 * lt_map.get(y, 0) / cr_map[y] for y in yrs_b]
 
-    axB.axvspan(1998, 2010, color=TINT_GREEN, alpha=0.85, zorder=0)
-    axB.axvspan(2010, 2022.0, color=TINT_GREY, alpha=0.65, zorder=0)
-    axB.axvspan(2022.0, 2026.8, color=TINT_RED, alpha=0.85, zorder=0)
+    axB.axvspan(1998, 2004.5, color=TINT_GREEN, alpha=0.80, zorder=0)
+    axB.axvspan(2022.0, 2026.8, color=TINT_RED, alpha=0.80, zorder=0)
 
-    axB.plot(j_years, j_cov, color=INK, lw=0.9, zorder=2)
-    for y_val, c_val in zip(j_years, j_cov):
-        axB.scatter([y_val], [c_val], color=WD_RED if y_val in (2005, 2026) else INK, s=6.5, zorder=3)
+    # Split series cleanly around 2005 (>100% archive-date spike) so no segment silently saturates at y=105
+    yrs_pre = [y for y in yrs_b if y < 2005]
+    cov_pre = [c for y, c in zip(yrs_b, cov_raw, strict=True) if y < 2005]
+    yrs_post = [y for y in yrs_b if y > 2005]
+    cov_post = [c for y, c in zip(yrs_b, cov_raw, strict=True) if y > 2005]
 
-    # Unboxed Subtortin A structure inset sitting cleanly on white canvas above the 1990 curve
-    add_rdkit_svg_inset(
-        axB,
-        "subtortin_a",
-        bounds=(0.01, 0.58, 0.35, 0.24),
-        lw_scale=0.19,
-        box_facecolor=None,
-        box_edgecolor=None,
-        box_alpha=0.0,
-        caption="Subtortin A (JNP 2026)",
-        caption_color=WD_GREY,
-        caption_size=3.7,
-    )
+    axB.plot(yrs_pre, cov_pre, color=TOL_NAVY, lw=1.25, zorder=3)
+    axB.plot(yrs_post, cov_post, color=TOL_NAVY, lw=1.25, zorder=3)
 
-    axB.text(
-        1997.0,
-        94.5,
-        f"1998–2004:\n{n['jnp_cov_9804']}% cited",
-        ha="right",
-        va="center",
-        fontsize=4.6,
-        fontweight="bold",
-        color=WD_GREEN,
-        linespacing=1.18,
-    )
-    axB.text(2014.5, 97, "2005 (>100%:\narchive dates)", ha="center", va="center", fontsize=4.4, color=WD_GREY)
+    # Draw dashed vertical connector from neighboring years to explicit open break marker at 2005
+    idx_2004 = yrs_b.index(2004)
+    idx_2006 = yrs_b.index(2006)
+    axB.plot([2004, 2005, 2006], [cov_raw[idx_2004], 103.5, cov_raw[idx_2006]], color=TOL_NAVY, lw=0.85, ls=":", zorder=3)
+    axB.scatter([2005], [103.5], s=24, facecolor="white", edgecolor=TOL_CRIMSON, lw=1.1, zorder=5)
+    axB.scatter([2026], [cov_raw[-1]], color=TOL_CRIMSON, edgecolor="white", linewidth=0.5, s=22, zorder=5)
+
     axB.annotate(
-        f"2016–20: {n['jnp_cov_1620']}%\n(DB lag)",
-        xy=(2018.0, 24.0),
-        xytext=(2001.0, 31.0),
+        f"2005: {n['jnp_2005_pct']}%\n(archive-date spike)",
+        xy=(2005.0, 103.5),
+        xytext=(2016.5, 102.5),
+        ha="center",
+        va="center",
+        fontsize=4.2,
+        fontweight="bold",
+        color=TOL_CRIMSON,
+        linespacing=1.05,
+        arrowprops=dict(arrowstyle="->", color=TOL_CRIMSON, lw=0.55),
+    )
+    axB.text(
+        1989.5,
+        89.0,
+        f"1998-2004:\n{n['jnp_cov_9804']}% cited",
         ha="center",
         va="center",
         fontsize=4.5,
         fontweight="bold",
-        color=WD_GREY,
-        linespacing=1.12,
-        arrowprops=dict(arrowstyle="->", color=WD_GREY, lw=0.55),
+        color=TOL_TEAL,
+        linespacing=1.1,
     )
     axB.annotate(
-        f"2023–2026: {n['jnp_cov_2326']}%\n({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])} articles)",
-        xy=(2024.5, 1.2),
-        xytext=(2002.0, 11.0),
+        f"2016-20: {n['jnp_cov_1620']}%\n(DB lag)",
+        xy=(2017.5, 25.0),
+        xytext=(2017.5, 76.0),
         ha="center",
-        va="center",
-        fontsize=4.6,
+        fontsize=4.2,
+        color=SLATE_MUTE,
+        linespacing=1.08,
+        arrowprops=dict(arrowstyle="->", color=SLATE_MUTE, lw=0.55),
+    )
+    axB.annotate(
+        f"2023-26:\n{n['jnp_cov_2326']}%\n({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])})",
+        xy=(2025.0, 1.5),
+        xytext=(2022.8, 37.0),
+        ha="center",
+        fontsize=4.25,
         fontweight="bold",
-        color=WD_RED,
-        linespacing=1.12,
-        arrowprops=dict(arrowstyle="->", color=WD_RED, lw=0.6),
+        color=TOL_CRIMSON,
+        linespacing=1.08,
+        arrowprops=dict(arrowstyle="->", color=TOL_CRIMSON, lw=0.6),
     )
 
-    axB.set_xlim(1978, 2027.5)
-    axB.set_ylim(0, 108)
-    axB.set_xticks([1980, 1995, 2010, 2025])
-    axB.set_xticklabels(["1980", "1995", "2010", "2025"], fontsize=5.2)
+    pad_s = FancyBboxPatch(
+        (0.35, 0.04),
+        0.36,
+        0.40,
+        boxstyle="round,pad=0.0,rounding_size=0.02",
+        transform=axB.transAxes,
+        facecolor="white",
+        edgecolor=BORDER,
+        linewidth=0.50,
+        alpha=0.95,
+        zorder=4,
+    )
+    axB.add_patch(pad_s)
+    axB_mol = axB.inset_axes([0.36, 0.14, 0.34, 0.28], zorder=5)
+    draw_rdkit_svg_on_axes(axB_mol, ROOT / "figures" / "structures" / "subtortin_a.svg", lw_scale=0.30)
+    axB.text(
+        0.53,
+        0.055,
+        "Subtortin A\n(JNP 2026)",
+        transform=axB.transAxes,
+        ha="center",
+        va="bottom",
+        fontsize=4.2,
+        color=SLATE_MUTE,
+        linespacing=1.05,
+        zorder=6,
+    )
+
+    axB.set_xlim(1979, 2027)
+    axB.set_ylim(0, 115)
     axB.set_yticks([0, 25, 50, 75, 100])
-    axB.set_yticklabels([f"{x}%" for x in [0, 25, 50, 75, 100]], fontsize=5.2)
-    axB.set_xlabel("Publication year", fontsize=5.6)
-    axB.set_ylabel("JNP articles cited (%)", fontsize=5.6)
-    axB.yaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    axB.set_yticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.1)
+    axB.set_xticks([1980, 1995, 2010, 2026])
+    axB.set_xticklabels(["1980", "1995", "2010", "2026"], fontsize=5.1)
+    axB.set_xlabel("Publication year", fontsize=5.4)
+    axB.set_ylabel("JNP refs in LOTUS / Crossref (%)", fontsize=5.2)
+    axB.yaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axB.set_axisbelow(True)
     tag_axis(
         axB,
         "B",
-        "JNP coverage in the commons",
-        f"{fmt(n['jnp_pairs'])} pairs in {fmt(n['jnp_refs'])} JNP articles ({n['jnp_pct']}%)",
-        x_tag=-0.22,
+        "J. Nat. Prod. coverage",
+        f"{fmt(n['jnp_pairs'])} pairs in {fmt(n['jnp_refs'])} refs ({n['jnp_pct']}%)",
+        x_tag=-0.26,
         y_title=1.16,
         y_sub=1.06,
     )
 
-    # Panel C: Top 10 journals in the commons
+    # Panel C: Top 10 journals
     axC = fig.add_subplot(gs[0, 2])
     j_rows = read_tsv("data/processed/export_journals.tsv")[:10][::-1]
     j_short = {
         "Phytochemistry": "Phytochemistry",
         "Journal of Natural Products": "J. Nat. Prod.",
         "Chemical & Pharmaceutical Bulletin": "Chem. Pharm. Bull.",
-        "Planta Medica": "Planta Med.",
+        "Planta Medica": "Planta Medica",
         "Chemistry of Natural Compounds": "Chem. Nat. Compd.",
+        "Journal of Asian Natural Products Research": "J. Asian Nat. Prod.",
+        "Natural Product Research": "Nat. Prod. Res.",
+        "Tetrahedron Letters": "Tetrahedron Lett.",
+        "Tetrahedron": "Tetrahedron",
         "Journal of Agricultural and Food Chemistry": "J. Agric. Food Chem.",
         "Biochemical Systematics and Ecology": "Biochem. Syst. Ecol.",
         "The Journal of essential oil research": "J. Essent. Oil Res.",
-        "Tetrahedron": "Tetrahedron",
         "The Journal of Antibiotics": "J. Antibiot.",
     }
     j_lbls = [j_short.get(r["journal"], r["journal"]) for r in j_rows]
-    j_pairs = [int(r["pairs"]) for r in j_rows]
+    j_vals = [int(r["pairs"]) for r in j_rows]
     j_refs = [int(r["references_"]) for r in j_rows]
-    j_cols = [WD_RED if r["journal"] == "Journal of Natural Products" else WD_BLUE for r in j_rows]
+    j_cols = [TOL_AMBER if r["journal"] == "Journal of Natural Products" else TOL_NAVY for r in j_rows]
 
-    y_c = np.arange(len(j_lbls))
-    axC.barh(y_c, j_pairs, height=0.60, color=j_cols)
-    for idx, (p_v, r_v) in enumerate(zip(j_pairs, j_refs)):
-        axC.text(p_v + 3500, idx, f"{p_v:,} ({r_v:,} refs)", va="center", ha="left", fontsize=4.9, color=INK)
-    axC.set_yticks(y_c)
-    axC.set_yticklabels(j_lbls, fontsize=5.2, fontstyle="italic")
-    axC.set_xlim(0, 285000)
+    y_j = np.arange(len(j_lbls))
+    axC.barh(y_j, j_vals, height=0.60, color=j_cols)
+    for idx, (pv, rv) in enumerate(zip(j_vals, j_refs, strict=True)):
+        axC.text(pv + 2500, idx, f"{pv:,} ({rv:,})", va="center", ha="left", fontsize=4.55, color=INK)
+    axC.set_yticks(y_j)
+    axC.set_yticklabels(j_lbls, fontsize=4.85, fontstyle="italic")
+    axC.set_xlim(0, 270000)
     axC.set_xticks([0, 75000, 150000])
-    axC.set_xticklabels(["0", "75,000", "150,000"], fontsize=5.2)
-    axC.set_xlabel("Referenced organism–structure pairs", fontsize=5.6)
-    axC.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    axC.set_xticklabels(["0", "75k", "150k"], fontsize=5.1)
+    axC.set_xlabel("Referenced pairs (articles in parentheses)", fontsize=5.4)
+    axC.xaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axC.set_axisbelow(True)
     tag_axis(
         axC,
         "C",
-        "Top 10 journals in the commons",
+        "Top 10 journals in LOTUS",
         f"Phytochemistry & JNP supply {n['top2_journal_pct']}% of pairs",
-        x_tag=-0.34,
+        x_tag=-0.42,
         y_title=1.16,
         y_sub=1.06,
     )
@@ -802,91 +835,74 @@ def build_figure5() -> None:
     save_figure(fig, "figure5_flow")
 
 
-# ---------------------------------------------------------------------------
-# Figure 6: Publication-time curation architecture & Cleveland dumbbell targets
-# ---------------------------------------------------------------------------
 def build_figure6() -> None:
+    """Create Figure 6: Closing the circle at publication time (A) and Paul Tol baseline-vs-target dumbbell (B)."""
     apply_style()
-    fig = plt.figure(figsize=(18.0 / 2.54, 8.8 / 2.54))
-    gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.16, 1.0], wspace=0.66)
+    fig = plt.figure(figsize=(18.0 / 2.54, 9.2 / 2.54))
+    gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.16, 1.0], wspace=0.70)
 
-    # ------------------------------------------------------------------
-    # Panel A: Clean 3-tier vertical architecture on white canvas
-    # (Full horizontal width for each stage -> zero text collisions)
-    # ------------------------------------------------------------------
+    # Panel A: Updated 3-tier pre-publication curation diagram
     axA = fig.add_subplot(gs[0, 0])
     axA.set_xlim(0, 10)
     axA.set_ylim(0, 10)
     axA.axis("off")
 
-    # Tier 1 (y = 6.95 .. 9.75): 2027 Author SI Spreadsheet
-    axA.plot([0.05, 9.95], [9.68, 9.68], color=WD_RED, lw=1.5, solid_capstyle="butt")
+    # Tier 1: Manuscript Table & Biological/ABS Metadata
+    axA.plot([0.05, 9.95], [9.68, 9.68], color=TOL_CRIMSON, lw=1.5, solid_capstyle="butt")
     axA.text(
-        0.05,
-        9.22,
-        "1. AUTHOR 2027 SI SPREADSHEET (SMILES + SOURCE ORGANISM)",
-        fontsize=4.8,
+        0.10,
+        9.44,
+        "1 · MANUSCRIPT TABLE & METADATA (+1 ORGANISM COLUMN)",
+        fontsize=5.0,
         fontweight="bold",
-        color=WD_RED,
-        va="center",
+        color=TOL_CRIMSON,
+        va="top",
     )
-
-    si_fields = [
-        ("name/smiles:", "1 (Subtortin A) \u00b7 CC(=O)O[C@@H]1...", WD_RED),
-        ("organism:", "Cortinarius subtortus \u2192 wd:Q10475342", WD_BLUE),
-        ("doi:", "10.1021/acs.jnatprod.6c00850 (pr:P248)", WD_BLUE),
-        ("context:", "dwc:PreservedSpecimen \u00b7 FAO:0000012 \u00b7 CHMO:0000591", WD_GREY),
+    row_fields = [
+        ("name / smiles:", "1 (Subtortin A) · CC(=O)O[C@@H]1... (JNP 2027 req.)", TOL_NAVY),
+        ("organism:", "+1 col · Cortinarius subtortus -> wd:Q10475342 (auth norm.)", TOL_CRIMSON),
+        ("doi:", "10.1021/acs.jnatprod.6c00850 (pr:P248)", TOL_NAVY),
+        ("context & ABS:", "collection_place · RO:0002454 host · PO / FAO · ABS permit", SLATE_MUTE),
     ]
-    for idx, (col_k, col_v, dot_c) in enumerate(si_fields):
-        yy = 8.58 - idx * 0.46
-        axA.scatter([0.16], [yy], color=dot_c, s=11, zorder=3)
-        axA.text(0.34, yy, col_k, fontsize=4.0, family="monospace", fontweight="bold", color=INK, va="center")
-        axA.text(2.24, yy, col_v, fontsize=3.95, color=WD_GREY, va="center")
+    for idx, (col_k, col_v, col_c) in enumerate(row_fields):
+        yy = 8.70 - idx * 0.45
+        axA.text(0.14, yy, col_k, fontsize=4.15, family="monospace", fontweight="bold", color=col_c, va="center")
+        axA.text(2.40, yy, col_v, fontsize=3.85, color=SLATE_MUTE, va="center")
+    axA.plot([0.05, 9.95], [6.88, 6.88], color="#E2E8F0", lw=0.5)
 
-    add_rdkit_svg_inset(
-        axA,
-        "subtortin_a",
-        bounds=(0.70, 0.70, 0.30, 0.24),
-        lw_scale=0.19,
-        box_facecolor=None,
-        box_edgecolor=None,
-    )
-
-    # Downward arrow Tier 1 -> Tier 2
     axA.annotate(
         "",
         xy=(5.0, 6.26),
-        xytext=(5.0, 6.82),
+        xytext=(5.0, 6.84),
         arrowprops=dict(arrowstyle="-|>,head_length=0.24,head_width=0.15", color=TOL_AMBER, lw=0.95),
     )
 
-    # Tier 2 (y = 3.35 .. 6.22): Pre-submission audit (`lotus curate`)
+    # Tier 2: Pre-Submission Validation via lotus curate
     axA.plot([0.05, 9.95], [6.18, 6.18], color=TOL_AMBER, lw=1.5, solid_capstyle="butt")
     axA.text(
-        0.05,
-        5.74,
-        "2. PRE-SUBMISSION AUDIT \u00b7 lotus curate (WASM & CLI, NO --apply)",
-        fontsize=4.8,
+        0.10,
+        5.94,
+        "2 · PRE-SUBMISSION CHECK (lotus curate CLI & web)",
+        fontsize=5.0,
         fontweight="bold",
-        color=INK,
-        va="center",
+        color=TOL_AMBER,
+        va="top",
     )
     axA.text(
-        0.05,
-        5.26,
-        "SMILES \u2192 InChIKey (P235) \u00b7 Taxon + 4-switch synonyms (P225/P1843) \u00b7 DOI (P356)",
-        fontsize=4.0,
-        color=WD_GREY,
+        0.14,
+        5.32,
+        "Strips authorities & ranks; resolves via QLever / Wikidata & RDKit",
+        fontsize=4.15,
+        color=SLATE_MUTE,
         va="center",
     )
-
     states = [
-        ("existing_complete", f"{n['curate_complete']}/{n['curate_rows']} JNP demo", WD_GREEN),
-        ("existing_updates", "add P703 / P248", WD_BLUE),
-        ("new_compound", "mint item + P235", "#996600"),
-        ("pending_deps", "await taxon QID", WD_GREY),
-        ("not_checked", "offline (--offline)", WD_GREY),
-        ("error", "halted safely", WD_RED),
+        ("existing_complete", f"{n['curate_complete']}/{n['curate_rows']} JNP pilot", TOL_TEAL),
+        ("existing_updates", "add P703 / P248", TOL_NAVY),
+        ("new_compound", "QuickStatements V1", TOL_AMBER),
+        ("pending_dependencies", "await taxon QID", SLATE_MUTE),
+        ("not_checked", "offline (--offline)", SLATE_MUTE),
+        ("error", "halted safely", TOL_CRIMSON),
     ]
     for idx, (st_code, st_desc, st_col) in enumerate(states):
         col_idx = idx % 3
@@ -894,178 +910,180 @@ def build_figure6() -> None:
         xx = 0.16 + col_idx * 3.32
         yy = 4.55 - row_idx * 0.68
         axA.scatter([xx], [yy], color=st_col, s=11, zorder=3)
-        axA.text(xx + 0.18, yy + 0.08, st_code, fontsize=3.9, family="monospace", fontweight="bold", color=st_col, va="center")
-        axA.text(xx + 0.18, yy - 0.18, st_desc, fontsize=3.7, color=WD_GREY, va="center")
+        axA.text(xx + 0.18, yy + 0.08, st_code, fontsize=3.5, family="monospace", fontweight="bold", color=st_col, va="center")
+        axA.text(xx + 0.18, yy - 0.18, st_desc, fontsize=3.7, color=SLATE_MUTE, va="center")
 
-    # Downward arrow Tier 2 -> Tier 3
     axA.annotate(
         "",
         xy=(5.0, 2.76),
         xytext=(5.0, 3.32),
-        arrowprops=dict(arrowstyle="-|>,head_length=0.24,head_width=0.15", color=WD_GREEN, lw=0.95),
+        arrowprops=dict(arrowstyle="-|>,head_length=0.24,head_width=0.15", color=TOL_TEAL, lw=0.95),
     )
 
-    # Tier 3 (y = 0.05 .. 2.72): Day-One Linked Reuse across 5 Doors
-    axA.plot([0.05, 9.95], [2.68, 2.68], color=WD_GREEN, lw=1.5, solid_capstyle="butt")
+    # Tier 3: Day-One Linked Reuse
+    axA.plot([0.05, 9.95], [2.68, 2.68], color=TOL_TEAL, lw=1.5, solid_capstyle="butt")
     axA.text(
-        0.05,
-        2.24,
-        "3. DAY-ONE LINKED COMMONS \u00b7 Compound (P235) \u2192 P703 \u2192 Taxon \u2192 P248 \u2192 DOI",
-        fontsize=4.65,
+        0.10,
+        2.44,
+        "3 · DAY-ONE LINKED REUSE (zero manual literature re-keying)",
+        fontsize=5.0,
         fontweight="bold",
-        color=WD_GREEN,
-        va="center",
+        color=TOL_TEAL,
+        va="top",
     )
-
-    doors_out = [
-        ("LOTUS Explorer", "4-switch search & RDF", WD_GREEN, 0.05, 1.58),
-        ("PubChem Sec. 13", f"{s['pubchem_annotations']} synced links", WD_BLUE, 3.45, 1.58),
-        ("NP Graphs & MS", "ENPKG, METRIN, TIS", WD_GREEN, 6.85, 1.58),
-        ("Direct SPARQL", "QLever & WDQS endpoints", WD_GREY, 0.05, 0.82),
-        ("SPARQL Catalogue", f"{n['catalogue_total']} SHACL templates", WD_RED, 3.45, 0.82),
-        ("Living Curation", "revisions P2241 & P1843", TOL_AMBER, 6.85, 0.82),
+    dests = [
+        ("LOTUS Explorer", "Taxon, structure & RDF", TOL_TEAL, 0.05, 1.58),
+        ("PubChem Sec. 13", f"{s['pubchem_annotations']} synced links", TOL_NAVY, 3.45, 1.58),
+        ("NP Graphs & MS", "ENPKG, METRIN, TIS", TOL_TEAL, 6.85, 1.58),
+        ("QLever SPARQL", f"{n['sparql_ttl_total']} executable .ttl", TOL_CRIMSON, 0.05, 0.82),
+        ("Clinical & Ethno", f"{n['clin_who_drugs']} WHO · {fmt(n['ethno_taxa_total'])} ethno", TOL_BLUE, 3.45, 0.82),
+        ("Living Curation", "P2241 & P1843 history", TOL_AMBER, 6.85, 0.82),
     ]
-    for d_title, d_sub, d_col, xx, yy in doors_out:
-        axA.plot([xx, xx], [yy - 0.24, yy + 0.24], color=d_col, lw=1.4)
-        axA.text(xx + 0.16, yy + 0.10, d_title, fontsize=4.1, fontweight="bold", color=INK, va="center")
-        axA.text(xx + 0.16, yy - 0.15, d_sub, fontsize=3.7, color=WD_GREY, va="center")
+    for d_title, d_sub, d_col, xx, yy in dests:
+        axA.plot([xx, xx], [yy - 0.22, yy + 0.24], color=d_col, lw=1.6, solid_capstyle="butt")
+        axA.text(xx + 0.16, yy + 0.12, d_title, fontsize=4.2, fontweight="bold", color=INK, va="center")
+        axA.text(xx + 0.16, yy - 0.15, d_sub, fontsize=3.7, color=SLATE_MUTE, va="center")
 
     axA.text(
-        0.05,
-        0.15,
-        "Iterative reuse: powers next isolation & dereplication campaign across the tree of life",
-        ha="left",
+        5.0,
+        0.18,
+        "SI tables and checklists validate via public APIs before publication",
+        ha="center",
         va="center",
-        fontsize=4.0,
+        fontsize=4.2,
         fontweight="bold",
-        color=WD_BLUE,
+        color=TOL_NAVY,
+        bbox=dict(boxstyle="round,pad=0.22", facecolor=TINT_NAVY, edgecolor=TOL_NAVY, linewidth=0.5),
     )
-
     tag_axis(
         axA,
         "A",
-        "From 2027 Supporting Information to the four doors",
-        "Pre-submission validation (lotus curate) and day-one linked open data propagation",
-        x_tag=-0.06,
+        "Closing the circle at publication time",
+        "Submission-time verification replaces post-hoc text & PDF extraction",
+        x_tag=-0.08,
         y_title=1.12,
         y_sub=1.04,
     )
 
-    # ------------------------------------------------------------------
-    # Panel B: 2026 Empirical Baseline vs. 2030 Target (Cleveland dumbbell plot)
-    # ------------------------------------------------------------------
+    # Panel B: Baseline vs 2030 targets (Paul Tol Rose -> Paul Tol Navy dumbbell, zero red-green)
     axB = fig.add_subplot(gs[0, 1])
     metrics_lbl = [
-        "Recent JNP articles\nin commons (2023–2026)",
-        "Occurrences with any\ncontext qualifier",
+        "Recent JNP articles\nin commons (2023-26)",
+        "Biological qualifiers\n(excl. P2241 depr.)",
         "Vascular plant species\nchemically represented",
-        "Fungi & bacteria species\nchemically represented",
-        "Compounds with full\n3D stereochemistry",
+        "Fungi & bacteria spp.\nchemically represented",
+        "Defined P235 stereo\nlayers (non-UHFF)",
     ][::-1]
-    base_pct = [float(x) for x in (n["jnp_cov_2326"], n["qual_pct"], n["plant_pct"], n["fungi_bacteria_pct"], n["iso_pct"])][::-1]
+    base_pct = [
+        float(x)
+        for x in (
+            n["jnp_cov_2326"],
+            n["qual_non_deprecation_pct"],
+            n["plant_pct"],
+            n["fungi_bacteria_pct"],
+            n["iso_pct"],
+        )
+    ][::-1]
     targ_pct = [90.0, 50.0, 15.0, 10.0, 95.0][::-1]
     base_short = [
         f"{n['jnp_cov_2326']}% ({n['jnp_refs_2326']}/{fmt(n['jnp_articles_2326'])})",
-        f"{n['qual_pct']}% ({n['qual_statements']} pairs)",
+        f"{n['qual_non_deprecation_pct']}% ({n['qual_non_deprecation']} ctx; +{n['qual_deprecation']} depr.)",
         f"{n['plant_pct']}% ({fmt(n['plant_investigated'])} spp.)",
         f"{n['fungi_bacteria_pct']}% ({fmt(int(n['fungi_inv']) + int(n['bacteria_inv']))} spp.)",
-        f"{n['iso_pct']}% ({fmt(n['iso_compounds'])} cpds)",
+        f"{n['iso_pct']}% ({n['uhfffaoysa_pct']}% planar)",
     ][::-1]
     targ_short = [
         ">90% (automated SI)",
-        ">50% (organ column)",
+        ">50% (organ / host / ABS)",
         ">15% (+known cpds)",
         ">10% (+NP Atlas/GNPS)",
-        ">95% (isomeric SMILES)",
+        ">95% (non-UHFF stereo)",
     ][::-1]
 
     y_pos = np.arange(len(metrics_lbl))
     for idx in range(len(metrics_lbl)):
         b_val = base_pct[idx]
         t_val = targ_pct[idx]
-        # Full 0-100% subtle background track
-        axB.plot([0, 100], [idx, idx], color="#F0F0F0", lw=2.5, solid_capstyle="round", zorder=1)
-        # Active connecting segment / arrow from 2026 baseline to 2030 target
+        axB.plot([0, 100], [idx, idx], color="#EDF2F7", lw=2.5, solid_capstyle="round", zorder=1)
         if t_val - b_val > 12.0:
             axB.annotate(
                 "",
                 xy=(t_val - 2.0, idx),
                 xytext=(b_val + 2.0, idx),
-                arrowprops=dict(arrowstyle="-|>,head_length=0.22,head_width=0.13", color=WD_GREEN, lw=1.25),
+                arrowprops=dict(arrowstyle="-|>,head_length=0.22,head_width=0.13", color=TOL_TEAL, lw=1.25),
                 zorder=2,
             )
         else:
-            axB.plot([b_val, t_val], [idx, idx], color=WD_GREEN, lw=1.25, zorder=2)
-        axB.scatter([b_val], [idx], color=WD_RED, edgecolor="white", linewidth=0.55, s=30, zorder=4)
-        axB.scatter([t_val], [idx], color=WD_GREEN, edgecolor="white", linewidth=0.55, s=34, zorder=4)
+            axB.plot([b_val, t_val], [idx, idx], color=TOL_TEAL, lw=1.25, zorder=2)
+        axB.scatter([b_val], [idx], color=TOL_ROSE, edgecolor=INK, linewidth=0.45, s=32, zorder=4)
+        axB.scatter([t_val], [idx], color=TOL_NAVY, edgecolor="white", linewidth=0.55, s=36, zorder=4)
 
-        # Clean label placement above/beside the dots
+        b_ha = "left" if b_val < 50 else "right"
+        b_dx = 3.0 if b_val < 50 else -3.0
+        b_dy = 0.25
         axB.text(
-            b_val,
-            idx + 0.24,
+            b_val + b_dx,
+            idx + b_dy,
             base_short[idx],
-            ha="left" if b_val < 50 else "right",
-            va="bottom",
-            fontsize=4.65,
-            fontweight="bold",
-            color=WD_RED,
-        )
-        axB.text(
-            t_val + 3.0,
-            idx - 0.02,
-            targ_short[idx],
-            ha="left",
+            ha=b_ha,
             va="center",
-            fontsize=4.75,
+            fontsize=4.4,
             fontweight="bold",
-            color=WD_GREEN,
+            color=TOL_CRIMSON,
+        )
+        t_ha = "left"
+        t_dx = 3.2
+        t_dy = -0.22
+        axB.text(
+            t_val + t_dx,
+            idx + t_dy,
+            targ_short[idx],
+            ha=t_ha,
+            va="center",
+            fontsize=4.5,
+            fontweight="bold",
+            color=TOL_NAVY,
         )
 
     axB.set_yticks(y_pos)
-    axB.set_yticklabels(metrics_lbl, fontsize=5.2, fontweight="bold")
-    axB.set_xlim(-4, 168)
-    axB.set_ylim(-0.45, len(metrics_lbl) - 0.35)
+    axB.set_yticklabels(metrics_lbl, fontsize=5.0, fontweight="bold")
+    axB.set_xlim(-4, 172)
+    axB.set_ylim(-0.48, len(metrics_lbl) - 0.32)
     axB.set_xticks([0, 25, 50, 75, 100])
-    axB.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.4)
-    axB.set_xlabel("Coverage / completeness (%)", fontsize=5.6)
-    axB.xaxis.grid(True, color="#EBEBEB", linewidth=0.45)
+    axB.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=5.2)
+    axB.set_xlabel("Coverage / completeness (%)", fontsize=5.5)
+    axB.xaxis.grid(True, color="#E2E8F0", linewidth=0.45)
     axB.set_axisbelow(True)
     axB.legend(
         handles=[
             Line2D(
-                [0],
-                [0],
-                marker="o",
-                color="none",
-                markerfacecolor=WD_RED,
-                markeredgecolor="none",
-                markersize=5.5,
-                label="2026 empirical baseline",
+                [0], [0], marker="o", color="none", markerfacecolor=TOL_ROSE, markeredgecolor=INK, markersize=5.2, label="2026 baseline"
             ),
             Line2D(
                 [0],
                 [0],
                 marker="o",
                 color="none",
-                markerfacecolor=WD_GREEN,
-                markeredgecolor="none",
-                markersize=5.5,
-                label="2030 target with SI deposition",
+                markerfacecolor=TOL_NAVY,
+                markeredgecolor="white",
+                markersize=5.2,
+                label="2030 community target",
             ),
         ],
         loc="upper center",
-        bbox_to_anchor=(0.45, -0.18),
+        bbox_to_anchor=(0.40, -0.14),
         ncol=2,
         frameon=False,
-        fontsize=5.2,
+        fontsize=5.0,
         handletextpad=0.3,
+        columnspacing=1.0,
     )
     tag_axis(
         axB,
         "B",
         "Measured 2026 baseline vs. 2030 targets",
         "Five bottlenecks resolved by publication-time SI deposition",
-        x_tag=-0.48,
+        x_tag=-0.52,
         y_title=1.12,
         y_sub=1.04,
     )

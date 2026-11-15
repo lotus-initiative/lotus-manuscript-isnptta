@@ -1,0 +1,23 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:09_species_fungi a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Species of fungi (Q764) in Wikidata vs. species with >=1 compound occurrence."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+SELECT (COUNT(DISTINCT ?sp) AS ?species) (COUNT(DISTINCT ?spc) AS ?investigated) WHERE {
+  ?sp wdt:P171+ wd:Q764 ; wdt:P105 wd:Q7432 .
+  OPTIONAL { ?c wdt:P703 ?sp . ?c wdt:P235 ?ik . BIND(?sp AS ?spc) }
+}
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "fungi, species coverage" ;
+    dc:creator "LOTUS Contributors" .

@@ -81,6 +81,8 @@ stereocenter = "stereocenter"
 stereocenters = "stereocenters"
 chemotaxonomy = "chemotaxonomy"
 chemotaxonomic = "chemotaxonomic"
+LOD = "LOD"
+lod = "lod"
 
 [files]
 extend-exclude = [

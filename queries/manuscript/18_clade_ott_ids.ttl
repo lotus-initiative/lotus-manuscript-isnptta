@@ -1,0 +1,26 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:18_clade_ott_ids a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Wikidata taxon items and Open Tree of Life identifiers (P9157) for the 96 phylogenetic clades in Figure 1."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+SELECT DISTINCT ?name ?clade ?ott WHERE {
+  VALUES ?name { "Chlorophyta" "Rhodophyta" "Phaeophyceae" "Bacillariophyta" "Dinophyceae" "Marchantiophyta" "Bryophyta" "Lycopodiopsida" "Polypodiopsida" "Cycadophyta" "Ginkgophyta" "Gnetophyta" "Pinaceae" "Podocarpaceae" "Cupressaceae" "Taxaceae" "Schisandraceae" "Piperaceae" "Aristolochiaceae" "Lauraceae" "Annonaceae" "Orchidaceae" "Amaryllidaceae" "Asparagaceae" "Zingiberaceae" "Poaceae" "Cyperaceae" "Papaveraceae" "Menispermaceae" "Berberidaceae" "Ranunculaceae" "Crassulaceae" "Polygonaceae" "Amaranthaceae" "Fabaceae" "Rosaceae" "Moraceae" "Cucurbitaceae" "Celastraceae" "Euphorbiaceae" "Clusiaceae" "Hypericaceae" "Salicaceae" "Myrtaceae" "Rutaceae" "Meliaceae" "Anacardiaceae" "Malvaceae" "Brassicaceae" "Ericaceae" "Rubiaceae" "Gentianaceae" "Apocynaceae" "Boraginaceae" "Solanaceae" "Oleaceae" "Plantaginaceae" "Lamiaceae" "Apiaceae" "Araliaceae" "Asteraceae" "Mucoromycota" "Saccharomycetales" "Pezizales" "Lecanorales" "Helotiales" "Pleosporales" "Eurotiales" "Hypocreales" "Xylariales" "Sordariales" "Agaricales" "Polyporales" "Russulales" "Boletales" "Porifera" "Cnidaria" "Mollusca" "Nematoda" "Insecta" "Crustacea" "Echinodermata" "Tunicata" "Actinopterygii" "Amphibia" "Mammalia" "Streptomycetaceae" "Micromonosporaceae" "Cyanophyceae" "Bacillota" "Myxococcales" "Gammaproteobacteria" "Alphaproteobacteria" "Betaproteobacteria" "Bacteroidota" "Archaea" }
+  ?clade wdt:P225 ?name ;
+         wdt:P31 wd:Q16521 .
+  OPTIONAL { ?clade wdt:P9157 ?ott . }
+}
+ORDER BY ?name
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "taxonomy, open tree of life, phylogeny" ;
+    dc:creator "LOTUS Contributors" .

@@ -1,3 +1,3 @@
-rank	smiles	inchikey	reason	reference
-deprecated	C/C(C)=C\CC/C(C)=C/CC1=C2[C@]3(O[H])[C@@]([C@]4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])[C@@](C(C)=CC4)([H])C[C@]3([H])C(C)(C)O2	GBKDFEWPGPDDBU-HPEFMPOCSA-N	Q116482192	Q104685706
-normal	C/C(C)=C/CC1=C2[C@]3(O[H])[C@@]([C@]4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])[C@@](C(C)=CC4)([H])C[C@]3([H])[C@](CC/C=C(C)/C)(C)O2	BYCBKRGQDGTNSG-GEAJLEHFSA-N		Q116482433
+?smiles	?rank	?reason	?ref
+"C/C(C)=C/CC1=C2[C@]3(O[H])[C@@]([C@]4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])[C@@](C(C)=CC4)([H])C[C@]3([H])[C@](CC/C=C(C)/C)(C)O2"	<http://wikiba.se/ontology#NormalRank>		<http://www.wikidata.org/entity/Q116482433>
+"C/C(C)=C\CC/C(C)=C/CC1=C2[C@]3(O[H])[C@@]([C@]4(C/C=C(C)/CC/C=C(C)/C)C1=O)(O[H])[C@@](C(C)=CC4)([H])C[C@]3([H])C(C)(C)O2"	<http://wikiba.se/ontology#DeprecatedRank>	<http://www.wikidata.org/entity/Q116482192>	<http://www.wikidata.org/entity/Q104685706>

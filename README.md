@@ -27,7 +27,7 @@ The article measures the LOTUS natural products occurrence data on Wikidata, pre
 4. Optional, only for `./mk data`: the `lotus` command-line tool, used to re-export all occurrence triplets from Wikidata.
 
    ```bash
-   cargo install --git https://github.com/lotus-initiative/lotus-explore-rs lotus-cli
+   cargo install --git https://github.com/lotusnprod/lotus-explore-rs lotus-cli
    ```
 
 ## Building
@@ -63,18 +63,18 @@ Generated files are committed so that collaborators and the editor can read the 
 | A number used in the text or a figure | `scripts/compute_numbers.py` | `data/processed/numbers.json`, `data/processed/numbers_summary.tsv` | `./mk numbers`, then `./mk` |
 | A reference with a DOI | append the DOI to `bib/dois.txt` | `bib/references.bib`, `bib/keys.tsv` | `./mk bib && ./mk pdf` |
 | A reference without a DOI | `bib/manual.bib` | `bib/references.bib` | `./mk bib && ./mk pdf` |
-| Figure 1 | `scripts/showcase.py` | `figures/figure1_gallery.*` | `./mk figs && ./mk pdf` |
-| Figures 2 to 6 | `scripts/figures.py` | `figures/figure2_doors.*` to `figures/figure6_circle.*` | `./mk figs && ./mk pdf` |
+| Figures 1 and 2 | `scripts/showcase.py` | `figures/figure1_gallery.*`, `figures/figure2_links.*` | `./mk figs && ./mk pdf` |
+| Figures 3 to 6 | `scripts/figures.py` | `figures/figure3_generations.*` to `figures/figure6_circle.*` | `./mk figs && ./mk pdf` |
 | Figure S1 | `scripts/si_figure_timeline.py`, `data/raw/timeline.tsv` | `figures/figureS1_timeline.*` | `./mk figs && ./mk pdf` |
 | TOC graphic | `scripts/toc.py` | `toc/toc.*` | `./mk figs` |
 | Structure depictions | `scripts/depict_structures.py` | `figures/structures/*` | `./mk structures` |
 | Colors | `scripts/palette.py` | none | `./mk figs && ./mk pdf` |
 | Summaries of the Wikidata export | `scripts/summarise_export.sql`, `scripts/gallery.sql`, `scripts/summarise_export.py` | `data/processed/*.tsv` | `./mk summarise`, then `./mk` |
-| SPARQL queries | `queries/*.rq`, `queries/gallery/*.rq`, `scripts/fetch_sparql.py` | `data/raw/*.tsv`, `data/raw/gallery_*.tsv` | `./mk data`, then `./mk` |
+| SPARQL queries | `queries/manuscript/*.ttl`, `queries/gallery/*.ttl`, `scripts/fetch_sparql.py` | `data/raw/*.tsv`, `data/raw/gallery_*.tsv` | `./mk data`, then `./mk` |
 | External counts or the structure-recovery benchmark | `scripts/fetch_external.py`, `scripts/benchmark_structure_recovery.py` | `data/raw/service_counts.tsv`, `data/raw/crossref_jnp_articles_by_year.tsv`, `data/raw/structure_recovery_*.tsv` | `./mk external`, then `./mk` |
 | The `lotus curate` result for the SI example | run `lotus curate si/jnp_example_2027_submission.tsv --format tsv` | `data/raw/lotus_curate_si_example.tsv`; update `lotus_curate_si_example_meta.tsv` by hand | `./mk numbers`, then `./mk` |
 
-`queries/gallery/quillaja_by_taxon.rq` and `piperine_by_taxon.rq` are written by `scripts/fetch_sparql.py` from the similarity search results. Do not edit them by hand.
+All manuscript and gallery queries are stored as SHACL-annotated Turtle (`.ttl`) files in `queries/manuscript/` and `queries/gallery/` and executed against QLever (`https://qlever.dev/api/wikidata`).
 
 ## Writing in `manuscript.qmd`
 
@@ -116,7 +116,7 @@ uvx pre-commit install
 |---|---|
 | `manuscript.qmd` | Manuscript source (ACS `achemso`, journal `jnprdf`) |
 | `si/` | Supporting Information source, the 2027 template, the worked 12-row example and the editorial proposal |
-| `queries/`, `queries/gallery/` | SPARQL queries (QLever Wikidata endpoint and IDSM Sachem) |
+| `queries/manuscript/`, `queries/gallery/` | 43 executable SPARQL `.ttl` files targeting the QLever Wikidata endpoint (plus IDSM Sachem similarity lookup in `fetch_sparql.py`) |
 | `data/raw/` | Query results, external counts, benchmark results, and logs of query hashes (`_provenance.tsv`) and timings (`_gallery_timing.tsv`, `_gallery_similarity.tsv`) |
 | `data/processed/` | DuckDB summaries, `numbers.json`, CiTO annotations |
 | `scripts/` | All Python and SQL; `mk` calls these |
@@ -127,7 +127,7 @@ uvx pre-commit install
 | `_extensions/acs/` | Quarto ACS format with vendored `achemso.cls` |
 | `_extensions/cito/` | Lua filter that resolves `@cito_property:Key` citations and writes `cito_annotations.tsv` |
 
-Figures use the Wikidata brand colors (`#990000`, `#339966`, `#006699`, `#484848`), one Paul Tol accent (`#DDAA33`) and Fabio Crameri's `cmcrameri` colormaps. All are defined in `scripts/palette.py`.
+Figures follow a strict three-tier color system in `scripts/palette.py`: Fabio Crameri's `cmcrameri` colormaps for continuous or ordered data, Paul Tol's `Tol2021` palette for categorical series, and a `microshades`-adapted NPClassifier hierarchy palette.
 
 ## Known gaps
 
@@ -136,7 +136,7 @@ Figures use the Wikidata brand colors (`#990000`, `#339966`, `#006699`, `#484848
 - **Benchmark error tracking.** The committed structure-recovery results were produced before the benchmark distinguished network errors from misses. Rerun `./mk external` to obtain results with per-tool error columns.
 - **Tool versions.** The committed benchmark run did not record service versions. `data/raw/structure_recovery_versions.tsv` gives ChEMBL 37, inferred from ChEMBL's release date (2026-05-01) and the commit date of the results (2026-11-04). OPSIN, CIR, PubChem and the DECIMER service do not report a version. Future runs of `./mk external` write this file themselves.
 - **`lotus curate` is slow and occasionally flaky.** The archived run (`data/raw/lotus_curate_si_example.tsv`, metadata alongside) took about 3 minutes for 12 rows, almost all of it waiting on remote services. An earlier run the same day returned transient errors for 3 rows that resolved on retry.
-- **Literal numbers.** A few numbers in the prose have no source in `data/` and are typed by hand: 818,120 vernacular statements, the 475 KB bundle size, the taxon counts (3, 216, 246) in the genus example, and the 26 and 8 compounds in the bioactivity example. The SI has no inline metrics; tests compare its hand-written counts with the data.
+- **Supporting Information metrics.** The SI prose uses plain numbers rather than Quarto inline metrics; `tests/test_si_table.py` pins its CiTO and query table counts directly against `data/processed/cito_annotations.tsv` and `queries/`.
 
 ## Before submission
 
@@ -147,4 +147,3 @@ Open items are marked `\textbf{[TODO: ...]}` in `manuscript.qmd`. `./mk check` i
 3. Confirm the competing financial interest statement.
 4. Insert grant numbers and acknowledgments.
 5. Confirm the list of coding and language-model tools and versions (Experimental Section and Acknowledgement).
-6. Remove the editor-preview watermarks from `manuscript.qmd` and `si/supporting_information.qmd`.

@@ -1,0 +1,2602 @@
+ord	clade_id	pathway	bin_label	palette_key	shade_idx	compound_count
+1	Chlorophyta	Terpenoids	Sesquiterpenoids	cvd_green	0	43
+1	Chlorophyta	Terpenoids	Diterpenoids	cvd_green	1	63
+1	Chlorophyta	Terpenoids	Triterpenoids	cvd_green	2	53
+1	Chlorophyta	Terpenoids	Steroids	cvd_green	3	89
+1	Chlorophyta	Terpenoids	Terpenoids (other)	cvd_green	4	155
+1	Chlorophyta	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1
+1	Chlorophyta	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	22
+1	Chlorophyta	Alkaloids	Tryptophan alkaloids	cvd_blue	0	13
+1	Chlorophyta	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+1	Chlorophyta	Alkaloids	Ornithine alkaloids	cvd_blue	3	3
+1	Chlorophyta	Alkaloids	Alkaloids (other)	cvd_blue	4	27
+1	Chlorophyta	Polyketides	Linear polyketides	cvd_orange	2	11
+1	Chlorophyta	Polyketides	Aromatic polyketides	cvd_orange	3	3
+1	Chlorophyta	Polyketides	Polyketides (other)	cvd_orange	4	17
+1	Chlorophyta	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	11
+1	Chlorophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	33
+1	Chlorophyta	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+1	Chlorophyta	Fatty acids	Fatty acyls	orange	0	29
+1	Chlorophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	57
+1	Chlorophyta	Fatty acids	Fatty esters	orange	2	11
+1	Chlorophyta	Fatty acids	Sphingolipids	orange	3	2
+1	Chlorophyta	Fatty acids	Fatty acids (other)	orange	4	35
+1	Chlorophyta	Carbohydrates	Saccharides	purple	0	20
+1	Chlorophyta	Carbohydrates	Nucleosides	purple	1	8
+1	Chlorophyta	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+1	Chlorophyta	Carbohydrates	Carbohydrates (other)	purple	4	2
+1	Chlorophyta	Unclassified	Unclassified	cvd_gray	2	20
+2	Rhodophyta	Terpenoids	Sesquiterpenoids	cvd_green	0	556
+2	Rhodophyta	Terpenoids	Diterpenoids	cvd_green	1	231
+2	Rhodophyta	Terpenoids	Triterpenoids	cvd_green	2	2
+2	Rhodophyta	Terpenoids	Steroids	cvd_green	3	95
+2	Rhodophyta	Terpenoids	Terpenoids (other)	cvd_green	4	364
+2	Rhodophyta	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	4
+2	Rhodophyta	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	8
+2	Rhodophyta	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	82
+2	Rhodophyta	Alkaloids	Tryptophan alkaloids	cvd_blue	0	34
+2	Rhodophyta	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+2	Rhodophyta	Alkaloids	Ornithine alkaloids	cvd_blue	3	11
+2	Rhodophyta	Alkaloids	Alkaloids (other)	cvd_blue	4	57
+2	Rhodophyta	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	4
+2	Rhodophyta	Polyketides	Macrolides	cvd_orange	1	13
+2	Rhodophyta	Polyketides	Linear polyketides	cvd_orange	2	24
+2	Rhodophyta	Polyketides	Aromatic polyketides	cvd_orange	3	12
+2	Rhodophyta	Polyketides	Polyketides (other)	cvd_orange	4	161
+2	Rhodophyta	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	8
+2	Rhodophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	36
+2	Rhodophyta	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+2	Rhodophyta	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+2	Rhodophyta	Fatty acids	Fatty acyls	orange	0	141
+2	Rhodophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	76
+2	Rhodophyta	Fatty acids	Fatty esters	orange	2	13
+2	Rhodophyta	Fatty acids	Sphingolipids	orange	3	8
+2	Rhodophyta	Fatty acids	Fatty acids (other)	orange	4	150
+2	Rhodophyta	Carbohydrates	Saccharides	purple	0	31
+2	Rhodophyta	Carbohydrates	Nucleosides	purple	1	2
+2	Rhodophyta	Carbohydrates	Polyols	purple	2	4
+2	Rhodophyta	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+2	Rhodophyta	Carbohydrates	Carbohydrates (other)	purple	4	7
+2	Rhodophyta	Unclassified	Unclassified	cvd_gray	2	240
+3	Phaeophyceae	Terpenoids	Sesquiterpenoids	cvd_green	0	117
+3	Phaeophyceae	Terpenoids	Diterpenoids	cvd_green	1	389
+3	Phaeophyceae	Terpenoids	Triterpenoids	cvd_green	2	13
+3	Phaeophyceae	Terpenoids	Steroids	cvd_green	3	48
+3	Phaeophyceae	Terpenoids	Terpenoids (other)	cvd_green	4	365
+3	Phaeophyceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	3
+3	Phaeophyceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	5
+3	Phaeophyceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+3	Phaeophyceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	28
+3	Phaeophyceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+3	Phaeophyceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	3
+3	Phaeophyceae	Alkaloids	Alkaloids (other)	cvd_blue	4	11
+3	Phaeophyceae	Polyketides	Aromatic polyketides	cvd_orange	3	27
+3	Phaeophyceae	Polyketides	Polyketides (other)	cvd_orange	4	347
+3	Phaeophyceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+3	Phaeophyceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	16
+3	Phaeophyceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	2
+3	Phaeophyceae	Fatty acids	Fatty acyls	orange	0	89
+3	Phaeophyceae	Fatty acids	Fatty Acids and Conjugates	orange	1	18
+3	Phaeophyceae	Fatty acids	Fatty esters	orange	2	7
+3	Phaeophyceae	Fatty acids	Fatty acids (other)	orange	4	51
+3	Phaeophyceae	Carbohydrates	Saccharides	purple	0	27
+3	Phaeophyceae	Carbohydrates	Nucleosides	purple	1	2
+3	Phaeophyceae	Carbohydrates	Polyols	purple	2	1
+3	Phaeophyceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+3	Phaeophyceae	Carbohydrates	Carbohydrates (other)	purple	4	3
+3	Phaeophyceae	Unclassified	Unclassified	cvd_gray	2	46
+4	Bacillariophyta	Terpenoids	Sesquiterpenoids	cvd_green	0	1
+4	Bacillariophyta	Terpenoids	Diterpenoids	cvd_green	1	7
+4	Bacillariophyta	Terpenoids	Triterpenoids	cvd_green	2	14
+4	Bacillariophyta	Terpenoids	Steroids	cvd_green	3	8
+4	Bacillariophyta	Terpenoids	Terpenoids (other)	cvd_green	4	19
+4	Bacillariophyta	Polyketides	Polyketides (other)	cvd_orange	4	4
+4	Bacillariophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	1
+4	Bacillariophyta	Fatty acids	Fatty acyls	orange	0	12
+4	Bacillariophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	8
+4	Bacillariophyta	Fatty acids	Fatty acids (other)	orange	4	11
+4	Bacillariophyta	Unclassified	Unclassified	cvd_gray	2	3
+5	Dinophyceae	Terpenoids	Sesquiterpenoids	cvd_green	0	9
+5	Dinophyceae	Terpenoids	Diterpenoids	cvd_green	1	7
+5	Dinophyceae	Terpenoids	Triterpenoids	cvd_green	2	2
+5	Dinophyceae	Terpenoids	Steroids	cvd_green	3	45
+5	Dinophyceae	Terpenoids	Terpenoids (other)	cvd_green	4	29
+5	Dinophyceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	5
+5	Dinophyceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	1
+5	Dinophyceae	Alkaloids	Alkaloids (other)	cvd_blue	4	24
+5	Dinophyceae	Polyketides	Macrolides	cvd_orange	1	20
+5	Dinophyceae	Polyketides	Linear polyketides	cvd_orange	2	28
+5	Dinophyceae	Polyketides	Polyketides (other)	cvd_orange	4	120
+5	Dinophyceae	Fatty acids	Fatty acyls	orange	0	16
+5	Dinophyceae	Fatty acids	Fatty Acids and Conjugates	orange	1	8
+5	Dinophyceae	Fatty acids	Fatty esters	orange	2	2
+5	Dinophyceae	Fatty acids	Sphingolipids	orange	3	4
+5	Dinophyceae	Fatty acids	Fatty acids (other)	orange	4	5
+5	Dinophyceae	Unclassified	Unclassified	cvd_gray	2	15
+6	Marchantiophyta	Terpenoids	Sesquiterpenoids	cvd_green	0	993
+6	Marchantiophyta	Terpenoids	Diterpenoids	cvd_green	1	424
+6	Marchantiophyta	Terpenoids	Triterpenoids	cvd_green	2	37
+6	Marchantiophyta	Terpenoids	Steroids	cvd_green	3	24
+6	Marchantiophyta	Terpenoids	Terpenoids (other)	cvd_green	4	117
+6	Marchantiophyta	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	108
+6	Marchantiophyta	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	14
+6	Marchantiophyta	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	5
+6	Marchantiophyta	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	3
+6	Marchantiophyta	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	313
+6	Marchantiophyta	Alkaloids	Tryptophan alkaloids	cvd_blue	0	3
+6	Marchantiophyta	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+6	Marchantiophyta	Alkaloids	Alkaloids (other)	cvd_blue	4	5
+6	Marchantiophyta	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+6	Marchantiophyta	Polyketides	Aromatic polyketides	cvd_orange	3	12
+6	Marchantiophyta	Polyketides	Polyketides (other)	cvd_orange	4	34
+6	Marchantiophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+6	Marchantiophyta	Fatty acids	Fatty acyls	orange	0	23
+6	Marchantiophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	31
+6	Marchantiophyta	Fatty acids	Fatty esters	orange	2	2
+6	Marchantiophyta	Fatty acids	Fatty acids (other)	orange	4	2
+6	Marchantiophyta	Carbohydrates	Saccharides	purple	0	1
+6	Marchantiophyta	Carbohydrates	Nucleosides	purple	1	2
+6	Marchantiophyta	Unclassified	Unclassified	cvd_gray	2	52
+7	Bryophyta	Terpenoids	Sesquiterpenoids	cvd_green	0	4
+7	Bryophyta	Terpenoids	Diterpenoids	cvd_green	1	14
+7	Bryophyta	Terpenoids	Triterpenoids	cvd_green	2	6
+7	Bryophyta	Terpenoids	Steroids	cvd_green	3	14
+7	Bryophyta	Terpenoids	Terpenoids (other)	cvd_green	4	2
+7	Bryophyta	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	99
+7	Bryophyta	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	10
+7	Bryophyta	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	6
+7	Bryophyta	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	17
+7	Bryophyta	Alkaloids	Tryptophan alkaloids	cvd_blue	0	4
+7	Bryophyta	Alkaloids	Alkaloids (other)	cvd_blue	4	4
+7	Bryophyta	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+7	Bryophyta	Polyketides	Macrolides	cvd_orange	1	5
+7	Bryophyta	Polyketides	Linear polyketides	cvd_orange	2	1
+7	Bryophyta	Polyketides	Aromatic polyketides	cvd_orange	3	1
+7	Bryophyta	Polyketides	Polyketides (other)	cvd_orange	4	5
+7	Bryophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+7	Bryophyta	Fatty acids	Fatty acyls	orange	0	10
+7	Bryophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	21
+7	Bryophyta	Carbohydrates	Saccharides	purple	0	9
+7	Bryophyta	Unclassified	Unclassified	cvd_gray	2	2
+8	Lycopodiopsida	Terpenoids	Sesquiterpenoids	cvd_green	0	1
+8	Lycopodiopsida	Terpenoids	Diterpenoids	cvd_green	1	2
+8	Lycopodiopsida	Terpenoids	Triterpenoids	cvd_green	2	112
+8	Lycopodiopsida	Terpenoids	Steroids	cvd_green	3	8
+8	Lycopodiopsida	Terpenoids	Terpenoids (other)	cvd_green	4	15
+8	Lycopodiopsida	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	73
+8	Lycopodiopsida	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	20
+8	Lycopodiopsida	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+8	Lycopodiopsida	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	25
+8	Lycopodiopsida	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+8	Lycopodiopsida	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+8	Lycopodiopsida	Alkaloids	Lysine alkaloids	cvd_blue	2	291
+8	Lycopodiopsida	Alkaloids	Ornithine alkaloids	cvd_blue	3	9
+8	Lycopodiopsida	Alkaloids	Alkaloids (other)	cvd_blue	4	95
+8	Lycopodiopsida	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	6
+8	Lycopodiopsida	Polyketides	Aromatic polyketides	cvd_orange	3	6
+8	Lycopodiopsida	Polyketides	Polyketides (other)	cvd_orange	4	12
+8	Lycopodiopsida	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+8	Lycopodiopsida	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	2
+8	Lycopodiopsida	Fatty acids	Fatty acyls	orange	0	1
+8	Lycopodiopsida	Fatty acids	Fatty Acids and Conjugates	orange	1	2
+8	Lycopodiopsida	Fatty acids	Fatty esters	orange	2	1
+8	Lycopodiopsida	Carbohydrates	Saccharides	purple	0	4
+8	Lycopodiopsida	Unclassified	Unclassified	cvd_gray	2	3
+9	Polypodiopsida	Terpenoids	Sesquiterpenoids	cvd_green	0	202
+9	Polypodiopsida	Terpenoids	Diterpenoids	cvd_green	1	208
+9	Polypodiopsida	Terpenoids	Triterpenoids	cvd_green	2	375
+9	Polypodiopsida	Terpenoids	Steroids	cvd_green	3	131
+9	Polypodiopsida	Terpenoids	Terpenoids (other)	cvd_green	4	130
+9	Polypodiopsida	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	618
+9	Polypodiopsida	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	24
+9	Polypodiopsida	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	22
+9	Polypodiopsida	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	3
+9	Polypodiopsida	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	217
+9	Polypodiopsida	Alkaloids	Tryptophan alkaloids	cvd_blue	0	5
+9	Polypodiopsida	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+9	Polypodiopsida	Alkaloids	Ornithine alkaloids	cvd_blue	3	5
+9	Polypodiopsida	Alkaloids	Alkaloids (other)	cvd_blue	4	7
+9	Polypodiopsida	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+9	Polypodiopsida	Polyketides	Macrolides	cvd_orange	1	5
+9	Polypodiopsida	Polyketides	Linear polyketides	cvd_orange	2	1
+9	Polypodiopsida	Polyketides	Aromatic polyketides	cvd_orange	3	3
+9	Polypodiopsida	Polyketides	Polyketides (other)	cvd_orange	4	167
+9	Polypodiopsida	Amino acids and Peptides	Small peptides	cvd_turquoise	1	15
+9	Polypodiopsida	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	2
+9	Polypodiopsida	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	4
+9	Polypodiopsida	Fatty acids	Fatty acyls	orange	0	37
+9	Polypodiopsida	Fatty acids	Fatty Acids and Conjugates	orange	1	21
+9	Polypodiopsida	Fatty acids	Fatty esters	orange	2	9
+9	Polypodiopsida	Fatty acids	Sphingolipids	orange	3	4
+9	Polypodiopsida	Fatty acids	Fatty acids (other)	orange	4	15
+9	Polypodiopsida	Carbohydrates	Saccharides	purple	0	9
+9	Polypodiopsida	Carbohydrates	Nucleosides	purple	1	7
+9	Polypodiopsida	Carbohydrates	Polyols	purple	2	2
+9	Polypodiopsida	Unclassified	Unclassified	cvd_gray	2	66
+10	Cycadophyta	Terpenoids	Steroids	cvd_green	3	2
+10	Cycadophyta	Terpenoids	Terpenoids (other)	cvd_green	4	7
+10	Cycadophyta	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	21
+10	Cycadophyta	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	3
+10	Cycadophyta	Alkaloids	Alkaloids (other)	cvd_blue	4	5
+10	Cycadophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	24
+10	Cycadophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	4
+10	Cycadophyta	Carbohydrates	Saccharides	purple	0	1
+10	Cycadophyta	Carbohydrates	Polyols	purple	2	1
+10	Cycadophyta	Unclassified	Unclassified	cvd_gray	2	4
+11	Ginkgophyta	Terpenoids	Sesquiterpenoids	cvd_green	0	35
+11	Ginkgophyta	Terpenoids	Diterpenoids	cvd_green	1	1
+11	Ginkgophyta	Terpenoids	Steroids	cvd_green	3	4
+11	Ginkgophyta	Terpenoids	Terpenoids (other)	cvd_green	4	19
+11	Ginkgophyta	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	139
+11	Ginkgophyta	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	5
+11	Ginkgophyta	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+11	Ginkgophyta	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	5
+11	Ginkgophyta	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	21
+11	Ginkgophyta	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+11	Ginkgophyta	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+11	Ginkgophyta	Alkaloids	Alkaloids (other)	cvd_blue	4	10
+11	Ginkgophyta	Polyketides	Aromatic polyketides	cvd_orange	3	40
+11	Ginkgophyta	Polyketides	Polyketides (other)	cvd_orange	4	2
+11	Ginkgophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	15
+11	Ginkgophyta	Fatty acids	Fatty acyls	orange	0	8
+11	Ginkgophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	11
+11	Ginkgophyta	Fatty acids	Fatty acids (other)	orange	4	1
+11	Ginkgophyta	Carbohydrates	Saccharides	purple	0	3
+11	Ginkgophyta	Unclassified	Unclassified	cvd_gray	2	2
+12	Gnetophyta	Terpenoids	Triterpenoids	cvd_green	2	5
+12	Gnetophyta	Terpenoids	Steroids	cvd_green	3	11
+12	Gnetophyta	Terpenoids	Terpenoids (other)	cvd_green	4	10
+12	Gnetophyta	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	69
+12	Gnetophyta	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	14
+12	Gnetophyta	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	6
+12	Gnetophyta	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	233
+12	Gnetophyta	Alkaloids	Tyrosine alkaloids	cvd_blue	1	22
+12	Gnetophyta	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+12	Gnetophyta	Alkaloids	Alkaloids (other)	cvd_blue	4	22
+12	Gnetophyta	Polyketides	Aromatic polyketides	cvd_orange	3	1
+12	Gnetophyta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	6
+12	Gnetophyta	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	4
+12	Gnetophyta	Fatty acids	Fatty Acids and Conjugates	orange	1	11
+12	Gnetophyta	Carbohydrates	Saccharides	purple	0	1
+12	Gnetophyta	Carbohydrates	Nucleosides	purple	1	2
+12	Gnetophyta	Unclassified	Unclassified	cvd_gray	2	3
+13	Pinaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	270
+13	Pinaceae	Terpenoids	Diterpenoids	cvd_green	1	440
+13	Pinaceae	Terpenoids	Triterpenoids	cvd_green	2	262
+13	Pinaceae	Terpenoids	Steroids	cvd_green	3	40
+13	Pinaceae	Terpenoids	Terpenoids (other)	cvd_green	4	171
+13	Pinaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	247
+13	Pinaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	147
+13	Pinaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	10
+13	Pinaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	4
+13	Pinaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	217
+13	Pinaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	12
+13	Pinaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	35
+13	Pinaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	4
+13	Pinaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	13
+13	Pinaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+13	Pinaceae	Polyketides	Macrolides	cvd_orange	1	2
+13	Pinaceae	Polyketides	Linear polyketides	cvd_orange	2	5
+13	Pinaceae	Polyketides	Aromatic polyketides	cvd_orange	3	1
+13	Pinaceae	Polyketides	Polyketides (other)	cvd_orange	4	23
+13	Pinaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	13
+13	Pinaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	31
+13	Pinaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+13	Pinaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+13	Pinaceae	Fatty acids	Fatty acyls	orange	0	34
+13	Pinaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	73
+13	Pinaceae	Fatty acids	Fatty esters	orange	2	9
+13	Pinaceae	Fatty acids	Fatty acids (other)	orange	4	14
+13	Pinaceae	Carbohydrates	Saccharides	purple	0	24
+13	Pinaceae	Carbohydrates	Polyols	purple	2	6
+13	Pinaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+13	Pinaceae	Unclassified	Unclassified	cvd_gray	2	66
+14	Podocarpaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	75
+14	Podocarpaceae	Terpenoids	Diterpenoids	cvd_green	1	260
+14	Podocarpaceae	Terpenoids	Steroids	cvd_green	3	24
+14	Podocarpaceae	Terpenoids	Terpenoids (other)	cvd_green	4	28
+14	Podocarpaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	116
+14	Podocarpaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	13
+14	Podocarpaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	4
+14	Podocarpaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	4
+14	Podocarpaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	14
+14	Podocarpaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	3
+14	Podocarpaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	15
+14	Podocarpaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+14	Podocarpaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	8
+14	Podocarpaceae	Polyketides	Polyketides (other)	cvd_orange	4	2
+14	Podocarpaceae	Fatty acids	Fatty acyls	orange	0	6
+14	Podocarpaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	5
+14	Podocarpaceae	Carbohydrates	Polyols	purple	2	1
+14	Podocarpaceae	Unclassified	Unclassified	cvd_gray	2	10
+15	Cupressaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	520
+15	Cupressaceae	Terpenoids	Diterpenoids	cvd_green	1	759
+15	Cupressaceae	Terpenoids	Triterpenoids	cvd_green	2	11
+15	Cupressaceae	Terpenoids	Steroids	cvd_green	3	33
+15	Cupressaceae	Terpenoids	Terpenoids (other)	cvd_green	4	252
+15	Cupressaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	130
+15	Cupressaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	219
+15	Cupressaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	6
+15	Cupressaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	7
+15	Cupressaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	107
+15	Cupressaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	4
+15	Cupressaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	22
+15	Cupressaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+15	Cupressaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	10
+15	Cupressaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+15	Cupressaceae	Polyketides	Polyketides (other)	cvd_orange	4	11
+15	Cupressaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+15	Cupressaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	22
+15	Cupressaceae	Fatty acids	Fatty acyls	orange	0	30
+15	Cupressaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	31
+15	Cupressaceae	Fatty acids	Fatty esters	orange	2	12
+15	Cupressaceae	Fatty acids	Fatty acids (other)	orange	4	9
+15	Cupressaceae	Carbohydrates	Saccharides	purple	0	8
+15	Cupressaceae	Carbohydrates	Polyols	purple	2	1
+15	Cupressaceae	Unclassified	Unclassified	cvd_gray	2	32
+16	Taxaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	20
+16	Taxaceae	Terpenoids	Diterpenoids	cvd_green	1	741
+16	Taxaceae	Terpenoids	Triterpenoids	cvd_green	2	8
+16	Taxaceae	Terpenoids	Steroids	cvd_green	3	20
+16	Taxaceae	Terpenoids	Terpenoids (other)	cvd_green	4	34
+16	Taxaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	62
+16	Taxaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	76
+16	Taxaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+16	Taxaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	5
+16	Taxaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	23
+16	Taxaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	4
+16	Taxaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	130
+16	Taxaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	16
+16	Taxaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	1
+16	Taxaceae	Polyketides	Aromatic polyketides	cvd_orange	3	5
+16	Taxaceae	Polyketides	Polyketides (other)	cvd_orange	4	6
+16	Taxaceae	Fatty acids	Fatty acyls	orange	0	13
+16	Taxaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	6
+16	Taxaceae	Fatty acids	Fatty esters	orange	2	1
+16	Taxaceae	Carbohydrates	Saccharides	purple	0	3
+16	Taxaceae	Carbohydrates	Polyols	purple	2	3
+16	Taxaceae	Unclassified	Unclassified	cvd_gray	2	16
+17	Schisandraceae	Terpenoids	Sesquiterpenoids	cvd_green	0	205
+17	Schisandraceae	Terpenoids	Diterpenoids	cvd_green	1	27
+17	Schisandraceae	Terpenoids	Triterpenoids	cvd_green	2	392
+17	Schisandraceae	Terpenoids	Steroids	cvd_green	3	9
+17	Schisandraceae	Terpenoids	Terpenoids (other)	cvd_green	4	84
+17	Schisandraceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	18
+17	Schisandraceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	678
+17	Schisandraceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	6
+17	Schisandraceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	110
+17	Schisandraceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	3
+17	Schisandraceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+17	Schisandraceae	Alkaloids	Alkaloids (other)	cvd_blue	4	4
+17	Schisandraceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+17	Schisandraceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+17	Schisandraceae	Polyketides	Polyketides (other)	cvd_orange	4	11
+17	Schisandraceae	Fatty acids	Fatty acyls	orange	0	2
+17	Schisandraceae	Fatty acids	Fatty Acids and Conjugates	orange	1	2
+17	Schisandraceae	Fatty acids	Fatty esters	orange	2	3
+17	Schisandraceae	Fatty acids	Fatty acids (other)	orange	4	2
+17	Schisandraceae	Carbohydrates	Nucleosides	purple	1	1
+17	Schisandraceae	Unclassified	Unclassified	cvd_gray	2	27
+18	Piperaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	198
+18	Piperaceae	Terpenoids	Diterpenoids	cvd_green	1	14
+18	Piperaceae	Terpenoids	Triterpenoids	cvd_green	2	7
+18	Piperaceae	Terpenoids	Steroids	cvd_green	3	34
+18	Piperaceae	Terpenoids	Terpenoids (other)	cvd_green	4	200
+18	Piperaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	136
+18	Piperaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	331
+18	Piperaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+18	Piperaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	5
+18	Piperaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	276
+18	Piperaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+18	Piperaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	33
+18	Piperaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	226
+18	Piperaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	60
+18	Piperaceae	Polyketides	Aromatic polyketides	cvd_orange	3	20
+18	Piperaceae	Polyketides	Polyketides (other)	cvd_orange	4	80
+18	Piperaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+18	Piperaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	4
+18	Piperaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	21
+18	Piperaceae	Fatty acids	Fatty acyls	orange	0	18
+18	Piperaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	13
+18	Piperaceae	Fatty acids	Fatty esters	orange	2	4
+18	Piperaceae	Fatty acids	Sphingolipids	orange	3	2
+18	Piperaceae	Fatty acids	Fatty acids (other)	orange	4	66
+18	Piperaceae	Carbohydrates	Saccharides	purple	0	4
+18	Piperaceae	Unclassified	Unclassified	cvd_gray	2	113
+19	Aristolochiaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	223
+19	Aristolochiaceae	Terpenoids	Diterpenoids	cvd_green	1	58
+19	Aristolochiaceae	Terpenoids	Triterpenoids	cvd_green	2	3
+19	Aristolochiaceae	Terpenoids	Steroids	cvd_green	3	17
+19	Aristolochiaceae	Terpenoids	Terpenoids (other)	cvd_green	4	81
+19	Aristolochiaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	44
+19	Aristolochiaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	103
+19	Aristolochiaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1
+19	Aristolochiaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	99
+19	Aristolochiaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	4
+19	Aristolochiaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	95
+19	Aristolochiaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	16
+19	Aristolochiaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+19	Aristolochiaceae	Polyketides	Polyketides (other)	cvd_orange	4	12
+19	Aristolochiaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	8
+19	Aristolochiaceae	Fatty acids	Fatty acyls	orange	0	20
+19	Aristolochiaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	7
+19	Aristolochiaceae	Fatty acids	Fatty esters	orange	2	15
+19	Aristolochiaceae	Fatty acids	Fatty acids (other)	orange	4	15
+19	Aristolochiaceae	Carbohydrates	Saccharides	purple	0	5
+19	Aristolochiaceae	Carbohydrates	Polyols	purple	2	3
+19	Aristolochiaceae	Unclassified	Unclassified	cvd_gray	2	39
+20	Lauraceae	Terpenoids	Sesquiterpenoids	cvd_green	0	406
+20	Lauraceae	Terpenoids	Diterpenoids	cvd_green	1	28
+20	Lauraceae	Terpenoids	Triterpenoids	cvd_green	2	71
+20	Lauraceae	Terpenoids	Steroids	cvd_green	3	44
+20	Lauraceae	Terpenoids	Terpenoids (other)	cvd_green	4	218
+20	Lauraceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	321
+20	Lauraceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	553
+20	Lauraceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	18
+20	Lauraceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	6
+20	Lauraceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	313
+20	Lauraceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	15
+20	Lauraceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	386
+20	Lauraceae	Alkaloids	Lysine alkaloids	cvd_blue	2	13
+20	Lauraceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	5
+20	Lauraceae	Alkaloids	Alkaloids (other)	cvd_blue	4	24
+20	Lauraceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+20	Lauraceae	Polyketides	Macrolides	cvd_orange	1	2
+20	Lauraceae	Polyketides	Linear polyketides	cvd_orange	2	33
+20	Lauraceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+20	Lauraceae	Polyketides	Polyketides (other)	cvd_orange	4	170
+20	Lauraceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	2
+20	Lauraceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	3
+20	Lauraceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	14
+20	Lauraceae	Fatty acids	Fatty acyls	orange	0	62
+20	Lauraceae	Fatty acids	Fatty Acids and Conjugates	orange	1	38
+20	Lauraceae	Fatty acids	Fatty esters	orange	2	17
+20	Lauraceae	Fatty acids	Fatty acids (other)	orange	4	33
+20	Lauraceae	Carbohydrates	Saccharides	purple	0	14
+20	Lauraceae	Carbohydrates	Nucleosides	purple	1	4
+20	Lauraceae	Unclassified	Unclassified	cvd_gray	2	100
+21	Annonaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	215
+21	Annonaceae	Terpenoids	Diterpenoids	cvd_green	1	236
+21	Annonaceae	Terpenoids	Triterpenoids	cvd_green	2	55
+21	Annonaceae	Terpenoids	Steroids	cvd_green	3	37
+21	Annonaceae	Terpenoids	Terpenoids (other)	cvd_green	4	186
+21	Annonaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	295
+21	Annonaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	69
+21	Annonaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	7
+21	Annonaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	7
+21	Annonaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	366
+21	Annonaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	63
+21	Annonaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	604
+21	Annonaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	4
+21	Annonaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	4
+21	Annonaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	71
+21	Annonaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	18
+21	Annonaceae	Polyketides	Macrolides	cvd_orange	1	2
+21	Annonaceae	Polyketides	Linear polyketides	cvd_orange	2	938
+21	Annonaceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+21	Annonaceae	Polyketides	Polyketides (other)	cvd_orange	4	43
+21	Annonaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	70
+21	Annonaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+21	Annonaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	40
+21	Annonaceae	Fatty acids	Fatty acyls	orange	0	38
+21	Annonaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	45
+21	Annonaceae	Fatty acids	Fatty esters	orange	2	33
+21	Annonaceae	Fatty acids	Fatty acids (other)	orange	4	42
+21	Annonaceae	Carbohydrates	Saccharides	purple	0	36
+21	Annonaceae	Carbohydrates	Nucleosides	purple	1	2
+21	Annonaceae	Carbohydrates	Polyols	purple	2	4
+21	Annonaceae	Unclassified	Unclassified	cvd_gray	2	70
+22	Orchidaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	119
+22	Orchidaceae	Terpenoids	Diterpenoids	cvd_green	1	16
+22	Orchidaceae	Terpenoids	Triterpenoids	cvd_green	2	63
+22	Orchidaceae	Terpenoids	Steroids	cvd_green	3	72
+22	Orchidaceae	Terpenoids	Terpenoids (other)	cvd_green	4	62
+22	Orchidaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	126
+22	Orchidaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	37
+22	Orchidaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	12
+22	Orchidaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	4
+22	Orchidaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	648
+22	Orchidaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	10
+22	Orchidaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	6
+22	Orchidaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	4
+22	Orchidaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	11
+22	Orchidaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	54
+22	Orchidaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	13
+22	Orchidaceae	Polyketides	Macrolides	cvd_orange	1	1
+22	Orchidaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+22	Orchidaceae	Polyketides	Polyketides (other)	cvd_orange	4	45
+22	Orchidaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	28
+22	Orchidaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	7
+22	Orchidaceae	Fatty acids	Fatty acyls	orange	0	93
+22	Orchidaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	15
+22	Orchidaceae	Fatty acids	Fatty esters	orange	2	27
+22	Orchidaceae	Fatty acids	Sphingolipids	orange	3	1
+22	Orchidaceae	Fatty acids	Fatty acids (other)	orange	4	9
+22	Orchidaceae	Carbohydrates	Saccharides	purple	0	20
+22	Orchidaceae	Carbohydrates	Nucleosides	purple	1	10
+22	Orchidaceae	Carbohydrates	Polyols	purple	2	3
+22	Orchidaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+22	Orchidaceae	Carbohydrates	Carbohydrates (other)	purple	4	2
+22	Orchidaceae	Unclassified	Unclassified	cvd_gray	2	148
+23	Amaryllidaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	2
+23	Amaryllidaceae	Terpenoids	Diterpenoids	cvd_green	1	6
+23	Amaryllidaceae	Terpenoids	Triterpenoids	cvd_green	2	8
+23	Amaryllidaceae	Terpenoids	Steroids	cvd_green	3	306
+23	Amaryllidaceae	Terpenoids	Terpenoids (other)	cvd_green	4	42
+23	Amaryllidaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	209
+23	Amaryllidaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	9
+23	Amaryllidaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	4
+23	Amaryllidaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	3
+23	Amaryllidaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	62
+23	Amaryllidaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	16
+23	Amaryllidaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	488
+23	Amaryllidaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	59
+23	Amaryllidaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+23	Amaryllidaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	51
+23	Amaryllidaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+23	Amaryllidaceae	Polyketides	Aromatic polyketides	cvd_orange	3	5
+23	Amaryllidaceae	Polyketides	Polyketides (other)	cvd_orange	4	33
+23	Amaryllidaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	80
+23	Amaryllidaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	16
+23	Amaryllidaceae	Fatty acids	Fatty acyls	orange	0	99
+23	Amaryllidaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	28
+23	Amaryllidaceae	Fatty acids	Fatty esters	orange	2	8
+23	Amaryllidaceae	Fatty acids	Sphingolipids	orange	3	9
+23	Amaryllidaceae	Fatty acids	Fatty acids (other)	orange	4	16
+23	Amaryllidaceae	Carbohydrates	Saccharides	purple	0	30
+23	Amaryllidaceae	Carbohydrates	Nucleosides	purple	1	7
+23	Amaryllidaceae	Carbohydrates	Polyols	purple	2	1
+23	Amaryllidaceae	Carbohydrates	Carbohydrates (other)	purple	4	1
+23	Amaryllidaceae	Unclassified	Unclassified	cvd_gray	2	150
+24	Asparagaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	7
+24	Asparagaceae	Terpenoids	Diterpenoids	cvd_green	1	19
+24	Asparagaceae	Terpenoids	Triterpenoids	cvd_green	2	122
+24	Asparagaceae	Terpenoids	Steroids	cvd_green	3	1028
+24	Asparagaceae	Terpenoids	Terpenoids (other)	cvd_green	4	45
+24	Asparagaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	123
+24	Asparagaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	14
+24	Asparagaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	3
+24	Asparagaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	96
+24	Asparagaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	161
+24	Asparagaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	7
+24	Asparagaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	11
+24	Asparagaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	34
+24	Asparagaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	20
+24	Asparagaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	14
+24	Asparagaceae	Polyketides	Aromatic polyketides	cvd_orange	3	1
+24	Asparagaceae	Polyketides	Polyketides (other)	cvd_orange	4	37
+24	Asparagaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+24	Asparagaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	7
+24	Asparagaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	6
+24	Asparagaceae	Fatty acids	Fatty acyls	orange	0	23
+24	Asparagaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	27
+24	Asparagaceae	Fatty acids	Fatty esters	orange	2	12
+24	Asparagaceae	Fatty acids	Sphingolipids	orange	3	1
+24	Asparagaceae	Fatty acids	Fatty acids (other)	orange	4	8
+24	Asparagaceae	Carbohydrates	Saccharides	purple	0	29
+24	Asparagaceae	Carbohydrates	Nucleosides	purple	1	2
+24	Asparagaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	5
+24	Asparagaceae	Carbohydrates	Carbohydrates (other)	purple	4	2
+24	Asparagaceae	Unclassified	Unclassified	cvd_gray	2	17
+25	Zingiberaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	612
+25	Zingiberaceae	Terpenoids	Diterpenoids	cvd_green	1	294
+25	Zingiberaceae	Terpenoids	Triterpenoids	cvd_green	2	9
+25	Zingiberaceae	Terpenoids	Steroids	cvd_green	3	35
+25	Zingiberaceae	Terpenoids	Terpenoids (other)	cvd_green	4	278
+25	Zingiberaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	210
+25	Zingiberaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	23
+25	Zingiberaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	4
+25	Zingiberaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	10
+25	Zingiberaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	664
+25	Zingiberaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	5
+25	Zingiberaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+25	Zingiberaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	33
+25	Zingiberaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+25	Zingiberaceae	Polyketides	Aromatic polyketides	cvd_orange	3	40
+25	Zingiberaceae	Polyketides	Polyketides (other)	cvd_orange	4	34
+25	Zingiberaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	24
+25	Zingiberaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	5
+25	Zingiberaceae	Fatty acids	Fatty acyls	orange	0	130
+25	Zingiberaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	26
+25	Zingiberaceae	Fatty acids	Fatty esters	orange	2	31
+25	Zingiberaceae	Fatty acids	Sphingolipids	orange	3	1
+25	Zingiberaceae	Fatty acids	Fatty acids (other)	orange	4	26
+25	Zingiberaceae	Carbohydrates	Saccharides	purple	0	2
+25	Zingiberaceae	Carbohydrates	Nucleosides	purple	1	4
+25	Zingiberaceae	Carbohydrates	Polyols	purple	2	1
+25	Zingiberaceae	Unclassified	Unclassified	cvd_gray	2	155
+26	Poaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	136
+26	Poaceae	Terpenoids	Diterpenoids	cvd_green	1	108
+26	Poaceae	Terpenoids	Triterpenoids	cvd_green	2	89
+26	Poaceae	Terpenoids	Steroids	cvd_green	3	168
+26	Poaceae	Terpenoids	Terpenoids (other)	cvd_green	4	148
+26	Poaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	276
+26	Poaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	58
+26	Poaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	12
+26	Poaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	17
+26	Poaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	158
+26	Poaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	98
+26	Poaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	14
+26	Poaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	6
+26	Poaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	17
+26	Poaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	94
+26	Poaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	4
+26	Poaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+26	Poaceae	Polyketides	Aromatic polyketides	cvd_orange	3	38
+26	Poaceae	Polyketides	Polyketides (other)	cvd_orange	4	26
+26	Poaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	47
+26	Poaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	11
+26	Poaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+26	Poaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	13
+26	Poaceae	Fatty acids	Fatty acyls	orange	0	198
+26	Poaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	72
+26	Poaceae	Fatty acids	Fatty esters	orange	2	58
+26	Poaceae	Fatty acids	Sphingolipids	orange	3	2
+26	Poaceae	Fatty acids	Fatty acids (other)	orange	4	29
+26	Poaceae	Carbohydrates	Saccharides	purple	0	50
+26	Poaceae	Carbohydrates	Nucleosides	purple	1	23
+26	Poaceae	Carbohydrates	Polyols	purple	2	6
+26	Poaceae	Carbohydrates	Carbohydrates (other)	purple	4	3
+26	Poaceae	Unclassified	Unclassified	cvd_gray	2	43
+27	Cyperaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	202
+27	Cyperaceae	Terpenoids	Diterpenoids	cvd_green	1	15
+27	Cyperaceae	Terpenoids	Triterpenoids	cvd_green	2	10
+27	Cyperaceae	Terpenoids	Steroids	cvd_green	3	6
+27	Cyperaceae	Terpenoids	Terpenoids (other)	cvd_green	4	71
+27	Cyperaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	105
+27	Cyperaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	7
+27	Cyperaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1
+27	Cyperaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	7
+27	Cyperaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	115
+27	Cyperaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	8
+27	Cyperaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	7
+27	Cyperaceae	Polyketides	Aromatic polyketides	cvd_orange	3	5
+27	Cyperaceae	Polyketides	Polyketides (other)	cvd_orange	4	11
+27	Cyperaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	21
+27	Cyperaceae	Fatty acids	Fatty acyls	orange	0	5
+27	Cyperaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	14
+27	Cyperaceae	Fatty acids	Fatty esters	orange	2	15
+27	Cyperaceae	Fatty acids	Sphingolipids	orange	3	1
+27	Cyperaceae	Fatty acids	Fatty acids (other)	orange	4	6
+27	Cyperaceae	Carbohydrates	Saccharides	purple	0	3
+27	Cyperaceae	Unclassified	Unclassified	cvd_gray	2	3
+28	Papaveraceae	Terpenoids	Sesquiterpenoids	cvd_green	0	1
+28	Papaveraceae	Terpenoids	Diterpenoids	cvd_green	1	2
+28	Papaveraceae	Terpenoids	Triterpenoids	cvd_green	2	5
+28	Papaveraceae	Terpenoids	Steroids	cvd_green	3	7
+28	Papaveraceae	Terpenoids	Terpenoids (other)	cvd_green	4	16
+28	Papaveraceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	59
+28	Papaveraceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	7
+28	Papaveraceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+28	Papaveraceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	41
+28	Papaveraceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	9
+28	Papaveraceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	837
+28	Papaveraceae	Alkaloids	Lysine alkaloids	cvd_blue	2	3
+28	Papaveraceae	Alkaloids	Alkaloids (other)	cvd_blue	4	21
+28	Papaveraceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+28	Papaveraceae	Polyketides	Polyketides (other)	cvd_orange	4	6
+28	Papaveraceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+28	Papaveraceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	6
+28	Papaveraceae	Fatty acids	Fatty acyls	orange	0	13
+28	Papaveraceae	Fatty acids	Fatty Acids and Conjugates	orange	1	21
+28	Papaveraceae	Fatty acids	Fatty esters	orange	2	1
+28	Papaveraceae	Fatty acids	Fatty acids (other)	orange	4	1
+28	Papaveraceae	Carbohydrates	Saccharides	purple	0	3
+28	Papaveraceae	Carbohydrates	Nucleosides	purple	1	1
+28	Papaveraceae	Unclassified	Unclassified	cvd_gray	2	19
+29	Menispermaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	10
+29	Menispermaceae	Terpenoids	Diterpenoids	cvd_green	1	141
+29	Menispermaceae	Terpenoids	Triterpenoids	cvd_green	2	41
+29	Menispermaceae	Terpenoids	Steroids	cvd_green	3	36
+29	Menispermaceae	Terpenoids	Terpenoids (other)	cvd_green	4	34
+29	Menispermaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	30
+29	Menispermaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	36
+29	Menispermaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	33
+29	Menispermaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	8
+29	Menispermaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	812
+29	Menispermaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	37
+29	Menispermaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	40
+29	Menispermaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+29	Menispermaceae	Polyketides	Aromatic polyketides	cvd_orange	3	1
+29	Menispermaceae	Polyketides	Polyketides (other)	cvd_orange	4	2
+29	Menispermaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+29	Menispermaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	1
+29	Menispermaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+29	Menispermaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	10
+29	Menispermaceae	Fatty acids	Fatty acyls	orange	0	5
+29	Menispermaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	7
+29	Menispermaceae	Fatty acids	Fatty esters	orange	2	4
+29	Menispermaceae	Fatty acids	Fatty acids (other)	orange	4	6
+29	Menispermaceae	Carbohydrates	Polyols	purple	2	3
+29	Menispermaceae	Unclassified	Unclassified	cvd_gray	2	8
+30	Berberidaceae	Terpenoids	Triterpenoids	cvd_green	2	54
+30	Berberidaceae	Terpenoids	Steroids	cvd_green	3	8
+30	Berberidaceae	Terpenoids	Terpenoids (other)	cvd_green	4	31
+30	Berberidaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	239
+30	Berberidaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	98
+30	Berberidaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	13
+30	Berberidaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	5
+30	Berberidaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	62
+30	Berberidaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+30	Berberidaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	205
+30	Berberidaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	44
+30	Berberidaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	4
+30	Berberidaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	13
+30	Berberidaceae	Polyketides	Aromatic polyketides	cvd_orange	3	1
+30	Berberidaceae	Polyketides	Polyketides (other)	cvd_orange	4	3
+30	Berberidaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+30	Berberidaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	2
+30	Berberidaceae	Fatty acids	Fatty acyls	orange	0	2
+30	Berberidaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	3
+30	Berberidaceae	Fatty acids	Fatty acids (other)	orange	4	4
+30	Berberidaceae	Carbohydrates	Saccharides	purple	0	2
+30	Berberidaceae	Unclassified	Unclassified	cvd_gray	2	5
+31	Ranunculaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	34
+31	Ranunculaceae	Terpenoids	Diterpenoids	cvd_green	1	74
+31	Ranunculaceae	Terpenoids	Triterpenoids	cvd_green	2	676
+31	Ranunculaceae	Terpenoids	Steroids	cvd_green	3	134
+31	Ranunculaceae	Terpenoids	Terpenoids (other)	cvd_green	4	86
+31	Ranunculaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	253
+31	Ranunculaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	39
+31	Ranunculaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	33
+31	Ranunculaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	4
+31	Ranunculaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	182
+31	Ranunculaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	18
+31	Ranunculaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	438
+31	Ranunculaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	9
+31	Ranunculaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	1334
+31	Ranunculaceae	Polyketides	Aromatic polyketides	cvd_orange	3	3
+31	Ranunculaceae	Polyketides	Polyketides (other)	cvd_orange	4	35
+31	Ranunculaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+31	Ranunculaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	1
+31	Ranunculaceae	Fatty acids	Fatty acyls	orange	0	21
+31	Ranunculaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	52
+31	Ranunculaceae	Fatty acids	Fatty esters	orange	2	7
+31	Ranunculaceae	Fatty acids	Fatty acids (other)	orange	4	13
+31	Ranunculaceae	Carbohydrates	Saccharides	purple	0	14
+31	Ranunculaceae	Carbohydrates	Polyols	purple	2	1
+31	Ranunculaceae	Unclassified	Unclassified	cvd_gray	2	30
+32	Crassulaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	3
+32	Crassulaceae	Terpenoids	Diterpenoids	cvd_green	1	8
+32	Crassulaceae	Terpenoids	Triterpenoids	cvd_green	2	44
+32	Crassulaceae	Terpenoids	Steroids	cvd_green	3	95
+32	Crassulaceae	Terpenoids	Terpenoids (other)	cvd_green	4	189
+32	Crassulaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	297
+32	Crassulaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	17
+32	Crassulaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	8
+32	Crassulaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	110
+32	Crassulaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	1
+32	Crassulaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+32	Crassulaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	39
+32	Crassulaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+32	Crassulaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	2
+32	Crassulaceae	Polyketides	Polyketides (other)	cvd_orange	4	5
+32	Crassulaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	5
+32	Crassulaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	14
+32	Crassulaceae	Fatty acids	Fatty acyls	orange	0	20
+32	Crassulaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	22
+32	Crassulaceae	Fatty acids	Fatty esters	orange	2	1
+32	Crassulaceae	Fatty acids	Fatty acids (other)	orange	4	15
+32	Crassulaceae	Carbohydrates	Saccharides	purple	0	6
+32	Crassulaceae	Carbohydrates	Nucleosides	purple	1	2
+32	Crassulaceae	Unclassified	Unclassified	cvd_gray	2	4
+33	Polygonaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	108
+33	Polygonaceae	Terpenoids	Diterpenoids	cvd_green	1	4
+33	Polygonaceae	Terpenoids	Triterpenoids	cvd_green	2	22
+33	Polygonaceae	Terpenoids	Steroids	cvd_green	3	32
+33	Polygonaceae	Terpenoids	Terpenoids (other)	cvd_green	4	37
+33	Polygonaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	242
+33	Polygonaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	8
+33	Polygonaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	7
+33	Polygonaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	5
+33	Polygonaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	158
+33	Polygonaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	6
+33	Polygonaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+33	Polygonaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+33	Polygonaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+33	Polygonaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	9
+33	Polygonaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	93
+33	Polygonaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+33	Polygonaceae	Polyketides	Aromatic polyketides	cvd_orange	3	6
+33	Polygonaceae	Polyketides	Polyketides (other)	cvd_orange	4	52
+33	Polygonaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	12
+33	Polygonaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+33	Polygonaceae	Fatty acids	Fatty acyls	orange	0	37
+33	Polygonaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	39
+33	Polygonaceae	Fatty acids	Fatty esters	orange	2	4
+33	Polygonaceae	Fatty acids	Fatty acids (other)	orange	4	3
+33	Polygonaceae	Carbohydrates	Saccharides	purple	0	6
+33	Polygonaceae	Carbohydrates	Polyols	purple	2	3
+33	Polygonaceae	Carbohydrates	Carbohydrates (other)	purple	4	1
+33	Polygonaceae	Unclassified	Unclassified	cvd_gray	2	17
+34	Amaranthaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	42
+34	Amaranthaceae	Terpenoids	Diterpenoids	cvd_green	1	15
+34	Amaranthaceae	Terpenoids	Triterpenoids	cvd_green	2	293
+34	Amaranthaceae	Terpenoids	Steroids	cvd_green	3	119
+34	Amaranthaceae	Terpenoids	Terpenoids (other)	cvd_green	4	125
+34	Amaranthaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	195
+34	Amaranthaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	9
+34	Amaranthaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	23
+34	Amaranthaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	22
+34	Amaranthaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	68
+34	Amaranthaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	15
+34	Amaranthaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	68
+34	Amaranthaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	11
+34	Amaranthaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+34	Amaranthaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	40
+34	Amaranthaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+34	Amaranthaceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+34	Amaranthaceae	Polyketides	Polyketides (other)	cvd_orange	4	9
+34	Amaranthaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	41
+34	Amaranthaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	61
+34	Amaranthaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	2
+34	Amaranthaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	25
+34	Amaranthaceae	Fatty acids	Fatty acyls	orange	0	26
+34	Amaranthaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	33
+34	Amaranthaceae	Fatty acids	Fatty esters	orange	2	7
+34	Amaranthaceae	Fatty acids	Fatty acids (other)	orange	4	18
+34	Amaranthaceae	Carbohydrates	Saccharides	purple	0	33
+34	Amaranthaceae	Carbohydrates	Nucleosides	purple	1	5
+34	Amaranthaceae	Carbohydrates	Polyols	purple	2	4
+34	Amaranthaceae	Carbohydrates	Carbohydrates (other)	purple	4	3
+34	Amaranthaceae	Unclassified	Unclassified	cvd_gray	2	22
+35	Fabaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	172
+35	Fabaceae	Terpenoids	Diterpenoids	cvd_green	1	748
+35	Fabaceae	Terpenoids	Triterpenoids	cvd_green	2	1510
+35	Fabaceae	Terpenoids	Steroids	cvd_green	3	363
+35	Fabaceae	Terpenoids	Terpenoids (other)	cvd_green	4	285
+35	Fabaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	3384
+35	Fabaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	118
+35	Fabaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	187
+35	Fabaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2798
+35	Fabaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	1127
+35	Fabaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	88
+35	Fabaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	79
+35	Fabaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	718
+35	Fabaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	175
+35	Fabaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	264
+35	Fabaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	201
+35	Fabaceae	Polyketides	Macrolides	cvd_orange	1	5
+35	Fabaceae	Polyketides	Linear polyketides	cvd_orange	2	3
+35	Fabaceae	Polyketides	Aromatic polyketides	cvd_orange	3	57
+35	Fabaceae	Polyketides	Polyketides (other)	cvd_orange	4	290
+35	Fabaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	8
+35	Fabaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	284
+35	Fabaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	30
+35	Fabaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	20
+35	Fabaceae	Fatty acids	Fatty acyls	orange	0	189
+35	Fabaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	152
+35	Fabaceae	Fatty acids	Fatty esters	orange	2	76
+35	Fabaceae	Fatty acids	Sphingolipids	orange	3	9
+35	Fabaceae	Fatty acids	Fatty acids (other)	orange	4	74
+35	Fabaceae	Carbohydrates	Saccharides	purple	0	113
+35	Fabaceae	Carbohydrates	Nucleosides	purple	1	38
+35	Fabaceae	Carbohydrates	Polyols	purple	2	31
+35	Fabaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	17
+35	Fabaceae	Carbohydrates	Carbohydrates (other)	purple	4	14
+35	Fabaceae	Unclassified	Unclassified	cvd_gray	2	235
+36	Rosaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	147
+36	Rosaceae	Terpenoids	Diterpenoids	cvd_green	1	153
+36	Rosaceae	Terpenoids	Triterpenoids	cvd_green	2	389
+36	Rosaceae	Terpenoids	Steroids	cvd_green	3	73
+36	Rosaceae	Terpenoids	Terpenoids (other)	cvd_green	4	327
+36	Rosaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	675
+36	Rosaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	62
+36	Rosaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	35
+36	Rosaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	27
+36	Rosaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	524
+36	Rosaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	30
+36	Rosaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	5
+36	Rosaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+36	Rosaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	12
+36	Rosaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	97
+36	Rosaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	5
+36	Rosaceae	Polyketides	Macrolides	cvd_orange	1	1
+36	Rosaceae	Polyketides	Aromatic polyketides	cvd_orange	3	7
+36	Rosaceae	Polyketides	Polyketides (other)	cvd_orange	4	60
+36	Rosaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+36	Rosaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	53
+36	Rosaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	27
+36	Rosaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	9
+36	Rosaceae	Fatty acids	Fatty acyls	orange	0	108
+36	Rosaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	80
+36	Rosaceae	Fatty acids	Fatty esters	orange	2	46
+36	Rosaceae	Fatty acids	Sphingolipids	orange	3	2
+36	Rosaceae	Fatty acids	Fatty acids (other)	orange	4	27
+36	Rosaceae	Carbohydrates	Saccharides	purple	0	43
+36	Rosaceae	Carbohydrates	Nucleosides	purple	1	3
+36	Rosaceae	Carbohydrates	Polyols	purple	2	1
+36	Rosaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	2
+36	Rosaceae	Unclassified	Unclassified	cvd_gray	2	123
+37	Moraceae	Terpenoids	Sesquiterpenoids	cvd_green	0	14
+37	Moraceae	Terpenoids	Diterpenoids	cvd_green	1	9
+37	Moraceae	Terpenoids	Triterpenoids	cvd_green	2	144
+37	Moraceae	Terpenoids	Steroids	cvd_green	3	146
+37	Moraceae	Terpenoids	Terpenoids (other)	cvd_green	4	40
+37	Moraceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1039
+37	Moraceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	52
+37	Moraceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	152
+37	Moraceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	266
+37	Moraceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	377
+37	Moraceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	7
+37	Moraceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	13
+37	Moraceae	Alkaloids	Lysine alkaloids	cvd_blue	2	48
+37	Moraceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	62
+37	Moraceae	Alkaloids	Alkaloids (other)	cvd_blue	4	28
+37	Moraceae	Polyketides	Macrolides	cvd_orange	1	2
+37	Moraceae	Polyketides	Linear polyketides	cvd_orange	2	1
+37	Moraceae	Polyketides	Aromatic polyketides	cvd_orange	3	7
+37	Moraceae	Polyketides	Polyketides (other)	cvd_orange	4	35
+37	Moraceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+37	Moraceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	33
+37	Moraceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+37	Moraceae	Fatty acids	Fatty acyls	orange	0	6
+37	Moraceae	Fatty acids	Fatty Acids and Conjugates	orange	1	17
+37	Moraceae	Fatty acids	Fatty esters	orange	2	10
+37	Moraceae	Fatty acids	Sphingolipids	orange	3	2
+37	Moraceae	Fatty acids	Fatty acids (other)	orange	4	5
+37	Moraceae	Carbohydrates	Saccharides	purple	0	9
+37	Moraceae	Carbohydrates	Nucleosides	purple	1	1
+37	Moraceae	Carbohydrates	Polyols	purple	2	1
+37	Moraceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	9
+37	Moraceae	Carbohydrates	Carbohydrates (other)	purple	4	3
+37	Moraceae	Unclassified	Unclassified	cvd_gray	2	37
+38	Cucurbitaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	4
+38	Cucurbitaceae	Terpenoids	Diterpenoids	cvd_green	1	99
+38	Cucurbitaceae	Terpenoids	Triterpenoids	cvd_green	2	940
+38	Cucurbitaceae	Terpenoids	Steroids	cvd_green	3	85
+38	Cucurbitaceae	Terpenoids	Terpenoids (other)	cvd_green	4	68
+38	Cucurbitaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	120
+38	Cucurbitaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	19
+38	Cucurbitaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+38	Cucurbitaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+38	Cucurbitaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	73
+38	Cucurbitaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	7
+38	Cucurbitaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+38	Cucurbitaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	16
+38	Cucurbitaceae	Polyketides	Macrolides	cvd_orange	1	1
+38	Cucurbitaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+38	Cucurbitaceae	Polyketides	Polyketides (other)	cvd_orange	4	6
+38	Cucurbitaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	21
+38	Cucurbitaceae	Fatty acids	Fatty acyls	orange	0	38
+38	Cucurbitaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	31
+38	Cucurbitaceae	Fatty acids	Fatty esters	orange	2	23
+38	Cucurbitaceae	Fatty acids	Sphingolipids	orange	3	3
+38	Cucurbitaceae	Fatty acids	Fatty acids (other)	orange	4	16
+38	Cucurbitaceae	Carbohydrates	Saccharides	purple	0	23
+38	Cucurbitaceae	Carbohydrates	Nucleosides	purple	1	3
+38	Cucurbitaceae	Carbohydrates	Polyols	purple	2	1
+38	Cucurbitaceae	Carbohydrates	Carbohydrates (other)	purple	4	1
+38	Cucurbitaceae	Unclassified	Unclassified	cvd_gray	2	13
+39	Celastraceae	Terpenoids	Sesquiterpenoids	cvd_green	0	779
+39	Celastraceae	Terpenoids	Diterpenoids	cvd_green	1	215
+39	Celastraceae	Terpenoids	Triterpenoids	cvd_green	2	846
+39	Celastraceae	Terpenoids	Steroids	cvd_green	3	72
+39	Celastraceae	Terpenoids	Terpenoids (other)	cvd_green	4	157
+39	Celastraceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	102
+39	Celastraceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	74
+39	Celastraceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	11
+39	Celastraceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+39	Celastraceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	64
+39	Celastraceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+39	Celastraceae	Alkaloids	Lysine alkaloids	cvd_blue	2	5
+39	Celastraceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	21
+39	Celastraceae	Alkaloids	Alkaloids (other)	cvd_blue	4	380
+39	Celastraceae	Polyketides	Macrolides	cvd_orange	1	16
+39	Celastraceae	Polyketides	Polyketides (other)	cvd_orange	4	7
+39	Celastraceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+39	Celastraceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	13
+39	Celastraceae	Fatty acids	Fatty acyls	orange	0	9
+39	Celastraceae	Fatty acids	Fatty Acids and Conjugates	orange	1	17
+39	Celastraceae	Fatty acids	Fatty esters	orange	2	2
+39	Celastraceae	Fatty acids	Fatty acids (other)	orange	4	11
+39	Celastraceae	Carbohydrates	Saccharides	purple	0	19
+39	Celastraceae	Carbohydrates	Nucleosides	purple	1	2
+39	Celastraceae	Carbohydrates	Polyols	purple	2	5
+39	Celastraceae	Unclassified	Unclassified	cvd_gray	2	30
+40	Euphorbiaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	206
+40	Euphorbiaceae	Terpenoids	Diterpenoids	cvd_green	1	2196
+40	Euphorbiaceae	Terpenoids	Triterpenoids	cvd_green	2	551
+40	Euphorbiaceae	Terpenoids	Steroids	cvd_green	3	119
+40	Euphorbiaceae	Terpenoids	Terpenoids (other)	cvd_green	4	177
+40	Euphorbiaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	364
+40	Euphorbiaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	61
+40	Euphorbiaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	90
+40	Euphorbiaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	3
+40	Euphorbiaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	411
+40	Euphorbiaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	27
+40	Euphorbiaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	54
+40	Euphorbiaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	10
+40	Euphorbiaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	14
+40	Euphorbiaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	46
+40	Euphorbiaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	5
+40	Euphorbiaceae	Polyketides	Macrolides	cvd_orange	1	29
+40	Euphorbiaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+40	Euphorbiaceae	Polyketides	Aromatic polyketides	cvd_orange	3	6
+40	Euphorbiaceae	Polyketides	Polyketides (other)	cvd_orange	4	96
+40	Euphorbiaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	44
+40	Euphorbiaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	23
+40	Euphorbiaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	20
+40	Euphorbiaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	7
+40	Euphorbiaceae	Fatty acids	Fatty acyls	orange	0	43
+40	Euphorbiaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	51
+40	Euphorbiaceae	Fatty acids	Fatty esters	orange	2	14
+40	Euphorbiaceae	Fatty acids	Sphingolipids	orange	3	29
+40	Euphorbiaceae	Fatty acids	Fatty acids (other)	orange	4	29
+40	Euphorbiaceae	Carbohydrates	Saccharides	purple	0	25
+40	Euphorbiaceae	Carbohydrates	Nucleosides	purple	1	4
+40	Euphorbiaceae	Carbohydrates	Polyols	purple	2	11
+40	Euphorbiaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	10
+40	Euphorbiaceae	Carbohydrates	Carbohydrates (other)	purple	4	2
+40	Euphorbiaceae	Unclassified	Unclassified	cvd_gray	2	46
+41	Clusiaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	18
+41	Clusiaceae	Terpenoids	Diterpenoids	cvd_green	1	6
+41	Clusiaceae	Terpenoids	Triterpenoids	cvd_green	2	102
+41	Clusiaceae	Terpenoids	Steroids	cvd_green	3	20
+41	Clusiaceae	Terpenoids	Terpenoids (other)	cvd_green	4	102
+41	Clusiaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	160
+41	Clusiaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	14
+41	Clusiaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	17
+41	Clusiaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	30
+41	Clusiaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	694
+41	Clusiaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	5
+41	Clusiaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	3
+41	Clusiaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	6
+41	Clusiaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+41	Clusiaceae	Polyketides	Macrolides	cvd_orange	1	3
+41	Clusiaceae	Polyketides	Aromatic polyketides	cvd_orange	3	22
+41	Clusiaceae	Polyketides	Polyketides (other)	cvd_orange	4	415
+41	Clusiaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	3
+41	Clusiaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	2
+41	Clusiaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+41	Clusiaceae	Fatty acids	Fatty acyls	orange	0	16
+41	Clusiaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	23
+41	Clusiaceae	Fatty acids	Fatty esters	orange	2	8
+41	Clusiaceae	Fatty acids	Fatty acids (other)	orange	4	5
+41	Clusiaceae	Carbohydrates	Nucleosides	purple	1	1
+41	Clusiaceae	Unclassified	Unclassified	cvd_gray	2	25
+42	Hypericaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	54
+42	Hypericaceae	Terpenoids	Diterpenoids	cvd_green	1	7
+42	Hypericaceae	Terpenoids	Triterpenoids	cvd_green	2	40
+42	Hypericaceae	Terpenoids	Steroids	cvd_green	3	10
+42	Hypericaceae	Terpenoids	Terpenoids (other)	cvd_green	4	52
+42	Hypericaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	132
+42	Hypericaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	16
+42	Hypericaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	6
+42	Hypericaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	4
+42	Hypericaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	400
+42	Hypericaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+42	Hypericaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	1
+42	Hypericaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	103
+42	Hypericaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+42	Hypericaceae	Polyketides	Aromatic polyketides	cvd_orange	3	3
+42	Hypericaceae	Polyketides	Polyketides (other)	cvd_orange	4	518
+42	Hypericaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+42	Hypericaceae	Fatty acids	Fatty acyls	orange	0	36
+42	Hypericaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	23
+42	Hypericaceae	Fatty acids	Fatty esters	orange	2	4
+42	Hypericaceae	Fatty acids	Fatty acids (other)	orange	4	2
+42	Hypericaceae	Carbohydrates	Saccharides	purple	0	7
+42	Hypericaceae	Unclassified	Unclassified	cvd_gray	2	12
+43	Salicaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	17
+43	Salicaceae	Terpenoids	Diterpenoids	cvd_green	1	294
+43	Salicaceae	Terpenoids	Triterpenoids	cvd_green	2	34
+43	Salicaceae	Terpenoids	Steroids	cvd_green	3	12
+43	Salicaceae	Terpenoids	Terpenoids (other)	cvd_green	4	57
+43	Salicaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	161
+43	Salicaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	15
+43	Salicaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	7
+43	Salicaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	207
+43	Salicaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+43	Salicaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+43	Salicaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	9
+43	Salicaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	4
+43	Salicaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+43	Salicaceae	Polyketides	Macrolides	cvd_orange	1	1
+43	Salicaceae	Polyketides	Linear polyketides	cvd_orange	2	3
+43	Salicaceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+43	Salicaceae	Polyketides	Polyketides (other)	cvd_orange	4	1
+43	Salicaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	14
+43	Salicaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+43	Salicaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	1
+43	Salicaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+43	Salicaceae	Fatty acids	Fatty acyls	orange	0	22
+43	Salicaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	31
+43	Salicaceae	Fatty acids	Fatty esters	orange	2	2
+43	Salicaceae	Fatty acids	Fatty acids (other)	orange	4	8
+43	Salicaceae	Carbohydrates	Saccharides	purple	0	11
+43	Salicaceae	Carbohydrates	Nucleosides	purple	1	3
+43	Salicaceae	Unclassified	Unclassified	cvd_gray	2	32
+44	Myrtaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	256
+44	Myrtaceae	Terpenoids	Diterpenoids	cvd_green	1	20
+44	Myrtaceae	Terpenoids	Triterpenoids	cvd_green	2	215
+44	Myrtaceae	Terpenoids	Steroids	cvd_green	3	24
+44	Myrtaceae	Terpenoids	Terpenoids (other)	cvd_green	4	315
+44	Myrtaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	374
+44	Myrtaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	29
+44	Myrtaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	35
+44	Myrtaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	6
+44	Myrtaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	369
+44	Myrtaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	4
+44	Myrtaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	10
+44	Myrtaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	4
+44	Myrtaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	15
+44	Myrtaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+44	Myrtaceae	Polyketides	Aromatic polyketides	cvd_orange	3	16
+44	Myrtaceae	Polyketides	Polyketides (other)	cvd_orange	4	322
+44	Myrtaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+44	Myrtaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	1
+44	Myrtaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	3
+44	Myrtaceae	Fatty acids	Fatty acyls	orange	0	122
+44	Myrtaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	47
+44	Myrtaceae	Fatty acids	Fatty esters	orange	2	60
+44	Myrtaceae	Fatty acids	Fatty acids (other)	orange	4	11
+44	Myrtaceae	Carbohydrates	Saccharides	purple	0	20
+44	Myrtaceae	Carbohydrates	Polyols	purple	2	4
+44	Myrtaceae	Unclassified	Unclassified	cvd_gray	2	49
+45	Rutaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	374
+45	Rutaceae	Terpenoids	Diterpenoids	cvd_green	1	67
+45	Rutaceae	Terpenoids	Triterpenoids	cvd_green	2	456
+45	Rutaceae	Terpenoids	Steroids	cvd_green	3	73
+45	Rutaceae	Terpenoids	Terpenoids (other)	cvd_green	4	507
+45	Rutaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	667
+45	Rutaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	186
+45	Rutaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1030
+45	Rutaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	29
+45	Rutaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	405
+45	Rutaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	909
+45	Rutaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	173
+45	Rutaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	12
+45	Rutaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	13
+45	Rutaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	549
+45	Rutaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	6
+45	Rutaceae	Polyketides	Aromatic polyketides	cvd_orange	3	4
+45	Rutaceae	Polyketides	Polyketides (other)	cvd_orange	4	199
+45	Rutaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	8
+45	Rutaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	29
+45	Rutaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	1
+45	Rutaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	49
+45	Rutaceae	Fatty acids	Fatty acyls	orange	0	126
+45	Rutaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	35
+45	Rutaceae	Fatty acids	Fatty esters	orange	2	57
+45	Rutaceae	Fatty acids	Fatty acids (other)	orange	4	96
+45	Rutaceae	Carbohydrates	Saccharides	purple	0	30
+45	Rutaceae	Carbohydrates	Nucleosides	purple	1	2
+45	Rutaceae	Carbohydrates	Polyols	purple	2	6
+45	Rutaceae	Carbohydrates	Carbohydrates (other)	purple	4	1
+45	Rutaceae	Unclassified	Unclassified	cvd_gray	2	178
+46	Meliaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	219
+46	Meliaceae	Terpenoids	Diterpenoids	cvd_green	1	115
+46	Meliaceae	Terpenoids	Triterpenoids	cvd_green	2	2646
+46	Meliaceae	Terpenoids	Steroids	cvd_green	3	159
+46	Meliaceae	Terpenoids	Terpenoids (other)	cvd_green	4	59
+46	Meliaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	126
+46	Meliaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	48
+46	Meliaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	49
+46	Meliaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	11
+46	Meliaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	156
+46	Meliaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	3
+46	Meliaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	11
+46	Meliaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	14
+46	Meliaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	58
+46	Meliaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	59
+46	Meliaceae	Polyketides	Macrolides	cvd_orange	1	10
+46	Meliaceae	Polyketides	Linear polyketides	cvd_orange	2	7
+46	Meliaceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+46	Meliaceae	Polyketides	Polyketides (other)	cvd_orange	4	26
+46	Meliaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+46	Meliaceae	Fatty acids	Fatty acyls	orange	0	36
+46	Meliaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	33
+46	Meliaceae	Fatty acids	Fatty esters	orange	2	13
+46	Meliaceae	Fatty acids	Sphingolipids	orange	3	6
+46	Meliaceae	Fatty acids	Fatty acids (other)	orange	4	10
+46	Meliaceae	Carbohydrates	Saccharides	purple	0	6
+46	Meliaceae	Carbohydrates	Nucleosides	purple	1	1
+46	Meliaceae	Carbohydrates	Polyols	purple	2	2
+46	Meliaceae	Unclassified	Unclassified	cvd_gray	2	94
+47	Anacardiaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	125
+47	Anacardiaceae	Terpenoids	Diterpenoids	cvd_green	1	4
+47	Anacardiaceae	Terpenoids	Triterpenoids	cvd_green	2	189
+47	Anacardiaceae	Terpenoids	Steroids	cvd_green	3	21
+47	Anacardiaceae	Terpenoids	Terpenoids (other)	cvd_green	4	199
+47	Anacardiaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	191
+47	Anacardiaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	7
+47	Anacardiaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	8
+47	Anacardiaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+47	Anacardiaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	143
+47	Anacardiaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	8
+47	Anacardiaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+47	Anacardiaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	20
+47	Anacardiaceae	Polyketides	Macrolides	cvd_orange	1	2
+47	Anacardiaceae	Polyketides	Aromatic polyketides	cvd_orange	3	149
+47	Anacardiaceae	Polyketides	Polyketides (other)	cvd_orange	4	43
+47	Anacardiaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	1
+47	Anacardiaceae	Fatty acids	Fatty acyls	orange	0	97
+47	Anacardiaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	43
+47	Anacardiaceae	Fatty acids	Fatty esters	orange	2	112
+47	Anacardiaceae	Fatty acids	Fatty acids (other)	orange	4	12
+47	Anacardiaceae	Carbohydrates	Saccharides	purple	0	8
+47	Anacardiaceae	Carbohydrates	Nucleosides	purple	1	1
+47	Anacardiaceae	Carbohydrates	Polyols	purple	2	2
+47	Anacardiaceae	Unclassified	Unclassified	cvd_gray	2	43
+48	Malvaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	124
+48	Malvaceae	Terpenoids	Diterpenoids	cvd_green	1	31
+48	Malvaceae	Terpenoids	Triterpenoids	cvd_green	2	144
+48	Malvaceae	Terpenoids	Steroids	cvd_green	3	63
+48	Malvaceae	Terpenoids	Terpenoids (other)	cvd_green	4	105
+48	Malvaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	231
+48	Malvaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	63
+48	Malvaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	44
+48	Malvaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	11
+48	Malvaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	130
+48	Malvaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	54
+48	Malvaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+48	Malvaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	8
+48	Malvaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	82
+48	Malvaceae	Polyketides	Macrolides	cvd_orange	1	6
+48	Malvaceae	Polyketides	Aromatic polyketides	cvd_orange	3	10
+48	Malvaceae	Polyketides	Polyketides (other)	cvd_orange	4	68
+48	Malvaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	3
+48	Malvaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	32
+48	Malvaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	1
+48	Malvaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	19
+48	Malvaceae	Fatty acids	Fatty acyls	orange	0	80
+48	Malvaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	101
+48	Malvaceae	Fatty acids	Fatty esters	orange	2	33
+48	Malvaceae	Fatty acids	Sphingolipids	orange	3	3
+48	Malvaceae	Fatty acids	Fatty acids (other)	orange	4	15
+48	Malvaceae	Carbohydrates	Saccharides	purple	0	20
+48	Malvaceae	Carbohydrates	Nucleosides	purple	1	2
+48	Malvaceae	Carbohydrates	Polyols	purple	2	2
+48	Malvaceae	Unclassified	Unclassified	cvd_gray	2	65
+49	Brassicaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	35
+49	Brassicaceae	Terpenoids	Diterpenoids	cvd_green	1	85
+49	Brassicaceae	Terpenoids	Triterpenoids	cvd_green	2	33
+49	Brassicaceae	Terpenoids	Steroids	cvd_green	3	172
+49	Brassicaceae	Terpenoids	Terpenoids (other)	cvd_green	4	158
+49	Brassicaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	338
+49	Brassicaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	85
+49	Brassicaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	15
+49	Brassicaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	10
+49	Brassicaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	232
+49	Brassicaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	116
+49	Brassicaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	4
+49	Brassicaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+49	Brassicaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	26
+49	Brassicaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	161
+49	Brassicaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	6
+49	Brassicaceae	Polyketides	Polyketides (other)	cvd_orange	4	13
+49	Brassicaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	4
+49	Brassicaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	104
+49	Brassicaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	184
+49	Brassicaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	15
+49	Brassicaceae	Fatty acids	Fatty acyls	orange	0	91
+49	Brassicaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	127
+49	Brassicaceae	Fatty acids	Fatty esters	orange	2	24
+49	Brassicaceae	Fatty acids	Sphingolipids	orange	3	8
+49	Brassicaceae	Fatty acids	Fatty acids (other)	orange	4	86
+49	Brassicaceae	Carbohydrates	Saccharides	purple	0	63
+49	Brassicaceae	Carbohydrates	Nucleosides	purple	1	36
+49	Brassicaceae	Carbohydrates	Polyols	purple	2	10
+49	Brassicaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	9
+49	Brassicaceae	Carbohydrates	Carbohydrates (other)	purple	4	17
+49	Brassicaceae	Unclassified	Unclassified	cvd_gray	2	132
+50	Ericaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	86
+50	Ericaceae	Terpenoids	Diterpenoids	cvd_green	1	194
+50	Ericaceae	Terpenoids	Triterpenoids	cvd_green	2	126
+50	Ericaceae	Terpenoids	Steroids	cvd_green	3	23
+50	Ericaceae	Terpenoids	Terpenoids (other)	cvd_green	4	162
+50	Ericaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	399
+50	Ericaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	38
+50	Ericaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	25
+50	Ericaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	193
+50	Ericaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+50	Ericaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+50	Ericaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	13
+50	Ericaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+50	Ericaceae	Polyketides	Aromatic polyketides	cvd_orange	3	5
+50	Ericaceae	Polyketides	Polyketides (other)	cvd_orange	4	49
+50	Ericaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	1
+50	Ericaceae	Fatty acids	Fatty acyls	orange	0	92
+50	Ericaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	30
+50	Ericaceae	Fatty acids	Fatty esters	orange	2	19
+50	Ericaceae	Fatty acids	Sphingolipids	orange	3	2
+50	Ericaceae	Fatty acids	Fatty acids (other)	orange	4	3
+50	Ericaceae	Carbohydrates	Saccharides	purple	0	20
+50	Ericaceae	Unclassified	Unclassified	cvd_gray	2	36
+51	Rubiaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	30
+51	Rubiaceae	Terpenoids	Diterpenoids	cvd_green	1	113
+51	Rubiaceae	Terpenoids	Triterpenoids	cvd_green	2	592
+51	Rubiaceae	Terpenoids	Steroids	cvd_green	3	36
+51	Rubiaceae	Terpenoids	Terpenoids (other)	cvd_green	4	731
+51	Rubiaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	277
+51	Rubiaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	111
+51	Rubiaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	73
+51	Rubiaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	5
+51	Rubiaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	200
+51	Rubiaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	554
+51	Rubiaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	49
+51	Rubiaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	10
+51	Rubiaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+51	Rubiaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	54
+51	Rubiaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	243
+51	Rubiaceae	Polyketides	Aromatic polyketides	cvd_orange	3	5
+51	Rubiaceae	Polyketides	Polyketides (other)	cvd_orange	4	102
+51	Rubiaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	67
+51	Rubiaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	22
+51	Rubiaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	5
+51	Rubiaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+51	Rubiaceae	Fatty acids	Fatty acyls	orange	0	46
+51	Rubiaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	34
+51	Rubiaceae	Fatty acids	Fatty esters	orange	2	23
+51	Rubiaceae	Fatty acids	Sphingolipids	orange	3	3
+51	Rubiaceae	Fatty acids	Fatty acids (other)	orange	4	24
+51	Rubiaceae	Carbohydrates	Saccharides	purple	0	15
+51	Rubiaceae	Carbohydrates	Nucleosides	purple	1	4
+51	Rubiaceae	Carbohydrates	Polyols	purple	2	2
+51	Rubiaceae	Unclassified	Unclassified	cvd_gray	2	111
+52	Gentianaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	21
+52	Gentianaceae	Terpenoids	Diterpenoids	cvd_green	1	10
+52	Gentianaceae	Terpenoids	Triterpenoids	cvd_green	2	88
+52	Gentianaceae	Terpenoids	Steroids	cvd_green	3	16
+52	Gentianaceae	Terpenoids	Terpenoids (other)	cvd_green	4	274
+52	Gentianaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	148
+52	Gentianaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	14
+52	Gentianaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+52	Gentianaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	238
+52	Gentianaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	6
+52	Gentianaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	12
+52	Gentianaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+52	Gentianaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	15
+52	Gentianaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+52	Gentianaceae	Polyketides	Aromatic polyketides	cvd_orange	3	1
+52	Gentianaceae	Polyketides	Polyketides (other)	cvd_orange	4	73
+52	Gentianaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	2
+52	Gentianaceae	Fatty acids	Fatty acyls	orange	0	7
+52	Gentianaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	6
+52	Gentianaceae	Fatty acids	Fatty esters	orange	2	4
+52	Gentianaceae	Fatty acids	Fatty acids (other)	orange	4	1
+52	Gentianaceae	Carbohydrates	Saccharides	purple	0	12
+52	Gentianaceae	Carbohydrates	Nucleosides	purple	1	1
+52	Gentianaceae	Carbohydrates	Polyols	purple	2	1
+52	Gentianaceae	Unclassified	Unclassified	cvd_gray	2	29
+53	Apocynaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	45
+53	Apocynaceae	Terpenoids	Diterpenoids	cvd_green	1	22
+53	Apocynaceae	Terpenoids	Triterpenoids	cvd_green	2	383
+53	Apocynaceae	Terpenoids	Steroids	cvd_green	3	1854
+53	Apocynaceae	Terpenoids	Terpenoids (other)	cvd_green	4	203
+53	Apocynaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	169
+53	Apocynaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	111
+53	Apocynaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	20
+53	Apocynaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	16
+53	Apocynaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	113
+53	Apocynaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2521
+53	Apocynaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	33
+53	Apocynaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	68
+53	Apocynaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	20
+53	Apocynaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	177
+53	Apocynaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+53	Apocynaceae	Polyketides	Aromatic polyketides	cvd_orange	3	5
+53	Apocynaceae	Polyketides	Polyketides (other)	cvd_orange	4	20
+53	Apocynaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	3
+53	Apocynaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	21
+53	Apocynaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+53	Apocynaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+53	Apocynaceae	Fatty acids	Fatty acyls	orange	0	39
+53	Apocynaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	69
+53	Apocynaceae	Fatty acids	Fatty esters	orange	2	13
+53	Apocynaceae	Fatty acids	Fatty acids (other)	orange	4	19
+53	Apocynaceae	Carbohydrates	Saccharides	purple	0	51
+53	Apocynaceae	Carbohydrates	Nucleosides	purple	1	1
+53	Apocynaceae	Carbohydrates	Polyols	purple	2	18
+53	Apocynaceae	Carbohydrates	Carbohydrates (other)	purple	4	9
+53	Apocynaceae	Unclassified	Unclassified	cvd_gray	2	42
+54	Boraginaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	40
+54	Boraginaceae	Terpenoids	Diterpenoids	cvd_green	1	9
+54	Boraginaceae	Terpenoids	Triterpenoids	cvd_green	2	106
+54	Boraginaceae	Terpenoids	Steroids	cvd_green	3	22
+54	Boraginaceae	Terpenoids	Terpenoids (other)	cvd_green	4	116
+54	Boraginaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	115
+54	Boraginaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	33
+54	Boraginaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	5
+54	Boraginaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	6
+54	Boraginaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	103
+54	Boraginaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+54	Boraginaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	5
+54	Boraginaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	20
+54	Boraginaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	211
+54	Boraginaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	10
+54	Boraginaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	8
+54	Boraginaceae	Polyketides	Macrolides	cvd_orange	1	2
+54	Boraginaceae	Polyketides	Aromatic polyketides	cvd_orange	3	1
+54	Boraginaceae	Polyketides	Polyketides (other)	cvd_orange	4	74
+54	Boraginaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	12
+54	Boraginaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+54	Boraginaceae	Fatty acids	Fatty acyls	orange	0	23
+54	Boraginaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	50
+54	Boraginaceae	Fatty acids	Fatty esters	orange	2	16
+54	Boraginaceae	Fatty acids	Fatty acids (other)	orange	4	4
+54	Boraginaceae	Carbohydrates	Saccharides	purple	0	7
+54	Boraginaceae	Carbohydrates	Nucleosides	purple	1	1
+54	Boraginaceae	Carbohydrates	Polyols	purple	2	2
+54	Boraginaceae	Unclassified	Unclassified	cvd_gray	2	45
+55	Solanaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	323
+55	Solanaceae	Terpenoids	Diterpenoids	cvd_green	1	132
+55	Solanaceae	Terpenoids	Triterpenoids	cvd_green	2	70
+55	Solanaceae	Terpenoids	Steroids	cvd_green	3	1757
+55	Solanaceae	Terpenoids	Terpenoids (other)	cvd_green	4	443
+55	Solanaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	364
+55	Solanaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	43
+55	Solanaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	26
+55	Solanaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	37
+55	Solanaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	264
+55	Solanaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	61
+55	Solanaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	14
+55	Solanaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	34
+55	Solanaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	268
+55	Solanaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	499
+55	Solanaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+55	Solanaceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+55	Solanaceae	Polyketides	Polyketides (other)	cvd_orange	4	67
+55	Solanaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	7
+55	Solanaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	65
+55	Solanaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+55	Solanaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	31
+55	Solanaceae	Fatty acids	Fatty acyls	orange	0	302
+55	Solanaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	130
+55	Solanaceae	Fatty acids	Fatty esters	orange	2	122
+55	Solanaceae	Fatty acids	Sphingolipids	orange	3	16
+55	Solanaceae	Fatty acids	Fatty acids (other)	orange	4	129
+55	Solanaceae	Carbohydrates	Saccharides	purple	0	45
+55	Solanaceae	Carbohydrates	Nucleosides	purple	1	17
+55	Solanaceae	Carbohydrates	Polyols	purple	2	7
+55	Solanaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+55	Solanaceae	Carbohydrates	Carbohydrates (other)	purple	4	10
+55	Solanaceae	Unclassified	Unclassified	cvd_gray	2	162
+56	Oleaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	6
+56	Oleaceae	Terpenoids	Diterpenoids	cvd_green	1	31
+56	Oleaceae	Terpenoids	Triterpenoids	cvd_green	2	67
+56	Oleaceae	Terpenoids	Steroids	cvd_green	3	19
+56	Oleaceae	Terpenoids	Terpenoids (other)	cvd_green	4	464
+56	Oleaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	54
+56	Oleaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	102
+56	Oleaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	25
+56	Oleaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+56	Oleaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	160
+56	Oleaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+56	Oleaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+56	Oleaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+56	Oleaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+56	Oleaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	11
+56	Oleaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+56	Oleaceae	Polyketides	Linear polyketides	cvd_orange	2	1
+56	Oleaceae	Polyketides	Aromatic polyketides	cvd_orange	3	3
+56	Oleaceae	Polyketides	Polyketides (other)	cvd_orange	4	1
+56	Oleaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	1
+56	Oleaceae	Fatty acids	Fatty acyls	orange	0	31
+56	Oleaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	17
+56	Oleaceae	Fatty acids	Fatty esters	orange	2	10
+56	Oleaceae	Fatty acids	Sphingolipids	orange	3	1
+56	Oleaceae	Fatty acids	Fatty acids (other)	orange	4	7
+56	Oleaceae	Carbohydrates	Saccharides	purple	0	18
+56	Oleaceae	Carbohydrates	Polyols	purple	2	1
+56	Oleaceae	Unclassified	Unclassified	cvd_gray	2	31
+57	Plantaginaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	11
+57	Plantaginaceae	Terpenoids	Diterpenoids	cvd_green	1	93
+57	Plantaginaceae	Terpenoids	Triterpenoids	cvd_green	2	181
+57	Plantaginaceae	Terpenoids	Steroids	cvd_green	3	174
+57	Plantaginaceae	Terpenoids	Terpenoids (other)	cvd_green	4	415
+57	Plantaginaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	203
+57	Plantaginaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	25
+57	Plantaginaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	259
+57	Plantaginaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	2
+57	Plantaginaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	5
+57	Plantaginaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	6
+57	Plantaginaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	13
+57	Plantaginaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	22
+57	Plantaginaceae	Polyketides	Polyketides (other)	cvd_orange	4	7
+57	Plantaginaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	17
+57	Plantaginaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	1
+57	Plantaginaceae	Fatty acids	Fatty acyls	orange	0	34
+57	Plantaginaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	35
+57	Plantaginaceae	Fatty acids	Fatty esters	orange	2	1
+57	Plantaginaceae	Fatty acids	Fatty acids (other)	orange	4	5
+57	Plantaginaceae	Carbohydrates	Saccharides	purple	0	13
+57	Plantaginaceae	Carbohydrates	Polyols	purple	2	2
+57	Plantaginaceae	Unclassified	Unclassified	cvd_gray	2	28
+58	Lamiaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	643
+58	Lamiaceae	Terpenoids	Diterpenoids	cvd_green	1	4245
+58	Lamiaceae	Terpenoids	Triterpenoids	cvd_green	2	506
+58	Lamiaceae	Terpenoids	Steroids	cvd_green	3	281
+58	Lamiaceae	Terpenoids	Terpenoids (other)	cvd_green	4	1299
+58	Lamiaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1040
+58	Lamiaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	266
+58	Lamiaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	40
+58	Lamiaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	15
+58	Lamiaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	637
+58	Lamiaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	22
+58	Lamiaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	5
+58	Lamiaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	7
+58	Lamiaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	16
+58	Lamiaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	170
+58	Lamiaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	17
+58	Lamiaceae	Polyketides	Linear polyketides	cvd_orange	2	11
+58	Lamiaceae	Polyketides	Aromatic polyketides	cvd_orange	3	18
+58	Lamiaceae	Polyketides	Polyketides (other)	cvd_orange	4	173
+58	Lamiaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	9
+58	Lamiaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	37
+58	Lamiaceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	8
+58	Lamiaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	4
+58	Lamiaceae	Fatty acids	Fatty acyls	orange	0	181
+58	Lamiaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	144
+58	Lamiaceae	Fatty acids	Fatty esters	orange	2	93
+58	Lamiaceae	Fatty acids	Sphingolipids	orange	3	5
+58	Lamiaceae	Fatty acids	Fatty acids (other)	orange	4	60
+58	Lamiaceae	Carbohydrates	Saccharides	purple	0	21
+58	Lamiaceae	Carbohydrates	Nucleosides	purple	1	6
+58	Lamiaceae	Carbohydrates	Polyols	purple	2	1
+58	Lamiaceae	Unclassified	Unclassified	cvd_gray	2	188
+59	Apiaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	912
+59	Apiaceae	Terpenoids	Diterpenoids	cvd_green	1	97
+59	Apiaceae	Terpenoids	Triterpenoids	cvd_green	2	357
+59	Apiaceae	Terpenoids	Steroids	cvd_green	3	70
+59	Apiaceae	Terpenoids	Terpenoids (other)	cvd_green	4	471
+59	Apiaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	250
+59	Apiaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	98
+59	Apiaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	842
+59	Apiaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+59	Apiaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	297
+59	Apiaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	9
+59	Apiaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+59	Apiaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	4
+59	Apiaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	3
+59	Apiaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	41
+59	Apiaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+59	Apiaceae	Polyketides	Macrolides	cvd_orange	1	2
+59	Apiaceae	Polyketides	Linear polyketides	cvd_orange	2	6
+59	Apiaceae	Polyketides	Aromatic polyketides	cvd_orange	3	2
+59	Apiaceae	Polyketides	Polyketides (other)	cvd_orange	4	246
+59	Apiaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	34
+59	Apiaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	5
+59	Apiaceae	Fatty acids	Fatty acyls	orange	0	317
+59	Apiaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	112
+59	Apiaceae	Fatty acids	Fatty esters	orange	2	143
+59	Apiaceae	Fatty acids	Fatty acids (other)	orange	4	41
+59	Apiaceae	Carbohydrates	Saccharides	purple	0	34
+59	Apiaceae	Carbohydrates	Nucleosides	purple	1	7
+59	Apiaceae	Carbohydrates	Polyols	purple	2	3
+59	Apiaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+59	Apiaceae	Carbohydrates	Carbohydrates (other)	purple	4	1
+59	Apiaceae	Unclassified	Unclassified	cvd_gray	2	145
+60	Araliaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	138
+60	Araliaceae	Terpenoids	Diterpenoids	cvd_green	1	79
+60	Araliaceae	Terpenoids	Triterpenoids	cvd_green	2	1525
+60	Araliaceae	Terpenoids	Steroids	cvd_green	3	39
+60	Araliaceae	Terpenoids	Terpenoids (other)	cvd_green	4	34
+60	Araliaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	46
+60	Araliaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	54
+60	Araliaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	10
+60	Araliaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	4
+60	Araliaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	113
+60	Araliaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	9
+60	Araliaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+60	Araliaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+60	Araliaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+60	Araliaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	42
+60	Araliaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+60	Araliaceae	Polyketides	Aromatic polyketides	cvd_orange	3	1
+60	Araliaceae	Polyketides	Polyketides (other)	cvd_orange	4	13
+60	Araliaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	44
+60	Araliaceae	Fatty acids	Fatty acyls	orange	0	130
+60	Araliaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	41
+60	Araliaceae	Fatty acids	Fatty esters	orange	2	27
+60	Araliaceae	Fatty acids	Sphingolipids	orange	3	3
+60	Araliaceae	Fatty acids	Fatty acids (other)	orange	4	21
+60	Araliaceae	Carbohydrates	Saccharides	purple	0	25
+60	Araliaceae	Carbohydrates	Nucleosides	purple	1	9
+60	Araliaceae	Carbohydrates	Polyols	purple	2	1
+60	Araliaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+60	Araliaceae	Carbohydrates	Carbohydrates (other)	purple	4	2
+60	Araliaceae	Unclassified	Unclassified	cvd_gray	2	41
+61	Asteraceae	Terpenoids	Sesquiterpenoids	cvd_green	0	11827
+61	Asteraceae	Terpenoids	Diterpenoids	cvd_green	1	2890
+61	Asteraceae	Terpenoids	Triterpenoids	cvd_green	2	1177
+61	Asteraceae	Terpenoids	Steroids	cvd_green	3	441
+61	Asteraceae	Terpenoids	Terpenoids (other)	cvd_green	4	1873
+61	Asteraceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1825
+61	Asteraceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	322
+61	Asteraceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	484
+61	Asteraceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	39
+61	Asteraceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	1095
+61	Asteraceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	34
+61	Asteraceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	19
+61	Asteraceae	Alkaloids	Lysine alkaloids	cvd_blue	2	81
+61	Asteraceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	372
+61	Asteraceae	Alkaloids	Alkaloids (other)	cvd_blue	4	159
+61	Asteraceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	13
+61	Asteraceae	Polyketides	Macrolides	cvd_orange	1	16
+61	Asteraceae	Polyketides	Linear polyketides	cvd_orange	2	21
+61	Asteraceae	Polyketides	Aromatic polyketides	cvd_orange	3	57
+61	Asteraceae	Polyketides	Polyketides (other)	cvd_orange	4	528
+61	Asteraceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	13
+61	Asteraceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	60
+61	Asteraceae	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	16
+61	Asteraceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+61	Asteraceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	36
+61	Asteraceae	Fatty acids	Fatty acyls	orange	0	807
+61	Asteraceae	Fatty acids	Fatty Acids and Conjugates	orange	1	366
+61	Asteraceae	Fatty acids	Fatty esters	orange	2	388
+61	Asteraceae	Fatty acids	Sphingolipids	orange	3	30
+61	Asteraceae	Fatty acids	Fatty acids (other)	orange	4	415
+61	Asteraceae	Carbohydrates	Saccharides	purple	0	60
+61	Asteraceae	Carbohydrates	Nucleosides	purple	1	20
+61	Asteraceae	Carbohydrates	Polyols	purple	2	14
+61	Asteraceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	5
+61	Asteraceae	Carbohydrates	Carbohydrates (other)	purple	4	4
+61	Asteraceae	Unclassified	Unclassified	cvd_gray	2	814
+62	Mucoromycota	Terpenoids	Sesquiterpenoids	cvd_green	0	12
+62	Mucoromycota	Terpenoids	Diterpenoids	cvd_green	1	42
+62	Mucoromycota	Terpenoids	Triterpenoids	cvd_green	2	12
+62	Mucoromycota	Terpenoids	Steroids	cvd_green	3	52
+62	Mucoromycota	Terpenoids	Terpenoids (other)	cvd_green	4	30
+62	Mucoromycota	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	3
+62	Mucoromycota	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	4
+62	Mucoromycota	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	16
+62	Mucoromycota	Alkaloids	Tryptophan alkaloids	cvd_blue	0	27
+62	Mucoromycota	Alkaloids	Alkaloids (other)	cvd_blue	4	13
+62	Mucoromycota	Polyketides	Polyketides (other)	cvd_orange	4	4
+62	Mucoromycota	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	6
+62	Mucoromycota	Amino acids and Peptides	Small peptides	cvd_turquoise	1	2
+62	Mucoromycota	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	13
+62	Mucoromycota	Fatty acids	Fatty acyls	orange	0	2
+62	Mucoromycota	Fatty acids	Fatty Acids and Conjugates	orange	1	54
+62	Mucoromycota	Fatty acids	Sphingolipids	orange	3	1
+62	Mucoromycota	Fatty acids	Fatty acids (other)	orange	4	1
+62	Mucoromycota	Carbohydrates	Saccharides	purple	0	3
+62	Mucoromycota	Carbohydrates	Carbohydrates (other)	purple	4	1
+62	Mucoromycota	Unclassified	Unclassified	cvd_gray	2	4
+63	Saccharomycetales	Terpenoids	Sesquiterpenoids	cvd_green	0	3
+63	Saccharomycetales	Terpenoids	Diterpenoids	cvd_green	1	8
+63	Saccharomycetales	Terpenoids	Triterpenoids	cvd_green	2	4
+63	Saccharomycetales	Terpenoids	Steroids	cvd_green	3	28
+63	Saccharomycetales	Terpenoids	Terpenoids (other)	cvd_green	4	6
+63	Saccharomycetales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	2
+63	Saccharomycetales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1
+63	Saccharomycetales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	6
+63	Saccharomycetales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	5
+63	Saccharomycetales	Alkaloids	Alkaloids (other)	cvd_blue	4	11
+63	Saccharomycetales	Polyketides	Macrolides	cvd_orange	1	1
+63	Saccharomycetales	Polyketides	Linear polyketides	cvd_orange	2	1
+63	Saccharomycetales	Polyketides	Aromatic polyketides	cvd_orange	3	1
+63	Saccharomycetales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+63	Saccharomycetales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	25
+63	Saccharomycetales	Fatty acids	Fatty acyls	orange	0	2
+63	Saccharomycetales	Fatty acids	Fatty Acids and Conjugates	orange	1	11
+63	Saccharomycetales	Fatty acids	Fatty esters	orange	2	1
+63	Saccharomycetales	Fatty acids	Fatty acids (other)	orange	4	2
+63	Saccharomycetales	Carbohydrates	Saccharides	purple	0	12
+63	Saccharomycetales	Carbohydrates	Nucleosides	purple	1	3
+63	Saccharomycetales	Unclassified	Unclassified	cvd_gray	2	2
+64	Pezizales	Terpenoids	Sesquiterpenoids	cvd_green	0	6
+64	Pezizales	Terpenoids	Diterpenoids	cvd_green	1	31
+64	Pezizales	Terpenoids	Steroids	cvd_green	3	15
+64	Pezizales	Terpenoids	Terpenoids (other)	cvd_green	4	26
+64	Pezizales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+64	Pezizales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	10
+64	Pezizales	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+64	Pezizales	Alkaloids	Alkaloids (other)	cvd_blue	4	2
+64	Pezizales	Polyketides	Aromatic polyketides	cvd_orange	3	1
+64	Pezizales	Polyketides	Polyketides (other)	cvd_orange	4	38
+64	Pezizales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	26
+64	Pezizales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+64	Pezizales	Fatty acids	Fatty acyls	orange	0	36
+64	Pezizales	Fatty acids	Fatty Acids and Conjugates	orange	1	1
+64	Pezizales	Fatty acids	Fatty esters	orange	2	2
+64	Pezizales	Fatty acids	Sphingolipids	orange	3	3
+64	Pezizales	Fatty acids	Fatty acids (other)	orange	4	5
+64	Pezizales	Carbohydrates	Saccharides	purple	0	3
+64	Pezizales	Carbohydrates	Nucleosides	purple	1	1
+64	Pezizales	Carbohydrates	Carbohydrates (other)	purple	4	1
+64	Pezizales	Unclassified	Unclassified	cvd_gray	2	7
+65	Lecanorales	Terpenoids	Sesquiterpenoids	cvd_green	0	11
+65	Lecanorales	Terpenoids	Diterpenoids	cvd_green	1	18
+65	Lecanorales	Terpenoids	Triterpenoids	cvd_green	2	28
+65	Lecanorales	Terpenoids	Steroids	cvd_green	3	33
+65	Lecanorales	Terpenoids	Terpenoids (other)	cvd_green	4	45
+65	Lecanorales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1
+65	Lecanorales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	42
+65	Lecanorales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+65	Lecanorales	Alkaloids	Alkaloids (other)	cvd_blue	4	8
+65	Lecanorales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	20
+65	Lecanorales	Polyketides	Macrolides	cvd_orange	1	2
+65	Lecanorales	Polyketides	Linear polyketides	cvd_orange	2	1
+65	Lecanorales	Polyketides	Aromatic polyketides	cvd_orange	3	311
+65	Lecanorales	Polyketides	Polyketides (other)	cvd_orange	4	68
+65	Lecanorales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+65	Lecanorales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	9
+65	Lecanorales	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+65	Lecanorales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+65	Lecanorales	Fatty acids	Fatty acyls	orange	0	41
+65	Lecanorales	Fatty acids	Fatty Acids and Conjugates	orange	1	53
+65	Lecanorales	Fatty acids	Fatty esters	orange	2	5
+65	Lecanorales	Fatty acids	Fatty acids (other)	orange	4	3
+65	Lecanorales	Carbohydrates	Saccharides	purple	0	21
+65	Lecanorales	Carbohydrates	Polyols	purple	2	1
+65	Lecanorales	Carbohydrates	Aminosugars and aminoglycosides	purple	3	2
+65	Lecanorales	Unclassified	Unclassified	cvd_gray	2	11
+66	Helotiales	Terpenoids	Sesquiterpenoids	cvd_green	0	108
+66	Helotiales	Terpenoids	Diterpenoids	cvd_green	1	108
+66	Helotiales	Terpenoids	Triterpenoids	cvd_green	2	4
+66	Helotiales	Terpenoids	Steroids	cvd_green	3	32
+66	Helotiales	Terpenoids	Terpenoids (other)	cvd_green	4	25
+66	Helotiales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	4
+66	Helotiales	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	1
+66	Helotiales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	44
+66	Helotiales	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	8
+66	Helotiales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	12
+66	Helotiales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	1
+66	Helotiales	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+66	Helotiales	Alkaloids	Alkaloids (other)	cvd_blue	4	18
+66	Helotiales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	10
+66	Helotiales	Polyketides	Macrolides	cvd_orange	1	4
+66	Helotiales	Polyketides	Linear polyketides	cvd_orange	2	41
+66	Helotiales	Polyketides	Aromatic polyketides	cvd_orange	3	29
+66	Helotiales	Polyketides	Polyketides (other)	cvd_orange	4	182
+66	Helotiales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	26
+66	Helotiales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	1
+66	Helotiales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	9
+66	Helotiales	Fatty acids	Fatty acyls	orange	0	6
+66	Helotiales	Fatty acids	Fatty Acids and Conjugates	orange	1	21
+66	Helotiales	Fatty acids	Fatty esters	orange	2	4
+66	Helotiales	Fatty acids	Fatty acids (other)	orange	4	1
+66	Helotiales	Carbohydrates	Saccharides	purple	0	2
+66	Helotiales	Unclassified	Unclassified	cvd_gray	2	23
+67	Pleosporales	Terpenoids	Sesquiterpenoids	cvd_green	0	254
+67	Pleosporales	Terpenoids	Diterpenoids	cvd_green	1	160
+67	Pleosporales	Terpenoids	Triterpenoids	cvd_green	2	11
+67	Pleosporales	Terpenoids	Steroids	cvd_green	3	37
+67	Pleosporales	Terpenoids	Terpenoids (other)	cvd_green	4	267
+67	Pleosporales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	6
+67	Pleosporales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	187
+67	Pleosporales	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+67	Pleosporales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	103
+67	Pleosporales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	15
+67	Pleosporales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+67	Pleosporales	Alkaloids	Lysine alkaloids	cvd_blue	2	14
+67	Pleosporales	Alkaloids	Ornithine alkaloids	cvd_blue	3	3
+67	Pleosporales	Alkaloids	Alkaloids (other)	cvd_blue	4	366
+67	Pleosporales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	147
+67	Pleosporales	Polyketides	Macrolides	cvd_orange	1	175
+67	Pleosporales	Polyketides	Linear polyketides	cvd_orange	2	106
+67	Pleosporales	Polyketides	Aromatic polyketides	cvd_orange	3	99
+67	Pleosporales	Polyketides	Polyketides (other)	cvd_orange	4	985
+67	Pleosporales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	87
+67	Pleosporales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	28
+67	Pleosporales	Amino acids and Peptides	β-lactams	cvd_turquoise	3	2
+67	Pleosporales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	91
+67	Pleosporales	Fatty acids	Fatty acyls	orange	0	16
+67	Pleosporales	Fatty acids	Fatty Acids and Conjugates	orange	1	19
+67	Pleosporales	Fatty acids	Fatty esters	orange	2	5
+67	Pleosporales	Fatty acids	Sphingolipids	orange	3	7
+67	Pleosporales	Fatty acids	Fatty acids (other)	orange	4	11
+67	Pleosporales	Carbohydrates	Saccharides	purple	0	8
+67	Pleosporales	Carbohydrates	Nucleosides	purple	1	3
+67	Pleosporales	Carbohydrates	Polyols	purple	2	12
+67	Pleosporales	Carbohydrates	Aminosugars and aminoglycosides	purple	3	4
+67	Pleosporales	Unclassified	Unclassified	cvd_gray	2	101
+68	Eurotiales	Terpenoids	Sesquiterpenoids	cvd_green	0	487
+68	Eurotiales	Terpenoids	Diterpenoids	cvd_green	1	238
+68	Eurotiales	Terpenoids	Triterpenoids	cvd_green	2	98
+68	Eurotiales	Terpenoids	Steroids	cvd_green	3	192
+68	Eurotiales	Terpenoids	Terpenoids (other)	cvd_green	4	418
+68	Eurotiales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	35
+68	Eurotiales	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	85
+68	Eurotiales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	318
+68	Eurotiales	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	22
+68	Eurotiales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	457
+68	Eurotiales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	491
+68	Eurotiales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	10
+68	Eurotiales	Alkaloids	Lysine alkaloids	cvd_blue	2	48
+68	Eurotiales	Alkaloids	Ornithine alkaloids	cvd_blue	3	23
+68	Eurotiales	Alkaloids	Alkaloids (other)	cvd_blue	4	1871
+68	Eurotiales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	309
+68	Eurotiales	Polyketides	Macrolides	cvd_orange	1	199
+68	Eurotiales	Polyketides	Linear polyketides	cvd_orange	2	181
+68	Eurotiales	Polyketides	Aromatic polyketides	cvd_orange	3	470
+68	Eurotiales	Polyketides	Polyketides (other)	cvd_orange	4	2830
+68	Eurotiales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	253
+68	Eurotiales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	161
+68	Eurotiales	Amino acids and Peptides	β-lactams	cvd_turquoise	3	8
+68	Eurotiales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	194
+68	Eurotiales	Fatty acids	Fatty acyls	orange	0	51
+68	Eurotiales	Fatty acids	Fatty Acids and Conjugates	orange	1	137
+68	Eurotiales	Fatty acids	Fatty esters	orange	2	32
+68	Eurotiales	Fatty acids	Sphingolipids	orange	3	29
+68	Eurotiales	Fatty acids	Fatty acids (other)	orange	4	19
+68	Eurotiales	Carbohydrates	Saccharides	purple	0	30
+68	Eurotiales	Carbohydrates	Nucleosides	purple	1	24
+68	Eurotiales	Carbohydrates	Polyols	purple	2	7
+68	Eurotiales	Carbohydrates	Aminosugars and aminoglycosides	purple	3	7
+68	Eurotiales	Carbohydrates	Carbohydrates (other)	purple	4	6
+68	Eurotiales	Unclassified	Unclassified	cvd_gray	2	330
+69	Hypocreales	Terpenoids	Sesquiterpenoids	cvd_green	0	707
+69	Hypocreales	Terpenoids	Diterpenoids	cvd_green	1	348
+69	Hypocreales	Terpenoids	Triterpenoids	cvd_green	2	71
+69	Hypocreales	Terpenoids	Steroids	cvd_green	3	79
+69	Hypocreales	Terpenoids	Terpenoids (other)	cvd_green	4	267
+69	Hypocreales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	3
+69	Hypocreales	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	3
+69	Hypocreales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	66
+69	Hypocreales	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	8
+69	Hypocreales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	94
+69	Hypocreales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	202
+69	Hypocreales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+69	Hypocreales	Alkaloids	Lysine alkaloids	cvd_blue	2	17
+69	Hypocreales	Alkaloids	Ornithine alkaloids	cvd_blue	3	13
+69	Hypocreales	Alkaloids	Alkaloids (other)	cvd_blue	4	580
+69	Hypocreales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	85
+69	Hypocreales	Polyketides	Macrolides	cvd_orange	1	156
+69	Hypocreales	Polyketides	Linear polyketides	cvd_orange	2	160
+69	Hypocreales	Polyketides	Aromatic polyketides	cvd_orange	3	178
+69	Hypocreales	Polyketides	Polyketides (other)	cvd_orange	4	787
+69	Hypocreales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	845
+69	Hypocreales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	76
+69	Hypocreales	Amino acids and Peptides	β-lactams	cvd_turquoise	3	17
+69	Hypocreales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	82
+69	Hypocreales	Fatty acids	Fatty acyls	orange	0	26
+69	Hypocreales	Fatty acids	Fatty Acids and Conjugates	orange	1	50
+69	Hypocreales	Fatty acids	Fatty esters	orange	2	32
+69	Hypocreales	Fatty acids	Sphingolipids	orange	3	8
+69	Hypocreales	Fatty acids	Fatty acids (other)	orange	4	54
+69	Hypocreales	Carbohydrates	Saccharides	purple	0	5
+69	Hypocreales	Carbohydrates	Nucleosides	purple	1	20
+69	Hypocreales	Carbohydrates	Polyols	purple	2	3
+69	Hypocreales	Carbohydrates	Aminosugars and aminoglycosides	purple	3	2
+69	Hypocreales	Carbohydrates	Carbohydrates (other)	purple	4	3
+69	Hypocreales	Unclassified	Unclassified	cvd_gray	2	169
+70	Xylariales	Terpenoids	Sesquiterpenoids	cvd_green	0	237
+70	Xylariales	Terpenoids	Diterpenoids	cvd_green	1	132
+70	Xylariales	Terpenoids	Triterpenoids	cvd_green	2	32
+70	Xylariales	Terpenoids	Steroids	cvd_green	3	43
+70	Xylariales	Terpenoids	Terpenoids (other)	cvd_green	4	55
+70	Xylariales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	4
+70	Xylariales	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	2
+70	Xylariales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	66
+70	Xylariales	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+70	Xylariales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	71
+70	Xylariales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	32
+70	Xylariales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+70	Xylariales	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+70	Xylariales	Alkaloids	Alkaloids (other)	cvd_blue	4	204
+70	Xylariales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	11
+70	Xylariales	Polyketides	Macrolides	cvd_orange	1	25
+70	Xylariales	Polyketides	Linear polyketides	cvd_orange	2	21
+70	Xylariales	Polyketides	Aromatic polyketides	cvd_orange	3	55
+70	Xylariales	Polyketides	Polyketides (other)	cvd_orange	4	403
+70	Xylariales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	23
+70	Xylariales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	9
+70	Xylariales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	13
+70	Xylariales	Fatty acids	Fatty acyls	orange	0	12
+70	Xylariales	Fatty acids	Fatty Acids and Conjugates	orange	1	23
+70	Xylariales	Fatty acids	Fatty esters	orange	2	12
+70	Xylariales	Fatty acids	Sphingolipids	orange	3	3
+70	Xylariales	Fatty acids	Fatty acids (other)	orange	4	7
+70	Xylariales	Carbohydrates	Saccharides	purple	0	1
+70	Xylariales	Carbohydrates	Polyols	purple	2	2
+70	Xylariales	Unclassified	Unclassified	cvd_gray	2	44
+71	Sordariales	Terpenoids	Sesquiterpenoids	cvd_green	0	13
+71	Sordariales	Terpenoids	Diterpenoids	cvd_green	1	16
+71	Sordariales	Terpenoids	Triterpenoids	cvd_green	2	10
+71	Sordariales	Terpenoids	Steroids	cvd_green	3	17
+71	Sordariales	Terpenoids	Terpenoids (other)	cvd_green	4	33
+71	Sordariales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1
+71	Sordariales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	32
+71	Sordariales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	39
+71	Sordariales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	22
+71	Sordariales	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+71	Sordariales	Alkaloids	Alkaloids (other)	cvd_blue	4	232
+71	Sordariales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	34
+71	Sordariales	Polyketides	Macrolides	cvd_orange	1	41
+71	Sordariales	Polyketides	Linear polyketides	cvd_orange	2	6
+71	Sordariales	Polyketides	Aromatic polyketides	cvd_orange	3	104
+71	Sordariales	Polyketides	Polyketides (other)	cvd_orange	4	367
+71	Sordariales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	31
+71	Sordariales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	10
+71	Sordariales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	17
+71	Sordariales	Fatty acids	Fatty esters	orange	2	4
+71	Sordariales	Fatty acids	Sphingolipids	orange	3	5
+71	Sordariales	Carbohydrates	Saccharides	purple	0	2
+71	Sordariales	Carbohydrates	Nucleosides	purple	1	5
+71	Sordariales	Unclassified	Unclassified	cvd_gray	2	22
+72	Agaricales	Terpenoids	Sesquiterpenoids	cvd_green	0	717
+72	Agaricales	Terpenoids	Diterpenoids	cvd_green	1	173
+72	Agaricales	Terpenoids	Triterpenoids	cvd_green	2	230
+72	Agaricales	Terpenoids	Steroids	cvd_green	3	147
+72	Agaricales	Terpenoids	Terpenoids (other)	cvd_green	4	145
+72	Agaricales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	5
+72	Agaricales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	14
+72	Agaricales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	102
+72	Agaricales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	94
+72	Agaricales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	9
+72	Agaricales	Alkaloids	Lysine alkaloids	cvd_blue	2	3
+72	Agaricales	Alkaloids	Ornithine alkaloids	cvd_blue	3	4
+72	Agaricales	Alkaloids	Alkaloids (other)	cvd_blue	4	113
+72	Agaricales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	100
+72	Agaricales	Polyketides	Macrolides	cvd_orange	1	8
+72	Agaricales	Polyketides	Linear polyketides	cvd_orange	2	3
+72	Agaricales	Polyketides	Aromatic polyketides	cvd_orange	3	96
+72	Agaricales	Polyketides	Polyketides (other)	cvd_orange	4	200
+72	Agaricales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	99
+72	Agaricales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	162
+72	Agaricales	Amino acids and Peptides	β-lactams	cvd_turquoise	3	2
+72	Agaricales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	19
+72	Agaricales	Fatty acids	Fatty acyls	orange	0	72
+72	Agaricales	Fatty acids	Fatty Acids and Conjugates	orange	1	92
+72	Agaricales	Fatty acids	Fatty esters	orange	2	30
+72	Agaricales	Fatty acids	Sphingolipids	orange	3	33
+72	Agaricales	Fatty acids	Fatty acids (other)	orange	4	50
+72	Agaricales	Carbohydrates	Saccharides	purple	0	31
+72	Agaricales	Carbohydrates	Nucleosides	purple	1	12
+72	Agaricales	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+72	Agaricales	Carbohydrates	Carbohydrates (other)	purple	4	1
+72	Agaricales	Unclassified	Unclassified	cvd_gray	2	102
+73	Polyporales	Terpenoids	Sesquiterpenoids	cvd_green	0	280
+73	Polyporales	Terpenoids	Diterpenoids	cvd_green	1	23
+73	Polyporales	Terpenoids	Triterpenoids	cvd_green	2	1561
+73	Polyporales	Terpenoids	Steroids	cvd_green	3	177
+73	Polyporales	Terpenoids	Terpenoids (other)	cvd_green	4	378
+73	Polyporales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	15
+73	Polyporales	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	14
+73	Polyporales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	6
+73	Polyporales	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+73	Polyporales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	91
+73	Polyporales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	4
+73	Polyporales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+73	Polyporales	Alkaloids	Alkaloids (other)	cvd_blue	4	72
+73	Polyporales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	7
+73	Polyporales	Polyketides	Macrolides	cvd_orange	1	5
+73	Polyporales	Polyketides	Linear polyketides	cvd_orange	2	4
+73	Polyporales	Polyketides	Aromatic polyketides	cvd_orange	3	59
+73	Polyporales	Polyketides	Polyketides (other)	cvd_orange	4	126
+73	Polyporales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	4
+73	Polyporales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	8
+73	Polyporales	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+73	Polyporales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+73	Polyporales	Fatty acids	Fatty acyls	orange	0	38
+73	Polyporales	Fatty acids	Fatty Acids and Conjugates	orange	1	70
+73	Polyporales	Fatty acids	Fatty esters	orange	2	13
+73	Polyporales	Fatty acids	Sphingolipids	orange	3	13
+73	Polyporales	Fatty acids	Fatty acids (other)	orange	4	12
+73	Polyporales	Carbohydrates	Saccharides	purple	0	7
+73	Polyporales	Carbohydrates	Nucleosides	purple	1	5
+73	Polyporales	Carbohydrates	Polyols	purple	2	1
+73	Polyporales	Unclassified	Unclassified	cvd_gray	2	53
+74	Russulales	Terpenoids	Sesquiterpenoids	cvd_green	0	435
+74	Russulales	Terpenoids	Diterpenoids	cvd_green	1	47
+74	Russulales	Terpenoids	Triterpenoids	cvd_green	2	43
+74	Russulales	Terpenoids	Steroids	cvd_green	3	42
+74	Russulales	Terpenoids	Terpenoids (other)	cvd_green	4	99
+74	Russulales	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1
+74	Russulales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	12
+74	Russulales	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+74	Russulales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	24
+74	Russulales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	5
+74	Russulales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+74	Russulales	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+74	Russulales	Alkaloids	Alkaloids (other)	cvd_blue	4	82
+74	Russulales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+74	Russulales	Polyketides	Macrolides	cvd_orange	1	1
+74	Russulales	Polyketides	Linear polyketides	cvd_orange	2	7
+74	Russulales	Polyketides	Aromatic polyketides	cvd_orange	3	11
+74	Russulales	Polyketides	Polyketides (other)	cvd_orange	4	132
+74	Russulales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	4
+74	Russulales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	6
+74	Russulales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+74	Russulales	Fatty acids	Fatty acyls	orange	0	2
+74	Russulales	Fatty acids	Fatty Acids and Conjugates	orange	1	8
+74	Russulales	Fatty acids	Fatty esters	orange	2	2
+74	Russulales	Fatty acids	Sphingolipids	orange	3	6
+74	Russulales	Fatty acids	Fatty acids (other)	orange	4	4
+74	Russulales	Carbohydrates	Saccharides	purple	0	1
+74	Russulales	Carbohydrates	Nucleosides	purple	1	2
+74	Russulales	Carbohydrates	Polyols	purple	2	3
+74	Russulales	Unclassified	Unclassified	cvd_gray	2	19
+75	Boletales	Terpenoids	Sesquiterpenoids	cvd_green	0	21
+75	Boletales	Terpenoids	Diterpenoids	cvd_green	1	56
+75	Boletales	Terpenoids	Triterpenoids	cvd_green	2	64
+75	Boletales	Terpenoids	Steroids	cvd_green	3	30
+75	Boletales	Terpenoids	Terpenoids (other)	cvd_green	4	47
+75	Boletales	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	13
+75	Boletales	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	3
+75	Boletales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	149
+75	Boletales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	13
+75	Boletales	Alkaloids	Alkaloids (other)	cvd_blue	4	32
+75	Boletales	Polyketides	Macrolides	cvd_orange	1	2
+75	Boletales	Polyketides	Linear polyketides	cvd_orange	2	3
+75	Boletales	Polyketides	Polyketides (other)	cvd_orange	4	22
+75	Boletales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	2
+75	Boletales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	9
+75	Boletales	Fatty acids	Fatty Acids and Conjugates	orange	1	8
+75	Boletales	Fatty acids	Fatty esters	orange	2	8
+75	Boletales	Fatty acids	Sphingolipids	orange	3	4
+75	Boletales	Fatty acids	Fatty acids (other)	orange	4	2
+75	Boletales	Carbohydrates	Saccharides	purple	0	5
+75	Boletales	Carbohydrates	Nucleosides	purple	1	5
+75	Boletales	Unclassified	Unclassified	cvd_gray	2	7
+76	Porifera	Terpenoids	Sesquiterpenoids	cvd_green	0	349
+76	Porifera	Terpenoids	Diterpenoids	cvd_green	1	701
+76	Porifera	Terpenoids	Triterpenoids	cvd_green	2	340
+76	Porifera	Terpenoids	Steroids	cvd_green	3	740
+76	Porifera	Terpenoids	Terpenoids (other)	cvd_green	4	977
+76	Porifera	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	5
+76	Porifera	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	3
+76	Porifera	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	4
+76	Porifera	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+76	Porifera	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	103
+76	Porifera	Alkaloids	Tryptophan alkaloids	cvd_blue	0	333
+76	Porifera	Alkaloids	Tyrosine alkaloids	cvd_blue	1	57
+76	Porifera	Alkaloids	Lysine alkaloids	cvd_blue	2	102
+76	Porifera	Alkaloids	Ornithine alkaloids	cvd_blue	3	96
+76	Porifera	Alkaloids	Alkaloids (other)	cvd_blue	4	1124
+76	Porifera	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1
+76	Porifera	Polyketides	Macrolides	cvd_orange	1	167
+76	Porifera	Polyketides	Linear polyketides	cvd_orange	2	307
+76	Porifera	Polyketides	Aromatic polyketides	cvd_orange	3	26
+76	Porifera	Polyketides	Polyketides (other)	cvd_orange	4	224
+76	Porifera	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	368
+76	Porifera	Amino acids and Peptides	Small peptides	cvd_turquoise	1	54
+76	Porifera	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	44
+76	Porifera	Fatty acids	Fatty acyls	orange	0	162
+76	Porifera	Fatty acids	Fatty Acids and Conjugates	orange	1	465
+76	Porifera	Fatty acids	Fatty esters	orange	2	37
+76	Porifera	Fatty acids	Sphingolipids	orange	3	118
+76	Porifera	Fatty acids	Fatty acids (other)	orange	4	186
+76	Porifera	Carbohydrates	Saccharides	purple	0	5
+76	Porifera	Carbohydrates	Nucleosides	purple	1	16
+76	Porifera	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+76	Porifera	Unclassified	Unclassified	cvd_gray	2	275
+77	Cnidaria	Terpenoids	Sesquiterpenoids	cvd_green	0	589
+77	Cnidaria	Terpenoids	Diterpenoids	cvd_green	1	2830
+77	Cnidaria	Terpenoids	Triterpenoids	cvd_green	2	11
+77	Cnidaria	Terpenoids	Steroids	cvd_green	3	604
+77	Cnidaria	Terpenoids	Terpenoids (other)	cvd_green	4	158
+77	Cnidaria	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	6
+77	Cnidaria	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	5
+77	Cnidaria	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+77	Cnidaria	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	19
+77	Cnidaria	Alkaloids	Tryptophan alkaloids	cvd_blue	0	28
+77	Cnidaria	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+77	Cnidaria	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+77	Cnidaria	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+77	Cnidaria	Alkaloids	Alkaloids (other)	cvd_blue	4	105
+77	Cnidaria	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	23
+77	Cnidaria	Polyketides	Macrolides	cvd_orange	1	4
+77	Cnidaria	Polyketides	Linear polyketides	cvd_orange	2	27
+77	Cnidaria	Polyketides	Aromatic polyketides	cvd_orange	3	2
+77	Cnidaria	Polyketides	Polyketides (other)	cvd_orange	4	29
+77	Cnidaria	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1
+77	Cnidaria	Amino acids and Peptides	Small peptides	cvd_turquoise	1	6
+77	Cnidaria	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	6
+77	Cnidaria	Fatty acids	Fatty acyls	orange	0	23
+77	Cnidaria	Fatty acids	Fatty Acids and Conjugates	orange	1	30
+77	Cnidaria	Fatty acids	Fatty esters	orange	2	10
+77	Cnidaria	Fatty acids	Sphingolipids	orange	3	31
+77	Cnidaria	Fatty acids	Fatty acids (other)	orange	4	165
+77	Cnidaria	Carbohydrates	Saccharides	purple	0	2
+77	Cnidaria	Carbohydrates	Nucleosides	purple	1	6
+77	Cnidaria	Unclassified	Unclassified	cvd_gray	2	30
+78	Mollusca	Terpenoids	Sesquiterpenoids	cvd_green	0	237
+78	Mollusca	Terpenoids	Diterpenoids	cvd_green	1	244
+78	Mollusca	Terpenoids	Triterpenoids	cvd_green	2	22
+78	Mollusca	Terpenoids	Steroids	cvd_green	3	92
+78	Mollusca	Terpenoids	Terpenoids (other)	cvd_green	4	278
+78	Mollusca	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	3
+78	Mollusca	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	8
+78	Mollusca	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+78	Mollusca	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	14
+78	Mollusca	Alkaloids	Tryptophan alkaloids	cvd_blue	0	24
+78	Mollusca	Alkaloids	Tyrosine alkaloids	cvd_blue	1	13
+78	Mollusca	Alkaloids	Lysine alkaloids	cvd_blue	2	4
+78	Mollusca	Alkaloids	Ornithine alkaloids	cvd_blue	3	17
+78	Mollusca	Alkaloids	Alkaloids (other)	cvd_blue	4	128
+78	Mollusca	Polyketides	Macrolides	cvd_orange	1	47
+78	Mollusca	Polyketides	Linear polyketides	cvd_orange	2	86
+78	Mollusca	Polyketides	Aromatic polyketides	cvd_orange	3	3
+78	Mollusca	Polyketides	Polyketides (other)	cvd_orange	4	172
+78	Mollusca	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	88
+78	Mollusca	Amino acids and Peptides	Small peptides	cvd_turquoise	1	31
+78	Mollusca	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	16
+78	Mollusca	Fatty acids	Fatty acyls	orange	0	10
+78	Mollusca	Fatty acids	Fatty Acids and Conjugates	orange	1	45
+78	Mollusca	Fatty acids	Fatty esters	orange	2	11
+78	Mollusca	Fatty acids	Sphingolipids	orange	3	9
+78	Mollusca	Fatty acids	Fatty acids (other)	orange	4	31
+78	Mollusca	Carbohydrates	Saccharides	purple	0	2
+78	Mollusca	Carbohydrates	Nucleosides	purple	1	7
+78	Mollusca	Carbohydrates	Aminosugars and aminoglycosides	purple	3	1
+78	Mollusca	Unclassified	Unclassified	cvd_gray	2	49
+79	Nematoda	Terpenoids	Sesquiterpenoids	cvd_green	0	5
+79	Nematoda	Terpenoids	Diterpenoids	cvd_green	1	4
+79	Nematoda	Terpenoids	Triterpenoids	cvd_green	2	1
+79	Nematoda	Terpenoids	Steroids	cvd_green	3	9
+79	Nematoda	Terpenoids	Terpenoids (other)	cvd_green	4	5
+79	Nematoda	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1
+79	Nematoda	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	1
+79	Nematoda	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1
+79	Nematoda	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+79	Nematoda	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	16
+79	Nematoda	Alkaloids	Tryptophan alkaloids	cvd_blue	0	8
+79	Nematoda	Alkaloids	Tyrosine alkaloids	cvd_blue	1	5
+79	Nematoda	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+79	Nematoda	Alkaloids	Ornithine alkaloids	cvd_blue	3	9
+79	Nematoda	Alkaloids	Alkaloids (other)	cvd_blue	4	67
+79	Nematoda	Polyketides	Aromatic polyketides	cvd_orange	3	5
+79	Nematoda	Polyketides	Polyketides (other)	cvd_orange	4	6
+79	Nematoda	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	8
+79	Nematoda	Amino acids and Peptides	Small peptides	cvd_turquoise	1	137
+79	Nematoda	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	3
+79	Nematoda	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	5
+79	Nematoda	Fatty acids	Fatty acyls	orange	0	5
+79	Nematoda	Fatty acids	Fatty Acids and Conjugates	orange	1	91
+79	Nematoda	Fatty acids	Fatty esters	orange	2	17
+79	Nematoda	Fatty acids	Sphingolipids	orange	3	1
+79	Nematoda	Fatty acids	Fatty acids (other)	orange	4	241
+79	Nematoda	Carbohydrates	Saccharides	purple	0	52
+79	Nematoda	Carbohydrates	Nucleosides	purple	1	48
+79	Nematoda	Carbohydrates	Polyols	purple	2	3
+79	Nematoda	Carbohydrates	Aminosugars and aminoglycosides	purple	3	8
+79	Nematoda	Carbohydrates	Carbohydrates (other)	purple	4	14
+79	Nematoda	Unclassified	Unclassified	cvd_gray	2	26
+80	Insecta	Terpenoids	Sesquiterpenoids	cvd_green	0	127
+80	Insecta	Terpenoids	Diterpenoids	cvd_green	1	139
+80	Insecta	Terpenoids	Triterpenoids	cvd_green	2	61
+80	Insecta	Terpenoids	Steroids	cvd_green	3	120
+80	Insecta	Terpenoids	Terpenoids (other)	cvd_green	4	217
+80	Insecta	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	141
+80	Insecta	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	4
+80	Insecta	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	16
+80	Insecta	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	30
+80	Insecta	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	86
+80	Insecta	Alkaloids	Tryptophan alkaloids	cvd_blue	0	33
+80	Insecta	Alkaloids	Tyrosine alkaloids	cvd_blue	1	17
+80	Insecta	Alkaloids	Lysine alkaloids	cvd_blue	2	126
+80	Insecta	Alkaloids	Ornithine alkaloids	cvd_blue	3	26
+80	Insecta	Alkaloids	Alkaloids (other)	cvd_blue	4	137
+80	Insecta	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	22
+80	Insecta	Polyketides	Macrolides	cvd_orange	1	6
+80	Insecta	Polyketides	Linear polyketides	cvd_orange	2	9
+80	Insecta	Polyketides	Aromatic polyketides	cvd_orange	3	43
+80	Insecta	Polyketides	Polyketides (other)	cvd_orange	4	78
+80	Insecta	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	44
+80	Insecta	Amino acids and Peptides	Small peptides	cvd_turquoise	1	20
+80	Insecta	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	2
+80	Insecta	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	3
+80	Insecta	Fatty acids	Fatty acyls	orange	0	232
+80	Insecta	Fatty acids	Fatty Acids and Conjugates	orange	1	54
+80	Insecta	Fatty acids	Fatty esters	orange	2	84
+80	Insecta	Fatty acids	Sphingolipids	orange	3	5
+80	Insecta	Fatty acids	Fatty acids (other)	orange	4	17
+80	Insecta	Carbohydrates	Saccharides	purple	0	18
+80	Insecta	Carbohydrates	Nucleosides	purple	1	6
+80	Insecta	Carbohydrates	Polyols	purple	2	2
+80	Insecta	Carbohydrates	Aminosugars and aminoglycosides	purple	3	3
+80	Insecta	Carbohydrates	Carbohydrates (other)	purple	4	1
+80	Insecta	Unclassified	Unclassified	cvd_gray	2	42
+81	Crustacea	Terpenoids	Diterpenoids	cvd_green	1	2
+81	Crustacea	Terpenoids	Triterpenoids	cvd_green	2	2
+81	Crustacea	Terpenoids	Steroids	cvd_green	3	4
+81	Crustacea	Terpenoids	Terpenoids (other)	cvd_green	4	43
+81	Crustacea	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	1
+81	Crustacea	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	8
+81	Crustacea	Alkaloids	Tryptophan alkaloids	cvd_blue	0	1
+81	Crustacea	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+81	Crustacea	Alkaloids	Ornithine alkaloids	cvd_blue	3	8
+81	Crustacea	Alkaloids	Alkaloids (other)	cvd_blue	4	17
+81	Crustacea	Polyketides	Macrolides	cvd_orange	1	3
+81	Crustacea	Polyketides	Linear polyketides	cvd_orange	2	1
+81	Crustacea	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	18
+81	Crustacea	Amino acids and Peptides	Small peptides	cvd_turquoise	1	1
+81	Crustacea	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	5
+81	Crustacea	Fatty acids	Fatty acyls	orange	0	14
+81	Crustacea	Fatty acids	Fatty Acids and Conjugates	orange	1	20
+81	Crustacea	Fatty acids	Fatty esters	orange	2	3
+81	Crustacea	Fatty acids	Sphingolipids	orange	3	24
+81	Crustacea	Fatty acids	Fatty acids (other)	orange	4	8
+81	Crustacea	Carbohydrates	Nucleosides	purple	1	1
+81	Crustacea	Unclassified	Unclassified	cvd_gray	2	8
+82	Echinodermata	Terpenoids	Triterpenoids	cvd_green	2	155
+82	Echinodermata	Terpenoids	Steroids	cvd_green	3	429
+82	Echinodermata	Terpenoids	Terpenoids (other)	cvd_green	4	44
+82	Echinodermata	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+82	Echinodermata	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	6
+82	Echinodermata	Alkaloids	Tryptophan alkaloids	cvd_blue	0	1
+82	Echinodermata	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+82	Echinodermata	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+82	Echinodermata	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+82	Echinodermata	Alkaloids	Alkaloids (other)	cvd_blue	4	20
+82	Echinodermata	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	38
+82	Echinodermata	Polyketides	Polyketides (other)	cvd_orange	4	43
+82	Echinodermata	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	4
+82	Echinodermata	Amino acids and Peptides	Small peptides	cvd_turquoise	1	17
+82	Echinodermata	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	5
+82	Echinodermata	Fatty acids	Fatty acyls	orange	0	5
+82	Echinodermata	Fatty acids	Fatty Acids and Conjugates	orange	1	57
+82	Echinodermata	Fatty acids	Sphingolipids	orange	3	105
+82	Echinodermata	Fatty acids	Fatty acids (other)	orange	4	2
+82	Echinodermata	Carbohydrates	Saccharides	purple	0	3
+82	Echinodermata	Carbohydrates	Nucleosides	purple	1	13
+82	Echinodermata	Unclassified	Unclassified	cvd_gray	2	6
+83	Tunicata	Terpenoids	Sesquiterpenoids	cvd_green	0	5
+83	Tunicata	Terpenoids	Diterpenoids	cvd_green	1	13
+83	Tunicata	Terpenoids	Steroids	cvd_green	3	109
+83	Tunicata	Terpenoids	Terpenoids (other)	cvd_green	4	93
+83	Tunicata	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	4
+83	Tunicata	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	1
+83	Tunicata	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1
+83	Tunicata	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	93
+83	Tunicata	Alkaloids	Tryptophan alkaloids	cvd_blue	0	193
+83	Tunicata	Alkaloids	Tyrosine alkaloids	cvd_blue	1	46
+83	Tunicata	Alkaloids	Lysine alkaloids	cvd_blue	2	47
+83	Tunicata	Alkaloids	Ornithine alkaloids	cvd_blue	3	14
+83	Tunicata	Alkaloids	Alkaloids (other)	cvd_blue	4	277
+83	Tunicata	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	6
+83	Tunicata	Polyketides	Macrolides	cvd_orange	1	47
+83	Tunicata	Polyketides	Linear polyketides	cvd_orange	2	16
+83	Tunicata	Polyketides	Aromatic polyketides	cvd_orange	3	2
+83	Tunicata	Polyketides	Polyketides (other)	cvd_orange	4	33
+83	Tunicata	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	111
+83	Tunicata	Amino acids and Peptides	Small peptides	cvd_turquoise	1	26
+83	Tunicata	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+83	Tunicata	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	6
+83	Tunicata	Fatty acids	Fatty acyls	orange	0	20
+83	Tunicata	Fatty acids	Fatty Acids and Conjugates	orange	1	23
+83	Tunicata	Fatty acids	Fatty esters	orange	2	1
+83	Tunicata	Fatty acids	Sphingolipids	orange	3	22
+83	Tunicata	Fatty acids	Fatty acids (other)	orange	4	32
+83	Tunicata	Carbohydrates	Nucleosides	purple	1	7
+83	Tunicata	Carbohydrates	Carbohydrates (other)	purple	4	1
+83	Tunicata	Unclassified	Unclassified	cvd_gray	2	50
+84	Actinopterygii	Terpenoids	Sesquiterpenoids	cvd_green	0	1
+84	Actinopterygii	Terpenoids	Diterpenoids	cvd_green	1	2
+84	Actinopterygii	Terpenoids	Triterpenoids	cvd_green	2	2
+84	Actinopterygii	Terpenoids	Steroids	cvd_green	3	25
+84	Actinopterygii	Terpenoids	Terpenoids (other)	cvd_green	4	67
+84	Actinopterygii	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	6
+84	Actinopterygii	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	3
+84	Actinopterygii	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+84	Actinopterygii	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+84	Actinopterygii	Alkaloids	Alkaloids (other)	cvd_blue	4	21
+84	Actinopterygii	Polyketides	Polyketides (other)	cvd_orange	4	17
+84	Actinopterygii	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	40
+84	Actinopterygii	Amino acids and Peptides	Small peptides	cvd_turquoise	1	4
+84	Actinopterygii	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	6
+84	Actinopterygii	Fatty acids	Fatty acyls	orange	0	13
+84	Actinopterygii	Fatty acids	Fatty Acids and Conjugates	orange	1	41
+84	Actinopterygii	Fatty acids	Fatty esters	orange	2	2
+84	Actinopterygii	Fatty acids	Fatty acids (other)	orange	4	1
+84	Actinopterygii	Carbohydrates	Saccharides	purple	0	1
+84	Actinopterygii	Unclassified	Unclassified	cvd_gray	2	4
+85	Amphibia	Terpenoids	Diterpenoids	cvd_green	1	1
+85	Amphibia	Terpenoids	Steroids	cvd_green	3	130
+85	Amphibia	Terpenoids	Terpenoids (other)	cvd_green	4	3
+85	Amphibia	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	3
+85	Amphibia	Alkaloids	Tryptophan alkaloids	cvd_blue	0	9
+85	Amphibia	Alkaloids	Tyrosine alkaloids	cvd_blue	1	3
+85	Amphibia	Alkaloids	Lysine alkaloids	cvd_blue	2	36
+85	Amphibia	Alkaloids	Ornithine alkaloids	cvd_blue	3	3
+85	Amphibia	Alkaloids	Alkaloids (other)	cvd_blue	4	20
+85	Amphibia	Polyketides	Polyketides (other)	cvd_orange	4	1
+85	Amphibia	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	93
+85	Amphibia	Amino acids and Peptides	Small peptides	cvd_turquoise	1	15
+85	Amphibia	Fatty acids	Fatty Acids and Conjugates	orange	1	4
+85	Amphibia	Carbohydrates	Saccharides	purple	0	10
+85	Amphibia	Carbohydrates	Nucleosides	purple	1	1
+85	Amphibia	Carbohydrates	Aminosugars and aminoglycosides	purple	3	4
+85	Amphibia	Unclassified	Unclassified	cvd_gray	2	1
+86	Mammalia	Terpenoids	Sesquiterpenoids	cvd_green	0	16
+86	Mammalia	Terpenoids	Diterpenoids	cvd_green	1	77
+86	Mammalia	Terpenoids	Triterpenoids	cvd_green	2	21
+86	Mammalia	Terpenoids	Steroids	cvd_green	3	184
+86	Mammalia	Terpenoids	Terpenoids (other)	cvd_green	4	78
+86	Mammalia	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	12
+86	Mammalia	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	2
+86	Mammalia	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	8
+86	Mammalia	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	2
+86	Mammalia	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	73
+86	Mammalia	Alkaloids	Tryptophan alkaloids	cvd_blue	0	29
+86	Mammalia	Alkaloids	Tyrosine alkaloids	cvd_blue	1	21
+86	Mammalia	Alkaloids	Lysine alkaloids	cvd_blue	2	6
+86	Mammalia	Alkaloids	Ornithine alkaloids	cvd_blue	3	21
+86	Mammalia	Alkaloids	Alkaloids (other)	cvd_blue	4	130
+86	Mammalia	Polyketides	Macrolides	cvd_orange	1	1
+86	Mammalia	Polyketides	Polyketides (other)	cvd_orange	4	15
+86	Mammalia	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	10
+86	Mammalia	Amino acids and Peptides	Small peptides	cvd_turquoise	1	227
+86	Mammalia	Amino acids and Peptides	Amino acid glycosides	cvd_turquoise	2	1
+86	Mammalia	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	4
+86	Mammalia	Fatty acids	Fatty acyls	orange	0	87
+86	Mammalia	Fatty acids	Fatty Acids and Conjugates	orange	1	160
+86	Mammalia	Fatty acids	Fatty esters	orange	2	279
+86	Mammalia	Fatty acids	Sphingolipids	orange	3	21
+86	Mammalia	Fatty acids	Fatty acids (other)	orange	4	184
+86	Mammalia	Carbohydrates	Saccharides	purple	0	94
+86	Mammalia	Carbohydrates	Nucleosides	purple	1	125
+86	Mammalia	Carbohydrates	Polyols	purple	2	23
+86	Mammalia	Carbohydrates	Aminosugars and aminoglycosides	purple	3	48
+86	Mammalia	Carbohydrates	Carbohydrates (other)	purple	4	45
+86	Mammalia	Unclassified	Unclassified	cvd_gray	2	121
+87	Streptomycetaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	197
+87	Streptomycetaceae	Terpenoids	Diterpenoids	cvd_green	1	170
+87	Streptomycetaceae	Terpenoids	Triterpenoids	cvd_green	2	36
+87	Streptomycetaceae	Terpenoids	Steroids	cvd_green	3	39
+87	Streptomycetaceae	Terpenoids	Terpenoids (other)	cvd_green	4	212
+87	Streptomycetaceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	54
+87	Streptomycetaceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	8
+87	Streptomycetaceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	84
+87	Streptomycetaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	73
+87	Streptomycetaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	218
+87	Streptomycetaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	391
+87	Streptomycetaceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	58
+87	Streptomycetaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	145
+87	Streptomycetaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	77
+87	Streptomycetaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	1248
+87	Streptomycetaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	1327
+87	Streptomycetaceae	Polyketides	Macrolides	cvd_orange	1	1356
+87	Streptomycetaceae	Polyketides	Linear polyketides	cvd_orange	2	392
+87	Streptomycetaceae	Polyketides	Aromatic polyketides	cvd_orange	3	63
+87	Streptomycetaceae	Polyketides	Polyketides (other)	cvd_orange	4	1120
+87	Streptomycetaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1068
+87	Streptomycetaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	422
+87	Streptomycetaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	106
+87	Streptomycetaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	436
+87	Streptomycetaceae	Fatty acids	Fatty acyls	orange	0	79
+87	Streptomycetaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	143
+87	Streptomycetaceae	Fatty acids	Fatty esters	orange	2	48
+87	Streptomycetaceae	Fatty acids	Sphingolipids	orange	3	4
+87	Streptomycetaceae	Fatty acids	Fatty acids (other)	orange	4	154
+87	Streptomycetaceae	Carbohydrates	Saccharides	purple	0	151
+87	Streptomycetaceae	Carbohydrates	Nucleosides	purple	1	251
+87	Streptomycetaceae	Carbohydrates	Polyols	purple	2	105
+87	Streptomycetaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	106
+87	Streptomycetaceae	Carbohydrates	Carbohydrates (other)	purple	4	38
+87	Streptomycetaceae	Unclassified	Unclassified	cvd_gray	2	464
+88	Micromonosporaceae	Terpenoids	Sesquiterpenoids	cvd_green	0	1
+88	Micromonosporaceae	Terpenoids	Diterpenoids	cvd_green	1	13
+88	Micromonosporaceae	Terpenoids	Steroids	cvd_green	3	1
+88	Micromonosporaceae	Terpenoids	Terpenoids (other)	cvd_green	4	10
+88	Micromonosporaceae	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	6
+88	Micromonosporaceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	3
+88	Micromonosporaceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	27
+88	Micromonosporaceae	Alkaloids	Lysine alkaloids	cvd_blue	2	2
+88	Micromonosporaceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+88	Micromonosporaceae	Alkaloids	Alkaloids (other)	cvd_blue	4	38
+88	Micromonosporaceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	125
+88	Micromonosporaceae	Polyketides	Macrolides	cvd_orange	1	233
+88	Micromonosporaceae	Polyketides	Linear polyketides	cvd_orange	2	13
+88	Micromonosporaceae	Polyketides	Polyketides (other)	cvd_orange	4	49
+88	Micromonosporaceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	50
+88	Micromonosporaceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	8
+88	Micromonosporaceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+88	Micromonosporaceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	40
+88	Micromonosporaceae	Fatty acids	Fatty acyls	orange	0	20
+88	Micromonosporaceae	Fatty acids	Fatty Acids and Conjugates	orange	1	7
+88	Micromonosporaceae	Fatty acids	Fatty esters	orange	2	2
+88	Micromonosporaceae	Fatty acids	Fatty acids (other)	orange	4	17
+88	Micromonosporaceae	Carbohydrates	Saccharides	purple	0	12
+88	Micromonosporaceae	Carbohydrates	Nucleosides	purple	1	3
+88	Micromonosporaceae	Carbohydrates	Polyols	purple	2	32
+88	Micromonosporaceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	7
+88	Micromonosporaceae	Unclassified	Unclassified	cvd_gray	2	62
+89	Cyanophyceae	Terpenoids	Sesquiterpenoids	cvd_green	0	12
+89	Cyanophyceae	Terpenoids	Diterpenoids	cvd_green	1	11
+89	Cyanophyceae	Terpenoids	Triterpenoids	cvd_green	2	15
+89	Cyanophyceae	Terpenoids	Steroids	cvd_green	3	8
+89	Cyanophyceae	Terpenoids	Terpenoids (other)	cvd_green	4	108
+89	Cyanophyceae	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	5
+89	Cyanophyceae	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	2
+89	Cyanophyceae	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	1
+89	Cyanophyceae	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	40
+89	Cyanophyceae	Alkaloids	Tryptophan alkaloids	cvd_blue	0	188
+89	Cyanophyceae	Alkaloids	Tyrosine alkaloids	cvd_blue	1	4
+89	Cyanophyceae	Alkaloids	Lysine alkaloids	cvd_blue	2	3
+89	Cyanophyceae	Alkaloids	Ornithine alkaloids	cvd_blue	3	24
+89	Cyanophyceae	Alkaloids	Alkaloids (other)	cvd_blue	4	167
+89	Cyanophyceae	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+89	Cyanophyceae	Polyketides	Macrolides	cvd_orange	1	106
+89	Cyanophyceae	Polyketides	Linear polyketides	cvd_orange	2	67
+89	Cyanophyceae	Polyketides	Aromatic polyketides	cvd_orange	3	5
+89	Cyanophyceae	Polyketides	Polyketides (other)	cvd_orange	4	116
+89	Cyanophyceae	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	1383
+89	Cyanophyceae	Amino acids and Peptides	Small peptides	cvd_turquoise	1	26
+89	Cyanophyceae	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+89	Cyanophyceae	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	79
+89	Cyanophyceae	Fatty acids	Fatty acyls	orange	0	5
+89	Cyanophyceae	Fatty acids	Fatty Acids and Conjugates	orange	1	24
+89	Cyanophyceae	Fatty acids	Fatty esters	orange	2	21
+89	Cyanophyceae	Fatty acids	Sphingolipids	orange	3	4
+89	Cyanophyceae	Fatty acids	Fatty acids (other)	orange	4	66
+89	Cyanophyceae	Carbohydrates	Saccharides	purple	0	29
+89	Cyanophyceae	Carbohydrates	Nucleosides	purple	1	4
+89	Cyanophyceae	Carbohydrates	Aminosugars and aminoglycosides	purple	3	2
+89	Cyanophyceae	Unclassified	Unclassified	cvd_gray	2	107
+90	Bacillota	Terpenoids	Sesquiterpenoids	cvd_green	0	1
+90	Bacillota	Terpenoids	Diterpenoids	cvd_green	1	4
+90	Bacillota	Terpenoids	Triterpenoids	cvd_green	2	14
+90	Bacillota	Terpenoids	Terpenoids (other)	cvd_green	4	62
+90	Bacillota	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	3
+90	Bacillota	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	7
+90	Bacillota	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	34
+90	Bacillota	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+90	Bacillota	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	28
+90	Bacillota	Alkaloids	Tryptophan alkaloids	cvd_blue	0	26
+90	Bacillota	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+90	Bacillota	Alkaloids	Lysine alkaloids	cvd_blue	2	3
+90	Bacillota	Alkaloids	Ornithine alkaloids	cvd_blue	3	17
+90	Bacillota	Alkaloids	Alkaloids (other)	cvd_blue	4	57
+90	Bacillota	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+90	Bacillota	Polyketides	Macrolides	cvd_orange	1	71
+90	Bacillota	Polyketides	Linear polyketides	cvd_orange	2	8
+90	Bacillota	Polyketides	Polyketides (other)	cvd_orange	4	31
+90	Bacillota	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	407
+90	Bacillota	Amino acids and Peptides	Small peptides	cvd_turquoise	1	79
+90	Bacillota	Amino acids and Peptides	β-lactams	cvd_turquoise	3	1
+90	Bacillota	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	19
+90	Bacillota	Fatty acids	Fatty acyls	orange	0	4
+90	Bacillota	Fatty acids	Fatty Acids and Conjugates	orange	1	37
+90	Bacillota	Fatty acids	Fatty esters	orange	2	20
+90	Bacillota	Fatty acids	Fatty acids (other)	orange	4	30
+90	Bacillota	Carbohydrates	Saccharides	purple	0	23
+90	Bacillota	Carbohydrates	Nucleosides	purple	1	18
+90	Bacillota	Carbohydrates	Polyols	purple	2	15
+90	Bacillota	Carbohydrates	Aminosugars and aminoglycosides	purple	3	17
+90	Bacillota	Carbohydrates	Carbohydrates (other)	purple	4	2
+90	Bacillota	Unclassified	Unclassified	cvd_gray	2	28
+91	Myxococcales	Terpenoids	Sesquiterpenoids	cvd_green	0	10
+91	Myxococcales	Terpenoids	Diterpenoids	cvd_green	1	4
+91	Myxococcales	Terpenoids	Steroids	cvd_green	3	3
+91	Myxococcales	Terpenoids	Terpenoids (other)	cvd_green	4	35
+91	Myxococcales	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	8
+91	Myxococcales	Alkaloids	Tryptophan alkaloids	cvd_blue	0	26
+91	Myxococcales	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+91	Myxococcales	Alkaloids	Lysine alkaloids	cvd_blue	2	1
+91	Myxococcales	Alkaloids	Ornithine alkaloids	cvd_blue	3	8
+91	Myxococcales	Alkaloids	Alkaloids (other)	cvd_blue	4	64
+91	Myxococcales	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+91	Myxococcales	Polyketides	Macrolides	cvd_orange	1	29
+91	Myxococcales	Polyketides	Linear polyketides	cvd_orange	2	52
+91	Myxococcales	Polyketides	Aromatic polyketides	cvd_orange	3	1
+91	Myxococcales	Polyketides	Polyketides (other)	cvd_orange	4	39
+91	Myxococcales	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	59
+91	Myxococcales	Amino acids and Peptides	Small peptides	cvd_turquoise	1	6
+91	Myxococcales	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	95
+91	Myxococcales	Fatty acids	Fatty acyls	orange	0	2
+91	Myxococcales	Fatty acids	Sphingolipids	orange	3	4
+91	Myxococcales	Fatty acids	Fatty acids (other)	orange	4	9
+91	Myxococcales	Carbohydrates	Saccharides	purple	0	1
+91	Myxococcales	Unclassified	Unclassified	cvd_gray	2	5
+92	Gammaproteobacteria	Terpenoids	Sesquiterpenoids	cvd_green	0	13
+92	Gammaproteobacteria	Terpenoids	Diterpenoids	cvd_green	1	8
+92	Gammaproteobacteria	Terpenoids	Triterpenoids	cvd_green	2	10
+92	Gammaproteobacteria	Terpenoids	Steroids	cvd_green	3	12
+92	Gammaproteobacteria	Terpenoids	Terpenoids (other)	cvd_green	4	114
+92	Gammaproteobacteria	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	5
+92	Gammaproteobacteria	Shikimates and Phenylpropanoids	Lignans	cvd_purple	1	1
+92	Gammaproteobacteria	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	13
+92	Gammaproteobacteria	Shikimates and Phenylpropanoids	Isoflavonoids	cvd_purple	3	1
+92	Gammaproteobacteria	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	89
+92	Gammaproteobacteria	Alkaloids	Tryptophan alkaloids	cvd_blue	0	89
+92	Gammaproteobacteria	Alkaloids	Tyrosine alkaloids	cvd_blue	1	10
+92	Gammaproteobacteria	Alkaloids	Lysine alkaloids	cvd_blue	2	5
+92	Gammaproteobacteria	Alkaloids	Ornithine alkaloids	cvd_blue	3	54
+92	Gammaproteobacteria	Alkaloids	Alkaloids (other)	cvd_blue	4	361
+92	Gammaproteobacteria	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	11
+92	Gammaproteobacteria	Polyketides	Macrolides	cvd_orange	1	21
+92	Gammaproteobacteria	Polyketides	Linear polyketides	cvd_orange	2	39
+92	Gammaproteobacteria	Polyketides	Aromatic polyketides	cvd_orange	3	13
+92	Gammaproteobacteria	Polyketides	Polyketides (other)	cvd_orange	4	85
+92	Gammaproteobacteria	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	539
+92	Gammaproteobacteria	Amino acids and Peptides	Small peptides	cvd_turquoise	1	221
+92	Gammaproteobacteria	Amino acids and Peptides	β-lactams	cvd_turquoise	3	3
+92	Gammaproteobacteria	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	51
+92	Gammaproteobacteria	Fatty acids	Fatty acyls	orange	0	32
+92	Gammaproteobacteria	Fatty acids	Fatty Acids and Conjugates	orange	1	82
+92	Gammaproteobacteria	Fatty acids	Fatty esters	orange	2	74
+92	Gammaproteobacteria	Fatty acids	Sphingolipids	orange	3	4
+92	Gammaproteobacteria	Fatty acids	Fatty acids (other)	orange	4	54
+92	Gammaproteobacteria	Carbohydrates	Saccharides	purple	0	178
+92	Gammaproteobacteria	Carbohydrates	Nucleosides	purple	1	142
+92	Gammaproteobacteria	Carbohydrates	Polyols	purple	2	9
+92	Gammaproteobacteria	Carbohydrates	Aminosugars and aminoglycosides	purple	3	82
+92	Gammaproteobacteria	Carbohydrates	Carbohydrates (other)	purple	4	35
+92	Gammaproteobacteria	Unclassified	Unclassified	cvd_gray	2	144
+93	Alphaproteobacteria	Terpenoids	Sesquiterpenoids	cvd_green	0	12
+93	Alphaproteobacteria	Terpenoids	Diterpenoids	cvd_green	1	8
+93	Alphaproteobacteria	Terpenoids	Triterpenoids	cvd_green	2	26
+93	Alphaproteobacteria	Terpenoids	Steroids	cvd_green	3	2
+93	Alphaproteobacteria	Terpenoids	Terpenoids (other)	cvd_green	4	190
+93	Alphaproteobacteria	Shikimates and Phenylpropanoids	Flavonoids	cvd_purple	0	9
+93	Alphaproteobacteria	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	2
+93	Alphaproteobacteria	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	27
+93	Alphaproteobacteria	Alkaloids	Tryptophan alkaloids	cvd_blue	0	15
+93	Alphaproteobacteria	Alkaloids	Tyrosine alkaloids	cvd_blue	1	2
+93	Alphaproteobacteria	Alkaloids	Lysine alkaloids	cvd_blue	2	9
+93	Alphaproteobacteria	Alkaloids	Ornithine alkaloids	cvd_blue	3	15
+93	Alphaproteobacteria	Alkaloids	Alkaloids (other)	cvd_blue	4	48
+93	Alphaproteobacteria	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	2
+93	Alphaproteobacteria	Polyketides	Macrolides	cvd_orange	1	2
+93	Alphaproteobacteria	Polyketides	Linear polyketides	cvd_orange	2	9
+93	Alphaproteobacteria	Polyketides	Polyketides (other)	cvd_orange	4	3
+93	Alphaproteobacteria	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	61
+93	Alphaproteobacteria	Amino acids and Peptides	Small peptides	cvd_turquoise	1	21
+93	Alphaproteobacteria	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	2
+93	Alphaproteobacteria	Fatty acids	Fatty acyls	orange	0	1
+93	Alphaproteobacteria	Fatty acids	Fatty Acids and Conjugates	orange	1	10
+93	Alphaproteobacteria	Fatty acids	Fatty esters	orange	2	4
+93	Alphaproteobacteria	Fatty acids	Sphingolipids	orange	3	3
+93	Alphaproteobacteria	Fatty acids	Fatty acids (other)	orange	4	31
+93	Alphaproteobacteria	Carbohydrates	Saccharides	purple	0	21
+93	Alphaproteobacteria	Carbohydrates	Nucleosides	purple	1	1
+93	Alphaproteobacteria	Carbohydrates	Polyols	purple	2	1
+93	Alphaproteobacteria	Carbohydrates	Aminosugars and aminoglycosides	purple	3	2
+93	Alphaproteobacteria	Carbohydrates	Carbohydrates (other)	purple	4	3
+93	Alphaproteobacteria	Unclassified	Unclassified	cvd_gray	2	15
+94	Betaproteobacteria	Terpenoids	Triterpenoids	cvd_green	2	16
+94	Betaproteobacteria	Terpenoids	Terpenoids (other)	cvd_green	4	26
+94	Betaproteobacteria	Shikimates and Phenylpropanoids	Coumarins	cvd_purple	2	4
+94	Betaproteobacteria	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	19
+94	Betaproteobacteria	Alkaloids	Tryptophan alkaloids	cvd_blue	0	29
+94	Betaproteobacteria	Alkaloids	Lysine alkaloids	cvd_blue	2	8
+94	Betaproteobacteria	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+94	Betaproteobacteria	Alkaloids	Alkaloids (other)	cvd_blue	4	32
+94	Betaproteobacteria	Polyketides	Macrolides	cvd_orange	1	5
+94	Betaproteobacteria	Polyketides	Linear polyketides	cvd_orange	2	18
+94	Betaproteobacteria	Polyketides	Aromatic polyketides	cvd_orange	3	1
+94	Betaproteobacteria	Polyketides	Polyketides (other)	cvd_orange	4	16
+94	Betaproteobacteria	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	109
+94	Betaproteobacteria	Amino acids and Peptides	Small peptides	cvd_turquoise	1	19
+94	Betaproteobacteria	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	10
+94	Betaproteobacteria	Fatty acids	Fatty acyls	orange	0	4
+94	Betaproteobacteria	Fatty acids	Fatty Acids and Conjugates	orange	1	14
+94	Betaproteobacteria	Fatty acids	Fatty esters	orange	2	1
+94	Betaproteobacteria	Fatty acids	Fatty acids (other)	orange	4	2
+94	Betaproteobacteria	Carbohydrates	Saccharides	purple	0	6
+94	Betaproteobacteria	Carbohydrates	Polyols	purple	2	2
+94	Betaproteobacteria	Carbohydrates	Aminosugars and aminoglycosides	purple	3	4
+94	Betaproteobacteria	Unclassified	Unclassified	cvd_gray	2	18
+95	Bacteroidota	Terpenoids	Sesquiterpenoids	cvd_green	0	8
+95	Bacteroidota	Terpenoids	Diterpenoids	cvd_green	1	6
+95	Bacteroidota	Terpenoids	Terpenoids (other)	cvd_green	4	45
+95	Bacteroidota	Shikimates and Phenylpropanoids	Shikimates and Phenylpropanoids (other)	cvd_purple	4	11
+95	Bacteroidota	Alkaloids	Tryptophan alkaloids	cvd_blue	0	19
+95	Bacteroidota	Alkaloids	Tyrosine alkaloids	cvd_blue	1	1
+95	Bacteroidota	Alkaloids	Ornithine alkaloids	cvd_blue	3	2
+95	Bacteroidota	Alkaloids	Alkaloids (other)	cvd_blue	4	20
+95	Bacteroidota	Polyketides	Polycyclic aromatic polyketides	cvd_orange	0	3
+95	Bacteroidota	Polyketides	Macrolides	cvd_orange	1	3
+95	Bacteroidota	Polyketides	Linear polyketides	cvd_orange	2	5
+95	Bacteroidota	Polyketides	Aromatic polyketides	cvd_orange	3	3
+95	Bacteroidota	Polyketides	Polyketides (other)	cvd_orange	4	3
+95	Bacteroidota	Amino acids and Peptides	Oligopeptides	cvd_turquoise	0	26
+95	Bacteroidota	Amino acids and Peptides	Small peptides	cvd_turquoise	1	7
+95	Bacteroidota	Amino acids and Peptides	β-lactams	cvd_turquoise	3	7
+95	Bacteroidota	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	1
+95	Bacteroidota	Fatty acids	Fatty acyls	orange	0	28
+95	Bacteroidota	Fatty acids	Fatty Acids and Conjugates	orange	1	2
+95	Bacteroidota	Fatty acids	Fatty esters	orange	2	3
+95	Bacteroidota	Fatty acids	Sphingolipids	orange	3	9
+95	Bacteroidota	Fatty acids	Fatty acids (other)	orange	4	25
+95	Bacteroidota	Carbohydrates	Aminosugars and aminoglycosides	purple	3	2
+95	Bacteroidota	Unclassified	Unclassified	cvd_gray	2	12
+96	Archaea	Terpenoids	Diterpenoids	cvd_green	1	1
+96	Archaea	Terpenoids	Triterpenoids	cvd_green	2	1
+96	Archaea	Terpenoids	Terpenoids (other)	cvd_green	4	35
+96	Archaea	Alkaloids	Tryptophan alkaloids	cvd_blue	0	3
+96	Archaea	Alkaloids	Ornithine alkaloids	cvd_blue	3	1
+96	Archaea	Alkaloids	Alkaloids (other)	cvd_blue	4	14
+96	Archaea	Polyketides	Polyketides (other)	cvd_orange	4	2
+96	Archaea	Amino acids and Peptides	Amino acids and Peptides (other)	cvd_turquoise	4	5
+96	Archaea	Fatty acids	Fatty Acids and Conjugates	orange	1	13
+96	Archaea	Fatty acids	Fatty acids (other)	orange	4	9
+96	Archaea	Carbohydrates	Saccharides	purple	0	1
+96	Archaea	Carbohydrates	Polyols	purple	2	1
+96	Archaea	Unclassified	Unclassified	cvd_gray	2	5

@@ -1,0 +1,89 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:19_cross_kingdom_shared_structures a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Pairs of distinct taxonomic kingdoms sharing identical full 27-character InChIKey specialized metabolites via referenced non-deprecated found-in-taxon statements."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pr: <http://www.wikidata.org/prop/reference/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?pair ?shared_compounds WHERE {
+  {
+    SELECT ("Plantae-Fungi" AS ?pair) (COUNT(DISTINCT ?ik) AS ?shared_compounds) WHERE {
+      {
+        SELECT DISTINCT ?ik WHERE {
+          ?c1 wdt:P235 ?ik ; p:P703 ?s1 .
+          ?s1 ps:P703 ?t1 ; wikibase:rank ?r1 ; prov:wasDerivedFrom/pr:P248 [] .
+          FILTER(?r1 != wikibase:DeprecatedRank)
+          ?t1 wdt:P171+ wd:Q27133 .
+        }
+      }
+      {
+        SELECT DISTINCT ?ik WHERE {
+          ?c2 wdt:P235 ?ik ; p:P703 ?s2 .
+          ?s2 ps:P703 ?t2 ; wikibase:rank ?r2 ; prov:wasDerivedFrom/pr:P248 [] .
+          FILTER(?r2 != wikibase:DeprecatedRank)
+          ?t2 wdt:P171+ wd:Q764 .
+        }
+      }
+    }
+  }
+  UNION
+  {
+    SELECT ("Plantae-Bacteria" AS ?pair) (COUNT(DISTINCT ?ik) AS ?shared_compounds) WHERE {
+      {
+        SELECT DISTINCT ?ik WHERE {
+          ?c1 wdt:P235 ?ik ; p:P703 ?s1 .
+          ?s1 ps:P703 ?t1 ; wikibase:rank ?r1 ; prov:wasDerivedFrom/pr:P248 [] .
+          FILTER(?r1 != wikibase:DeprecatedRank)
+          ?t1 wdt:P171+ wd:Q27133 .
+        }
+      }
+      {
+        SELECT DISTINCT ?ik WHERE {
+          ?c2 wdt:P235 ?ik ; p:P703 ?s2 .
+          ?s2 ps:P703 ?t2 ; wikibase:rank ?r2 ; prov:wasDerivedFrom/pr:P248 [] .
+          FILTER(?r2 != wikibase:DeprecatedRank)
+          ?t2 wdt:P171+ wd:Q10876 .
+        }
+      }
+    }
+  }
+  UNION
+  {
+    SELECT ("Fungi-Bacteria" AS ?pair) (COUNT(DISTINCT ?ik) AS ?shared_compounds) WHERE {
+      {
+        SELECT DISTINCT ?ik WHERE {
+          ?c1 wdt:P235 ?ik ; p:P703 ?s1 .
+          ?s1 ps:P703 ?t1 ; wikibase:rank ?r1 ; prov:wasDerivedFrom/pr:P248 [] .
+          FILTER(?r1 != wikibase:DeprecatedRank)
+          ?t1 wdt:P171+ wd:Q764 .
+        }
+      }
+      {
+        SELECT DISTINCT ?ik WHERE {
+          ?c2 wdt:P235 ?ik ; p:P703 ?s2 .
+          ?s2 ps:P703 ?t2 ; wikibase:rank ?r2 ; prov:wasDerivedFrom/pr:P248 [] .
+          FILTER(?r2 != wikibase:DeprecatedRank)
+          ?t2 wdt:P171+ wd:Q10876 .
+        }
+      }
+    }
+  }
+}
+ORDER BY DESC(?shared_compounds)
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "cross-kingdom chemistry, chemotaxonomy, biosynthesis" ;
+    dc:creator "LOTUS Contributors" .

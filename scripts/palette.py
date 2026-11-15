@@ -1,68 +1,169 @@
 #!/usr/bin/env python3
-"""Shared Wikidata brand colors, Paul Tol / Fabio Crameri colorblind-safe palettes,
-and publication-grade matplotlib helpers for all manuscript figures.
+"""Three-tier visualization palettes, slate typographic neutrals, and
+publication-grade matplotlib helpers for all manuscript and SI figures.
 
-Color rules:
-- Exact official Wikidata logo colors whenever green, blue, red, or grey are used:
-  - Wikidata Red:   #990000 (RGB 153, 0, 0)
-  - Wikidata Green: #339966 (RGB 51, 153, 102)
-  - Wikidata Blue:  #006699 (RGB 0, 102, 153)
-  - Wikidata Grey:  #484848 (RGB 72, 72, 72)
-- Additional discrete colors from Paul Tol's colorblind-safe Bright/Muted schemes:
-  - Tol Amber/Sand: #DDAA33 (high-contrast warm gold/amber, deuteranopia/protanopia safe)
-  - Tol Purple:     #AA3377
-  - Tol Cyan:       #66CCEE
-  - Tol Olive:      #999933
-- Continuous/sequential colormaps from Fabio Crameri's perceptual scientific color maps
-  (`cmcrameri.cm`) or anchored on Wikidata Green/Blue.
+Strict palette discipline across every figure:
+1. Fabio Crameri (`cmcrameri.cm`) ONLY for sequential or diverging continuous/ordered data.
+2. Paul Tol (`Tol2021`) ONLY for categorical / qualitative groups.
+3. Microshades-adapted CVD-safe cascade palettes (`../ethnobotaphywr`) ONLY for 2-level NPClassifier data.
 """
 
 from __future__ import annotations
 
 import csv
 import pathlib
+import re
 
 import cmcrameri.cm as cmc
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
+import numpy as np
+from matplotlib.colors import LinearSegmentedColormap, ListedColormap, to_hex
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# Exact official Wikidata brand palette (https://commons.wikimedia.org/wiki/File:Wikidata-logo-en.svg)
-WD_RED = "#990000"  # RGB (153, 0, 0)
-WD_GREEN = "#339966"  # RGB (51, 153, 102)
-WD_BLUE = "#006699"  # RGB (0, 102, 153)
-WD_GREY = "#484848"  # RGB (72, 72, 72)
 
-# Dark text ink & subtle neutral surfaces derived from Wikidata Grey
-INK = "#222222"
-MUTE = "#686868"
-GRID = "#EBEBEB"
-BORDER = "#CCCCCC"
+def crameri_hex(cmap: mpl.colors.Colormap, pos: float) -> str:
+    """Return an uppercase hex color sampled at *pos* in [0, 1] from a Crameri map."""
+    return to_hex(cmap(float(pos)), keep_alpha=False).upper()
 
-# Soft background tints matching Wikidata Red, Green, Blue, Grey, and Tol Amber
-TINT_RED = "#FBF2F2"
-TINT_GREEN = "#EFF7F3"
-TINT_BLUE = "#EFF5F8"
-TINT_GREY = "#F5F5F5"
-TINT_AMBER = "#FCF8EC"
 
-# Paul Tol colorblind-safe accent colors (when colors beyond red/green/blue/grey are needed)
-TOL_AMBER = "#DDAA33"
-TOL_PURPLE = "#AA3377"
-TOL_CYAN = "#66CCEE"
-TOL_OLIVE = "#999933"
+# Slate neutral inks and subtle architectural rings
+SLATE_DARK = "#1E293B"
+SLATE_BODY = "#334155"
+SLATE_MUTE = "#475569"
+SLATE_SUB = "#64748B"
+SLATE_RING = "#CBD5E1"
+SLATE_GRID = "#E2E8F0"
+SLATE_BG = "#F8FAFC"
 
-# Fabio Crameri scientific colormaps (cmcrameri) + perceptual ramp anchored to Wikidata Green
-CMAP_BAMAKO = cmc.bamako_r
+INK = SLATE_DARK
+MUTE = SLATE_SUB
+GRID = SLATE_GRID
+BORDER = SLATE_RING
+
+# ---------------------------------------------------------------------------
+# Tier 1: Fabio Crameri scientific colormaps - SEQUENTIAL / DIVERGING ONLY
+# ---------------------------------------------------------------------------
+ETHNO_ZERO_SLATE = "#CBD5E1"
 CMAP_BATLOW = cmc.batlow
-CMAP_DEVON = cmc.devon_r
-CMAP_LAJOLLA = cmc.lajolla
-CMAP_WD_GREEN = LinearSegmentedColormap.from_list(
-    "wd_green_seq",
-    ["#F6FAF8", "#D4ECE0", "#8CC6A8", WD_GREEN, "#1F6642"],
+CMAP_BATLOW_0_80 = LinearSegmentedColormap.from_list(
+    "batlow_0_80",
+    [cmc.batlow(x) for x in np.linspace(0.08, 0.72, 256)],
 )
+CMAP_BAMAKO = cmc.bamako_r
+CMAP_DEVON = cmc.devon_r
+CMAP_DAVOS_R = LinearSegmentedColormap.from_list(
+    "crameri_davos_r",
+    [cmc.davos(x) for x in np.linspace(0.96, 0.14, 256)],
+)
+CMAP_WD_GREEN = CMAP_DAVOS_R
+CMAP_LAJOLLA = cmc.lajolla
+CMAP_LAPAZ_R = cmc.lapaz_r
+CMAP_VIK = cmc.vik
+CMAP_RECOVERY_3 = ListedColormap(
+    [
+        SLATE_BG,
+        crameri_hex(cmc.batlow, 0.68),
+        crameri_hex(cmc.batlow, 0.12),
+    ]
+)
+
+
+def ethno_branch_color(ethno_pct: float, max_pct: float) -> str | tuple[float, ...]:
+    """Map continuous ethnobotanical taxon fraction onto batlow [0, 0.80] with slate at 0%."""
+    if ethno_pct <= 0.0 or max_pct <= 0.0:
+        return ETHNO_ZERO_SLATE
+    pos = min(1.0, max(0.0, float(ethno_pct) / float(max_pct)))
+    return CMAP_BATLOW_0_80(pos)
+
+
+# ---------------------------------------------------------------------------
+# Tier 2: Paul Tol qualitative palettes - CATEGORICAL DATA ONLY
+# ---------------------------------------------------------------------------
+TOL_BLUE = "#4477AA"
+TOL_CYAN = "#66CCEE"
+TOL_GREEN = "#228833"
+TOL_YELLOW = "#CCBB44"
+TOL_RED = "#EE6677"
+TOL_PURPLE = "#AA3377"
+TOL_GREY = "#BBBBBB"
+
+TOL_INDIGO = "#332288"
+TOL_TEAL = "#44AA99"
+TOL_FOREST = "#117733"
+TOL_OLIVE = "#999933"
+TOL_SAND = "#DDCC77"
+TOL_ROSE = "#CC6677"
+TOL_WINE = "#882255"
+
+TOL_NAVY = "#004488"
+TOL_AMBER = "#DDAA33"
+TOL_CRIMSON = "#BB5566"
+
+# Semantic categorical defaults (Paul Tol)
+WD_BLUE = TOL_NAVY
+WD_GREEN = TOL_TEAL
+WD_GREY = SLATE_MUTE
+WD_RED = TOL_CRIMSON
+
+# Soft Paul Tol background tints
+TINT_BLUE = "#EEF4FA"
+TINT_GREEN = "#EDF7F5"
+TINT_GREY = SLATE_BG
+TINT_AMBER = "#FCF7E8"
+TINT_RED = "#FBEEF0"
+TINT_NAVY = "#EBF0F7"
+TINT_OCHER = TINT_AMBER
+TINT_CORAL = TINT_RED
+TINT_PURPLE = "#F6EDF3"
+
+KINGDOM_ORDER: list[tuple[str, str]] = [
+    ("Plantae", TOL_TEAL),
+    ("Fungi", TOL_AMBER),
+    ("Bacteria & Archaea", TOL_NAVY),
+    ("Animalia", TOL_ROSE),
+    ("Algae, Protists & Other", TOL_PURPLE),
+]
+KINGDOM_COLORS: dict[str, str] = {
+    **dict(KINGDOM_ORDER),
+    "Algae & Protists": TOL_PURPLE,
+    "Plants": TOL_TEAL,
+    "Tracheophyta": TOL_TEAL,
+    "Bacteria": TOL_NAVY,
+    "Animals": TOL_ROSE,
+}
+
+# ---------------------------------------------------------------------------
+# Tier 3: Microshades CVD-safe palettes (../ethnobotaphywr) - NPCLASSIFIER ONLY
+# ---------------------------------------------------------------------------
+MICROSHADES_PALETTES: dict[str, list[str]] = {
+    "cvd_green": ["#4E7705", "#6D9F06", "#97CE2F", "#BDEC6F", "#DDFFA0"],
+    "cvd_orange": ["#9D654C", "#C17754", "#F09163", "#FCB076", "#FFD5AF"],
+    "cvd_blue": ["#098BD9", "#56B4E9", "#7DCCFF", "#BCE1FF", "#E7F4FF"],
+    "cvd_turquoise": ["#148F77", "#009E73", "#43BA8F", "#48C9B0", "#A3E4D7"],
+    "cvd_purple": ["#7D3560", "#A1527F", "#CC79A7", "#E794C1", "#EFB6D6"],
+    "purple": ["#6A51A3", "#807DBA", "#9E9AC8", "#BCBDDC", "#DADAEB"],
+    "orange": ["#FF7F00", "#FE9929", "#FDAE6B", "#FEC44F", "#FEEDA0"],
+    "cvd_gray": ["#616161", "#8B8B8B", "#B7B7B7", "#D6D6D6", "#F5F5F5"],
+}
+NP_PATHWAY_PALETTE_KEYS: dict[str, str] = {
+    "Terpenoids": "cvd_green",
+    "Alkaloids": "cvd_blue",
+    "Shikimates and Phenylpropanoids": "cvd_purple",
+    "Polyketides": "cvd_orange",
+    "Fatty acids": "orange",
+    "Amino acids and Peptides": "cvd_turquoise",
+    "Carbohydrates": "purple",
+    "Unclassified": "cvd_gray",
+}
+
+
+def microshade_hex(palette_key: str, shade_idx: int = 0) -> str:
+    """Return one hex color from the 5-shade ethnobotaphywr microshades cascade."""
+    shades = MICROSHADES_PALETTES[palette_key]
+    idx = max(0, min(len(shades) - 1, int(shade_idx)))
+    return shades[idx]
 
 
 def apply_style() -> None:
@@ -80,7 +181,7 @@ def apply_style() -> None:
             "legend.fontsize": 6.8,
             "text.color": INK,
             "axes.labelcolor": INK,
-            "xtick.color": WD_GREY,
+            "xtick.color": SLATE_MUTE,
             "ytick.color": INK,
             "xtick.direction": "out",
             "ytick.direction": "out",
@@ -88,13 +189,13 @@ def apply_style() -> None:
             "ytick.major.size": 2.5,
             "xtick.major.width": 0.55,
             "ytick.major.width": 0.55,
-            "axes.edgecolor": "#888888",
+            "axes.edgecolor": SLATE_SUB,
             "axes.linewidth": 0.55,
             "axes.spines.top": False,
             "axes.spines.right": False,
             "grid.color": GRID,
             "grid.linewidth": 0.45,
-            "pdf.fonttype": 42,  # TrueType outlines in PDF (editable, crisp)
+            "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "figure.facecolor": "white",
             "axes.facecolor": "white",
@@ -112,10 +213,9 @@ def read_tsv(rel_path: str) -> list[dict[str, str]]:
 
 
 def unq(val: str) -> str:
-    """Strip surrounding quotes and language tags from SPARQL TSV strings."""
+    """Strip surrounding quotes and RDF language tags from SPARQL TSV strings."""
     s = val.strip()
-    if "@" in s and s.startswith('"'):
-        s = s[: s.rfind("@")]
+    s = re.sub(r'"?@[a-z]{2,3}(?:-[a-z0-9]+)*$', "", s, flags=re.IGNORECASE)
     return s.strip('"')
 
 
@@ -151,13 +251,7 @@ def tag_axis(
     y_sub: float = 1.05,
     linespacing: float = 1.0,
 ) -> None:
-    """Add panel tag, title, and subtitle above an Axes.
-
-    Unifies the former ``tag_axis`` (figures.py) and ``panel_header`` (showcase.py).
-    Both used identical font sizes and weights; the only differences were the
-    default *y_title*/*y_sub* offsets and the optional *linespacing* for multi-line
-    subtitles.  Callers keep their existing keyword overrides.
-    """
+    """Add panel tag, title, and subtitle above an Axes."""
     ax.text(
         x_tag,
         y_title,
@@ -186,11 +280,30 @@ def tag_axis(
         subtitle,
         transform=ax.transAxes,
         fontsize=5.5,
-        color=WD_GREY,
+        color=SLATE_MUTE,
         va="top",
         ha="left",
         linespacing=linespacing,
     )
+
+
+def draw_polar_branch(
+    ax: plt.Axes,
+    r0: float,
+    r1: float,
+    theta0: float,
+    theta1: float,
+    color: str | tuple[float, ...],
+    lw: float = 0.75,
+    zorder: int = 3,
+) -> None:
+    """Draw an orthogonal cladogram arc at radius *r0* from *theta0* to *theta1*, then radial stem to *r1*."""
+    n_arc = max(4, int(abs(theta1 - theta0) * 40))
+    arc_t = np.linspace(theta0, theta1, n_arc)
+    arc_r = np.full(n_arc, r0)
+    thetas = np.append(arc_t, theta1)
+    radii = np.append(arc_r, r1)
+    ax.plot(thetas, radii, color=color, lw=lw, solid_capstyle="round", zorder=zorder)
 
 
 def _parse_svg_style(style_str: str) -> dict[str, str]:
@@ -266,7 +379,7 @@ def draw_rdkit_svg_on_axes(
     lw_scale: float | None = None,
     facecolor: str | None = None,
 ) -> None:
-    """Render an RDKit MolDraw2DSVG file as 100% native vector PathPatch/Ellipse artists on `ax`,
+    """Render an RDKit MolDraw2DSVG file as 100% native vector PathPatch/Ellipse artists on *ax*,
     preserving exact ACS 1996 bond-to-glyph proportions and disabling path simplification so
     atom labels (O, H, N, subscript 2) never lose horizontal crossbars."""
     import xml.etree.ElementTree as ET
@@ -278,7 +391,7 @@ def draw_rdkit_svg_on_axes(
     vb = root.attrib.get("viewBox", "0 0 500 400").split()
     x0, y0, w, h = (float(v) for v in vb)
     ax.set_xlim(x0, x0 + w)
-    ax.set_ylim(y0 + h, y0)  # Invert Y axis to match SVG top-down coordinates
+    ax.set_ylim(y0 + h, y0)
     ax.set_aspect("equal", adjustable="box")
     ax.set_xticks([])
     ax.set_yticks([])
@@ -289,7 +402,6 @@ def draw_rdkit_svg_on_axes(
     else:
         ax.patch.set_alpha(0.0)
 
-    # Compute exact physical conversion (points per SVG coordinate unit) from the axes box on the figure
     pos = ax.get_position()
     fig_w_pt = float(ax.figure.get_size_inches()[0]) * 72.0
     fig_h_pt = float(ax.figure.get_size_inches()[1]) * 72.0
@@ -307,10 +419,8 @@ def draw_rdkit_svg_on_axes(
         sw_raw = style.get("stroke-width", el.attrib.get("stroke-width", "0"))
         sw_svg = float(sw_raw.replace("px", "")) if sw_raw else 0.0
         if sw_svg > 0:
-            # Scale stroke width proportionally to physical inset size, clamped to ACS print range
             sw = min(0.90, max(0.45, sw_svg * pt_per_unit))
             if sw_svg < 1.2:
-                # Wedge outline stroke
                 sw = min(0.35, max(0.18, sw_svg * pt_per_unit))
         else:
             sw = 0.0
@@ -337,11 +447,9 @@ def draw_rdkit_svg_on_axes(
             path_obj = _parse_svg_path_d(el.attrib["d"])
             cls_attr = el.attrib.get("class", "")
             is_atom_glyph = cls_attr.startswith("atom-") and fill != "none" and stroke == "none"
-            # Optical-size compensation for scaled-down atom glyphs so stems and H crossbars match bond weight
             if is_atom_glyph:
                 ec = fc
                 sw = min(0.22, max(0.10, 0.32 * pt_per_unit * 4.0))
-            # Highlight bonds/atoms have alpha < 1 or non-black fill; draw below black bonds/glyphs
             is_hl = (fill != "none" and fill != "#000000") or (stroke != "none" and stroke != "#000000")
             cap = style.get("stroke-linecap", "butt")
             if cap not in ("butt", "round", "projecting"):
@@ -374,7 +482,7 @@ def add_rdkit_svg_inset(
     caption_color: str = INK,
     caption_size: float = 5.9,
 ) -> plt.Axes:
-    """Create an inset axes at data/axes `bounds` = (x0, y0, width, height) in parent_ax coordinates
+    """Create an inset axes at axes *bounds* = (x0, y0, width, height) in parent_ax coordinates
     and render `figures/structures/{svg_stem}.svg` as 100% crisp vector paths."""
     from matplotlib.patches import FancyBboxPatch
 

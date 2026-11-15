@@ -1,0 +1,50 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:17_taxon_ethnobotanical_uses a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Chemically investigated taxa carrying referenced non-deprecated found-in-taxon claims and medicinal or ethnobotanical use links (P366) in Wikidata."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX pr: <http://www.wikidata.org/prop/reference/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?t ?use ?useLabel WHERE {
+  VALUES ?use {
+    wd:Q188840  # medicinal plant
+    wd:Q12140   # medication
+    wd:Q3706669 # psychoactive drug
+    wd:Q7782517 # therapeutic food
+    wd:Q310491  # entheogen
+    wd:Q2432100 # veterinary drug
+    wd:Q42527   # spice
+    wd:Q2596997 # condiment
+    wd:Q2570723 # Sansai
+    wd:Q12682000 # Sacred food as offering
+  }
+  ?c wdt:P235 ?ik ;
+     p:P703 ?stmt .
+  ?stmt ps:P703 ?t ;
+        wikibase:rank ?rank ;
+        prov:wasDerivedFrom/pr:P248 [] .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  ?t wdt:P366 ?use .
+  OPTIONAL {
+    ?use rdfs:label ?useLabel .
+    FILTER(LANG(?useLabel) = "en")
+  }
+}
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "ethnobotany, medicinal uses, linked open data" ;
+    dc:creator "LOTUS Contributors" .

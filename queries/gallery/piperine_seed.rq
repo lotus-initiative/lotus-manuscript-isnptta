@@ -1,4 +1,0 @@
-# Piperine (Q414501) SMILES.
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-SELECT ?smiles WHERE { wd:Q414501 wdt:P233 ?smiles . }

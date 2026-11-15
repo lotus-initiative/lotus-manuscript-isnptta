@@ -97,6 +97,15 @@ def compute() -> dict[str, dict[str, Any]]:
     rec_sum = {r["method"]: r for r in read_tsv_dicts(RAW_DIR / "structure_recovery_summary.tsv")}
     jnp_cr = {int(r["year"]): int(r["articles"]) for r in read_tsv_dicts(RAW_DIR / "crossref_jnp_articles_by_year.tsv")}
     jnp_lt = {int(r["year"]): int(r["jnp_references"]) for r in read_tsv_dicts(PROC_DIR / "export_jnp_refs_by_year.tsv") if r["year"]}
+    stereo_sum = {r["key"]: int(r["value"]) for r in read_tsv_dicts(PROC_DIR / "export_stereo_summary.tsv")}
+    yr_kg_rows = read_tsv_dicts(PROC_DIR / "export_pairs_by_year_kingdom.tsv")
+    tol_rows = read_tsv_dicts(PROC_DIR / "tree_of_life_clades.tsv")
+
+    def yr_kg(year: int, kg: str) -> int:
+        return sum(int(r["new_pairs"]) for r in yr_kg_rows if int(r["year"]) == year and r["kingdom_group"] == kg)
+
+    def yr_tot(year: int) -> int:
+        return sum(int(r["new_pairs"]) for r in yr_kg_rows if int(r["year"]) == year)
 
     def cov_period(a: int, b: int, digits: int = 0) -> str:
         refs = sum(jnp_lt.get(y, 0) for y in range(a, b + 1) if y != 2005 and jnp_cr.get(y, 0) > 0)
@@ -207,8 +216,15 @@ def compute() -> dict[str, dict[str, Any]]:
         "qual_statements": sum(int(r["?statements"]) for r in qual),
         "qual_pct": pct(sum(int(r["?statements"]) for r in qual), int(exp["pairs"]), 2),
         "qual_part": next(int(r["?statements"]) for r in qual if "P518>" in r["?q"]),
+        "qual_deprecation": next(int(r["?statements"]) for r in qual if "P2241>" in r["?q"]),
+        "qual_non_deprecation": sum(int(r["?statements"]) for r in qual) - next(int(r["?statements"]) for r in qual if "P2241>" in r["?q"]),
+        "qual_non_deprecation_pct": pct(
+            sum(int(r["?statements"]) for r in qual) - next(int(r["?statements"]) for r in qual if "P2241>" in r["?q"]),
+            int(exp["pairs"]),
+            3,
+        ),
         "medicinal_all": int(medc["?medicinal"]),
-        "medicinal_fold": round((int(medc["?investigated"]) / int(medc["?medicinal"])) / (int(pl["?investigated"]) / int(pl["?species"]))),
+        "medicinal_enrichment_fold": f"{(int(medc['?investigated']) / int(medc['?medicinal'])) / (int(pl['?investigated']) / int(pl['?species'])):.1f}",
         "medicinal_inv_pct": pct(int(medc["?investigated"]), int(medc["?medicinal"]), 0),
         "bas_taxa": int(split_other["basionym"]["?taxa"]),
         "bas_other": bas_other_val,
@@ -255,6 +271,28 @@ def compute() -> dict[str, dict[str, Any]]:
         "jnp_cov_2326": cov_period(2023, 2026, 1),
         "jnp_2005_refs": jnp_lt.get(2005, 0),
         "jnp_2005_articles": jnp_cr.get(2005, 0),
+        "jnp_2005_pct": pct(jnp_lt.get(2005, 0), jnp_cr.get(2005, 0), 1),
+        "multi_iso_skeletons": stereo_sum["multi_isomer_skeletons"],
+        "multi_iso_skeletons_pct": pct(stereo_sum["multi_isomer_skeletons"], stereo_sum["planar_skeletons"], 1),
+        "multi_iso_compounds": stereo_sum["multi_isomer_compounds"],
+        "multi_iso_pct": pct(stereo_sum["multi_isomer_compounds"], int(exp["compounds"]), 1),
+        "max_iso_per_skeleton": stereo_sum["max_isomers_per_skeleton"],
+        "uhfffaoysa_compounds": stereo_sum["uhfffaoysa_compounds"],
+        "uhfffaoysa_pct": pct(stereo_sum["uhfffaoysa_compounds"], int(exp["compounds"]), 1),
+        "skel_single_taxon": stereo_sum["single_taxon_skeletons"],
+        "skel_single_taxon_pct": pct(stereo_sum["single_taxon_skeletons"], stereo_sum["planar_skeletons"], 1),
+        "skel_ge100_taxa": stereo_sum["ge100_taxa_skeletons"],
+        "yr_2002_plantae": yr_kg(2002, "Plantae"),
+        "yr_2002_plantae_pct": pct(yr_kg(2002, "Plantae"), yr_tot(2002), 1),
+        "yr_2019_fungi": yr_kg(2019, "Fungi"),
+        "yr_2019_bacteria": yr_kg(2019, "Bacteria & Archaea"),
+        "yr_2019_plantae": yr_kg(2019, "Plantae"),
+        "yr_2019_microbial_pct": pct(yr_kg(2019, "Fungi") + yr_kg(2019, "Bacteria & Archaea"), yr_tot(2019), 1),
+        "tree_clades": len(tol_rows),
+        "tree_taxa": sum(int(r["n_taxa"]) for r in tol_rows),
+        "tree_pairs": sum(int(r["n_pairs"]) for r in tol_rows),
+        "tree_taxa_pct": pct(sum(int(r["n_taxa"]) for r in tol_rows), int(exp["taxa"]), 1),
+        "tree_pairs_pct": pct(sum(int(r["n_pairs"]) for r in tol_rows), int(exp["pairs"]), 1),
         "jnp_articles_2326": sum(v for y, v in jnp_cr.items() if y >= 2023 and v > 0),
         "jnp_refs_2326": sum(jnp_lt.get(y, 0) for y, v in jnp_cr.items() if y >= 2023 and v > 0),
         "jnp_rec_pairs": len(jnp_rec7),
@@ -312,16 +350,117 @@ def compute() -> dict[str, dict[str, Any]]:
                 return float(r["pct"])
         raise KeyError(f"{lin_name}/{chem_name} not found in gallery_A_classes.tsv")
 
-    gB_rows = read_tsv_rows(RAW_DIR / "gallery_quillaja_by_taxon.tsv")[1:]
+    def _is_genus_rank(name: str) -> bool:
+        return " " not in name and not name.endswith(("aceae", "ales", "mycetes", "phyta", "opsida", "oideae", "inae", "ineae"))
+
+    gB_rows = read_tsv_rows(RAW_DIR / "gallery_quillaja_similarity_by_taxon.tsv")[1:]
     gB_filtered = [(unq(r[1]), int(r[2])) for r in gB_rows if unq(r[1]) != "Quillaja"]
+    gB_genera_only = [(t, c) for t, c in gB_filtered if _is_genus_rank(t)]
 
     gC_rows = read_tsv_rows(RAW_DIR / "gallery_wd_nps_bioactivity_scholarly_subgraph.tsv")[1:]
-    gD_rows = read_tsv_rows(RAW_DIR / "gallery_piperine_by_taxon.tsv")[1:]
+    gD_rows = read_tsv_rows(RAW_DIR / "gallery_piperine_similarity_by_taxon.tsv")[1:]
     gD_taxa = [(unq(r[1]), int(r[2])) for r in gD_rows]
     gE = read_tsv_dicts(PROC_DIR / "gallery_E_rosemary.tsv")[0]
 
     cc_lines = (RAW_DIR / "gallery_compound_classes.tsv").read_text(encoding="utf-8").splitlines()[1:]
     classified_cpds = len({ln.split("\t", 1)[0] for ln in cc_lines if ln.strip()})
+
+    # Species totals, SPARQL TTL counts, NPClassifier, LOD clade & missing-link metrics
+    npc_sum = read_tsv_dicts(PROC_DIR / "npclassifier_summary.tsv")
+    npc_by_pw = {r["pathway"]: int(r["compound_count"]) for r in npc_sum}
+    npc_tot = sum(npc_by_pw.values())
+    npc_uncl = npc_by_pw.get("Unclassified", 0)
+    npc_cls = npc_tot - npc_uncl
+    npc_leg = read_tsv_dicts(PROC_DIR / "tree_npclassifier_legend.tsv")
+    tol_rows = read_tsv_dicts(PROC_DIR / "tree_of_life_clades.tsv")
+    eth_rows = read_tsv_rows(RAW_DIR / "17_taxon_ethnobotanical_uses.tsv")[1:]
+    xk_pairs = {unq(r[0]): int(r[1]) for r in read_tsv_rows(RAW_DIR / "19_cross_kingdom_shared_structures.tsv")[1:]}
+    xk_ex_rows = read_tsv_rows(RAW_DIR / "19b_cross_kingdom_exemplars.tsv")[1:]
+    xk_ex = {(unq(r[1]).lower(), unq(r[2]).lower()): int(r[3]) for r in xk_ex_rows}
+    clin_rows = {unq(r[0]): (int(r[1]), int(r[2])) for r in read_tsv_rows(RAW_DIR / "20_clinical_drugs_in_taxa.tsv")[1:]}
+    clin_kg = {unq(r[0]): (int(r[1]), int(r[2])) for r in read_tsv_rows(RAW_DIR / "20b_clinical_drugs_by_kingdom.tsv")[1:]}
+    dep_rows = read_tsv_rows(RAW_DIR / "21_provenance_deprecations.tsv")[1:]
+    dep_by_qid = {r[0].rsplit("/", 1)[-1].rstrip(">"): int(r[2]) for r in dep_rows}
+    uncaught_r = read_tsv_rows(RAW_DIR / "21b_retracted_references.tsv")[1:][0]
+    fu_rows = read_tsv_rows(RAW_DIR / "22_positive_control_audit.tsv")[1:]
+    fu_stmts = {r[0] for r in fu_rows}
+    fu_taxa = {unq(r[2]) for r in fu_rows}
+    fu_other_taxa = {t for t in fu_taxa if t != "Phakellia fusca"}
+    fu_other_refs = {r[3] for r in fu_rows if unq(r[2]) != "Phakellia fusca"}
+    q_times_sorted = sorted(gtime_map.values())
+    mid = len(q_times_sorted) // 2
+    q_med = q_times_sorted[mid] if len(q_times_sorted) % 2 else 0.5 * (q_times_sorted[mid - 1] + q_times_sorted[mid])
+    top_eth_row = max(tol_rows, key=lambda r: float(r["ethno_pct"]))
+    medline_k = next(k for k in clin_rows if k.startswith("MedlinePlus"))
+    who_k = next(k for k in clin_rows if k.startswith("WHO"))
+
+    n.update(
+        {
+            "fungi_species": int(grp["fungi"]["?species"]),
+            "bacteria_species": int(grp["bacteria"]["?species"]),
+            "animals_species": int(grp["animals"]["?species"]),
+            "sparql_ttl_manuscript": len(list((ROOT / "queries" / "manuscript").glob("*.ttl"))),
+            "sparql_ttl_gallery": len(list((ROOT / "queries" / "gallery").glob("*.ttl"))),
+            "sparql_ttl_total": len(list((ROOT / "queries" / "manuscript").glob("*.ttl")))
+            + len(list((ROOT / "queries" / "gallery").glob("*.ttl"))),
+            "npc_total": npc_tot,
+            "npc_classified": npc_cls,
+            "npc_classified_pct": pct(npc_cls, npc_tot),
+            "npc_pathways": sum(1 for r in npc_sum if r["pathway"] != "Unclassified"),
+            "npc_superclasses_shown": sum(1 for r in npc_leg if "(other)" not in r["bin_label"] and r["pathway"] != "Unclassified"),
+            "npc_top_pathway": npc_sum[0]["pathway"],
+            "npc_top_pathway_pct": f"{float(npc_sum[0]['pct_of_classified']):.1f}",
+            "tree_clades": len(tol_rows),
+            "tree_ott_linked": sum(1 for r in tol_rows if r["ott_id"].strip()),
+            "ethno_taxa_total": len({r[0] for r in eth_rows}),
+            "ethno_uses_distinct": len({r[1] for r in eth_rows}),
+            "ethno_enriched_clades": sum(1 for r in tol_rows if r["ethno_enriched"] == "1"),
+            "ethno_top_clade": top_eth_row["clade_label"],
+            "ethno_top_clade_pct": f"{float(top_eth_row['ethno_pct']):.1f}",
+            "xk_plant_fungi": xk_pairs["Plantae-Fungi"],
+            "xk_plant_bacteria": xk_pairs["Plantae-Bacteria"],
+            "xk_fungi_bacteria": xk_pairs["Fungi-Bacteria"],
+            "xk_camptothecin_plants": xk_ex.get(("camptothecin", "plants"), 0),
+            "xk_camptothecin_fungi": xk_ex.get(("camptothecin", "fungi"), 0),
+            "xk_emodin_plants": xk_ex.get(("emodin", "plants"), 0),
+            "xk_emodin_fungi": xk_ex.get(("emodin", "fungi"), 0),
+            "xk_emodin_animals": xk_ex.get(("emodin", "animals"), 0),
+            "xk_ergometrine_plants": xk_ex.get(("ergometrine", "plants"), 0),
+            "xk_ergometrine_fungi": xk_ex.get(("ergometrine", "fungi"), 0),
+            "xk_hypericin_plants": xk_ex.get(("hypericin", "plants"), 0),
+            "xk_hypericin_fungi": xk_ex.get(("hypericin", "fungi"), 0),
+            "xk_paclitaxel_plants": xk_ex.get(("paclitaxel", "plants"), 0),
+            "xk_paclitaxel_fungi": xk_ex.get(("paclitaxel", "fungi"), 0),
+            "xk_paclitaxel_animals": xk_ex.get(("paclitaxel", "animals"), 0),
+            "xk_resveratrol_plants": xk_ex.get(("resveratrol", "plants"), 0),
+            "xk_resveratrol_fungi": xk_ex.get(("resveratrol", "fungi"), 0),
+            "xk_resveratrol_bacteria": xk_ex.get(("resveratrol", "bacteria"), 0),
+            "clin_medline_drugs": clin_rows[medline_k][0],
+            "clin_medline_taxa": clin_rows[medline_k][1],
+            "clin_who_drugs": clin_rows[who_k][0],
+            "clin_who_taxa": clin_rows[who_k][1],
+            "clin_plants_drugs": clin_kg["Tracheophyta"][0],
+            "clin_fungi_drugs": clin_kg["Fungi"][0],
+            "clin_bacteria_drugs": clin_kg["Bacteria"][0],
+            "clin_animals_drugs": clin_kg["Animalia"][0],
+            "dep_p703_stmts": sum(int(r[2]) for r in dep_rows),
+            "dep_p703_retracted": dep_by_qid.get("Q77253277", 0),
+            "dep_p703_misread": dep_by_qid.get("Q58439442", 0),
+            "dep_p703_conflation": dep_by_qid.get("Q14946528", 0),
+            "uncaught_retracted_stmts": int(uncaught_r[0]),
+            "uncaught_retracted_cpds": int(uncaught_r[1]),
+            "uncaught_retracted_papers": int(uncaught_r[2]),
+            "total_retracted_stmts": dep_by_qid.get("Q77253277", 0) + int(uncaught_r[0]),
+            "fu_total_stmts": len(fu_stmts),
+            "fu_ref_links": len(fu_rows),
+            "fu_distinct_taxa": len(fu_taxa),
+            "fu_spurious_taxa": len(fu_other_taxa),
+            "fu_spurious_refs": len(fu_other_refs),
+            "qlever_gallery_queries": len(gtime_map),
+            "qlever_max_s": f"{max(gtime_map.values()):.1f}",
+            "qlever_median_s": f"{q_med:.2f}",
+        }
+    )
 
     g: dict[str, Any] = {
         "A_lineages": len({r["lineage"] for r in gA}),
@@ -336,9 +475,11 @@ def compute() -> dict[str, dict[str, Any]]:
         "A_moss_pk": gApct("Mosses", "polyketide"),
         "B_hits": fmt(gs_rows["quillaja"][0]),
         "B_taxa": fmt(len(gB_rows)),
+        "B_genera": fmt(len(gB_genera_only)),
+        "B_higher": len(gB_rows) - len(gB_genera_only),
         "B_time": gs_rows["quillaja"][2],
-        "B_top": [t for t, _ in gB_filtered[:4]],
-        "B_top_n": [cnt for _, cnt in gB_filtered[:4]],
+        "B_top": [t for t, _ in gB_genera_only[:4]],
+        "B_top_n": [cnt for _, cnt in gB_genera_only[:4]],
         "C_cpd": len({r[2] for r in gC_rows}),
         "C_taxa": len({r[0] for r in gC_rows}),
         "C_refs": len({r[5] for r in gC_rows}),
@@ -348,10 +489,14 @@ def compute() -> dict[str, dict[str, Any]]:
         "D_piper": next(cnt for t, cnt in gD_taxa if t == "Piper"),
         "D_piperaceae": next(cnt for t, cnt in gD_taxa if t == "Piperaceae"),
         "D_other": [t for t, _ in gD_taxa if t not in ("Piper", "Piperaceae", "Peperomia")],
+        "D_genera_other": [t for t, _ in gD_taxa if t not in ("Piper", "Peperomia") and _is_genus_rank(t)],
+        "D_higher": [t for t, _ in gD_taxa if not _is_genus_rank(t)],
         "E_unified": int(gE["unified"]),
         "E_new": int(gE["new_name"]),
         "E_old_only": int(gE["old_name"]) - int(gE["shared"]),
         "E_time": f"{gtime_map['rosemary_both_names']:.1f}",
+        "F_min_time": f"{min(gtime_map.values()):.2f}",
+        "F_max_time": f"{max(gtime_map.values()):.1f}",
     }
 
     # Downstream services (Figure 3)

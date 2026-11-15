@@ -1,0 +1,24 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://lotus.nprod.net/lotus-sparql-examples/manuscript/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:05b_wikipedia_taxa a sh:SPARQLExecutable , sh:SPARQLSelectExecutable ;
+    rdfs:comment "Chemically investigated taxa that have at least one Wikipedia article, and total articles."@en ;
+    sh:prefixes _:sparql_examples_prefixes ;
+    sh:select """
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX schema: <http://schema.org/>
+SELECT (COUNT(DISTINCT ?x) AS ?with_article) (COUNT(?a) AS ?articles) WHERE {
+  { SELECT DISTINCT ?x WHERE { ?c wdt:P703 ?x . ?c wdt:P235 ?ik . } }
+  ?a schema:about ?x ; schema:isPartOf ?wiki .
+  FILTER(CONTAINS(STR(?wiki), "wikipedia.org"))
+}
+""" ;
+    schema:target <https://qlever.dev/api/wikidata> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    schema:keywords "taxonomy, wikipedia" ;
+    dc:creator "LOTUS Contributors" .

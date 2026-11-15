@@ -67,5 +67,8 @@ def test_si_literal_counts_match_data():
     assert len(eras) == 3 and "three eras of knowledge transmission" in si
     assert f"Worked {n['si_rows']}-row" in si
     assert f"across {n['rec_n']} recent *Journal of Natural Products* compounds" in si
-    n_queries = len(list((ROOT / "queries").glob("*.rq")))
-    assert rf"\texttt{{16\_*.rq}} & {n_queries} &" in si
+    n_ms = len(list((ROOT / "queries" / "manuscript").glob("*.ttl")))
+    n_gal = len(list((ROOT / "queries" / "gallery").glob("*.ttl")))
+    assert n_ms == n["sparql_ttl_manuscript"] == 31
+    assert n_gal == n["sparql_ttl_gallery"] == 12
+    assert rf"\texttt{{gallery/*.ttl}} & {n_ms + n_gal} &" in si

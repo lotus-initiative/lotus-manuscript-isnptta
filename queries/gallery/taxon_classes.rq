@@ -1,8 +1,0 @@
-# Investigated taxa and the taxonomic class (rank Q37517) and kingdom (rank Q36732) they belong to.
-PREFIX wd: <http://www.wikidata.org/entity/>
-PREFIX wdt: <http://www.wikidata.org/prop/direct/>
-SELECT DISTINCT ?t ?tclass_name ?kingdom_name WHERE {
-  { SELECT DISTINCT ?t WHERE { ?c wdt:P703 ?t ; wdt:P235 ?ik . } }
-  OPTIONAL { ?t wdt:P171* ?tc . ?tc wdt:P105 wd:Q37517 ; wdt:P225 ?tclass_name . }
-  OPTIONAL { ?t wdt:P171* ?k . ?k wdt:P105 wd:Q36732 ; wdt:P225 ?kingdom_name . }
-}
