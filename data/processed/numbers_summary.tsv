@@ -175,9 +175,9 @@ n	snapshot_long	October 29, 2026
 n	fungi_species	320512
 n	bacteria_species	28337
 n	animals_species	1991473
-n	sparql_ttl_manuscript	34
+n	sparql_ttl_manuscript	33
 n	sparql_ttl_gallery	12
-n	sparql_ttl_total	46
+n	sparql_ttl_total	45
 n	npc_total	227302
 n	npc_classified	220634
 n	npc_classified_pct	97.1

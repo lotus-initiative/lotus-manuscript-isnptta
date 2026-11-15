@@ -119,7 +119,7 @@ uvx pre-commit install
 |---|---|
 | `manuscript.qmd` | Manuscript source (ACS `achemso`, journal `jnprdf`) |
 | `si/` | Supporting Information source, the 2027 template, and the worked 12-row example |
-| `queries/manuscript/`, `queries/gallery/` | 46 executable SPARQL `.ttl` files targeting the QLever Wikidata endpoint (plus IDSM Sachem similarity lookup in `fetch_sparql.py`) |
+| `queries/manuscript/`, `queries/gallery/` | 45 executable SPARQL `.ttl` files targeting the QLever Wikidata endpoint (plus IDSM Sachem similarity lookup in `fetch_sparql.py`) |
 | `data/raw/` | Query results, external counts, benchmark results, and logs of query hashes (`_provenance.tsv`) and timings (`_gallery_timing.tsv`, `_gallery_similarity.tsv`) |
 | `data/processed/` | DuckDB summaries, `numbers.json`, CiTO annotations |
 | `scripts/` | All Python and SQL; `mk` calls these |
