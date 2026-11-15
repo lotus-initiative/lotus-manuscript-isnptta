@@ -37,6 +37,8 @@ SHORT = {
     "Aminosugars and aminoglycosides": "Aminosugars",
     "Fatty Acids and Conjugates": "Fatty acids & conjugates",
 }
+CAP = 5000  # compounds; the outer ring is linear up to here
+SQUEEZE = 10  # and 1/SQUEEZE as steep beyond
 
 
 def _short(label: str) -> str:
@@ -97,18 +99,21 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
         size = scale * scale * (2 + 6 * np.log10(max(1, int(r["n_taxa"]))))
         ax.scatter([theta[i]], [r_tip], s=size, color=KINGDOM_COLORS[r["kingdom_group"]], edgecolor="white", lw=0.25 * scale, zorder=5)
 
-    # Outer ring: compounds per clade on a linear scale, stacked by pathway (hue) and superclass (shade),
-    # so that every segment is an absolute count comparable across clades.
+    # Outer ring: compounds per clade, stacked by pathway (hue) and superclass (shade). The radial scale is
+    # linear up to CAP compounds and one tenth as steep beyond it, so the few very rich clades do not flatten
+    # the rest; segment boundaries are mapped through the same scale, so every boundary stays an absolute count.
     top = max(sum(c[3] for c in v) for v in bins.values())
+    unit = (r_comp1 - r_comp0) / (CAP + max(0, top - CAP) / SQUEEZE)
+
+    def ring(x: float) -> float:
+        return r_comp0 + unit * (min(x, CAP) + max(0.0, x - CAP) / SQUEEZE)
+
     for i, r in enumerate(rows):
-        cells = sorted(bins.get(r["clade_id"], []))
-        total = sum(c[3] for c in cells) or 1
-        height = (r_comp1 - r_comp0) * total / top
-        bottom = r_comp0
-        for _, pal, sh, cnt in cells:
-            h = height * cnt / total
-            ax.bar(theta[i], h, width=0.9 * dt, bottom=bottom, color=microshade_hex(pal, sh), edgecolor="none", zorder=4)
-            bottom += h
+        cum = 0
+        for _, pal, sh, cnt in sorted(bins.get(r["clade_id"], [])):
+            lo, hi = ring(cum), ring(cum + cnt)
+            ax.bar(theta[i], hi - lo, width=0.9 * dt, bottom=lo, color=microshade_hex(pal, sh), edgecolor="none", zorder=4)
+            cum += cnt
 
     # Bars on the leaves: share of the clade's compounds recorded in no other clade.
     for i, r in enumerate(rows):
@@ -121,9 +126,16 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
 
     if labels:
         t_arc = np.linspace(theta[0] - dt / 2, theta[-1] + dt / 2, 400)
-        for ref in (5000, 10000, 20000):
-            rr = r_comp0 + (r_comp1 - r_comp0) * ref / top
-            ax.plot(t_arc, np.full_like(t_arc, rr), color=SLATE_RING, lw=0.3, ls=(0, (1, 2)), zorder=5)
+        for ref in (1000, 2500, CAP, 20000):
+            rr = ring(ref)
+            ax.plot(
+                t_arc,
+                np.full_like(t_arc, rr),
+                color=SLATE_SUB if ref == CAP else SLATE_RING,
+                lw=0.45 if ref == CAP else 0.3,
+                ls=(0, (1, 2)),
+                zorder=5,
+            )
             ax.text(0.0, rr, f"{ref:,}", ha="center", va="center", fontsize=3.9, color=SLATE_SUB)
         for share in (0.5, 1.0):
             rr = r_bar0 + (r_bar1 - r_bar0) * share
@@ -133,7 +145,7 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
             deg = np.degrees(theta[i]) % 360
             ax.text(
                 theta[i],
-                r_comp0 + (r_comp1 - r_comp0) * clade_tot[r["clade_id"]] / top + 0.03,
+                ring(clade_tot[r["clade_id"]]) + 0.03,
                 r["clade_label"],
                 rotation=90 - deg if deg <= 180 else 270 - deg,
                 rotation_mode="anchor",
@@ -190,14 +202,14 @@ def build_figure1() -> None:
         leg.text(x0 + 3.4, y0, "Unclassified", fontsize=4.9, color=SLATE_BODY, va="center")
     y0 -= 9.0
     leg.text(x0, y0, "Rings", fontsize=5.4, fontweight="bold", color=INK, va="top")
-    leg.text(x0, y0 - 8.5, "outer: compounds per class", fontsize=4.9, color=SLATE_BODY, va="center")
-    leg.add_patch(Rectangle((x0, y0 - 17.2), 2.4, 4.4, color=KINGDOM_COLORS["Plantae"], alpha=0.9, lw=0))
-    leg.text(x0 + 3.4, y0 - 15.0, "inner: share found in no other clade", fontsize=4.9, color=SLATE_BODY, va="center")
-    leg.text(x0, y0 - 23.0, "Dots: taxa with recorded compounds", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0, y0 - 10.0, f"outer: compounds per class,\n1/{SQUEEZE} scale beyond {CAP:,}", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.add_patch(Rectangle((x0, y0 - 21.2), 2.4, 4.4, color=KINGDOM_COLORS["Plantae"], alpha=0.9, lw=0))
+    leg.text(x0 + 3.4, y0 - 19.0, "inner: share found in no other clade", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0, y0 - 27.0, "Dots: taxa with recorded compounds", fontsize=4.9, color=SLATE_BODY, va="center")
     for j, k in enumerate((10, 100, 1000)):
         xx = x0 + 1.2 + j * 7.5
-        leg.scatter([xx], [y0 - 30.0], s=2 + 6 * np.log10(k), color=SLATE_SUB, edgecolor="white", lw=0.25)
-        leg.text(xx + 1.4, y0 - 30.0, f"{k:,}", fontsize=4.5, color=SLATE_SUB, va="center")
+        leg.scatter([xx], [y0 - 34.0], s=2 + 6 * np.log10(k), color=SLATE_SUB, edgecolor="white", lw=0.25)
+        leg.text(xx + 1.4, y0 - 34.0, f"{k:,}", fontsize=4.5, color=SLATE_SUB, va="center")
     save_figure(fig, "figure1_tree")
 
 

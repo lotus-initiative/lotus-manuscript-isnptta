@@ -130,6 +130,7 @@ Clades differ in rank and sampling depth, so these shares describe the record ra
 Each tip is one of `{python} n['tree_clades']` clades, which together hold `{python} n['tree_taxa_pct']`% of all organisms and `{python} n['tree_pairs_pct']`% of all pairs in the commons; dot size shows the number of taxa with at least one recorded compound.
 Bars on the leaves give the share of each clade's compounds recorded in no other clade.
 The outer ring gives the number of compounds per clade, stacked by NPClassifier pathway (hue) and superclass (shade) [@cito_usesMethodIn:Kim2021npclassifier].
+Its scale is linear up to 5,000 compounds and ten times shallower beyond, so that the few richest clades leave room for the others.
 Snapshot of `{python} n['snapshot']`.
 
 ## One Statement and Its Links

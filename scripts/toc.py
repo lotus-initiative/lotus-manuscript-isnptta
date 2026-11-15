@@ -8,8 +8,9 @@ from matplotlib.patches import FancyArrowPatch
 
 from palette import INK, ROOT, SLATE_SUB, apply_style, save_figure
 from showcase import draw_tree
+from svg_logo import draw_svg
 
-NODES = (("structure", "#990000", (20, 52)), ("organism", "#339966", (78, 52)), ("article", "#006699", (49, 14)))
+NODES = (("structure", "#990000", (12, 62)), ("organism", "#339966", (88, 62)), ("article", "#006699", (50, 8)))
 
 
 def build_toc() -> None:
@@ -23,10 +24,12 @@ def build_toc() -> None:
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
-    logo = fig.add_axes((0.80, 0.70, 0.19, 0.29))
-    logo.imshow(plt.imread(ROOT / "toc" / "lotus_logo.png"))
-    logo.axis("off")
-    ax.text(4, 92, "Names change,\nlinks remain", fontsize=7.2, fontweight="bold", color=INK, ha="left", va="top", linespacing=1.1)
+    # The LOTUS logo sits at the center of the statement it links: structure, organism, article.
+    cx, cy = (sum(node[2][0] for node in NODES) / 3, sum(node[2][1] for node in NODES) / 3)
+    fx, fy = 0.52 + 0.48 * cx / 100, cy / 100
+    logo = fig.add_axes((fx - 0.095, fy - 0.15, 0.19, 0.30))
+    draw_svg(logo, ROOT / "toc" / "lotus_logo.svg")
+    ax.text(4, 97, "Names change,\nlinks remain", fontsize=7.2, fontweight="bold", color=INK, ha="left", va="top", linespacing=1.1)
     for (_, _c1, (x, y)), (_, _c2, (x2, y2)) in ((NODES[0], NODES[1]), (NODES[0], NODES[2]), (NODES[1], NODES[2])):
         ax.add_patch(FancyArrowPatch((x, y), (x2, y2), arrowstyle="-", color=SLATE_SUB, lw=0.9, shrinkA=9, shrinkB=9))
     for label, col, (x, y) in NODES:
