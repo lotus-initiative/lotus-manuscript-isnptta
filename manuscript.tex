@@ -153,7 +153,7 @@
 \@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
 \makeatother
 \hypersetup{
-  pdftitle={Everything Flows: Natural Products as Linked Open Data in Wikidata},
+  pdftitle={Names Change{,} Links Remain: Natural Products as Linked Open Data in Wikidata},
   pdfauthor={Pierre-Marie Allard; Jonathan Bisson; Adriano Rutz},
   pdfkeywords={\xmpquote{linked open data, Wikidata, LOTUS, SPARQL,
 knowledge graphs, dereplication, chemotaxonomy, Supporting
@@ -189,8 +189,8 @@ Zürich, Zürich, Switzerland}
 \keywords{linked open data, Wikidata, LOTUS, SPARQL, knowledge graphs,
 dereplication, chemotaxonomy, Supporting Information}
 
-\title[Everything Flows]{Everything Flows: Natural Products as Linked
-Open Data in Wikidata}
+\title[Names Change, Links Remain]{Names Change, Links Remain: Natural
+Products as Linked Open Data in Wikidata}
 \makeatletter
 \begin{document}
 \maketitle
@@ -203,17 +203,17 @@ LOTUS record in Wikidata holds 543,779 referenced structure--organism
 pairs, linked to PubChem, biodiversity and genomic databases,
 metabolomics knowledge graphs and the literature. The community keeps
 changing it: names are revised, structures corrected, errors flagged
-with their reasons. We introduce this living commons through the
-questions natural products chemists ask, from the tree of life to a
-single revised stereocenter. Following links, one query turns carnosol
-into a chemotaxonomic signature, and the chemistry of 33 \emph{Magnolia}
-species stays reachable from their names in 11 segregate genera; the
-LOTUS Explorer follows such links by default and shows the query it
-runs. The commons also has gaps: only 3.4\% of vascular plant species
-have a recorded compound, and only 7 of 1,280 articles published in this
-Journal in 2023--2026 have entered it. Recording the source organism and
-whether each compound is new or known next to the SMILES required from
-2027 would let every article enter the commons on the day it appears.
+with their reasons. We introduce the commons through questions natural
+products chemists ask. Following the links of a single statement leads
+from carnosol to the abietane diterpenoids that accompany it, and keeps
+the chemistry of 33 \emph{Magnolia} species reachable from their names
+in 11 segregate genera; the LOTUS Explorer follows such links by default
+and shows the query it runs. The commons also has gaps: only 3.4\% of
+vascular plant species have a recorded compound, and only 7 of 1,280
+articles published in this Journal in 2023--2026 have entered it.
+Recording the source organism and whether each compound is new or known
+next to the SMILES required from 2027 would let every article enter the
+commons on the day it appears.
 \end{abstract}
 
 
@@ -244,6 +244,8 @@ whether each compound is new or known next to the SMILES required from
 \expandafter\gdef\csname cito@Galgonek2021\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Qiu2021\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
 \expandafter\gdef\csname cito@Franov2022\endcsname{\space \mbox{\textbf{[cito:corrects]}}}
+\expandafter\gdef\csname cito@Poynton2024\endcsname{\space \mbox{\textbf{[cito:citesAsDataSource]}}}
+\expandafter\gdef\csname cito@Chandrasekhar2024\endcsname{\space \mbox{\textbf{[cito:citesAsDataSource]}}}
 \expandafter\gdef\csname cito@Nagoya2010\endcsname{\space \mbox{\textbf{[cito:citesAsAuthority]}}}
 \expandafter\gdef\csname cito@Carroll2020\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Bast2017\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
@@ -279,10 +281,9 @@ spectra of a modern mass spectrometer. Computational and reductionist
 work predicts the properties and spectra of single structures.
 Computational and holistic work connects structures, spectra, organisms,
 genes and traits into networks of knowledge
-\citep{Allard2017, Gaudry2024}. None of the four replaced the others,
-and the best studies move between them: molecular networking, for
-example, couples measured spectra with predicted ones and reads them as
-a whole \citep{Wang2016}.
+\citep{Allard2017, Gaudry2024}. None of the four replaced the others;
+molecular networking, for example, compares measured and predicted
+spectra across a whole extract \citep{Wang2016}.
 
 Moving between approaches requires a shared memory. For fifteen
 centuries the herbals were such a memory: copied, translated, and
@@ -308,17 +309,19 @@ In 2022, the LOTUS initiative deposited over half a million referenced
 structure--organism pairs in Wikidata \citep{Rutz2022}. The record has
 not stood still since. Taxonomists renamed species, chemists corrected
 structures, and curators flagged errors and kept the reasons. We built
-the LOTUS Explorer to follow these changes: it follows taxonomic name
-changes, reads every statement with its rank and source, and shows the
-query it runs \citep{Rutz2026lotus}. At the same time, this Journal has
-asked for raw NMR data \citep{Proteau2023}, refined crystallographic
-deposition \citep{Moore2025}, and will require machine-readable SMILES
-for every numbered compound from January 2027
-\citep{Linington2026, Steffen2025}.
+the LOTUS Explorer for this: it traverses taxonomic name changes, reads
+every statement with its rank and source, and shows the query it runs
+\citep{Rutz2026lotus}. At the same time, this Journal has asked for raw
+NMR data \citep{Proteau2023}, refined crystallographic deposition
+\citep{Moore2025}, and will require machine-readable SMILES for every
+numbered compound from January 2027 \citep{Linington2026, Steffen2025}.
 
-We introduce this commons through the questions that chemists ask, show
-how it changes and where it is thin, and propose how new articles could
-join it.
+Since the 2022 release, the commons has been corrected and extended by
+its community, and we built tools that follow those changes. Here we
+introduce the commons through the questions that chemists ask, measure
+how it changes and where it is thin, test whether structures can be
+recovered after publication, and propose two columns that would let new
+articles join it.
 
 \section{Results and Discussion}\label{results-and-discussion}
 
@@ -338,22 +341,24 @@ Polyketides lead in streptomycetes and the Eurotiales, peptides in
 cyanobacteria, and among animals, Porifera and Cnidaria hold the most
 recorded structures.
 
-Chemistry is also more or less specific to a lineage, as de Candolle
-expected. In Cyanophyceae, Cnidaria, Micromonosporaceae and
-Streptomycetaceae, at least 93\% of the recorded structures occur in no
-other clade of the tree, whereas in the Polygonaceae, Anacardiaceae and
-Poaceae at most 39\% do.
+Clades also differ in how much of their recorded chemistry is their own.
+In Cyanophyceae, Cnidaria, Micromonosporaceae and Streptomycetaceae, at
+least 93\% of the recorded structures occur in no other clade of the
+tree, whereas in the Polygonaceae, Anacardiaceae and Poaceae at most
+39\% do. Clades differ in rank and sampling depth, so these shares
+describe the record rather than biosynthetic capacity.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure1_tree.pdf}
 
 \textbf{Figure 1. Natural products chemistry across the tree of life.}
 Each tip is one of 96 clades, which together hold 77.4\% of all
 organisms and 81.5\% of all pairs in the commons; dot size shows the
-number of taxa with at least one recorded structure. The ring splits
+number of taxa with at least one recorded structure. Bars on the leaves
+give the number of distinct structures per clade on a square-root scale;
+their darker part is recorded in no other clade. The outer ring splits
 each clade's structures by NPClassifier pathway (hue) and superclass
 (shade), with areas proportional to shares \citep{Kim2021npclassifier}.
-Outer bars show the share of each clade's structures that is recorded in
-no other clade. Snapshot of 2026-10-29.
+Snapshot of 2026-10-29.
 
 \subsection{One Statement and Its
 Links}\label{one-statement-and-its-links}
@@ -374,20 +379,27 @@ knowledge graphs that join them with spectra and traits
 
 Following links answers questions that no single table holds (Figure 2B,
 C). Starting from carnosol, one query finds the 25 organisms in which it
-is recorded, across 9 genera from \emph{Salvia} and \emph{Lepechinia} to
-the conifer \emph{Podocarpus}. One step further, it lists what else
-those organisms contain: carnosic acid in 17 of them, rosmanol in 16 and
-7-O-Methylrosmanol in 12, the abietane diterpenoids that share its
-biosynthetic origin. A chemotaxonomic signature appears without anyone
-having compiled it.
+is recorded, across 9 genera as recorded, from \emph{Salvia} and
+\emph{Lepechinia} to the conifer \emph{Podocarpus}. One step further, it
+lists what else those organisms contain and how specific each compound
+is to them: 16 of the 19 organisms with rosmanol also contain carnosol,
+and 12 of 14 with 7-O-Methylrosmanol, whereas widespread monoterpenes
+such as pinenes rarely co-occur with it. Its closest companions are
+phenolic abietanes formed from carnosic acid, some of them by oxidation
+during extraction, a pattern long known to phytochemists and recovered
+here from the links alone.
 
-The LOTUS Explorer (\url{https://lotus.nprod.net}) builds such queries
-from a name, a structure, a formula or an organism, and shows each query
-it runs, so that a chemist who starts with the form can read, adapt and
-share the query later \citep{Rutz2026lotus}. A catalog of 85 questions
-written in plain language, 35 of them on natural products, each paired
-with its query, serves the same purpose and is used as grounding
-examples for tools that translate questions into queries
+The LOTUS Explorer
+(\url{https://lotus-initiative.github.io/lotus-explore-rs}) builds such
+queries from a name, a structure, a formula or an organism, and shows
+each query it runs, so that a chemist who starts with the form can read,
+adapt and share the query later \citep{Rutz2026lotus}. Typing a compound
+or organism name and searching returns the occurrences with their
+references; the query panel copies the SPARQL or opens it in an
+endpoint. A catalog of 85 questions written in plain language, 35 of
+them on natural products, each paired with its query, serves the same
+purpose and is used as grounding examples for tools that translate
+questions into queries
 \citep{Willighagen2024, Bolleman2025, Smeros2026}. Chemical similarity
 can be searched inside the same queries \citep{Galgonek2021}.
 
@@ -399,25 +411,30 @@ connected by a referenced statement, and the replaced synonym that links
 the former to the current name of the plant. (B) The core of a SPARQL
 query that follows these links; the full query is in the repository. (C)
 Its answer: the genera of the organisms in which carnosol is recorded,
-and the ten compounds most often recorded from the same organisms, with
-diterpenoids highlighted.
+as recorded, and the compounds found in at least eight of them, ranked
+by the share of their own organisms that also contain carnosol;
+diterpenoids are highlighted.
 
-\subsection{Everything Flows}\label{everything-flows}
+\subsection{Names and Structures
+Change}\label{names-and-structures-change}
 
-Names change. Magnoliaceae are classified either as one broad genus
-\emph{Magnolia} or as several smaller genera, and Wikidata keeps both
-views as linked names (Figure 3A). The chemistry of 33 \emph{Magnolia}
-species is recorded only under their \emph{Magnolia} names, while their
-names in 11 segregate genera such as \emph{Michelia}, \emph{Yulania} and
-\emph{Houpoea} carry 0 compounds. A chemist who follows the narrower
-classification finds nothing; one who follows the links finds 864
-compound records. Across the commons, 201,212 occurrences sit only under
-a synonym and 148,374 only under a basionym. The LOTUS Explorer follows
-synonyms, basionyms, protonyms and replacement names in both directions,
-whichever classification its user prefers. A related rigidity hides
-names in other languages: a query that reads only the preferred value of
-each item misses 6,335 vernacular names, which the Explorer recovers by
-reading every statement.
+Names change. \emph{Magnolia} in the broad sense is classified either as
+one genus or as several smaller genera, and Wikidata keeps both views as
+linked names (Figure 3A). On the Open Tree of Life phylogeny, only 1 of
+the 6 segregate genera with more than one species forms a clade, so
+neither classification is the final word. The chemistry of 33
+\emph{Magnolia} species is recorded only under their \emph{Magnolia}
+names, while their names in 11 segregate genera such as \emph{Michelia},
+\emph{Yulania} and \emph{Houpoea} carry 0 compounds. Searching only the
+segregate names finds no compounds in the commons, where these reports
+were filed under \emph{Magnolia} names; following the links finds 864.
+Across the commons, 201,212 occurrences sit only under a synonym and
+148,374 only under a basionym. The LOTUS Explorer follows synonyms,
+basionyms, protonyms and replacement names in both directions, whichever
+classification its user prefers. Vernacular names are hidden in a
+similar way: a query that reads only the preferred value of each item
+misses 6,335 vernacular names, which the Explorer recovers by reading
+every statement.
 
 Structures change too. Hyperelodione D was reported from \emph{Hypericum
 elodeoides} in 2020 \citep{Qiu2021} and revised by total synthesis in
@@ -430,8 +447,9 @@ Stereochemistry is often incomplete (Figure 3C). Of the 207,329
 structures with at least one stereocenter or stereogenic double bond,
 71.5\% define all of them. 32,651 incomplete records share their
 skeleton with a fully defined one; carnosol itself has two such records.
-Each such pair is an invitation to a curator: merge them, or keep them
-apart if they are distinct stereoisomers.
+Each such pair invites a check of the original article: if it
+established the configuration, the record can be completed; if not, it
+should stay distinct.
 
 Open provenance also makes mistakes visible. Curators have flagged 42
 occurrences as wrong, most often because the article had been retracted
@@ -446,10 +464,12 @@ with its source, and readers can weigh it.
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure3_living.pdf}
 
 \textbf{Figure 3. Names and structures change.} (A) Species of
-\emph{Magnolia} with recorded chemistry (left, bars give the number of
-compounds) linked to their names in segregate genera (right); numbers
-give the compounds recorded under the segregate names without and with
-following the links. (B) The original (2020) and revised (2022)
+\emph{Magnolia} with recorded chemistry on the Open Tree of Life
+synthetic phylogeny (left; species it leaves unresolved join at the
+root), with the number of compounds recorded under each \emph{Magnolia}
+name, connected to their linked names in segregate genera (right);
+numbers give the compounds found under each segregate genus without and
+with following the links. (B) The original (2020) and revised (2022)
 structures of hyperelodione D, kept on one record; the revised part is
 shaded. (C) Stereochemical completeness of all 207,329 structures with
 at least one stereocenter or stereogenic double bond.
@@ -486,16 +506,27 @@ Structures can be recovered after publication only once someone has
 curated them. We drew one compound from each of 200 articles of this
 Journal chosen at random from the commons, and tried to recover each
 from its name with four tools and from a clean drawing with a fifth
-(Figure 4D). For this older literature, name lookups worked well:
-PubChem returned the full structure for 64\% of the compounds, and the
-five tools together for at least 92\% (95\% CI 87--95\%). Tools that
-read the name or the drawing themselves did far worse, recovering 28\%
-and 29\% of the full structures, mostly from names written in systematic
-form. For the 22 compounds of the most recent articles, the same five
-tools together recovered 8 (Figure S1). Lookups succeed because
-databases, including this commons through PubChem, have abstracted the
-older literature over years; structures deposited with the article would
-be there from the start.
+(Figure 4D). The sampled compounds come from articles already in the
+commons, partly copied into PubChem from it, so this test measures how
+far the older literature has been abstracted rather than independent
+recovery. For these compounds, PubChem returned the full structure by
+name for 64\%, and the five tools together for at least 92\% (95\% CI
+87--95\%), including 89\% of the 109 compounds first reported in the
+sampled article. Parsing the name directly recovered 28\% of full
+structures, mostly from names written in systematic form, and reading a
+clean drawing 29\% of the 89 compounds for which the service answered.
+For the 22 compounds of the most recent articles, which no database had
+yet abstracted, the same tools together recovered 8 (95\% CI 20--57\%;
+11 of them come from 2 articles on \emph{Amanita}). Structures deposited
+with the article would be available from the start.
+
+These measurements describe the open commons, not the whole field. Other
+resources curate parts of the recent literature, such as the Natural
+Products Atlas for microbial compounds and COCONUT
+\citep{Poynton2024, Chandrasekhar2024}, and we did not measure their
+coverage. Anyone can edit Wikidata, so mistakes and vandalism enter the
+same way corrections do, and the public endpoints and the Explorer
+depend on infrastructure maintained by their communities.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure4_missing.pdf}
 
@@ -557,14 +588,12 @@ Published with each article, the spreadsheet can be harvested by anyone.
 
 \section{Conclusions}\label{conclusions}
 
-Whether one starts from a tree of life, a measured spectrum, a predicted
-one or a single revised stereocenter, the same statements answer. Names
-are revised, structures corrected and errors flagged, and the commons
-keeps each earlier version with its source; 17 versioned snapshots
-freeze it for reproducible work. Its weakest point is the inflow of new
-literature. The herbals lasted because every reader could amend the
-margins. Two columns in the 2027 spreadsheet would let every article of
-this Journal amend the commons on the day it appears.
+Names are revised, structures corrected and errors flagged, and the
+commons keeps each earlier version with its source; 17 versioned
+snapshots freeze it for reproducible work. Its weakest point is the
+inflow of new literature. The herbals lasted because every reader could
+amend the margins. Two columns in the 2027 spreadsheet would let every
+article of this Journal amend the commons on the day it appears.
 
 \section{Experimental Section}\label{experimental-section}
 
@@ -582,10 +611,12 @@ Species coverage counts species-rank items below Tracheophyta, Fungi,
 Bacteria and Animalia that carry at least one recorded structure.
 Pathways and superclasses were assigned with NPClassifier
 \citep{Kim2021npclassifier}; Figure 1 shows the four largest
-superclasses of each pathway. The identifier rings count studied taxa
-with an NCBI Taxonomy, GBIF or Open Tree of Life identifier in Wikidata.
-The 45 SPARQL queries behind every number are stored as
-\texttt{sparql-examples} files in the repository.
+superclasses of each pathway. Lineage-specific chemistry counts
+structures recorded in exactly one of the clades of Figure 1. The 45
+SPARQL queries behind every number are stored as
+\texttt{sparql-examples} files in the repository. The phylogeny in
+Figure 3A is the Open Tree of Life synthetic subtree induced by the Open
+Tree identifiers of the species, read from its public API on 2026-11-15.
 
 \subsection{Audits}\label{audits}
 
@@ -597,12 +628,12 @@ tetrahedral stereocenters only, 24.3\% of structures leave at least one
 undefined, against 28.5\% with double bonds. An incomplete structure
 shares its skeleton with a fully defined record when another structure
 with the same 14-character InChIKey block defines all its stereo
-elements. For the rosemary case, molecular formulas were computed from
-the same SMILES, and compound labels were read from Wikidata. The
-leakage estimate is the expected share of held-out structures with at
-least one other structure of the same InChIKey block in the training
-set. For 5-fluorouracil, paclitaxel and camptothecin, every occurrence
-was listed with the title of its cited article.
+elements. Companion specificity in Figure 2C is the number of organisms
+recorded with both compounds divided by the number recorded with the
+companion. The leakage estimate is the expected share of held-out
+structures with at least one other structure of the same InChIKey block
+in the training set. For 5-fluorouracil, paclitaxel and camptothecin,
+every occurrence was listed with the title of its cited article.
 
 \subsection{Structure Recovery}\label{structure-recovery}
 
@@ -633,13 +664,14 @@ Citation Typing Ontology annotation \citep{Peroni2012}.
 
 \section{Data and Code Availability}\label{data-and-code-availability}
 
-The LOTUS Explorer is freely available at \url{https://lotus.nprod.net},
-and its source code, including \texttt{lotus\ curate}, at
-\url{https://github.com/lotusnprod/lotus-explore-rs} under the AGPL-3.0
-license. All queries, scripts, tables and the source of this article are
-available at
+The LOTUS Explorer is freely available at
+\url{https://lotus-initiative.github.io/lotus-explore-rs}, and its
+source code, including \texttt{lotus\ curate}, at
+\url{https://github.com/lotus-initiative/lotus-explore-rs} under the
+AGPL-3.0 license. All queries, scripts, tables and the source of this
+article are available at
 \url{https://github.com/lotus-initiative/lotus-manuscript-isnptta}
-\textbf{[TODO: Mint and insert permanent Zenodo archive DOI binding both this manuscript repository (commit and snapshot) and the pinned lotusnprod/lotus-explore-rs release tag upon submission]}.
+\textbf{[TODO: Mint and insert permanent Zenodo archive DOI binding both this manuscript repository (commit and snapshot) and the pinned lotus-initiative/lotus-explore-rs release tag upon submission, and deposit the frozen Wikidata export (data/raw/lotus-export) in the same record]}.
 Wikidata content is available under CC0.
 
 \section{Notes}\label{notes}

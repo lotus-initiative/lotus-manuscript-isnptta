@@ -250,14 +250,18 @@ n	uniq_top	["Cyanophyceae", "Cnidaria", "Micromonosporaceae", "Streptomycetaceae
 n	uniq_top_pct	93
 n	uniq_low	["Polygonaceae", "Anacardiaceae", "Poaceae"]
 n	uniq_low_pct	39
+n	ott_date	2026-11-15
 n	mag_species	33
 n	mag_genera	11
 n	mag_compounds_linked	864
 n	mag_compounds_on_links	0
 n	carnosol_organisms	25
 n	carnosol_genera	9
-n	carnosol_top_companions	["carnosic acid", "rosmanol", "7-O-Methylrosmanol"]
-n	carnosol_top_companion_n	[17, 16, 12]
+n	carnosol_spec	["12-O-Methylcarnosic acid", "7-O-Methylrosmanol", "rosmanol"]
+n	carnosol_spec_shared	[8, 12, 16]
+n	carnosol_spec_total	[9, 14, 19]
+n	mag_multi_genera	6
+n	mag_multi_clades	1
 n	st_incomplete_atoms_pct	24.3
 n	st_unparsed	27
 n	st_incomplete_with_full	32,651
@@ -304,6 +308,10 @@ n	smp_cir_e_pct	84
 n	smp_chembl_e_pct	52
 n	smp_pubchem_e_pct	64
 n	smp_decimer_e_pct	29
+n	smp_new_n	109
+n	smp_new_any_e_pct	89
+n	smp_new_any_e_ci	82–94
+n	rec_union_e_ci_recent	20–57
 n	smp_errors	202
 n	smp_queries	1000
 n	rec_union_p_ci	35–73

@@ -1,5 +1,5 @@
 ---
-title: "Supporting Information for: Is It Already Known? What the Open Natural Products Record Answers, Gets Wrong, and Misses"
+title: "Supporting Information for: Names Change, Links Remain: Natural Products as Linked Open Data in Wikidata"
 author:
   - Pierre-Marie Allard (University of Fribourg & SIB Swiss Institute of Bioinformatics)
   - Jonathan Bisson (Collaborative Drug Discovery)
@@ -156,7 +156,7 @@ The text below is also provided as `si/editorial_addendum_proposal.md`.
 > A voucher or culture collection number and the organ or culture condition are recommended.
 > The spreadsheet should be a CSV or TSV file with the headers of the template, published as the first Supporting Information file under terms that allow reuse of its content.
 > Where access and benefit-sharing or traditional knowledge terms apply, the organism or organ may be generalized or left blank; an empty cell means withheld.
-> Authors can check the spreadsheet before submission with the free LOTUS Explorer (https://lotus.nprod.net).
+> Authors can check the spreadsheet before submission with the free LOTUS Explorer (https://lotus-initiative.github.io/lotus-explore-rs).
 
 ## Table S4. Citation Annotations
 

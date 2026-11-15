@@ -27,7 +27,7 @@ The article introduces the LOTUS natural products occurrence data on Wikidata as
 4. Optional, only for `./mk data`: the `lotus` command-line tool, used to re-export all occurrence triplets from Wikidata.
 
    ```bash
-   cargo install --git https://github.com/lotusnprod/lotus-explore-rs lotus-cli
+   cargo install --git https://github.com/lotus-initiative/lotus-explore-rs lotus-cli
    ```
 
 ## Building
@@ -67,6 +67,7 @@ Generated files are committed so that collaborators and the editor can read the 
 | Figures 2 to 4 | `scripts/figures.py` | `figures/figure2_statement.*`, `figures/figure3_living.*`, `figures/figure4_missing.*` | `./mk figs && ./mk pdf` |
 | Figures S1 and S2 | `scripts/figures.py` | `figures/figureS1_recovery.*`, `figures/figureS2_errors.*` | `./mk figs && ./mk pdf` |
 | Audits (stereo, dereplication case, leakage, titles, carnosol companion classes) | `scripts/audit_export.py` | `data/processed/audit_*.tsv`, `data/processed/npclassifier_compound_classes.tsv` | `./mk summarise`, then `./mk` |
+| Open Tree of Life subtree for Figure 3A | `scripts/fetch_ott_tree.py` | `data/raw/ott_magnoliaceae.nwk`, `data/raw/ott_magnoliaceae_ids.tsv` | network; run by hand |
 | Structure recovery sample (one compound per JNP article) | `scripts/recovery_sample.py`, `scripts/benchmark_structure_recovery.py --sample` | `data/raw/recovery_sample.tsv`, `data/raw/structure_recovery_sample_*.tsv` | network; run by hand |
 | TOC graphic | `scripts/toc.py` | `toc/toc.*` | `./mk figs` |
 | Structure depictions | `scripts/depict_structures.py` | `figures/structures/*` | `./mk structures` |
@@ -134,6 +135,7 @@ Figure colors are defined once in `scripts/palette.py`.
 ## Known gaps
 
 - **Wikidata export not in the repository.** `data/raw/lotus-export/frozen.csv` (340 MB, exported 2026-10-29) is ignored by Git. Without it, `./mk summarise` keeps the committed `data/processed/*.tsv`. It still has to be archived (Zenodo DOI pending).
+- **Open Tree subtree.** `scripts/fetch_ott_tree.py` queries the Open Tree of Life API; it is not part of `./mk` and was run once on 2026-11-15.
 - **Recovery sample.** `scripts/recovery_sample.py` and `benchmark_structure_recovery.py --sample` query Wikidata and five external services; they are not part of `./mk` and were run once on 2026-11-15.
 - **Hand-read labels.** The compound names in `data/raw/derep_case_labels.tsv` (rosemary case, Figure 2A) were read from the Wikidata API on 2026-11-15; no script fetches them.
 - **Hand-entered counts.** The Mastodon and Zenodo counts in `data/raw/service_counts.tsv` were read by hand on 2026-10-30. `scripts/fetch_external.py` carries them forward and does not query those services.

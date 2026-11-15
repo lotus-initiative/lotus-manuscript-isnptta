@@ -81,8 +81,40 @@ def companion_classes() -> None:
                 w.writerow([r["compound_inchikey"], r["np_pathway"], r["np_superclass"]])
 
 
+def frozen_counts() -> None:
+    """Organisms per companion compound (Figure 2C) and year of first report per sample compound (Figure 4D)."""
+    nb_path = ROOT / "data" / "raw" / "24_carnosol_neighborhood.tsv"
+    smp_path = ROOT / "data" / "raw" / "recovery_sample.tsv"
+    if not FROZEN.exists() or not nb_path.exists() or not smp_path.exists():
+        return
+    wanted = {r["?inchikey"].strip('"') for r in csv.DictReader(nb_path.open(encoding="utf-8"), delimiter="\t") if r["?inchikey"]}
+    sample = list(csv.DictReader(smp_path.open(encoding="utf-8"), delimiter="\t"))
+    sample_q = {r["compound_qid"] for r in sample}
+    taxa: dict[str, set[str]] = defaultdict(set)
+    first: dict[str, str] = {}
+    with FROZEN.open(encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            if row["compound_inchikey"] in wanted:
+                taxa[row["compound_inchikey"]].add(row["taxon_qid"])
+            year = (row["reference_date"] or "")[:4]
+            if row["compound_qid"] in sample_q and year and (row["compound_qid"] not in first or year < first[row["compound_qid"]]):
+                first[row["compound_qid"]] = year
+    with (PROC / "companion_organisms.tsv").open("w", encoding="utf-8", newline="") as out:
+        w = csv.writer(out, delimiter="\t", lineterminator="\n")
+        w.writerow(["inchikey", "organisms"])
+        for ik in sorted(taxa):
+            w.writerow([ik, len(taxa[ik])])
+    with (PROC / "recovery_sample_first_report.tsv").open("w", encoding="utf-8", newline="") as out:
+        w = csv.writer(out, delimiter="\t", lineterminator="\n")
+        w.writerow(["compound_qid", "reference_qid", "article_year", "first_report_year", "first_reported_here"])
+        for r in sample:
+            fy = first.get(r["compound_qid"], "")
+            w.writerow([r["compound_qid"], r["reference_qid"], r["year"], fy, int(bool(r["year"]) and fy == r["year"])])
+
+
 def main() -> None:
     companion_classes()
+    frozen_counts()
     if not FROZEN.exists():
         print(f"[audit] {FROZEN.relative_to(ROOT)} not present; keeping committed audit tables")
         return

@@ -516,6 +516,44 @@ def compute() -> dict[str, dict[str, Any]]:
     return {"n": n, "g": g, "s": s}
 
 
+def magnolia_monophyly() -> tuple[int, int]:
+    """Segregate genera with at least two species in Figure 3A, and how many of them form a clade in the Open Tree phylogeny."""
+    from newick import parse_newick
+
+    nwk = (RAW_DIR / "ott_magnoliaceae.nwk").read_text(encoding="utf-8").splitlines()[-1].strip().rstrip(";")
+    tree = parse_newick(nwk)
+    ott_names: dict[str, list[str]] = {}
+    for r in read_tsv_dicts(RAW_DIR / "ott_magnoliaceae_ids.tsv"):
+        ott_names.setdefault(r["ott_id"], []).append(r["taxon_name"])
+    link: dict[str, str] = {}
+    for r in read_tsv_dicts(RAW_DIR / "23_magnoliaceae_name_links.tsv"):
+        name, lg = unq(r["?taxon_name"]), unq(r["?link_genus"])
+        if lg and lg != "Liriodendron" and name not in link:
+            link[name] = lg
+
+    def tips(node_):
+        return [node_] if isinstance(node_, str) else [x for k in node_ for x in tips(k)]
+
+    def genus(tip: str) -> str | None:
+        return next((link[nm] for nm in ott_names.get(tip.rsplit("_ott", 1)[-1], []) if nm in link), None)
+
+    def clades(node_):
+        yield set(tips(node_))
+        if not isinstance(node_, str):
+            for k in node_:
+                yield from clades(k)
+
+    all_clades = list(clades(tree))
+    by_genus: dict[str, set[str]] = {}
+    for tip in tips(tree):
+        g_ = genus(tip)
+        if g_:
+            by_genus.setdefault(g_, set()).add(tip)
+    multi = {g_: s_ for g_, s_ in by_genus.items() if len(s_) > 1}
+    mono = sum(1 for s_ in multi.values() if not any(genus(x) for x in min((c for c in all_clades if s_ <= c), key=len) - s_))
+    return len(multi), mono
+
+
 def wilson(k: int, total: int, z: float = 1.96) -> tuple[float, float]:
     """95% Wilson score interval for k successes out of total, as fractions."""
     p = k / total
@@ -551,8 +589,18 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         if lg and lg != "Liriodendron" and name not in mag_first:
             mag_first[name] = (lg, int(r["?n_taxon"]), r["?n_link"])
     nb = read_tsv_dicts(RAW_DIR / "24_carnosol_neighborhood.tsv")
+    comp_org = {r["inchikey"]: int(r["organisms"]) for r in read_tsv_dicts(PROC_DIR / "companion_organisms.tsv")}
+    spec = sorted(
+        (
+            (int(r["?organisms"]) / comp_org[unq(r["?inchikey"])], int(r["?organisms"]), comp_org[unq(r["?inchikey"])], unq(r["?label"]))
+            for r in nb
+            if unq(r["?kind"]) != "genus" and int(r["?organisms"]) >= 8 and comp_org.get(unq(r["?inchikey"]))
+        ),
+        reverse=True,
+    )
+    mono = magnolia_monophyly()
     nb_gen = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) == "genus"]
-    nb_cmp = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) != "genus"]
+    [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) != "genus"]
     jnp7 = read_tsv_dicts(PROC_DIR / "export_jnp_recent_7.tsv")
     amanita = [r for r in jnp7 if r["taxon_name"].startswith("Amanita")]
     lk = {r["metric"]: r["value"] for r in read_tsv_dicts(PROC_DIR / "audit_leakage.tsv")}
@@ -587,14 +635,18 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "uniq_top_pct": f"{min(uq_share[c] for c in uq_sorted[:4]):.0f}",
         "uniq_low": [uq_lab[c] for c in uq_sorted[-6:] if c in {"Poaceae", "Anacardiaceae", "Polygonaceae"}],
         "uniq_low_pct": f"{max(uq_share[c] for c in uq_sorted[-6:] if c in {'Poaceae', 'Anacardiaceae', 'Polygonaceae'}):.0f}",
+        "ott_date": (RAW_DIR / "ott_magnoliaceae.nwk").read_text(encoding="utf-8").split(", ", 1)[1][:10],
         "mag_species": len(mag_first),
         "mag_genera": len({v[0] for v in mag_first.values()}),
         "mag_compounds_linked": sum(v[1] for v in mag_first.values()),
         "mag_compounds_on_links": sum(int(v[2] or 0) for v in mag_first.values()),
         "carnosol_organisms": sum(c for _, c in nb_gen),
         "carnosol_genera": len(nb_gen),
-        "carnosol_top_companions": [lab for lab, _ in nb_cmp[:3]],
-        "carnosol_top_companion_n": [c for _, c in nb_cmp[:3]],
+        "carnosol_spec": [x[3] for x in spec[:3]],
+        "carnosol_spec_shared": [x[1] for x in spec[:3]],
+        "carnosol_spec_total": [x[2] for x in spec[:3]],
+        "mag_multi_genera": mono[0],
+        "mag_multi_clades": mono[1],
         "st_incomplete_atoms_pct": pct(sa["partial"] + sa["none"], chiral_atoms),
         "st_unparsed": st["unparsed"],
         "st_incomplete_with_full": fmt(int(lk["incomplete_with_full_twin"])),
@@ -635,6 +687,15 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
             out[f"smp_any_{key}_ci"] = f"{100 * lo:.0f}–{100 * hi:.0f}"
         for tool in tools:
             out[f"smp_{tool}_e_pct"] = pct(out[f"smp_{tool}_e"], out[f"smp_{tool}_n"], 0)
+        flags = read_tsv_dicts(PROC_DIR / "recovery_sample_first_report.tsv")
+        new_rows = [r for r, fl in zip(smp, flags, strict=True) if fl["first_reported_here"] == "1"]
+        new_hits = sum(any(r[f"{t_}_exact"] == "1" for t_ in tools) for r in new_rows)
+        out["smp_new_n"] = len(new_rows)
+        out["smp_new_any_e_pct"] = pct(new_hits, len(new_rows), 0)
+        lo, hi = wilson(new_hits, len(new_rows))
+        out["smp_new_any_e_ci"] = f"{100 * lo:.0f}–{100 * hi:.0f}"
+        rlo, rhi = wilson(int(rec_sum["union_posthoc"]["exact_hits"]), int(rec_sum["union_posthoc"]["n_total"]))
+        out["rec_union_e_ci_recent"] = f"{100 * rlo:.0f}–{100 * rhi:.0f}"
         out["smp_errors"] = sum(int(r[f"{t_}_error"]) for r in smp for t_ in tools)
         out["smp_queries"] = len(smp) * len(tools)
     for key, col in (("p", "planar_hits"), ("e", "exact_hits")):

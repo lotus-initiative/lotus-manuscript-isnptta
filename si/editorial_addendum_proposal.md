@@ -20,5 +20,5 @@ The spreadsheet should be a CSV or TSV file with the headers below, published as
 | `part` | Recommended | Organ, tissue or culture condition |
 | `doi` | Added at publication | Article DOI, added by the Journal |
 
-Authors can check the spreadsheet before submission with the free LOTUS Explorer (<https://lotus.nprod.net>) or the `lotus curate` command.
+Authors can check the spreadsheet before submission with the free LOTUS Explorer (<https://lotus-initiative.github.io/lotus-explore-rs>) or the `lotus curate` command.
 Where access and benefit-sharing or traditional knowledge terms apply, authors may generalize the organism or organ or leave it blank; harvesters read an empty cell as withheld, not unknown.

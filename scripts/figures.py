@@ -14,6 +14,7 @@ from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.ticker import MaxNLocator
 
 from metrics import fmt, g, n
+from newick import parse_newick
 from palette import (
     INK,
     KINGDOM_COLORS,
@@ -67,6 +68,34 @@ def structure(fig: plt.Figure, rect: tuple[float, float, float, float], stem: st
     ax = fig.add_axes(rect)
     draw_rdkit_svg_on_axes(ax, STRUCT / f"{stem}.svg")
     return ax
+
+
+def tree_layout(tree, x0: float, dx: float, direction: int = 1):
+    """Rectangular cladogram: returns (segments, tip order, tip_x). Tips are aligned at the deepest level."""
+    tips: list[str] = []
+    depth: dict[int, int] = {}
+
+    def max_depth(node_) -> int:
+        return 0 if isinstance(node_, str) else 1 + max(max_depth(k) for k in node_)
+
+    top = max_depth(tree)
+    segs: list[tuple[float, float, float, float]] = []
+
+    def walk(node_, d: int) -> float:
+        if isinstance(node_, str):
+            tips.append(node_)
+            return float(len(tips) - 1)
+        ys = [walk(k, d + 1) for k in node_]
+        x = x0 + direction * d * dx
+        for k, yk in zip(node_, ys, strict=True):
+            xk = x0 + direction * (top if isinstance(k, str) else d + 1) * dx
+            segs.append((x, yk, xk, yk))
+        segs.append((x, min(ys), x, max(ys)))
+        return sum(ys) / len(ys) if False else (min(ys) + max(ys)) / 2
+
+    walk(tree, 0)
+    _ = depth
+    return segs, tips, x0 + direction * top * dx
 
 
 # ---------------------------------------------------------------------------
@@ -197,14 +226,14 @@ def build_figure2() -> None:
         ("SELECT ?genus (COUNT(?organism) AS ?n) …", INK),
     ]
     for k, (line, col) in enumerate(code):
-        axB.text(4, 85 - k * 6.7, line, fontsize=4.9, family="monospace", color=col, va="top")
+        axB.text(4, 84 - k * 6.4, line, fontsize=5.3, family="monospace", color=SLATE_BODY if col == SLATE_SUB else col, va="top")
 
     # C: following the links of the statement: carnosol's organisms and their other compounds.
     nb = read_tsv("data/raw/24_carnosol_neighborhood.tsv")
     genera = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) == "genus"]
-    comps = [
+    comps_all = [
         (unq(r["?label"]).replace("\u2011", "-"), unq(r["?inchikey"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) != "genus"
-    ][:10]
+    ]
     npc = {}
     for r in read_tsv("data/processed/npclassifier_compound_classes.tsv"):
         npc[r["inchikey"]] = r["superclass"]
@@ -218,15 +247,23 @@ def build_figure2() -> None:
     axC1.xaxis.set_major_locator(MaxNLocator(integer=True))
     clean(axC1)
     panel(axC1, "C", f"Following the links: carnosol in {n_org} organisms", x=-0.48, y=1.08)
-    axC2 = fig.add_axes((0.58, 0.05, 0.22, 0.17))
-    yy = np.arange(len(comps))[::-1]
-    cols = [NODE["compound"] if "iterpen" in npc.get(ik, "") and "Di" in npc.get(ik, "") else "#C9A3A3" for _, ik, _ in comps]
-    axC2.barh(yy, [c for _, _, c in comps], height=0.65, color=cols)
+    comp_org = {r["inchikey"]: int(r["organisms"]) for r in read_tsv("data/processed/companion_organisms.tsv")}
+    spec = sorted(
+        ((c / comp_org[ik], c, comp_org[ik], lab, ik) for lab, ik, c in comps_all if c >= 8 and comp_org.get(ik)),
+        reverse=True,
+    )[:8]
+    axC2 = fig.add_axes((0.6, 0.05, 0.2, 0.17))
+    yy = np.arange(len(spec))[::-1]
+    cols = [NODE["compound"] if "Diterpen" in npc.get(ik, "") else "#C9A3A3" for *_, ik in spec]
+    axC2.barh(yy, [100 * s_ for s_, *_ in spec], height=0.65, color=cols)
+    for yi, (_, c, tot, _, _) in zip(yy, spec, strict=True):
+        axC2.text(101, yi, f"{c}/{tot}", fontsize=4.8, va="center", color=SLATE_SUB)
     axC2.set_yticks(yy)
-    axC2.set_yticklabels([lab for lab, _, _ in comps], fontsize=5.0)
-    axC2.set_xlabel("Of these organisms, also containing", fontsize=5.6)
-    axC2.text(1.02, 0.95, "diterpenoids", transform=axC2.transAxes, fontsize=5.0, color=NODE["compound"], va="top")
-    axC2.text(1.02, 0.82, "other classes", transform=axC2.transAxes, fontsize=5.0, color="#C9A3A3", va="top")
+    axC2.set_yticklabels([lab for _, _, _, lab, _ in spec], fontsize=5.0)
+    axC2.set_xlim(0, 100)
+    axC2.set_xlabel("Its organisms that also contain carnosol (%)", fontsize=5.6)
+    axC2.text(1.2, 0.95, "diterpenoids", transform=axC2.transAxes, fontsize=5.0, color=NODE["compound"], va="top")
+    axC2.text(1.2, 0.82, "other classes", transform=axC2.transAxes, fontsize=5.0, color="#B08A8A", va="top")
     clean(axC2)
     save_figure(fig, "figure2_statement")
 
@@ -236,79 +273,125 @@ def build_figure2() -> None:
 # ---------------------------------------------------------------------------
 def build_figure3() -> None:
     apply_style()
-    fig = plt.figure(figsize=(17.8 / 2.54, 15.5 / 2.54))
+    fig = plt.figure(figsize=(17.8 / 2.54, 18.5 / 2.54))
 
-    # A: tanglegram of Magnoliaceae species, as recorded (left) and under the linked names (right).
+    # A: tanglegram. Left: Open Tree of Life phylogeny of the species as recorded (Magnolia names),
+    # with compounds per species. Right: the same species under their linked names, grouped by genus.
     rows = read_tsv("data/raw/23_magnoliaceae_name_links.tsv")
-    first: dict[str, tuple[str, str, int]] = {}
+    n_cpd: dict[str, int] = {}
+    link: dict[str, tuple[str, str]] = {}
     for r in rows:
-        name, link, lg = unq(r["?taxon_name"]), unq(r["?link_name"]), unq(r["?link_genus"])
-        if link and lg != "Liriodendron" and name not in first:
-            first[name] = (link, lg, int(r["?n_taxon"]))
-    left = sorted(first, key=lambda k: -first[k][2])
-    gcount: dict[str, int] = defaultdict(int)
-    for v in first.values():
-        gcount[v[1]] += 1
-    gorder = sorted(gcount, key=lambda g: (-gcount[g], g))
-    right = sorted(first, key=lambda k: (gorder.index(first[k][1]), -first[k][2]))
-    palette = ["#2F6DB5", "#C04A7E", "#3A8F5C", "#E0872F", "#8A70B9", "#35A9A3", "#B8860B", "#6B7B8C", "#A0522D", "#5F9EA0", "#9ACD32"]
-    gcol = {g: palette[i % len(palette)] for i, g in enumerate(gorder)}
-    axA = fig.add_axes((0.0, 0.03, 0.56, 0.9))
-    axA.set_xlim(0, 100)
-    nrow = len(left)
-    axA.set_ylim(-1.5, nrow + 4.2)
-    axA.axis("off")
-    panel(axA, "A", "One family, two classifications", y=1.0)
-    maxn = max(v[2] for v in first.values())
-    ypos_l = {k: nrow - i for i, k in enumerate(left)}
-    ypos_r = {k: nrow - i for i, k in enumerate(right)}
-    for k in left:
-        yl, yr = ypos_l[k], ypos_r[k]
-        link, lg, cnt = first[k]
-        axA.barh(yl, -12 * cnt / maxn, left=44, height=0.62, color=SLATE_SUB, alpha=0.55)
-        axA.text(31.5, yl, k.replace("Magnolia ", "M. "), fontsize=4.4, style="italic", ha="right", va="center", color=INK)
-        axA.plot([44.6, 59.4], [yl, yr], color=gcol[lg], lw=0.6, alpha=0.85)
-        axA.text(61, yr, link, fontsize=4.4, style="italic", ha="left", va="center", color=gcol[lg])
-    for gen in gorder:
-        ys = [ypos_r[k] for k in right if first[k][1] == gen]
-        axA.plot([88.5, 88.5], [min(ys) - 0.3, max(ys) + 0.3], color=gcol[gen], lw=1.2)
-        tot = sum(first[k][2] for k in right if first[k][1] == gen)
-        axA.text(
-            89.5,
-            (min(ys) + max(ys)) / 2,
-            f"$\\it{{{gen}}}$\n0 → {tot}",
-            fontsize=5.0,
-            fontweight="bold",
-            color=gcol[gen],
-            va="center",
-            linespacing=1.0,
-        )
-    axA.text(38, nrow + 1.0, f"recorded under Magnolia\n(bars: compounds, max {maxn})", fontsize=5.2, ha="center", va="bottom", color=INK)
-    axA.text(
-        74,
-        nrow + 1.0,
-        "linked name in a segregate genus\n(compounds without → with links)",
-        fontsize=5.2,
-        ha="center",
-        va="bottom",
-        color=INK,
-    )
+        name, ln, lg = unq(r["?taxon_name"]), unq(r["?link_name"]), unq(r["?link_genus"])
+        n_cpd[name] = int(r["?n_taxon"])
+        if ln and lg != "Liriodendron" and name not in link:
+            link[name] = (ln, lg)
+    ott_names: dict[str, list[str]] = defaultdict(list)
+    for r in read_tsv("data/raw/ott_magnoliaceae_ids.tsv"):
+        ott_names[r["ott_id"]].append(r["taxon_name"])
+    nwk = (ROOT / "data" / "raw" / "ott_magnoliaceae.nwk").read_text(encoding="utf-8").splitlines()[-1].strip().rstrip(";")
+    keep_ids = {oid for oid, nms in ott_names.items() if any(nm in link for nm in nms)}
 
-    gs = gridspec.GridSpec(2, 1, figure=fig, left=0.66, right=0.97, bottom=0.07, top=0.93, hspace=0.45, height_ratios=[1.15, 1.0])
+    def prune(node_):
+        if isinstance(node_, str):
+            return node_ if node_.rsplit("_ott", 1)[-1] in keep_ids else None
+        kids = [k for k in (prune(k) for k in node_) if k is not None]
+        if not kids:
+            return None
+        return kids[0] if len(kids) == 1 else kids
+
+    tree = prune(parse_newick(nwk))
+    axA = fig.add_axes((0.0, 0.33, 1.0, 0.63))
+    segs, tips, x_tip = tree_layout(tree, 1.0, 1.4)
+    ntip = len(tips)
+    axA.set_ylim(ntip + 0.5, -3.0)
+    axA.set_xlim(0, 100)
+    axA.axis("off")
+    panel(axA, "A", "Magnolia under two classifications", y=1.0)
+    for x1, y1, x2, y2 in segs:
+        axA.plot([x1, x2], [y1, y2], color=SLATE_SUB, lw=0.5, solid_capstyle="butt")
+    left_names = []
+    for i, tip in enumerate(tips):
+        names = ott_names.get(tip.rsplit("_ott", 1)[-1], [tip.replace("_", " ")])
+        left_names.append(names)
+        label = " / ".join(nm.replace("Magnolia ", "M. ").replace("Liriodendron ", "L. ") for nm in names)
+        axA.text(x_tip + 0.6, i, label, fontsize=4.9, style="italic", va="center", color=INK)
+    maxn = max(n_cpd.values())
+    bar_x0 = 46.0
+    for i, names in enumerate(left_names):
+        cnt = sum(n_cpd.get(nm, 0) for nm in names)
+        axA.barh(i, 9 * cnt / maxn, left=bar_x0, height=0.6, color=SLATE_SUB, alpha=0.55)
+
+    # Right: linked genus per tip; tips grouped by genus in order of first appearance on the left.
+    def genus_of(names: list[str]) -> tuple[str, str]:
+        for nm in names:
+            if nm in link:
+                return link[nm][1], link[nm][0]
+        nm = names[0]
+        return nm.split()[0], nm
+
+    right = [genus_of(nms) for nms in left_names]
+    # Barycentre ordering: genus groups sorted by the mean left position of their species.
+    pos_by_g: dict[str, list[int]] = defaultdict(list)
+    for i, (g_, _) in enumerate(right):
+        pos_by_g[g_].append(i)
+    order_g = sorted(pos_by_g, key=lambda g_: sum(pos_by_g[g_]) / len(pos_by_g[g_]))
+    ridx = sorted(range(ntip), key=lambda i: (order_g.index(right[i][0]), i))
+    rpos = {i: k for k, i in enumerate(ridx)}
+    palette = [
+        "#2F6DB5",
+        "#C04A7E",
+        "#3A8F5C",
+        "#E0872F",
+        "#8A70B9",
+        "#35A9A3",
+        "#B8860B",
+        "#6B7B8C",
+        "#A0522D",
+        "#5F9EA0",
+        "#9ACD32",
+        "#7F7F7F",
+        "#D2691E",
+    ]
+    gcol = {g_: (SLATE_SUB if g_ in ("Magnolia", "Liriodendron") else palette[k % len(palette)]) for k, g_ in enumerate(order_g)}
+    x_rl = 74.0
+    for i in range(ntip):
+        g_, nm = right[i]
+        axA.plot([56.5, x_rl - 1.0], [i, rpos[i]], color=gcol[g_], lw=0.55, alpha=0.9)
+        axA.text(x_rl, rpos[i], nm, fontsize=4.9, style="italic", va="center", ha="left", color=gcol[g_])
+    for g_ in order_g:
+        ys = [rpos[i] for i in range(ntip) if right[i][0] == g_]
+        tot = sum(sum(n_cpd.get(nm, 0) for nm in left_names[i]) for i in range(ntip) if right[i][0] == g_)
+        axA.plot([96.0, 96.0], [min(ys) - 0.3, max(ys) + 0.3], color=gcol[g_], lw=1.1)
+        if g_ not in ("Magnolia", "Liriodendron"):
+            axA.text(
+                96.8,
+                (min(ys) + max(ys)) / 2,
+                f"$\\it{{{g_}}}$\n0 → {tot}",
+                fontsize=4.6,
+                fontweight="bold",
+                color=gcol[g_],
+                va="center",
+                linespacing=1.0,
+            )
+    axA.text(22, -1.6, "Open Tree of Life phylogeny,\nnames as recorded", fontsize=5.0, ha="center", va="bottom", color=INK)
+    axA.text(bar_x0 + 4.5, -1.6, f"compounds\n(max {maxn})", fontsize=5.0, ha="center", va="bottom", color=INK)
+    axA.text(84, -1.6, "linked names; compounds\nwithout → with links", fontsize=5.0, ha="center", va="bottom", color=INK)
+
+    gs = gridspec.GridSpec(1, 2, figure=fig, left=0.08, right=0.97, bottom=0.04, top=0.25, wspace=0.35, width_ratios=[1.6, 1.0])
 
     # B: a structure revision kept with both references.
     axB = fig.add_subplot(gs[0, 0])
     axB.axis("off")
     panel(axB, "B", "Revision of hyperelodione D", x=-0.05, y=1.02)
     pos = axB.get_position()
-    hh = pos.height * 0.42
-    structure(fig, (pos.x0, pos.y0 + pos.height * 0.52, pos.width, hh), "hyperelodione_d_deprecated")
-    structure(fig, (pos.x0, pos.y0 + pos.height * 0.02, pos.width, hh), "hyperelodione_d_normal")
-    axB.text(0.5, 0.98, "2020 structure (deprecated)", transform=axB.transAxes, ha="center", va="top", fontsize=5.4, color=BAD)
-    axB.text(0.5, 0.49, "revised by synthesis, 2022", transform=axB.transAxes, ha="center", va="top", fontsize=5.4, color=GOOD)
+    ww = pos.width * 0.48
+    structure(fig, (pos.x0, pos.y0, ww, pos.height * 0.85), "hyperelodione_d_deprecated")
+    structure(fig, (pos.x0 + pos.width * 0.52, pos.y0, ww, pos.height * 0.85), "hyperelodione_d_normal")
+    axB.text(0.24, 0.95, "2020 structure (deprecated)", transform=axB.transAxes, ha="center", va="top", fontsize=5.4, color=BAD)
+    axB.text(0.76, 0.95, "revised by synthesis, 2022", transform=axB.transAxes, ha="center", va="top", fontsize=5.4, color=GOOD)
 
     # C: stereo completeness of every structure with at least one stereo element.
-    axC = fig.add_subplot(gs[1, 0])
+    axC = fig.add_subplot(gs[0, 1])
     st = {r["status"]: int(r["structures"]) for r in read_tsv("data/processed/audit_stereo_summary.tsv")}
     chiral = st["full"] + st["partial"] + st["none"]
     bottom = 0.0
@@ -509,8 +592,8 @@ def build_figure4() -> None:
     axD = fig.add_subplot(gs[1, 1])
     keys = ("opsin", "cir", "chembl", "pubchem", "decimer")
     groups = [
-        (read_tsv("data/raw/structure_recovery_sample_benchmark.tsv"), "all years, random", "#2F6DB5"),
-        (read_tsv("data/raw/structure_recovery_benchmark.tsv"), "2023–2026", BAD),
+        (read_tsv("data/raw/structure_recovery_sample_benchmark.tsv"), "random from the commons, all years", "#2F6DB5", "o", "#2F6DB5"),
+        (read_tsv("data/raw/structure_recovery_benchmark.tsv"), "all compounds of 2023–2026", BAD, "o", "white"),
     ]
     tools = [
         ("any", "any of the five"),
@@ -521,25 +604,26 @@ def build_figure4() -> None:
         ("decimer", "DECIMER, from a drawing"),
     ][::-1]
 
-    def share(rows: list[dict[str, str]], key: str) -> float:
-        """Full-structure share; a failed query is left out per tool and counted as a miss for "any"."""
+    def share(rows: list[dict[str, str]], key: str) -> tuple[float, int]:
+        """Full-structure share and its denominator; a failed query is left out per tool and counted as a miss for "any"."""
         if key == "any":
-            return 100 * sum(any(r[f"{k}_exact"] == "1" for k in keys) for r in rows) / len(rows)
+            return 100 * sum(any(r[f"{k}_exact"] == "1" for k in keys) for r in rows) / len(rows), len(rows)
         ok = [r for r in rows if r.get(f"{key}_error", "0") == "0"]
-        return 100 * sum(int(r[f"{key}_exact"]) for r in ok) / max(1, len(ok))
+        return 100 * sum(int(r[f"{key}_exact"]) for r in ok) / max(1, len(ok)), len(ok)
 
     yy = np.arange(len(tools))
     for yi, (key, _) in zip(yy, tools, strict=True):
-        a_, b_ = share(groups[0][0], key), share(groups[1][0], key)
-        axD.plot([min(a_, b_), max(a_, b_)], [yi, yi], color=SLATE_GRID, lw=3.2, solid_capstyle="round", zorder=1)
-        for (rows, lab, col), v in zip(groups, (a_, b_), strict=True):
-            axD.scatter([v], [yi], s=18, color=col, zorder=3, label=f"{lab} (n = {len(rows)})" if yi == 0 else None)
+        for k_, (rows, lab, col, mk, face) in enumerate(groups):
+            v, nn = share(rows, key)
+            dy = 0.14 if k_ == 0 else -0.14
+            axD.scatter([v], [yi + dy], s=18, marker=mk, facecolor=face, edgecolor=col, lw=0.9, zorder=3, label=lab if yi == 0 else None)
+            axD.text(v + 2.2, yi + dy, f"n={nn}", fontsize=4.3, va="center", color=col)
     axD.set_yticks(yy)
     axD.set_yticklabels([lbl for _, lbl in tools], fontsize=5.6)
-    axD.set_xlim(0, 100)
-    axD.set_ylim(-0.6, len(tools) - 0.1)
+    axD.set_xlim(0, 108)
+    axD.set_ylim(-0.6, len(tools) - 0.4)
     axD.set_xlabel("Full structures recovered (%)", fontsize=6)
-    axD.legend(loc="lower right", fontsize=5.0, frameon=False, handletextpad=0.3, title="JNP compounds", title_fontsize=5.0)
+    axD.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=5.0, frameon=False, handletextpad=0.3)
     clean(axD)
     panel(axD, "D", "Recovery after publication", x=-0.42)
 

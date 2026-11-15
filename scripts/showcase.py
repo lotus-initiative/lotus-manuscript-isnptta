@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 1: the chemistry recorded across the tree of life, and how specific it is to each lineage."""
+"""Figure 1: the chemistry recorded across the tree of life, how much, and how specific to each lineage."""
 
 from __future__ import annotations
 
@@ -45,9 +45,9 @@ def _short(label: str) -> str:
 
 
 def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
-    """Draw tree, identifier tracks, composition ring and structure bars on polar *ax*."""
+    """Draw tree, structure bars on the leaves and the composition ring on polar *ax*."""
     rows = sorted(read_tsv("data/processed/tree_of_life_clades.tsv"), key=lambda r: int(r["ord"]))
-    uniq = {r["clade_id"]: int(r["n_unique"]) / max(1, int(r["n_compounds"])) for r in read_tsv("data/processed/tree_clade_unique.tsv")}
+    counts = {r["clade_id"]: (int(r["n_compounds"]), int(r["n_unique"])) for r in read_tsv("data/processed/tree_clade_unique.tsv")}
     legend = read_tsv("data/processed/tree_npclassifier_legend.tsv")
     order = {r["bin_label"]: int(r["ord"]) for r in legend}
     bins: dict[str, list[tuple[int, str, int, int]]] = {}
@@ -71,8 +71,8 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
         slot += 1.0
 
     r_root, r_king, r_sup, r_tip = 0.26, 0.40, 0.56, 0.72
-    r_comp0, r_comp1 = 0.77, 1.08
-    r_bar0, r_bar1 = 1.12, 1.40
+    r_bar0, r_bar1 = 0.75, 1.00
+    r_comp0, r_comp1 = 1.03, 1.32
 
     tree: OrderedDict[str, OrderedDict[str, list[int]]] = OrderedDict()
     for i, r in enumerate(rows):
@@ -109,30 +109,27 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
             r_out = np.sqrt(r_comp0**2 + cum * (r_comp1**2 - r_comp0**2))
             ax.bar(theta[i], r_out - r_in, width=0.9 * dt, bottom=r_in, color=microshade_hex(pal, sh), edgecolor="none", zorder=4)
 
-    # Lineage-specific chemistry: share of the clade's structures recorded in no other clade.
+    # Bars on the leaves: distinct structures (square-root scale); the darker base is the part
+    # recorded in no other clade.
+    top = np.sqrt(max(c for c, _ in counts.values()))
     for i, r in enumerate(rows):
-        ax.bar(
-            theta[i],
-            (r_bar1 - r_bar0) * uniq[r["clade_id"]],
-            width=0.62 * dt,
-            bottom=r_bar0,
-            color=KINGDOM_COLORS[r["kingdom_group"]],
-            alpha=0.55,
-            edgecolor="none",
-            zorder=4,
-        )
+        n_all, n_uni = counts[r["clade_id"]]
+        h = (r_bar1 - r_bar0) * np.sqrt(n_all) / top
+        col = KINGDOM_COLORS[r["kingdom_group"]]
+        ax.bar(theta[i], h, width=0.62 * dt, bottom=r_bar0, color=col, alpha=0.3, edgecolor="none", zorder=4)
+        ax.bar(theta[i], h * n_uni / n_all, width=0.62 * dt, bottom=r_bar0, color=col, alpha=0.9, edgecolor="none", zorder=4)
 
     if labels:
         t_arc = np.linspace(theta[0] - dt / 2, theta[-1] + dt / 2, 400)
-        for share in (0.5, 1.0):
-            rr = r_bar0 + (r_bar1 - r_bar0) * share
+        for ref in (1000, 10000):
+            rr = r_bar0 + (r_bar1 - r_bar0) * np.sqrt(ref) / top
             ax.plot(t_arc, np.full_like(t_arc, rr), color=SLATE_RING, lw=0.3, ls=(0, (1, 2)), zorder=2)
-            ax.text(0.0, rr, f"{int(share * 100)}%", ha="center", va="center", fontsize=3.9, color=SLATE_SUB)
+            ax.text(0.0, rr, f"{ref:,}", ha="center", va="center", fontsize=3.9, color=SLATE_SUB)
         for i, r in enumerate(rows):
             deg = np.degrees(theta[i]) % 360
             ax.text(
                 theta[i],
-                r_bar1 + 0.03,
+                r_comp1 + 0.03,
                 r["clade_label"],
                 rotation=90 - deg if deg <= 180 else 270 - deg,
                 rotation_mode="anchor",
@@ -188,9 +185,16 @@ def build_figure1() -> None:
         leg.add_patch(Rectangle((x0, y0 - 2.2), 2.4, 4.4, color=microshade_hex(uncl[0]["palette_key"], int(uncl[0]["shade_idx"])), lw=0))
         leg.text(x0 + 3.4, y0, "Unclassified", fontsize=4.9, color=SLATE_BODY, va="center")
     y0 -= 9.0
-    leg.text(x0, y0, "Outer bars", fontsize=5.4, fontweight="bold", color=INK, va="top")
-    leg.text(x0, y0 - 8.5, "share of the clade's structures", fontsize=4.9, color=SLATE_BODY, va="center")
-    leg.text(x0, y0 - 14.5, "recorded in no other clade", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0, y0, "Bars", fontsize=5.4, fontweight="bold", color=INK, va="top")
+    leg.add_patch(Rectangle((x0, y0 - 10.7), 2.4, 4.4, color=KINGDOM_COLORS["Plantae"], alpha=0.3, lw=0))
+    leg.text(x0 + 3.4, y0 - 8.5, "distinct structures (√ scale)", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.add_patch(Rectangle((x0, y0 - 17.2), 2.4, 4.4, color=KINGDOM_COLORS["Plantae"], alpha=0.9, lw=0))
+    leg.text(x0 + 3.4, y0 - 15.0, "found in no other clade", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0, y0 - 23.0, "Dots: taxa with recorded structures", fontsize=4.9, color=SLATE_BODY, va="center")
+    for j, k in enumerate((10, 100, 1000)):
+        xx = x0 + 1.2 + j * 7.5
+        leg.scatter([xx], [y0 - 30.0], s=2 + 6 * np.log10(k), color=SLATE_SUB, edgecolor="white", lw=0.25)
+        leg.text(xx + 1.4, y0 - 30.0, f"{k:,}", fontsize=4.5, color=SLATE_SUB, va="center")
     save_figure(fig, "figure1_tree")
 
 

@@ -260,22 +260,30 @@
       "Poaceae"
     ],
     "uniq_low_pct": "39",
+    "ott_date": "2026-11-15",
     "mag_species": 33,
     "mag_genera": 11,
     "mag_compounds_linked": 864,
     "mag_compounds_on_links": 0,
     "carnosol_organisms": 25,
     "carnosol_genera": 9,
-    "carnosol_top_companions": [
-      "carnosic acid",
-      "rosmanol",
-      "7-O-Methylrosmanol"
+    "carnosol_spec": [
+      "12-O-Methylcarnosic acid",
+      "7-O-Methylrosmanol",
+      "rosmanol"
     ],
-    "carnosol_top_companion_n": [
-      17,
-      16,
-      12
+    "carnosol_spec_shared": [
+      8,
+      12,
+      16
     ],
+    "carnosol_spec_total": [
+      9,
+      14,
+      19
+    ],
+    "mag_multi_genera": 6,
+    "mag_multi_clades": 1,
     "st_incomplete_atoms_pct": "24.3",
     "st_unparsed": 27,
     "st_incomplete_with_full": "32,651",
@@ -322,6 +330,10 @@
     "smp_chembl_e_pct": "52",
     "smp_pubchem_e_pct": "64",
     "smp_decimer_e_pct": "29",
+    "smp_new_n": 109,
+    "smp_new_any_e_pct": "89",
+    "smp_new_any_e_ci": "82\u201394",
+    "rec_union_e_ci_recent": "20\u201357",
     "smp_errors": 202,
     "smp_queries": 1000,
     "rec_union_p_ci": "35\u201373",
