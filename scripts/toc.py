@@ -31,7 +31,7 @@ def build_toc() -> None:
     fx, fy = 0.52 + 0.48 * cx / 100, cy / 100
     logo = fig.add_axes((fx - 0.075, fy - 0.12, 0.15, 0.24))
     draw_svg(logo, ROOT / "toc" / "lotus_logo.svg")
-    title = ax.text(50, 96, "Names change, links remain", fontsize=6.6, fontweight="bold", color=LOGO_GREY, ha="center", va="top")
+    ax.text(50, 96, "Names change, links remain", fontsize=6.6, fontweight="bold", color=LOGO_GREY, ha="center", va="top")
     for (_, _c1, (x, y)), (_, _c2, (x2, y2)) in ((NODES[0], NODES[1]), (NODES[0], NODES[2]), (NODES[1], NODES[2])):
         ax.add_patch(FancyArrowPatch((x, y), (x2, y2), arrowstyle="-", color=LOGO_GREY, lw=0.9, shrinkA=9, shrinkB=9))
     for label, col, (x, y) in NODES:
