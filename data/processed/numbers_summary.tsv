@@ -174,9 +174,9 @@ n	snapshot	2026-10-29
 n	fungi_species	320512
 n	bacteria_species	28337
 n	animals_species	1991473
-n	sparql_ttl_manuscript	33
+n	sparql_ttl_manuscript	34
 n	sparql_ttl_gallery	12
-n	sparql_ttl_total	45
+n	sparql_ttl_total	46
 n	npc_total	227302
 n	npc_classified	220634
 n	npc_classified_pct	97.1
@@ -260,6 +260,8 @@ n	carnosol_genera	9
 n	carnosol_spec	["12-O-Methylcarnosic acid", "7-O-Methylrosmanol", "rosmanol"]
 n	carnosol_spec_shared	[8, 12, 16]
 n	carnosol_spec_total	[9, 14, 19]
+n	carnosol_pinene_shared	10
+n	carnosol_pinene_total	1020
 n	mag_multi_genera	6
 n	mag_multi_clades	1
 n	st_incomplete_atoms_pct	24.3

@@ -6,7 +6,7 @@ The spreadsheet of numbered compounds required from January 2027 should also giv
 Known compounds isolated or identified in the study should be listed as well.
 For a microorganism isolated from a host, the host should be given in a separate column.
 A voucher or culture collection number and the organ or culture condition are recommended.
-The spreadsheet should be a CSV or TSV file with the headers below, published as the first Supporting Information file under terms that allow reuse of its content.
+The spreadsheet should be a CSV or TSV file with the headers below, published as the first Supporting Information file under a CC0 waiver or terms that allow unrestricted reuse of its content.
 
 | Column | Status | Content |
 |---|---|---|

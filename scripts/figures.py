@@ -36,7 +36,7 @@ GOOD = "#2F6DB5"  # recorded / correct / full
 WARN = "#E0A030"  # partial / needs checking
 BAD = "#C0504D"  # error / missing
 NONE = "#D5DAE1"  # absent
-STEREO_COLORS = {"full": GOOD, "partial": WARN, "none": BAD}
+STEREO_COLORS = {"full": "#339966", "partial": "#006699", "none": "#990000"}  # Wikidata colors
 STEREO_WORDS = {"full": "stereo defined", "partial": "stereo partly defined", "none": "stereo undefined"}
 
 
@@ -261,7 +261,7 @@ def build_figure2() -> None:
     axC2.set_yticks(yy)
     axC2.set_yticklabels([lab for _, _, _, lab, _ in spec], fontsize=5.0)
     axC2.set_xlim(0, 100)
-    axC2.set_xlabel("Its organisms that also contain carnosol (%)", fontsize=5.6)
+    axC2.set_xlabel("Organisms with this compound\nthat also contain carnosol (%)", fontsize=5.6)
     axC2.text(1.2, 0.95, "diterpenoids", transform=axC2.transAxes, fontsize=5.0, color=NODE["compound"], va="top")
     axC2.text(1.2, 0.82, "other classes", transform=axC2.transAxes, fontsize=5.0, color="#B08A8A", va="top")
     clean(axC2)
@@ -301,10 +301,10 @@ def build_figure3() -> None:
 
     tree = prune(parse_newick(nwk))
     axA = fig.add_axes((0.0, 0.33, 1.0, 0.63))
-    segs, tips, x_tip = tree_layout(tree, 1.0, 1.4)
+    segs, tips, x_tip = tree_layout(tree, 1.0, 0.95)
     ntip = len(tips)
     axA.set_ylim(ntip + 0.5, -3.0)
-    axA.set_xlim(0, 100)
+    axA.set_xlim(0, 112)
     axA.axis("off")
     panel(axA, "A", "Magnolia under two classifications", y=1.0)
     for x1, y1, x2, y2 in segs:
@@ -316,10 +316,10 @@ def build_figure3() -> None:
         label = " / ".join(nm.replace("Magnolia ", "M. ").replace("Liriodendron ", "L. ") for nm in names)
         axA.text(x_tip + 0.6, i, label, fontsize=4.9, style="italic", va="center", color=INK)
     maxn = max(n_cpd.values())
-    bar_x0 = 46.0
+    bar_x0 = 37.0
     for i, names in enumerate(left_names):
         cnt = sum(n_cpd.get(nm, 0) for nm in names)
-        axA.barh(i, 9 * cnt / maxn, left=bar_x0, height=0.6, color=SLATE_SUB, alpha=0.55)
+        axA.barh(i, 8 * cnt / maxn, left=bar_x0, height=0.6, color=SLATE_SUB, alpha=0.55)
 
     # Right: linked genus per tip; tips grouped by genus in order of first appearance on the left.
     def genus_of(names: list[str]) -> tuple[str, str]:
@@ -353,29 +353,58 @@ def build_figure3() -> None:
         "#D2691E",
     ]
     gcol = {g_: (SLATE_SUB if g_ in ("Magnolia", "Liriodendron") else palette[k % len(palette)]) for k, g_ in enumerate(order_g)}
-    x_rl = 74.0
+    x_rl = 63.0
     for i in range(ntip):
         g_, nm = right[i]
-        axA.plot([56.5, x_rl - 1.0], [i, rpos[i]], color=gcol[g_], lw=0.55, alpha=0.9)
+        axA.plot([46.0, x_rl - 0.8], [i, rpos[i]], color=gcol[g_], lw=0.55, alpha=0.9)
         axA.text(x_rl, rpos[i], nm, fontsize=4.9, style="italic", va="center", ha="left", color=gcol[g_])
+    # Right tree: the Wikidata classification of the linked names (parent-taxon edges up to Magnoliaceae).
+    kids: dict[str, list[str]] = defaultdict(list)
+    for r in read_tsv("data/raw/25_magnoliaceae_linked_lineages.tsv"):
+        kids[unq(r["?parent_name"])].append(unq(r["?child_name"]))
+    tip_y = {right[i][1]: rpos[i] for i in range(ntip)}
+    x_tip_r, x_root_r, depth_step = 85.0, 97.0, 3.0
+
+    def leaves(node: str) -> list[float]:
+        return [tip_y[node]] if node in tip_y else [y for c in kids.get(node, []) for y in leaves(c)]
+
+    def draw_right(node: str, depth: int) -> float:
+        if node in tip_y:
+            return tip_y[node]
+        ys = [draw_right(c, depth + 1) for c in kids.get(node, []) if leaves(c)]
+        x = x_root_r - depth * depth_step
+        for c, yc in zip([c for c in kids.get(node, []) if leaves(c)], ys, strict=True):
+            xc = x_tip_r if c in tip_y else x_root_r - (depth + 1) * depth_step
+            axA.plot([x, xc], [yc, yc], color=SLATE_SUB, lw=0.5)
+        axA.plot([x, x], [min(ys), max(ys)], color=SLATE_SUB, lw=0.5)
+        return (min(ys) + max(ys)) / 2
+
+    draw_right("Magnoliaceae", 0)
     for g_ in order_g:
         ys = [rpos[i] for i in range(ntip) if right[i][0] == g_]
         tot = sum(sum(n_cpd.get(nm, 0) for nm in left_names[i]) for i in range(ntip) if right[i][0] == g_)
-        axA.plot([96.0, 96.0], [min(ys) - 0.3, max(ys) + 0.3], color=gcol[g_], lw=1.1)
-        if g_ not in ("Magnolia", "Liriodendron"):
-            axA.text(
-                96.8,
-                (min(ys) + max(ys)) / 2,
-                f"$\\it{{{g_}}}$\n0 → {tot}",
-                fontsize=4.6,
-                fontweight="bold",
-                color=gcol[g_],
-                va="center",
-                linespacing=1.0,
-            )
-    axA.text(22, -1.6, "Open Tree of Life phylogeny,\nnames as recorded", fontsize=5.0, ha="center", va="bottom", color=INK)
-    axA.text(bar_x0 + 4.5, -1.6, f"compounds\n(max {maxn})", fontsize=5.0, ha="center", va="bottom", color=INK)
-    axA.text(84, -1.6, "linked names; compounds\nwithout → with links", fontsize=5.0, ha="center", va="bottom", color=INK)
+        axA.text(
+            98.2,
+            (min(ys) + max(ys)) / 2,
+            f"$\\it{{{g_}}}$\n0 → {tot}",
+            fontsize=4.7,
+            fontweight="bold",
+            color=gcol[g_],
+            va="center",
+            ha="left",
+            linespacing=1.0,
+        )
+    axA.text(16, -1.6, "Open Tree of Life phylogeny,\nnames as recorded", fontsize=5.0, ha="center", va="bottom", color=INK)
+    axA.text(bar_x0 + 4.0, -1.6, f"compounds\n(max {maxn})", fontsize=5.0, ha="center", va="bottom", color=INK)
+    axA.text(
+        86,
+        -1.6,
+        "linked names, Wikidata classification;\ncompounds without → with links",
+        fontsize=5.0,
+        ha="center",
+        va="bottom",
+        color=INK,
+    )
 
     gs = gridspec.GridSpec(1, 2, figure=fig, left=0.08, right=0.97, bottom=0.04, top=0.25, wspace=0.35, width_ratios=[1.6, 1.0])
 
@@ -387,7 +416,7 @@ def build_figure3() -> None:
     ww = pos.width * 0.48
     structure(fig, (pos.x0, pos.y0, ww, pos.height * 0.85), "hyperelodione_d_deprecated")
     structure(fig, (pos.x0 + pos.width * 0.52, pos.y0, ww, pos.height * 0.85), "hyperelodione_d_normal")
-    axB.text(0.24, 0.95, "2020 structure (deprecated)", transform=axB.transAxes, ha="center", va="top", fontsize=5.4, color=BAD)
+    axB.text(0.24, 0.95, "original structure, 2021 (deprecated)", transform=axB.transAxes, ha="center", va="top", fontsize=5.4, color=BAD)
     axB.text(0.76, 0.95, "revised by synthesis, 2022", transform=axB.transAxes, ha="center", va="top", fontsize=5.4, color=GOOD)
 
     # C: stereo completeness of every structure with at least one stereo element.

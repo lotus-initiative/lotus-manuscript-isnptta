@@ -645,6 +645,8 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "carnosol_spec": [x[3] for x in spec[:3]],
         "carnosol_spec_shared": [x[1] for x in spec[:3]],
         "carnosol_spec_total": [x[2] for x in spec[:3]],
+        "carnosol_pinene_shared": next(int(r["?organisms"]) for r in nb if unq(r["?label"]) == "alpha-pinene"),
+        "carnosol_pinene_total": next(comp_org[unq(r["?inchikey"])] for r in nb if unq(r["?label"]) == "alpha-pinene"),
         "mag_multi_genera": mono[0],
         "mag_multi_clades": mono[1],
         "st_incomplete_atoms_pct": pct(sa["partial"] + sa["none"], chiral_atoms),

@@ -45,7 +45,7 @@ def _short(label: str) -> str:
 
 
 def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
-    """Draw tree, structure bars on the leaves and the composition ring on polar *ax*."""
+    """Draw tree, lineage-specificity bars on the leaves and the compound-class ring on polar *ax*."""
     rows = sorted(read_tsv("data/processed/tree_of_life_clades.tsv"), key=lambda r: int(r["ord"]))
     counts = {r["clade_id"]: (int(r["n_compounds"]), int(r["n_unique"])) for r in read_tsv("data/processed/tree_clade_unique.tsv")}
     legend = read_tsv("data/processed/tree_npclassifier_legend.tsv")
@@ -71,8 +71,8 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
         slot += 1.0
 
     r_root, r_king, r_sup, r_tip = 0.26, 0.40, 0.56, 0.72
-    r_bar0, r_bar1 = 0.75, 1.00
-    r_comp0, r_comp1 = 1.03, 1.32
+    r_bar0, r_bar1 = 0.75, 0.88
+    r_comp0, r_comp1 = 0.91, 1.34
 
     tree: OrderedDict[str, OrderedDict[str, list[int]]] = OrderedDict()
     for i, r in enumerate(rows):
@@ -97,39 +97,43 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
         size = scale * scale * (2 + 6 * np.log10(max(1, int(r["n_taxa"]))))
         ax.scatter([theta[i]], [r_tip], s=size, color=KINGDOM_COLORS[r["kingdom_group"]], edgecolor="white", lw=0.25 * scale, zorder=5)
 
-    # Composition ring: each clade's structures split into pathway (hue) and superclass (shade), as shares.
+    # Outer ring: compounds per clade on a linear scale, stacked by pathway (hue) and superclass (shade),
+    # so that every segment is an absolute count comparable across clades.
+    top = max(sum(c[3] for c in v) for v in bins.values())
     for i, r in enumerate(rows):
         cells = sorted(bins.get(r["clade_id"], []))
         total = sum(c[3] for c in cells) or 1
-        # Equal-area radii: a segment's area, not its radial height, is proportional to its share.
-        cum = 0.0
+        height = (r_comp1 - r_comp0) * total / top
+        bottom = r_comp0
         for _, pal, sh, cnt in cells:
-            r_in = np.sqrt(r_comp0**2 + cum * (r_comp1**2 - r_comp0**2))
-            cum += cnt / total
-            r_out = np.sqrt(r_comp0**2 + cum * (r_comp1**2 - r_comp0**2))
-            ax.bar(theta[i], r_out - r_in, width=0.9 * dt, bottom=r_in, color=microshade_hex(pal, sh), edgecolor="none", zorder=4)
+            h = height * cnt / total
+            ax.bar(theta[i], h, width=0.9 * dt, bottom=bottom, color=microshade_hex(pal, sh), edgecolor="none", zorder=4)
+            bottom += h
 
-    # Bars on the leaves: distinct structures (square-root scale); the darker base is the part
-    # recorded in no other clade.
-    top = np.sqrt(max(c for c, _ in counts.values()))
+    # Bars on the leaves: share of the clade's compounds recorded in no other clade.
     for i, r in enumerate(rows):
         n_all, n_uni = counts[r["clade_id"]]
-        h = (r_bar1 - r_bar0) * np.sqrt(n_all) / top
         col = KINGDOM_COLORS[r["kingdom_group"]]
-        ax.bar(theta[i], h, width=0.62 * dt, bottom=r_bar0, color=col, alpha=0.3, edgecolor="none", zorder=4)
-        ax.bar(theta[i], h * n_uni / n_all, width=0.62 * dt, bottom=r_bar0, color=col, alpha=0.9, edgecolor="none", zorder=4)
+        ax.bar(theta[i], r_bar1 - r_bar0, width=0.62 * dt, bottom=r_bar0, color=col, alpha=0.18, edgecolor="none", zorder=4)
+        ax.bar(
+            theta[i], (r_bar1 - r_bar0) * n_uni / n_all, width=0.62 * dt, bottom=r_bar0, color=col, alpha=0.9, edgecolor="none", zorder=4
+        )
 
     if labels:
         t_arc = np.linspace(theta[0] - dt / 2, theta[-1] + dt / 2, 400)
-        for ref in (1000, 10000):
-            rr = r_bar0 + (r_bar1 - r_bar0) * np.sqrt(ref) / top
-            ax.plot(t_arc, np.full_like(t_arc, rr), color=SLATE_RING, lw=0.3, ls=(0, (1, 2)), zorder=2)
+        for ref in (5000, 10000, 20000):
+            rr = r_comp0 + (r_comp1 - r_comp0) * ref / top
+            ax.plot(t_arc, np.full_like(t_arc, rr), color=SLATE_RING, lw=0.3, ls=(0, (1, 2)), zorder=5)
             ax.text(0.0, rr, f"{ref:,}", ha="center", va="center", fontsize=3.9, color=SLATE_SUB)
+        for share in (0.5, 1.0):
+            rr = r_bar0 + (r_bar1 - r_bar0) * share
+            ax.text(0.0, rr, f"{int(share * 100)}%", ha="center", va="center", fontsize=3.6, color=SLATE_SUB)
+        clade_tot = {r["clade_id"]: sum(c[3] for c in bins.get(r["clade_id"], [])) for r in rows}
         for i, r in enumerate(rows):
             deg = np.degrees(theta[i]) % 360
             ax.text(
                 theta[i],
-                r_comp1 + 0.03,
+                r_comp0 + (r_comp1 - r_comp0) * clade_tot[r["clade_id"]] / top + 0.03,
                 r["clade_label"],
                 rotation=90 - deg if deg <= 180 else 270 - deg,
                 rotation_mode="anchor",
@@ -160,7 +164,7 @@ def build_figure1() -> None:
     apply_style()
     fig = plt.figure(figsize=(17.8 / 2.54, 21.0 / 2.54))
     ax = fig.add_axes((0.0, 0.25, 1.0, 0.75), projection="polar")
-    ax.set_rlim(0, 1.72)
+    ax.set_rlim(0, 1.6)
     draw_tree(ax)
     ax.text(0, 0, f"{fmt(n['pairs'])}\nstructure–organism\npairs", ha="center", va="center", fontsize=5.4, color=INK, linespacing=1.1)
 
@@ -185,12 +189,11 @@ def build_figure1() -> None:
         leg.add_patch(Rectangle((x0, y0 - 2.2), 2.4, 4.4, color=microshade_hex(uncl[0]["palette_key"], int(uncl[0]["shade_idx"])), lw=0))
         leg.text(x0 + 3.4, y0, "Unclassified", fontsize=4.9, color=SLATE_BODY, va="center")
     y0 -= 9.0
-    leg.text(x0, y0, "Bars", fontsize=5.4, fontweight="bold", color=INK, va="top")
-    leg.add_patch(Rectangle((x0, y0 - 10.7), 2.4, 4.4, color=KINGDOM_COLORS["Plantae"], alpha=0.3, lw=0))
-    leg.text(x0 + 3.4, y0 - 8.5, "distinct structures (√ scale)", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0, y0, "Rings", fontsize=5.4, fontweight="bold", color=INK, va="top")
+    leg.text(x0, y0 - 8.5, "outer: compounds per class", fontsize=4.9, color=SLATE_BODY, va="center")
     leg.add_patch(Rectangle((x0, y0 - 17.2), 2.4, 4.4, color=KINGDOM_COLORS["Plantae"], alpha=0.9, lw=0))
-    leg.text(x0 + 3.4, y0 - 15.0, "found in no other clade", fontsize=4.9, color=SLATE_BODY, va="center")
-    leg.text(x0, y0 - 23.0, "Dots: taxa with recorded structures", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0 + 3.4, y0 - 15.0, "inner: share found in no other clade", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0, y0 - 23.0, "Dots: taxa with recorded compounds", fontsize=4.9, color=SLATE_BODY, va="center")
     for j, k in enumerate((10, 100, 1000)):
         xx = x0 + 1.2 + j * 7.5
         leg.scatter([xx], [y0 - 30.0], s=2 + 6 * np.log10(k), color=SLATE_SUB, edgecolor="white", lw=0.25)

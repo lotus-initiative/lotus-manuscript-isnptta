@@ -136,6 +136,7 @@ Figure colors are defined once in `scripts/palette.py`.
 
 - **Wikidata export not in the repository.** `data/raw/lotus-export/frozen.csv` (340 MB, exported 2026-10-29) is ignored by Git. Without it, `./mk summarise` keeps the committed `data/processed/*.tsv`. It still has to be archived (Zenodo DOI pending).
 - **Open Tree subtree.** `scripts/fetch_ott_tree.py` queries the Open Tree of Life API; it is not part of `./mk` and was run once on 2026-11-15.
+- **TOC logo.** `toc/lotus_logo.png` is copied from `lotus-explore-rs` (see `toc/README.md`).
 - **Recovery sample.** `scripts/recovery_sample.py` and `benchmark_structure_recovery.py --sample` query Wikidata and five external services; they are not part of `./mk` and were run once on 2026-11-15.
 - **Hand-read labels.** The compound names in `data/raw/derep_case_labels.tsv` (rosemary case, Figure 2A) were read from the Wikidata API on 2026-11-15; no script fetches them.
 - **Hand-entered counts.** The Mastodon and Zenodo counts in `data/raw/service_counts.tsv` were read by hand on 2026-10-30. `scripts/fetch_external.py` carries them forward and does not query those services.

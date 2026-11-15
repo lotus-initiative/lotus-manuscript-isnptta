@@ -23,7 +23,10 @@ def build_toc() -> None:
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
-    ax.text(50, 93, "Names change,\nlinks remain", fontsize=7.4, fontweight="bold", color=INK, ha="center", va="top")
+    logo = fig.add_axes((0.80, 0.70, 0.19, 0.29))
+    logo.imshow(plt.imread(ROOT / "toc" / "lotus_logo.png"))
+    logo.axis("off")
+    ax.text(4, 92, "Names change,\nlinks remain", fontsize=7.2, fontweight="bold", color=INK, ha="left", va="top", linespacing=1.1)
     for (_, _c1, (x, y)), (_, _c2, (x2, y2)) in ((NODES[0], NODES[1]), (NODES[0], NODES[2]), (NODES[1], NODES[2])):
         ax.add_patch(FancyArrowPatch((x, y), (x2, y2), arrowstyle="-", color=SLATE_SUB, lw=0.9, shrinkA=9, shrinkB=9))
     for label, col, (x, y) in NODES:
