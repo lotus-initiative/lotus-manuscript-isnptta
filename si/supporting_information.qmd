@@ -54,7 +54,7 @@ def rows(rel):
 **Figure S1. Structures recovered after publication across `{python} n['rec_n']` recent *Journal of Natural Products* compounds.**
 Each compound was looked up by name in OPSIN, the NCI/CADD Chemical Identifier Resolver, ChEMBL and PubChem, and a clean depiction of the correct structure was read by DECIMER.
 A constitution match agrees on the first InChIKey block, a full match on the complete InChIKey.
-The correct structures are those recorded in Wikidata; `{python} n['si_stereo_incomplete']` of the `{python} n['si_rows']` worked rows in Table S2 leave at least one stereocenter undefined, so a full match is a match to the recorded structure, not proof of complete stereochemistry.
+The correct structures are those recorded in Wikidata; `{python} n['si_stereo_incomplete']` of the `{python} n['si_rows']` worked rows in Table S2 leave at least one stereocenter undefined, so a full match is a match to the commonsed structure, not proof of complete stereochemistry.
 
 ## Figure S2. Curator Flags and Assay Controls
 
@@ -70,10 +70,10 @@ The correct structures are those recorded in Wikidata; `{python} n['si_stereo_in
 ![](../figures/figureS3_recovery_control.pdf){width=60%}
 
 **Figure S3. Recorded structures returned by each tool.**
-Filled points: `{python} n['smp_n']` compounds drawn at random from *Journal of Natural Products* articles in the record, one per article.
-Open points: the `{python} n['rec_n']` compounds of its 2023–2026 articles in the record, `{python} n['rec_amanita_n']` of them from `{python} n['rec_amanita_articles']` articles.
+Filled points: `{python} n['smp_n']` compounds drawn at random from *Journal of Natural Products* articles in the commons, one per article.
+Open points: the `{python} n['rec_n']` compounds of its 2023–2026 articles in the commons, `{python} n['rec_amanita_n']` of them from `{python} n['rec_amanita_articles']` articles.
 Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test.
-Failed queries are left out per tool (n next to each point) and counted as misses for the combined result; the image reader worked from clean depictions of the recorded structure.
+Failed queries are left out per tool (n next to each point) and counted as misses for the combined result; the image reader worked from clean depictions of the commonsed structure.
 
 \newpage
 

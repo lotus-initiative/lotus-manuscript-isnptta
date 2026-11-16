@@ -415,7 +415,7 @@ def build_figure3() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Figure 3: how wrong is the record?
+# Figure 3: a commons that changes.
 # ---------------------------------------------------------------------------
 def build_figure_s2() -> None:
     apply_style()
@@ -549,7 +549,7 @@ def build_figure4() -> None:
     clean(axA)
     panel(axA, "A", "Species with recorded chemistry", x=-0.36)
 
-    # B: share of Journal of Natural Products articles cited in the record.
+    # B: share of Journal of Natural Products articles cited in the commons.
     axC = fig.add_subplot(gs[0, 1])
     cr = {int(r["year"]): int(r["articles"]) for r in read_tsv("data/raw/crossref_jnp_articles_by_year.tsv") if r["year"].strip()}
     lt = {int(r["year"]): int(r["jnp_references"]) for r in read_tsv("data/processed/export_jnp_refs_by_year.tsv") if r["year"].strip()}
@@ -560,7 +560,7 @@ def build_figure4() -> None:
     axC.set_ylim(0, 100)
     axC.set_xlim(yrs[0] - 0.5, yrs[-1] + 0.5)
     axC.set_xticks(range(2006, 2027, 4))
-    axC.set_ylabel("Articles cited in the record (%)", fontsize=6)
+    axC.set_ylabel("Articles cited in the commons (%)", fontsize=6)
     axC.set_xlabel("Publication year", fontsize=6)
     axC.plot([2023, 2023, 2026, 2026], [6, 9, 9, 6], color=BAD, lw=0.7)
     axC.annotate(
@@ -572,7 +572,7 @@ def build_figure4() -> None:
         arrowprops={"arrowstyle": "-", "color": BAD, "lw": 0.6},
     )
     clean(axC, "y")
-    panel(axC, "B", "J. Nat. Prod. articles in the record", x=-0.2)
+    panel(axC, "B", "J. Nat. Prod. articles in the commons", x=-0.2)
 
     save_figure(fig, "figure4_missing")
 
@@ -623,7 +623,7 @@ def build_figure_s3() -> None:
     fig.subplots_adjust(left=0.36, right=0.97, bottom=0.3, top=0.95)
     keys = ("opsin", "cir", "chembl", "pubchem", "decimer")
     groups = [
-        (read_tsv("data/raw/structure_recovery_sample_benchmark.tsv"), "random from the record, all years", "#2F6DB5", "o", "#2F6DB5"),
+        (read_tsv("data/raw/structure_recovery_sample_benchmark.tsv"), "random from the commons, all years", "#2F6DB5", "o", "#2F6DB5"),
         (read_tsv("data/raw/structure_recovery_benchmark.tsv"), "all compounds of 2023–2026", BAD, "o", "white"),
     ]
     tools = [

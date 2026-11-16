@@ -10,8 +10,8 @@ We submit the manuscript "Names Change, Links Remain: Searching Natural Product 
 
 The manuscript belongs under the Special Issue topic "Databases (creation, exploration, data accuracy and consistency, literature curation)".
 It describes the structure–organism records that the LOTUS initiative placed in Wikidata in 2022, as they stood on October 29, 2026, and presents the LOTUS Explorer, a free web and command-line tool for searching them by organism, compound or structure.
-The findings are of direct use to readers who dereplicate or work on chemotaxonomy: following linked taxon names changes what a search returns (rosemary: 25 compounds under *Salvia rosmarinus*, 304 once *Rosmarinus officinalis* is followed); 71.5% of the structures with stereogenic elements define all of them; and so far 7 of the 1,280 articles published in this Journal in 2023–2026 have entered the record.
-The manuscript states its limits plainly: the record does not distinguish isolation from detection, and its claims were not checked against the primary literature.
+The findings are of direct use to readers who dereplicate or work on chemotaxonomy: following linked taxon names changes what a search returns (rosemary: 25 compounds under *Salvia rosmarinus*, 304 once *Rosmarinus officinalis* is followed); 71.5% of the structures with stereogenic elements define all of them; and so far 7 of the 1,280 articles published in this Journal in 2023–2026 have entered the commons.
+It also shows where the commons can grow, and how the source organism and the level of evidence could be captured when an article is written.
 
 Every number and figure is computed by scripts from archived data, and the data, queries and code are public [TODO: Zenodo DOI].
 

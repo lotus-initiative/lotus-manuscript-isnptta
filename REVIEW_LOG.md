@@ -159,3 +159,14 @@ Non-test Rust code shrank (+288, −406 lines); tests and docs grew. Gates passe
 | `033e02b` | R2-12 | URLs point at `lotus-initiative` |
 
 Still open after the pass: rank and deprecation not shown (R1-6, R3-6), duplicate compound rows (R1-10), noisy rows (R1-12), report a wrong record (R1-13), salts (R3-4), similarity score column, tag and DOI (**author**), a native read of the French, German and Italian texts (**author**).
+
+## Author feedback, second note (2026-11-16)
+
+| Point | Response | Change |
+|---|---|---|
+| Still colder than the earlier version; "the record" makes it a catalogue | Accepted. The earlier introduction is restored almost verbatim after the rosemary opening, and "commons" returns, defined once (this reverses R4-5 of round 1 by author decision) | Introduction; section titles "Searching the Commons", "A Commons Across the Tree of Life", "Where the Commons Can Grow", "Joining the Commons" |
+| Limits as stated are unwanted: most compounds were isolated and fully characterized; evidence level was never collected | Accepted. The limits section is gone. The 5-fluorouracil and paclitaxel examples sit with the open flags; the level of evidence is a proposed addition captured when the article is written | "Joining the Commons"; abstract. The sentence that most compounds were isolated and fully characterized is an **author** statement, not computed |
+
+Round 2 reviews were started and stopped by the usage limit before any report; none is logged.
+Gates: `./mk test` 21 passed, `./mk check` passed, abstract 200 words, PDFs rebuilt.
+

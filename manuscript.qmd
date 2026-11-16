@@ -43,15 +43,15 @@ author:
         ror: https://ror.org/05a28rw58
 keywords: "natural product occurrences, Wikidata, LOTUS, dereplication, chemotaxonomy, taxonomic synonyms, stereochemistry, open data"
 abstract: |
-  Natural products research rests on one observation: this compound was found in this organism, according to this article.
-  The LOTUS initiative placed such records in Wikidata as linked open data, where anyone can read, correct and reuse them.
-  We describe this record as of `{python} n['snapshot_long']`, and present the LOTUS Explorer, a free tool that searches it by organism, compound or structure and links every result to its source article.
-  The record holds `{python} fmt(n['pairs'])` referenced pairs between `{python} fmt(n['compounds'])` compounds and `{python} fmt(n['taxa'])` organisms, from `{python} fmt(n['references'])` articles, and the community keeps improving it by revising names, correcting structures and flagging errors.
+  Natural products research joins chemistry, biology and taxonomy around one observation: this compound was found in this organism, according to this article.
+  Linked open data gives each part a persistent identifier and lets anyone connect it to other data.
+  In Wikidata, `{python} fmt(n['pairs'])` referenced structure–organism pairs between `{python} fmt(n['compounds'])` compounds and `{python} fmt(n['taxa'])` organisms, from `{python} fmt(n['references'])` articles, form the LOTUS commons.
+  The community keeps improving it: names are revised, structures corrected, and errors flagged with their reasons.
+  We introduce the commons, as of `{python} n['snapshot_long']`, through questions natural products chemists ask, and present the LOTUS Explorer, a free tool that searches it by organism, compound or structure and links every result to its source article.
   Following linked names changes what a search returns: rosemary yields `{python} g['E_new']` compounds as *Salvia rosmarinus* and `{python} g['E_unified']` once *Rosmarinus officinalis* is followed.
   Of the `{python} n['st_chiral']` structures with stereogenic elements, `{python} n['st_full_pct']`% define all of them.
-  The record can grow: `{python} n['plant_pct']`% of vascular plant species have a recorded compound, and `{python} n['jnp_refs_2326']` of the `{python} fmt(n['jnp_articles_2326'])` articles published in this Journal in 2023–2026 have entered it.
-  It does not yet separate isolation from detection, and its claims were not checked against the primary literature.
-  Recording the source organism next to the structures required from 2027 would let each new article join as it appears.
+  The commons can grow: `{python} n['plant_pct']`% of vascular plant species have a recorded compound, and `{python} n['jnp_refs_2326']` of the `{python} fmt(n['jnp_articles_2326'])` articles published in this Journal in 2023–2026 have entered it.
+  Recording the source organism and the level of evidence next to the structures required from 2027 would let each new article join as it appears.
 bibliography: bib/references.bib
 format:
   acs-pdf:
@@ -75,66 +75,77 @@ sys.path.insert(0, str(pathlib.Path("scripts").resolve()))
 from metrics import fmt, g, n, s
 ```
 
-Every natural products report links a compound to an organism.
-A chemist who isolates a diterpenoid from rosemary will therefore first ask what is already known from the plant, and who reported it.
+A chemist who isolates a diterpenoid from rosemary will first ask what is already known from the plant, and who reported it.
 The answer depends on the name, because rosemary was long *Rosmarinus officinalis* and is now *Salvia rosmarinus*.
-In the open record described here, `{python} g['E_new']` compounds are filed under the current name and `{python} g['E_old_only']` only under the former one.
+In the open commons described here, `{python} g['E_new']` compounds are filed under the current name and `{python} g['E_old_only']` only under the former one.
 The LOTUS Explorer (\url{https://lotus-initiative.github.io/lotus-explore-rs}), given either name, follows the link between them and lists all `{python} g['E_unified']`, each with the organism name as recorded, the article that reported it, and a link to the statement that holds the claim [@cito_usesMethodIn:Rutz2026lotus].
 
-Few fields depend so much on connecting what other fields know.
-Chemists elucidate the structure, botanists, mycologists and microbiologists name the organism, and ecologists and pharmacologists ask what the compound does.
+Every natural products report links a compound to an organism.
+Chemists elucidate the structure, botanists, mycologists and microbiologists name the organism, ecologists ask why it is made, and ethnopharmacologists and physicians ask what it is good for.
 In 1813, Augustin Pyramus de Candolle already saw that botanical kinship is the surest guide to plant chemistry [@cito_obtainsBackgroundFrom:deCandolle1813].
-Allard and colleagues described pharmacognosy as four complementary approaches, empirical or computational, holistic or reductionist, and moving between them requires a shared memory [@cito_extends:Allard2018].
-For centuries the herbals were such a memory, copied, translated and amended in the margins by each generation of readers.
+Few fields depend so much on connecting what other fields know.
+
+Allard and colleagues described pharmacognosy along two axes, empirical against computational and holistic against reductionist, which define four complementary approaches [@cito_extends:Allard2018].
+Empirical and holistic work observes whole organisms and preparations in their ecological and cultural setting, as a *curandero* chooses and prepares a plant for a patient, or as Dioscorides recorded in *De materia medica*.
+Empirical and reductionist work isolates and measures single constituents, from Sertürner's morphine in 1804 to a modern tandem mass spectrometry run that records thousands of spectra from one crude extract.
+Computational and reductionist work calculates properties and spectra of single compounds, such as the octanol–water partition coefficient of morphine, computed by PubChem for every compound [@cito_usesDataFrom:Kim2024].
+Computational and holistic work connects experimental spectra, compounds, organisms, genes and traits into knowledge graphs linked to public resources such as Wikidata [@cito_extends:Allard2017; @cito_usesMethodIn:Gaudry2024].
+The boundaries are open, and none of the four replaced the others: molecular networking, for example, compares measured spectra with each other and with reference libraries, and starts to read them as ensembles [@cito_obtainsBackgroundFrom:Wang2016].
+
+Moving between approaches requires a shared memory.
+For fifteen centuries the herbals were such a memory: copied, translated, and amended in the margins by each generation of readers.
 Print fixed the text, and the twentieth century spread natural products knowledge over hundreds of thousands of articles and a few compilations, many of them closed [@cito_obtainsBackgroundFrom:Loub1985; @cito_obtainsBackgroundFrom:Sorokina2020].
+Structures became drawings, and organisms became names that kept changing as systematics advanced.
 
 Linked open data works like those margins.
-Each compound, organism and article receives a persistent identifier.
-Each fact is a statement that links identifiers and carries its source, and a statement found to be wrong is marked as deprecated, with the reason, instead of being deleted (Figure 2A).
+Each thing, whether a compound, an organism or an article, receives a persistent identifier.
+Each fact is a statement that links identifiers and carries its source, and a statement can be marked as deprecated without being deleted (Figure 2A).
+Anyone can query all statements together, across disciplines, with a standard language, SPARQL.
 Wikidata applies these ideas to knowledge of every kind and is free for anyone to read, edit and reuse [@cito_usesDataFrom:Vrandecic2014; @cito_usesDataFrom:Waagmeester2020].
-In 2022, the LOTUS initiative deposited there over half a million structure–organism pairs with their references, compiled from existing natural products databases [@cito_extends:Rutz2022].
-These statements are what we call the record.
-It has not stood still since: taxonomists renamed species, chemists corrected structures, and curators flagged errors and kept the reasons.
+Where a community has shared its data openly for decades, new science followed: protein structure prediction was built on fifty years of coordinates deposited in the Protein Data Bank [@cito_obtainsBackgroundFrom:PDB1971; @cito_citesAsEvidence:Jumper2021].
 
-Commercial compilations and curated open resources such as the Natural Products Atlas and COCONUT answer the same question [@cito_discusses:Poynton2024; @cito_discusses:Chandrasekhar2024].
-The record complements them: every claim is free to reuse, can be cited on its own, and can be improved by its readers.
-Because it is open, anyone can measure its strengths and its gaps.
-The moment is right, as this Journal has asked for raw NMR data [@cito_agreesWith:Proteau2023] and will require machine-readable SMILES for every numbered compound from January 2027 [@cito_extends:Linington2026; @cito_agreesWith:Steffen2025].
+In 2022, the LOTUS initiative deposited over half a million referenced structure–organism pairs in Wikidata [@cito_extends:Rutz2022].
+Together with every addition and correction that followed, they form a commons: a shared resource that anyone can use and anyone can improve.
+It has not stood still.
+Taxonomists renamed species, chemists corrected structures, and curators flagged errors and kept the reasons.
+We built the LOTUS Explorer for this: it follows taxonomic name changes, reads every statement with its source, and displays the query behind each search [@cito_usesMethodIn:Rutz2026lotus].
+The commons complements commercial compilations and curated open resources such as the Natural Products Atlas and COCONUT [@cito_discusses:Poynton2024; @cito_discusses:Chandrasekhar2024]: every claim in it is free to reuse, can be cited on its own, and can be improved by its readers.
+At the same time, this Journal has asked for raw NMR data [@cito_agreesWith:Proteau2023], refined crystallographic deposition [@cito_agreesWith:Moore2025], and will require machine-readable SMILES for every numbered compound from January 2027 [@cito_extends:Linington2026; @cito_agreesWith:Steffen2025].
 
-Here we show how the record is searched, describe what it holds and how it changes, measure where it can grow, and suggest how new articles could join it.
+Here we introduce the commons through the questions that chemists ask, show how it is searched, measure how it changes and where it can grow, and suggest how new articles can join it.
 
 # Results and Discussion
 
-## Searching the Record
+## Searching the Commons
 
 The Explorer takes an organism name, a compound name, an InChIKey, a SMILES string, a drawn structure or the DOI of an article, alone or combined.
-Each row of the result is one claim: the structure, the compound, the organism under the name used in the record, the article with its DOI and year, and a link to the Wikidata statement.
+Each row of the result is one claim: the structure, the compound, the organism under the name used in the commons, the article with its DOI and year, and a link to the Wikidata statement.
 A structure can be searched as a substructure or by similarity [@cito_usesMethodIn:Galgonek2021].
 The result can be downloaded as a table together with the query that produced it, the date and a checksum, so that a list used in a dereplication report can be cited and regenerated.
 The Explorer displays the query of each completed search, written in the standard query language SPARQL, and a catalog of `{python} n['catalogue_total']` questions in plain language, `{python} n['catalogue_np']` of them on natural products, pairs each with its query for readers who want to adapt one [@cito_usesMethodIn:Willighagen2024; @cito_usesMethodIn:Bolleman2025].
 
 By default, the Explorer follows four kinds of links between taxon names, in both directions: synonyms, basionyms, protonyms and replacement names (Table S3).
-Across the record, `{python} fmt(n['sw_syn_occ'])` occurrences sit only under a synonym and `{python} fmt(n['sw_bas_occ'])` only under a basionym.
+Across the commons, `{python} fmt(n['sw_syn_occ'])` occurrences sit only under a synonym and `{python} fmt(n['sw_bas_occ'])` only under a basionym.
 *Magnolia* shows what is at stake (Figure 3A).
 The genus is treated either broadly or as several segregate genera, and Wikidata keeps both views as linked names.
 The chemistry of `{python} n['mag_species']` *Magnolia* species is recorded only under their *Magnolia* names, while their names in `{python} n['mag_genera']` segregate genera such as *Michelia*, *Yulania* and *Houpoea* carry `{python} n['mag_compounds_on_links']` compounds.
 Following the links reaches `{python} fmt(n['mag_compounds_linked'])` species–compound pairs.
 A chemist who follows either classification finds the same chemistry.
 
-## What the Record Holds
+## A Commons Across the Tree of Life
 
-On `{python} n['snapshot_long']`, the record held `{python} fmt(n['pairs'])` referenced structure–organism pairs.
+On `{python} n['snapshot_long']`, the commons held `{python} fmt(n['pairs'])` referenced structure–organism pairs.
 They link `{python} fmt(n['compounds'])` compounds to `{python} fmt(n['taxa'])` organisms through `{python} fmt(n['references'])` articles, most of them from *Phytochemistry* and this Journal, which together supply `{python} n['top2_journal_pct']`% of all pairs.
 Figure 1 lays this chemistry over the tree of life.
 Among recorded compounds, terpenoids lead in `{python} n['plant_clades_terp_lead']` of `{python} n['plant_clades']` plant clades, as sesquiterpenoids in the Asteraceae and diterpenoids in the Lamiaceae and Euphorbiaceae.
 Tyrosine alkaloids mark the Papaveraceae and Amaryllidaceae, tryptophan alkaloids the Apocynaceae, and flavonoids and isoflavonoids the Fabaceae and Moraceae.
 Polyketides lead in streptomycetes and the Eurotiales, and peptides in cyanobacteria.
-Clades differ in rank and in how much they have been studied, so the figure describes the record, not biosynthetic capacity.
+Clades differ in rank and in how much they have been studied, so the figure describes the commons, not biosynthetic capacity.
 
 ![](figures/figure1_tree.pdf){width=100%}
 
 **Figure 1. Recorded natural products chemistry across the tree of life.**
-Each tip is one of `{python} n['tree_clades']` clades, which together hold `{python} n['tree_taxa_pct']`% of all organisms and `{python} n['tree_pairs_pct']`% of all pairs in the record; dot size shows the number of taxa with at least one recorded compound.
+Each tip is one of `{python} n['tree_clades']` clades, which together hold `{python} n['tree_taxa_pct']`% of all organisms and `{python} n['tree_pairs_pct']`% of all pairs in the commons; dot size shows the number of taxa with at least one recorded compound.
 Bars on the leaves give the share of each clade's compounds recorded in no other clade.
 The outer ring gives the number of compounds per clade, stacked by NPClassifier pathway (hue) and superclass (shade) [@cito_usesMethodIn:Kim2021npclassifier].
 Its scale is linear up to 5,000 compounds and ten times shallower beyond.
@@ -142,7 +153,7 @@ Data as of `{python} n['snapshot_long']`.
 
 ## One Claim and Its Links
 
-The unit of the record is a single statement (Figure 2A).
+The unit of the commons is a single statement (Figure 2A).
 Carnosol was *found in taxon* *Rosmarinus officinalis*, as *stated in* an article of 1983 that carries a DOI.
 The article is titled for rosmadial; carnosol appears in it as a known constituent, the kind of mention that reaches a database only when someone records it.
 Each item links further: carnosol to its InChIKey and PubChem record, the plant to its current name and its place in the classification, the article to its journal.
@@ -154,7 +165,7 @@ Of the `{python} n['carnosol_spec_total'][2]` organisms with `{python} n['carnos
 The compounds that most often accompany carnosol are carnosic acid, its methyl ether, rosmanol and related oxidation products.
 \textbf{[TODO: Cite the primary literature on the oxidation of carnosic acid to carnosol and rosmanol.]}
 Carnosol is itself an oxidation product of carnosic acid, and several of these companions form during extraction, so the list reflects shared oxidation chemistry and work-up as much as chemotaxonomy.
-The counts are small, the genera are those of the record, and compounds reported in the same article are not independent observations.
+The counts are small, the genera are those of the commons, and compounds reported in the same article are not independent observations.
 
 ![](figures/figure2_statement.pdf){width=100%}
 
@@ -168,7 +179,7 @@ The counts are small, the genera are those of the record, and compounds reported
 Structures are revised.
 Hyperelodione D was reported from *Hypericum elodeoides* [@cito_usesDataFrom:Qiu2021] and revised by total synthesis [@cito_corrects:Franov2022].
 Both structures are kept on one Wikidata item with their articles, and the first is marked as deprecated with the reason (Figure 3B).
-This is one example; we did not count how many published revisions have reached the record.
+This is one example; we did not count how many published revisions have reached the commons.
 
 Most stereochemistry is defined, and much of the rest can be completed (Figure 3C).
 Of the `{python} n['st_chiral']` structures with at least one stereocenter or stereogenic double bond, `{python} n['st_full_pct']`% define all of them.
@@ -177,8 +188,10 @@ This counts what is drawn, not whether it is right, and cannot tell a racemate f
 Each such pair invites a check of the original article: if it established the configuration, the two items describe one compound; if not, they should stay distinct.
 
 Errors are flagged in the open.
-Curators have marked `{python} n['dep_p703_stmts']` occurrences as wrong, most often because the article was retracted or its content misread, and the flags stay on the record with their reasons (Figure S2).
-The number is small against the size of the record, so most claims still await a second reader, and every reader can be one.
+Curators have marked `{python} n['dep_p703_stmts']` occurrences as wrong, most often because the article was retracted or its content misread, and the flags stay on the commons with their reasons (Figure S2).
+The number is small against the size of the commons, so most claims still await a second reader, and every reader can be one.
+Anyone can see, for example, that `{python} n['fu_spurious_taxa']` of the `{python} n['fu_distinct_taxa']` organisms linked to 5-fluorouracil come from articles that report other compounds, in which it most likely served as a positive control (Figure S2).
+The fungal paclitaxel statements cite articles that report it from endophytes of yew and other plants, a claim still debated; the commons keeps each claim with its source, and readers can weigh it.
 
 ![](figures/figure3_living.pdf){width=100%}
 
@@ -187,7 +200,7 @@ The number is small against the size of the record, so most claims still await a
 (B) The original and revised structures of hyperelodione D, kept on one item; the revised part is shaded.
 (C) Stereochemical completeness of all `{python} n['st_chiral']` structures with at least one stereocenter or stereogenic double bond.
 
-## Where the Record Can Grow
+## Where the Commons Can Grow
 
 Most of the living world has no recorded chemistry yet (Figure 4A).
 To date, `{python} n['plant_pct']`% of the `{python} fmt(n['plant_species'])` vascular plant species in Wikidata have at least one recorded compound, compared with `{python} n['fungi_pct']`% of fungi, `{python} n['bacteria_pct']`% of bacteria and `{python} n['animals_pct']`% of animals.
@@ -195,45 +208,36 @@ These denominators count species names in Wikidata, synonyms included, so the sh
 Among plants with a documented medicinal use the share is `{python} n['medicinal_inv_pct']`%, and `{python} n['cpd_single_pct']`% of compounds are recorded from a single organism.
 
 The recent literature is the largest opportunity (Figure 4B).
-Of the articles published in this Journal in `{python} n['jnp_cov_first_year']`, `{python} n['jnp_cov_first_pct']`% are cited in the record; of those published in 2016–2020, `{python} n['jnp_cov_1620']`%; of those published in 2023–2026, `{python} n['jnp_cov_2326']`%, or `{python} n['jnp_refs_2326']` of `{python} fmt(n['jnp_articles_2326'])`.
+Of the articles published in this Journal in `{python} n['jnp_cov_first_year']`, `{python} n['jnp_cov_first_pct']`% are cited in the commons; of those published in 2016–2020, `{python} n['jnp_cov_1620']`%; of those published in 2023–2026, `{python} n['jnp_cov_2326']`%, or `{python} n['jnp_refs_2326']` of `{python} fmt(n['jnp_articles_2326'])`.
 Articles of all journals published in 2023–2026 have added `{python} n['pairs_2023_2026']` pairs.
-Most of the record came from the single import of 2022, whose source databases already lagged behind the literature [@cito_extends:Rutz2022], and the literature published since has not yet been abstracted into it systematically.
-This describes the record, not the field: the Natural Products Atlas and COCONUT curate parts of the recent literature [@cito_discusses:Poynton2024; @cito_discusses:Chandrasekhar2024], and we did not measure their coverage.
+Most of the commons came from the single import of 2022, whose source databases already lagged behind the literature [@cito_extends:Rutz2022], and the literature published since has not yet been abstracted into it systematically.
+This describes the commons, not the field: the Natural Products Atlas and COCONUT curate parts of the recent literature [@cito_discusses:Poynton2024; @cito_discusses:Chandrasekhar2024], and we did not measure their coverage.
 
-Once an article has been abstracted, its structures can usually be found again by name in public databases; for the `{python} n['rec_n']` compounds of the `{python} n['jnp_refs_2326']` recent articles, name and image tools together returned the recorded structure for `{python} n['rec_union_e']` (Figures S1 and S3).
-This comparison is a control, since the databases queried partly copy the record.
+Once an article has been abstracted, its structures can usually be found again by name in public databases; for the `{python} n['rec_n']` compounds of the `{python} n['jnp_refs_2326']` recent articles, name and image tools together returned the commonsed structure for `{python} n['rec_union_e']` (Figures S1 and S3).
+This comparison is a control, since the databases queried partly copy the commons.
 
 ![](figures/figure4_missing.pdf){width=100%}
 
-**Figure 4. Where the record can grow.**
+**Figure 4. Where the commons can grow.**
 (A) Species with at least one recorded compound, among all species names of each group in Wikidata and among plants with a documented medicinal use.
-(B) Share of *Journal of Natural Products* articles cited as a source in the record, by publication year; years before `{python} n['jnp_cov_first_year']` are omitted because older articles often carry the date of their online archive.
+(B) Share of *Journal of Natural Products* articles cited as a source in the commons, by publication year; years before `{python} n['jnp_cov_first_year']` are omitted because older articles often carry the date of their online archive.
 
-## What the Record Does Not Yet Tell
 
-Two points should be kept in mind when reading the record.
-
-First, a statement says that a compound was found in an organism, not how.
-Isolation with full characterization, detection by mass spectrometry, cell culture and semisynthesis are not distinguished, and the earliest article cited is not necessarily the first report.
-
-Second, we did not check the claims against the articles they cite.
-Where we looked, errors were easy to find and easy to trace.
-`{python} n['fu_spurious_taxa']` of the `{python} n['fu_distinct_taxa']` organisms linked to 5-fluorouracil come from articles that report other compounds, in which it most likely served as a positive control (Figure S2).
-The fungal paclitaxel records cite articles that report it from endophytes, a claim still debated.
-Each claim keeps its source, so a reader can open the article and judge, and can correct the statement.
-
-## Depositing Occurrences with the Article
+## Joining the Commons
 
 The spreadsheet of numbered compounds required from 2027 will make every new structure machine-readable [@cito_extends:Linington2026].
-A structure–organism record needs little more: the scientific name of the source organism and whether the compound is new, known or revised.
-A voucher or strain number, the part of the organism, and whether the compound was isolated or only detected would address the first point above.
+A statement in the commons needs little more: the scientific name of the source organism and whether the compound is new, known or revised.
+A voucher or strain number and the part of the organism are welcome additions.
+The level of evidence is another.
+The commons grew from the isolation literature, and most of its compounds were isolated and fully characterized, but some were only detected, or come from cell cultures or semisynthesis, and statements carry no qualifier for this yet, because earlier compilations did not collect it.
+Authors know it when they write, and recording it then spares anyone from returning to the article later to dig it out.
 Where benefit-sharing or traditional knowledge terms apply, authors can generalize or withhold the organism [@cito_citesAsAuthority:Nagoya2010; @cito_usesMethodIn:Carroll2020].
 The Supporting Information gives such a spreadsheet for `{python} n['si_rows']` compounds from recent articles of this Journal (Tables S1 and S2).
-The `lotus curate` command of the Explorer reads it, resolves each organism and structure against the record, reports what is already known, and prepares the additions for a person to review; it never writes to Wikidata itself.
-As a check of the tool, it recognized all `{python} n['curate_complete']` example rows, which were taken from the record, as already present.
+The `lotus curate` command of the Explorer reads it, resolves each organism and structure against the commons, reports what is already known, and prepares the additions for a person to review; it never writes to Wikidata itself.
+As a check of the tool, it recognized all `{python} n['curate_complete']` example rows, which were taken from the commons, as already present.
 Spreadsheets published with articles could be harvested in this way by anyone.
 
-The record is free, traceable to its sources and open to correction, and it follows names as they change.
+The commons is free, traceable to its sources and open to correction, and it follows names as they change.
 Its gaps, in coverage, in checking and in the recent literature, can be measured because the data are open, and each can be closed by those who publish the structures.
 
 # Experimental Section
@@ -260,8 +264,8 @@ For 5-fluorouracil and paclitaxel, every occurrence was listed with the title of
 
 ## Structure Recovery Control
 
-The sample comprises `{python} n['smp_n']` *Journal of Natural Products* articles in the record drawn at random with a fixed seed, one compound per article, with English labels read from Wikidata.
-The recent set comprises all `{python} n['rec_n']` compounds from the `{python} n['jnp_refs_2326']` *Journal of Natural Products* articles published in 2023–2026 and present in the record [@cito_usesDataFrom:OtogoNNang2023; @cito_usesDataFrom:Laforest2023; @cito_usesDataFrom:Berger2024; @cito_usesDataFrom:Mollerke2024; @cito_usesDataFrom:Jagora2025; @cito_usesDataFrom:Jagora2026; @cito_usesDataFrom:Ozga2026]; `{python} n['rec_amanita_n']` of them come from `{python} n['rec_amanita_articles']` articles on *Amanita*.
+The sample comprises `{python} n['smp_n']` *Journal of Natural Products* articles in the commons drawn at random with a fixed seed, one compound per article, with English labels read from Wikidata.
+The recent set comprises all `{python} n['rec_n']` compounds from the `{python} n['jnp_refs_2326']` *Journal of Natural Products* articles published in 2023–2026 and present in the commons [@cito_usesDataFrom:OtogoNNang2023; @cito_usesDataFrom:Laforest2023; @cito_usesDataFrom:Berger2024; @cito_usesDataFrom:Mollerke2024; @cito_usesDataFrom:Jagora2025; @cito_usesDataFrom:Jagora2026; @cito_usesDataFrom:Ozga2026]; `{python} n['rec_amanita_n']` of them come from `{python} n['rec_amanita_articles']` articles on *Amanita*.
 Each compound was queried by its Wikidata label in OPSIN [@cito_usesMethodIn:Lowe2011opsin], the NCI/CADD Chemical Identifier Resolver, ChEMBL and PubChem in November 2026.
 A 600 × 600 pixel RDKit depiction of each structure was read by DECIMER [@cito_usesMethodIn:Rajan2021decimer] through the Cheminformatics Microservice.
 A full match agrees on the complete InChIKey with the structure recorded in Wikidata.
@@ -290,7 +294,7 @@ The authors reviewed all code and text and take full responsibility for them.
 The LOTUS Explorer is freely available at \url{https://lotus-initiative.github.io/lotus-explore-rs}, and its source code, with installation instructions and example input, at \url{https://github.com/lotus-initiative/lotus-explore-rs} under the AGPL-3.0 license.
 All queries, scripts, tables, a locked software environment and the source of this article are available at \url{https://github.com/lotus-initiative/lotus-manuscript-isnptta} \textbf{[TODO: Mint and insert the Zenodo DOI of one record that holds this repository at a tagged commit, the tagged lotus-explore-rs release, and the frozen Wikidata export with checksums (data/raw/lotus-export, including the NPClassifier assignments); choose and add a license for this repository.]}.
 Wikidata structured data are available under CC0; article titles, Open Tree of Life, Crossref, PubChem and ChEMBL content remain under the terms of their sources.
-If the public query services become unavailable, the archived export still holds the full record as analyzed here.
+If the public query services become unavailable, the archived export still holds the full commons as analyzed here.
 
 # Notes
 
@@ -312,7 +316,7 @@ P.-M.A. was supported by Swiss Open Research Data Grants (CHORD), a program join
 **Use of Language Models.**
 Language model assistants were used for software development and for editing and reviewing the text, as described in the Experimental Section.
 
-We thank the editors of Wikidata, whose corrections and flags are part of the record described here.
+We thank the editors of Wikidata, whose corrections and flags are part of the commons described here.
 
 :::
 
