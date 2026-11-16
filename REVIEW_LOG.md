@@ -142,3 +142,20 @@ Introduction history (four paragraphs), PDB analogy, uniqueness paragraph, Figur
 | Stay positive; "is thin" reads negative | Accepted, without hiding a number | "Where the Record Can Grow", "What the Record Does Not Yet Tell"; gaps phrased as what remains to be done; closing paragraph reworded |
 
 Gates: `./mk test` 21 passed, `./mk check` passed, `./mk numbers` and `./mk figs` reproduce the committed outputs, PDFs rebuilt.
+
+### App pass of round 1 (branch `jnp-review` of lotus-explore-rs, not pushed)
+
+Non-test Rust code shrank (+288, −406 lines); tests and docs grew. Gates passed: check, tests, clippy native and wasm, machete, metadata, refquiem. No mutation testing.
+
+| Commit | Answers | Change |
+|---|---|---|
+| `d9a0d53` | R5-15, R4 hype on landing | `/` is the search form; the welcome page and its strings in four locales are deleted; one plain subtitle |
+| `eaffcff` | R1-14 | Example chips: carnosol by name, InChIKey and SMILES; *Salvia rosmarinus*, *Magnolia officinalis*, *Streptomyces*; one DOI |
+| `44a5b1b` | found while testing the DOI chip | A search by reference alone returned the whole graph; it now requires an occurrence |
+| `8b47ea6` | R4-10 to 15 | FAQ says what leaves the browser, what limits a search and what LOTUS is; two false entries deleted; literal backticks removed; limit hints under the number gate |
+| `7e1b92b` | R5-14, R3-5 | Of taxa sharing a name, the one with recorded compounds is used; *Michelia* now returns results |
+| `f71cf20` | R1-11 | The result header names the searched taxon and says that linked names are included |
+| `506a101` | R3-1, 2, 3 | Labels say what "exact" and similarity compare; behaviour unchanged |
+| `033e02b` | R2-12 | URLs point at `lotus-initiative` |
+
+Still open after the pass: rank and deprecation not shown (R1-6, R3-6), duplicate compound rows (R1-10), noisy rows (R1-12), report a wrong record (R1-13), salts (R3-4), similarity score column, tag and DOI (**author**), a native read of the French, German and Italian texts (**author**).
