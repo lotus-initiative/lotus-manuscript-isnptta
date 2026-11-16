@@ -284,10 +284,6 @@ n	derep_same_skeleton	3
 n	derep_same_skeleton_incomplete	2
 n	jnp_cov_first_year	2006
 n	jnp_cov_first_pct	78
-n	year_checked	22158
-n	year_off_pct	42
-n	year_2002_checked	3302
-n	year_2002_off_pct	72
 n	v_rdkit	2026.9.1
 n	v_duckdb	2.0.0
 n	v_matplotlib	3.11.2

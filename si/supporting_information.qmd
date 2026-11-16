@@ -1,5 +1,5 @@
 ---
-title: "Supporting Information for: Natural Product Occurrences as Open Data in Wikidata: What the Record Holds, Where It Is Thin, and How to Search It"
+title: "Supporting Information for: Names Change, Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata"
 author:
   - Pierre-Marie Allard (University of Fribourg & SIB Swiss Institute of Bioinformatics)
   - Jonathan Bisson (Collaborative Drug Discovery)

@@ -677,11 +677,6 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "jnp_cov_first_year": cov_first,
         "jnp_cov_first_pct": pct(jnp_lt.get(cov_first, 0), jnp_cr[cov_first], 0),
     }
-    yc = read_tsv_dicts(PROC_DIR / "export_year_check.tsv")[0]
-    out["year_checked"] = int(yc["checked"])
-    out["year_off_pct"] = pct(int(yc["off_by_more_than_one"]), int(yc["checked"]), 0)
-    out["year_2002_checked"] = int(yc["dated_2002"])
-    out["year_2002_off_pct"] = pct(int(yc["dated_2002_off"]), int(yc["dated_2002"]), 0)
     # Software versions, read from the lockfile (the newest pin where a package has two).
     lock = (ROOT / "uv.lock").read_text(encoding="utf-8")
     for pkg in ("rdkit", "duckdb", "matplotlib"):

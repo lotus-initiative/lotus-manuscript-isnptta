@@ -62,7 +62,7 @@ Status column: **fixed** (changed in this round), **app** (queued for the app pa
 
 | # | Point | Response | Change |
 |---|---|---|---|
-| 1 | Publication years wrong; the 2002 peak is an artefact | Confirmed with data: of 22,158 cited articles whose DOI contains the year, 42% are dated more than a year off, 72% of those dated 2002 | Figure 4B and the peak sentence deleted; the check is a new result (`export_year_check.tsv`, "What the Record Cannot Tell") |
+| 1 | Publication years wrong; the 2002 peak is an artefact | First answer withdrawn (see "Author feedback after round 1"): the check compared record years with the two-digit year in Elsevier DOIs, which in `S…(00)…` identifiers is the year the identifier was assigned, not the year of publication | Figure 4B (pairs by year) and the peak sentence stay cut; the year check, its metrics and its paragraph are removed |
 | 2 | No accuracy audit of triplets | Accepted as a limitation; a 200-triplet manual audit cannot be done or invented before the deadline | Stated in abstract and limits; the "42 flags" sentence now reads as how little was checked |
 | 3 | Isolation, detection, culture not distinguished; first report missing | Accepted | Stated in abstract and limits; evidence type added to what a record needs |
 | 4 | Carnosol is an oxidation artefact | Accepted | Text now says the list reflects oxidation chemistry and work-up as much as chemotaxonomy. **author**: cite the primary literature (reviewer's names were from memory and not verified) |
@@ -131,3 +131,14 @@ Introduction history (four paragraphs), PDB analogy, uniqueness paragraph, Figur
 ### Gates
 
 `./mk test` 21 passed. `./mk check` passed. `./mk numbers` and `./mk figs` reproduce the committed outputs.
+
+## Author feedback after round 1 (2026-11-16)
+
+| Point | Response | Change |
+|---|---|---|
+| Title, abstract and introduction read too terse; the earlier phrasing was smoother | Accepted. The opening keeps the rosemary search first, and regains de Candolle, the four approaches of Allard 2018, the herbals and their margins, and "the record has not stood still", each in one or two sentences | Title "Names Change, Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata" (**author** to confirm; R5 called the first half a slogan in round 1); abstract 199 words; introduction five paragraphs |
+| The finding on unreliable publication years is incorrect | Accepted. 6,710 of the 9,381 "mismatches" were `S…(00)…` identifiers assigned in 2000 to older articles whose record year is plausible | `export_year_check.tsv`, four metrics, the SQL, the third limit and the abstract clause removed |
+| Figure 2 is better than before | Kept | None |
+| Stay positive; "is thin" reads negative | Accepted, without hiding a number | "Where the Record Can Grow", "What the Record Does Not Yet Tell"; gaps phrased as what remains to be done; closing paragraph reworded |
+
+Gates: `./mk test` 21 passed, `./mk check` passed, `./mk numbers` and `./mk figs` reproduce the committed outputs, PDFs rebuilt.

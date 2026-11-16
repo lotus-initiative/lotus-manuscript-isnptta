@@ -1,11 +1,14 @@
 citation_key	cito_property	cito_iri
 Rutz2026lotus	cito:usesMethodIn	http://purl.org/spar/cito/usesMethodIn
-Rutz2022	cito:extends	http://purl.org/spar/cito/extends
+deCandolle1813	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom
+Allard2018	cito:extends	http://purl.org/spar/cito/extends
+Loub1985	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom
+Sorokina2020	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom
 Vrandecic2014	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
 Waagmeester2020	cito:usesDataFrom	http://purl.org/spar/cito/usesDataFrom
+Rutz2022	cito:extends	http://purl.org/spar/cito/extends
 Poynton2024	cito:discusses	http://purl.org/spar/cito/discusses
 Chandrasekhar2024	cito:discusses	http://purl.org/spar/cito/discusses
-Sorokina2020	cito:obtainsBackgroundFrom	http://purl.org/spar/cito/obtainsBackgroundFrom
 Proteau2023	cito:agreesWith	http://purl.org/spar/cito/agreesWith
 Linington2026	cito:extends	http://purl.org/spar/cito/extends
 Steffen2025	cito:agreesWith	http://purl.org/spar/cito/agreesWith

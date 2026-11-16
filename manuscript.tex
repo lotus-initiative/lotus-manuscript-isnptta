@@ -153,7 +153,7 @@
 \@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
 \makeatother
 \hypersetup{
-  pdftitle={Natural Product Occurrences as Open Data in Wikidata: What the Record Holds{,} Where It Is Thin{,} and How to Search It},
+  pdftitle={Names Change{,} Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata},
   pdfauthor={Pierre-Marie Allard; Jonathan Bisson; Adriano Rutz},
   pdfkeywords={\xmpquote{natural product occurrences, Wikidata, LOTUS,
 dereplication, chemotaxonomy, taxonomic synonyms, stereochemistry, open
@@ -189,42 +189,44 @@ Zürich, Zürich, Switzerland}
 \keywords{natural product occurrences, Wikidata, LOTUS, dereplication,
 chemotaxonomy, taxonomic synonyms, stereochemistry, open data}
 
-\title[Natural Product Occurrences in Wikidata]{Natural Product
-Occurrences as Open Data in Wikidata: What the Record Holds, Where It Is
-Thin, and How to Search It}
+\title[Names Change, Links Remain]{Names Change, Links Remain: Searching
+Natural Product Occurrences as Open Data in Wikidata}
 \makeatletter
 \begin{document}
 \maketitle
 \begin{abstract}
-Which compounds are known from an organism, and which article reported
-them, is the first question of dereplication and chemotaxonomy. The
-LOTUS initiative placed such structure--organism records, each with its
-literature reference, in Wikidata, where anyone can read, correct and
-reuse them. We audited this record as of October 29, 2026, and present
-the LOTUS Explorer, a free web and command-line tool that searches it by
+Natural products research rests on one observation: this compound was
+found in this organism, according to this article. The LOTUS initiative
+placed such records in Wikidata as linked open data, where anyone can
+read, correct and reuse them. We describe this record as of October 29,
+2026, and present the LOTUS Explorer, a free tool that searches it by
 organism, compound or structure and links every result to its source
-article. The record holds 543,779 referenced structure--organism pairs
-between 227,302 compounds and 37,509 organisms, from 91,439 articles.
-Linked taxon names matter: rosemary returns 25 compounds under its
-current name, \emph{Salvia rosmarinus}, and 304 once \emph{Rosmarinus
-officinalis} is followed. Of the 207,329 structures with stereogenic
-elements, 71.5\% define all of them. Coverage is thin: 3.4\% of vascular
-plant species have a recorded compound, and 7 of the 1,280 articles
-published in this Journal in 2023--2026 have entered the record. The
-record does not say whether a compound was isolated or only detected,
-its publication years are unreliable for older articles, and its claims
-were not checked against the primary literature. Structures and source
-organisms deposited with each article would close the gap.
+article. The record holds 543,779 referenced pairs between 227,302
+compounds and 37,509 organisms, from 91,439 articles, and the community
+keeps improving it by revising names, correcting structures and flagging
+errors. Following linked names changes what a search returns: rosemary
+yields 25 compounds as \emph{Salvia rosmarinus} and 304 once
+\emph{Rosmarinus officinalis} is followed. Of the 207,329 structures
+with stereogenic elements, 71.5\% define all of them. The record can
+grow: 3.4\% of vascular plant species have a recorded compound, and 7 of
+the 1,280 articles published in this Journal in 2023--2026 have entered
+it. It does not yet separate isolation from detection, and its claims
+were not checked against the primary literature. Recording the source
+organism next to the structures required from 2027 would let each new
+article join as it appears.
 \end{abstract}
 
 
 \expandafter\gdef\csname cito@Rutz2026lotus\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
-\expandafter\gdef\csname cito@Rutz2022\endcsname{\space \mbox{\textbf{[cito:extends]}}}
+\expandafter\gdef\csname cito@deCandolle1813\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
+\expandafter\gdef\csname cito@Allard2018\endcsname{\space \mbox{\textbf{[cito:extends]}}}
+\expandafter\gdef\csname cito@Loub1985\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
+\expandafter\gdef\csname cito@Sorokina2020\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
 \expandafter\gdef\csname cito@Vrandecic2014\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
 \expandafter\gdef\csname cito@Waagmeester2020\endcsname{\space \mbox{\textbf{[cito:usesDataFrom]}}}
+\expandafter\gdef\csname cito@Rutz2022\endcsname{\space \mbox{\textbf{[cito:extends]}}}
 \expandafter\gdef\csname cito@Poynton2024\endcsname{\space \mbox{\textbf{[cito:discusses]}}}
 \expandafter\gdef\csname cito@Chandrasekhar2024\endcsname{\space \mbox{\textbf{[cito:discusses]}}}
-\expandafter\gdef\csname cito@Sorokina2020\endcsname{\space \mbox{\textbf{[cito:obtainsBackgroundFrom]}}}
 \expandafter\gdef\csname cito@Proteau2023\endcsname{\space \mbox{\textbf{[cito:agreesWith]}}}
 \expandafter\gdef\csname cito@Linington2026\endcsname{\space \mbox{\textbf{[cito:extends]}}}
 \expandafter\gdef\csname cito@Steffen2025\endcsname{\space \mbox{\textbf{[cito:agreesWith]}}}
@@ -250,10 +252,11 @@ organisms deposited with each article would close the gap.
 \expandafter\gdef\csname cito@Rajan2021decimer\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 \expandafter\gdef\csname cito@Peroni2012\endcsname{\space \mbox{\textbf{[cito:usesMethodIn]}}}
 
-A chemist who isolates a diterpenoid from rosemary first asks what is
-already known from the plant, and who reported it. The answer depends on
-the name. Rosemary was long \emph{Rosmarinus officinalis} and is now
-\emph{Salvia rosmarinus}. In the open record described here, 25
+Every natural products report links a compound to an organism. A chemist
+who isolates a diterpenoid from rosemary will therefore first ask what
+is already known from the plant, and who reported it. The answer depends
+on the name, because rosemary was long \emph{Rosmarinus officinalis} and
+is now \emph{Salvia rosmarinus}. In the open record described here, 25
 compounds are filed under the current name and 279 only under the former
 one. The LOTUS Explorer
 (\url{https://lotus-initiative.github.io/lotus-explore-rs}), given
@@ -261,27 +264,46 @@ either name, follows the link between them and lists all 304, each with
 the organism name as recorded, the article that reported it, and a link
 to the statement that holds the claim \citep{Rutz2026lotus}.
 
-The record is the set of statements in Wikidata that say a compound was
-found in a taxon and cite an article. The LOTUS initiative compiled over
-half a million of them from existing natural products databases and
-deposited them in 2022 \citep{Rutz2022}. Since then anyone can add or
-correct them. Each compound, organism and article has a persistent
-identifier, each statement carries its reference, and a statement found
-to be wrong is marked as deprecated, with the reason, instead of being
-deleted (Figure 2A). Wikidata releases its data into the public domain
-\citep{Vrandecic2014, Waagmeester2020}.
+Few fields depend so much on connecting what other fields know. Chemists
+elucidate the structure, botanists, mycologists and microbiologists name
+the organism, and ecologists and pharmacologists ask what the compound
+does. In 1813, Augustin Pyramus de Candolle already saw that botanical
+kinship is the surest guide to plant chemistry \citep{deCandolle1813}.
+Allard and colleagues described pharmacognosy as four complementary
+approaches, empirical or computational, holistic or reductionist, and
+moving between them requires a shared memory \citep{Allard2018}. For
+centuries the herbals were such a memory, copied, translated and amended
+in the margins by each generation of readers. Print fixed the text, and
+the twentieth century spread natural products knowledge over hundreds of
+thousands of articles and a few compilations, many of them closed
+\citep{Loub1985, Sorokina2020}.
+
+Linked open data works like those margins. Each compound, organism and
+article receives a persistent identifier. Each fact is a statement that
+links identifiers and carries its source, and a statement found to be
+wrong is marked as deprecated, with the reason, instead of being deleted
+(Figure 2A). Wikidata applies these ideas to knowledge of every kind and
+is free for anyone to read, edit and reuse
+\citep{Vrandecic2014, Waagmeester2020}. In 2022, the LOTUS initiative
+deposited there over half a million structure--organism pairs with their
+references, compiled from existing natural products databases
+\citep{Rutz2022}. These statements are what we call the record. It has
+not stood still since: taxonomists renamed species, chemists corrected
+structures, and curators flagged errors and kept the reasons.
 
 Commercial compilations and curated open resources such as the Natural
 Products Atlas and COCONUT answer the same question
-\citep{Poynton2024, Chandrasekhar2024, Sorokina2020}. The record differs
-in that every claim is free to reuse, can be cited on its own, and can
-be corrected by its readers. Its quality therefore has to be measured in
-the open. The need is timely: this Journal has asked for raw NMR data
-\citep{Proteau2023} and will require machine-readable SMILES for every
-numbered compound from January 2027 \citep{Linington2026, Steffen2025}.
+\citep{Poynton2024, Chandrasekhar2024}. The record complements them:
+every claim is free to reuse, can be cited on its own, and can be
+improved by its readers. Because it is open, anyone can measure its
+strengths and its gaps. The moment is right, as this Journal has asked
+for raw NMR data \citep{Proteau2023} and will require machine-readable
+SMILES for every numbered compound from January 2027
+\citep{Linington2026, Steffen2025}.
 
-Here we show how the record is searched, what it holds, how it changes,
-where it is thin, and what it cannot tell.
+Here we show how the record is searched, describe what it holds and how
+it changes, measure where it can grow, and suggest how new articles
+could join it.
 
 \section{Results and Discussion}\label{results-and-discussion}
 
@@ -390,20 +412,20 @@ item with their articles, and the first is marked as deprecated with the
 reason (Figure 3B). This is one example; we did not count how many
 published revisions have reached the record.
 
-Stereochemistry is often incomplete (Figure 3C). Of the 207,329
-structures with at least one stereocenter or stereogenic double bond,
-71.5\% define all of them. This counts what is drawn, not whether it is
-right, and cannot tell a racemate from an unassigned center. 32,651
-incomplete structures share their constitution with a fully defined one.
-Each such pair invites a check of the original article: if it
-established the configuration, the two items describe one compound; if
-not, they should stay distinct.
+Most stereochemistry is defined, and much of the rest can be completed
+(Figure 3C). Of the 207,329 structures with at least one stereocenter or
+stereogenic double bond, 71.5\% define all of them. This counts what is
+drawn, not whether it is right, and cannot tell a racemate from an
+unassigned center. 32,651 incomplete structures share their constitution
+with a fully defined one. Each such pair invites a check of the original
+article: if it established the configuration, the two items describe one
+compound; if not, they should stay distinct.
 
 Errors are flagged in the open. Curators have marked 42 occurrences as
 wrong, most often because the article was retracted or its content
 misread, and the flags stay on the record with their reasons (Figure
-S2). That number is small against the size of the record and says how
-little has been checked, not how little is wrong.
+S2). The number is small against the size of the record, so most claims
+still await a second reader, and every reader can be one.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure3_living.pdf}
 
@@ -418,27 +440,27 @@ structures of hyperelodione D, kept on one item; the revised part is
 shaded. (C) Stereochemical completeness of all 207,329 structures with
 at least one stereocenter or stereogenic double bond.
 
-\subsection{Where the Record Is Thin}\label{where-the-record-is-thin}
+\subsection{Where the Record Can Grow}\label{where-the-record-can-grow}
 
-Most organisms have no recorded chemistry (Figure 4A). Only 3.4\% of the
-746,989 vascular plant species in Wikidata have at least one recorded
-compound, compared with 1.1\% of fungi, 4.8\% of bacteria and 0.12\% of
-animals. These denominators count species names in Wikidata, synonyms
-included, so the shares are lower bounds. Among plants with a documented
-medicinal use the share is 37\%, and 73.0\% of compounds are recorded
-from a single organism.
+Most of the living world has no recorded chemistry yet (Figure 4A). To
+date, 3.4\% of the 746,989 vascular plant species in Wikidata have at
+least one recorded compound, compared with 1.1\% of fungi, 4.8\% of
+bacteria and 0.12\% of animals. These denominators count species names
+in Wikidata, synonyms included, so the shares are lower bounds. Among
+plants with a documented medicinal use the share is 37\%, and 73.0\% of
+compounds are recorded from a single organism.
 
-The recent literature is almost absent (Figure 4B). Of the articles
-published in this Journal in 2006, 78\% are cited in the record; of
-those published in 2016--2020, 25\%; of those published in 2023--2026,
-0.5\%, or 7 of 1,280. Articles of all journals published in 2023--2026
-have added 260 pairs. Most of the record came from the single import of
-2022, whose source databases already lagged behind the literature
-\citep{Rutz2022}, and no one has abstracted the literature into it
-systematically since. This describes the record, not the field: the
-Natural Products Atlas and COCONUT curate parts of the recent literature
-\citep{Poynton2024, Chandrasekhar2024}, and we did not measure their
-coverage.
+The recent literature is the largest opportunity (Figure 4B). Of the
+articles published in this Journal in 2006, 78\% are cited in the
+record; of those published in 2016--2020, 25\%; of those published in
+2023--2026, 0.5\%, or 7 of 1,280. Articles of all journals published in
+2023--2026 have added 260 pairs. Most of the record came from the single
+import of 2022, whose source databases already lagged behind the
+literature \citep{Rutz2022}, and the literature published since has not
+yet been abstracted into it systematically. This describes the record,
+not the field: the Natural Products Atlas and COCONUT curate parts of
+the recent literature \citep{Poynton2024, Chandrasekhar2024}, and we did
+not measure their coverage.
 
 Once an article has been abstracted, its structures can usually be found
 again by name in public databases; for the 22 compounds of the 7 recent
@@ -448,17 +470,17 @@ databases queried partly copy the record.
 
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{figures/figure4_missing.pdf}
 
-\textbf{Figure 4. Where the record is thin.} (A) Species with at least
+\textbf{Figure 4. Where the record can grow.} (A) Species with at least
 one recorded compound, among all species names of each group in Wikidata
 and among plants with a documented medicinal use. (B) Share of
 \emph{Journal of Natural Products} articles cited as a source in the
 record, by publication year; years before 2006 are omitted because older
 articles often carry the date of their online archive.
 
-\subsection{What the Record Cannot
-Tell}\label{what-the-record-cannot-tell}
+\subsection{What the Record Does Not Yet
+Tell}\label{what-the-record-does-not-yet-tell}
 
-Three limits matter at the bench.
+Two points should be kept in mind when reading the record.
 
 First, a statement says that a compound was found in an organism, not
 how. Isolation with full characterization, detection by mass
@@ -473,13 +495,6 @@ other compounds, in which it most likely served as a positive control
 from endophytes, a claim still debated. Each claim keeps its source, so
 a reader can open the article and judge, and can correct the statement.
 
-Third, publication years are unreliable for older articles. Of 22,158
-cited articles whose DOI contains the year of publication, 42\% are
-dated more than one year away from it in Wikidata, and 72\% of those
-dated 2002, the year many archives went online. We therefore report no
-trend by year of first report, and limit the coverage by year to this
-Journal from 2006.
-
 \subsection{Depositing Occurrences with the
 Article}\label{depositing-occurrences-with-the-article}
 
@@ -488,7 +503,7 @@ new structure machine-readable \citep{Linington2026}. A
 structure--organism record needs little more: the scientific name of the
 source organism and whether the compound is new, known or revised. A
 voucher or strain number, the part of the organism, and whether the
-compound was isolated or only detected would answer the first limit
+compound was isolated or only detected would address the first point
 above. Where benefit-sharing or traditional knowledge terms apply,
 authors can generalize or withhold the organism
 \citep{Nagoya2010, Carroll2020}. The Supporting Information gives such a
@@ -502,10 +517,9 @@ already present. Spreadsheets published with articles could be harvested
 in this way by anyone.
 
 The record is free, traceable to its sources and open to correction, and
-it follows names as they change. It is also incomplete, unevenly
-checked, and silent on the recent literature. Both are measurable
-because the data are open, and the second can be changed by those who
-publish the structures.
+it follows names as they change. Its gaps, in coverage, in checking and
+in the recent literature, can be measured because the data are open, and
+each can be closed by those who publish the structures.
 
 \section{Experimental Section}\label{experimental-section}
 
@@ -541,8 +555,7 @@ structures share their constitution when the first 14 characters of
 their InChIKeys agree. The share in Figure 2C is the number of organisms
 recorded with both compounds divided by the number recorded with the
 companion. For 5-fluorouracil and paclitaxel, every occurrence was
-listed with the title of its cited article. Publication years were
-compared with the two-digit year contained in older Elsevier DOIs.
+listed with the title of its cited article.
 
 \subsection{Structure Recovery
 Control}\label{structure-recovery-control}
