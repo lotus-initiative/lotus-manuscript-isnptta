@@ -229,14 +229,21 @@ def qid_of(uri: str) -> str:
 PDF_METADATA = {"CreationDate": None}
 
 
-def save_figure(fig: plt.Figure, stem: str, out_dir: pathlib.Path | None = None, dpi: int = 300) -> None:
+def save_figure(
+    fig: plt.Figure,
+    stem: str,
+    out_dir: pathlib.Path | None = None,
+    dpi: int = 300,
+    bbox_inches: str | None = "tight",
+    pad_inches: float = 0.04,
+) -> None:
     """Save figure as both vector PDF and 300 DPI PNG."""
     target_dir = out_dir or (ROOT / "figures")
     target_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = target_dir / f"{stem}.pdf"
     png_path = target_dir / f"{stem}.png"
-    fig.savefig(pdf_path, format="pdf", bbox_inches="tight", pad_inches=0.04, metadata=PDF_METADATA)
-    fig.savefig(png_path, format="png", dpi=dpi, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(pdf_path, format="pdf", bbox_inches=bbox_inches, pad_inches=pad_inches, metadata=PDF_METADATA)
+    fig.savefig(png_path, format="png", dpi=dpi, bbox_inches=bbox_inches, pad_inches=pad_inches)
     plt.close(fig)
     print(f"[fig] Wrote {pdf_path.relative_to(ROOT)} and {png_path.relative_to(ROOT)}")
 

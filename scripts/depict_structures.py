@@ -3,9 +3,9 @@
 in ACS Document 1996 publication style (`SetACS1996Mode`).
 
 Generates publication-grade SVG (for 100% native vector embedding in PDF figures)
-and high-contrast 600-DPI PNG depictions in figures/structures/, using official
-Wikidata Red (#990000) and Wikidata Green (#339966) for the structural/stereochemical
-revision of hyperelodione D (Q116482353).
+and high-contrast 600-DPI PNG depictions in figures/structures/, using Paul Tol
+Crimson (#BB5566) and Navy (#2F6DB5) for the structural/stereochemical revision of
+hyperelodione D (Q116482353).
 
 Run via uv:
     uv run python scripts/depict_structures.py
@@ -413,6 +413,7 @@ def main() -> None:
     # 3. Amarogentin (wd:Q3613679, CID 115149), carnosic acid (wd:Q412827, CID 65126), and subtortin A (wd:Q141671552, JNP 2026)
     amarogentin_smi = "C=C[C@@H]1[C@@H]2CCOC(=O)C2=CO[C@H]1O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)OC(=O)C4=C(C=C(C=C4C5=CC(=CC=C5)O)O)O"
     carnosic_smi = "CC(C)C1=C(C(=C2C(=C1)CC[C@@H]3[C@@]2(CCCC3(C)C)C(=O)O)O)O"
+    carnosol_smi = "CC(C)C1=C(C(=C2C(=C1)[C@@H]3C[C@@H]4[C@@]2(CCCC4(C)C)C(=O)O3)O)O"
     subtortin_smi = (
         r"CC(=O)O[C@@H]1CC[C@]2(C)[C@H]3CC(=O)/C(=C(\C(=O)O)[C@@H](O)"
         r"/C=C/[C@]4(C)C[C@H](O)C(=O)C(C)(C)O4)[C@]3(C)CC[C@H]2C1(C)C"
@@ -438,6 +439,19 @@ def main() -> None:
         condense_abbrevs=True,
         align_junctions=True,
     )
+    mol_carnosol_raw = Chem.MolFromSmiles(Chem.MolToSmiles(Chem.RemoveHs(Chem.MolFromSmiles(carnosol_smi)), isomericSmiles=True))
+    rdDepictor.SetPreferCoordGen(False)
+    rdDepictor.Compute2DCoords(mol_carnosol_raw)
+    rdDepictor.NormalizeDepiction(mol_carnosol_raw, canonicalize=0)
+    # Tuck the bicyclic lactone C(=O)-O bridge into the open interior pocket so no C=O bond crosses the ring C5-H bond.
+    lactone_match = mol_carnosol_raw.GetSubstructMatch(Chem.MolFromSmarts("[C;R](=[O;D1])[O;R][C;R]"))
+    if len(lactone_match) >= 3:
+        c_acyl, o_carb, o_ring = lactone_match[0], lactone_match[1], lactone_match[2]
+        c_conf = mol_carnosol_raw.GetConformer()
+        c_conf.SetAtomPosition(c_acyl, Point3D(-0.76, -0.45, 0.0))
+        c_conf.SetAtomPosition(o_carb, Point3D(-0.04, -0.34, 0.0))
+        c_conf.SetAtomPosition(o_ring, Point3D(-0.56, -1.42, 0.0))
+    mol_carnosol = rdMolDraw2D.PrepareMolForDrawing(mol_carnosol_raw, addChiralHs=True)
     mol_subtortin = prepare_np_mol(
         subtortin_smi,
         prefer_coordgen=True,
@@ -446,6 +460,7 @@ def main() -> None:
     )
     draw_mol_acs1996(mol_amarogentin, "amarogentin")
     draw_mol_acs1996(mol_carnosic, "carnosic_acid")
+    draw_mol_acs1996(mol_carnosol, "carnosol")
     draw_mol_acs1996(mol_subtortin, "subtortin_a")
 
     # 4. Figure 2 missing-link exemplars (canonical/isomeric SMILES verified on QLever)
@@ -507,11 +522,11 @@ def main() -> None:
                         and x.GetIdx() != a.GetIdx()
                     ]
                     if other_sp3_oh and c_pos[0] < xy[other_sp3_oh[0], 0]:
-                        # Left tertiary -OH (C36): point +92 deg UP-LEFT into the open 7-membered ring pocket
-                        ang_deg, scale_len = 92.0, 0.78
+                        # Left tertiary -OH (C36): +86 deg keeps label 'OH' upright and clear of C=O and left C=C
+                        ang_deg, scale_len = 86.0, 0.62
                     else:
-                        # Right tertiary -OH (C38): point -18 deg RIGHT into the open right pocket away from upper bridge
-                        ang_deg, scale_len = -18.0, 0.74
+                        # Right tertiary -OH (C38): -34 deg places 'OH' cleanly inside the lower-right ring pocket
+                        ang_deg, scale_len = -34.0, 0.62
                     rad = math.radians(ang_deg)
                     xy[a.GetIdx()] = c_pos + scale_len * mean_bl * np.array([math.cos(rad), math.sin(rad)])
             elif a.GetSymbol() == "H" and a.GetDegree() == 1:
@@ -519,26 +534,21 @@ def main() -> None:
                 v_h = xy[a.GetIdx()] - xy[nb.GetIdx()]
                 n_h = float(np.linalg.norm(v_h))
                 if n_h > 1e-6:
-                    xy[a.GetIdx()] = xy[nb.GetIdx()] + 0.80 * mean_bl * (v_h / n_h)
+                    xy[a.GetIdx()] = xy[nb.GetIdx()] + 0.78 * mean_bl * (v_h / n_h)
         _set_xy(md, xy)
 
     match_dep = set(mol_dep.GetSubstructMatch(core))
     match_norm = set(mol_norm.GetSubstructMatch(core))
-    dhp_c2 = Chem.MolFromSmarts("[C;R;X4]([C])([C])([O;R])[C;R][C;R]([O])")
-    for m, mset in ((mol_dep, match_dep), (mol_norm, match_norm)):
-        sub = m.GetSubstructMatch(dhp_c2)
-        if sub:
-            mset.discard(sub[0])
 
-    # Keep explicit Hs inside match_dep/match_norm so only the revised heavy-atom moiety is highlighted
+    # Keep explicit Hs inside match_dep/match_norm so only the continuous C5 revised moiety is highlighted
     diff_dep = [a.GetIdx() for a in mol_dep.GetAtoms() if a.GetIdx() not in match_dep and a.GetSymbol() != "H"]
     diff_norm = [a.GetIdx() for a in mol_norm.GetAtoms() if a.GetIdx() not in match_norm and a.GetSymbol() != "H"]
     bonds_dep = [b.GetIdx() for b in mol_dep.GetBonds() if b.GetBeginAtomIdx() in diff_dep and b.GetEndAtomIdx() in diff_dep]
     bonds_norm = [b.GetIdx() for b in mol_norm.GetBonds() if b.GetBeginAtomIdx() in diff_norm and b.GetEndAtomIdx() in diff_norm]
 
-    # Paul Tol colorblind-safe highlights (TOL_CRIMSON vs TOL_TEAL)
+    # Paul Tol colorblind-safe Crimson vs Navy highlights matching Figure 3B panel headers
     tol_crimson_rgba = (187 / 255.0, 85 / 255.0, 102 / 255.0, 0.26)
-    tol_teal_rgba = (68 / 255.0, 170 / 255.0, 153 / 255.0, 0.28)
+    tol_navy_rgba = (47 / 255.0, 109 / 255.0, 181 / 255.0, 0.24)
     draw_mol_acs1996(
         mol_dep,
         "hyperelodione_d_deprecated",
@@ -551,7 +561,7 @@ def main() -> None:
         "hyperelodione_d_normal",
         highlight_atoms=diff_norm,
         highlight_bonds=bonds_norm,
-        highlight_color=tol_teal_rgba,
+        highlight_color=tol_navy_rgba,
     )
 
     depict_derep_case()

@@ -5,6 +5,8 @@ locale = "en-us"
 # Legitimate project script names, SQL aliases, German Wikidata namespaces, and chemical/taxonomic terms
 summarise = "summarise"
 Summarise = "Summarise"
+Commun = "Commun"
+Comput = "Comput"
 moteado = "moteado"
 swissuniversities = "swissuniversities"
 Modul = "Modul"

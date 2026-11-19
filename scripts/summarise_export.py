@@ -475,13 +475,23 @@ def build_si_2027_example(out_path: pathlib.Path | None = None) -> pathlib.Path:
                 by_key[k] = row
 
     ordered_keys = list(article_status.keys())
-    header = ["compound_number", "name", "smiles", "organism", "status", "doi"]
+    header = ["compound_number", "name", "smiles", "organism", "status", "evidence", "doi"]
     out_rows = ["\t".join(header)]
     for idx, k in enumerate(ordered_keys, start=1):
         row = by_key[k]
         cqid = row["compound_qid"]
         out_rows.append(
-            "\t".join([str(idx), labels.get(cqid, cqid), row["isomeric_smiles"], row["taxon_name"], article_status[k], row["doi"].lower()])
+            "\t".join(
+                [
+                    str(idx),
+                    labels.get(cqid, cqid),
+                    row["isomeric_smiles"],
+                    row["taxon_name"],
+                    article_status[k],
+                    "",
+                    row["doi"].lower(),
+                ]
+            )
         )
 
     out_path.write_text("\n".join(out_rows) + "\n", encoding="utf-8")

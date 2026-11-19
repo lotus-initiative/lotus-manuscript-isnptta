@@ -72,6 +72,9 @@ PROTECTED_TITLE_TERMS = [
 
 ITALIC_TITLE_TERMS = [
     "Journal of Natural Products",
+    "Rosmarinus officinalis",
+    "Salvia officinalis",
+    "Taxomyces andreanae",
     "Swertia chirayita",
     "Hypericum elodeoides",
     "Cortinarius subtortus",
@@ -80,6 +83,52 @@ ITALIC_TITLE_TERMS = [
     "Mitragyna speciosa",
     "Heteromurus nitidus",
 ]
+
+CASSI_JOURNALS = {
+    "ACM Transactions on the Web": "ACM Trans. Web",
+    "ACS Central Science": "ACS Cent. Sci.",
+    "Agricultural and Biological Chemistry": "Agric. Biol. Chem.",
+    "Angewandte Chemie International Edition": "Angew. Chem., Int. Ed.",
+    "Bioorganic Chemistry": "Bioorg. Chem.",
+    "Briefings in Bioinformatics": "Briefings Bioinf.",
+    "Communications of the ACM": "Commun. ACM",
+    "Computing in Science & Engineering": "Comput. Sci. Eng.",
+    "Current Opinion in Biotechnology": "Curr. Opin. Biotechnol.",
+    "Current Opinion in Chemical Biology": "Curr. Opin. Chem. Biol.",
+    "Current Research in Food Science": "Curr. Res. Food Sci.",
+    "Data Science Journal": "Data Sci. J.",
+    "Frontiers in Plant Science": "Front. Plant Sci.",
+    "Journal of Agricultural and Food Chemistry": "J. Agric. Food Chem.",
+    "Journal of Chemical Information and Computer Sciences": "J. Chem. Inf. Comput. Sci.",
+    "Journal of Chemical Information and Modeling": "J. Chem. Inf. Model.",
+    "Journal of Cheminformatics": "J. Cheminf.",
+    "Journal of Medicinal Chemistry": "J. Med. Chem.",
+    "Journal of Natural Products": "J. Nat. Prod.",
+    "Journal of Web Semantics": "J. Web Semant.",
+    "Microbiology Resource Announcements": "Microbiol. Resour. Announc.",
+    "Natural Product Reports": "Nat. Prod. Rep.",
+    "Nature Biotechnology": "Nat. Biotechnol.",
+    "Nature Communications": "Nat. Commun.",
+    "Nature New Biology": "Nat. New Biol.",
+    "Nature Reviews Drug Discovery": "Nat. Rev. Drug Discovery",
+    "Nucleic Acids Research": "Nucleic Acids Res.",
+    "PLOS Computational Biology": "PLoS Comput. Biol.",
+    "Proceedings of the National Academy of Sciences": "Proc. Natl. Acad. Sci. U. S. A.",
+    "Quantitative Science Studies": "Quant. Sci. Stud.",
+    "Scientific Data": "Sci. Data",
+    "The Journal of Organic Chemistry": "J. Org. Chem.",
+    "Zeitschrift für Lebensmittel-Untersuchung und -Forschung": "Z. Lebensm.-Unters. Forsch.",
+}
+
+
+def normalize_journal_field(bib: str) -> str:
+    """Standardize BibTeX journal names to ACS CASSI abbreviations."""
+    m = re.search(r"(journal\s*=\s*\{)(.*?)(\})", bib, flags=re.S)
+    if not m:
+        return bib
+    full = " ".join(m.group(2).split())
+    abbr = CASSI_JOURNALS.get(full, full)
+    return bib[: m.start()] + m.group(1) + abbr + m.group(3) + bib[m.end() :]
 
 
 def ascii_alnum(text: str) -> str:
@@ -149,6 +198,7 @@ def main() -> None:
             for greek, tex in GREEK_MAP.items():
                 bib = bib.replace(greek, tex)
             bib = format_title_field(bib)
+            bib = normalize_journal_field(bib)
             entries.append(bib)
             key_rows.append(f"{doi}\t{new_key}")
 

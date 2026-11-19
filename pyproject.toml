@@ -1,7 +1,7 @@
 [project]
 name = "lotus-manuscript-isnptta"
 version = "0.1.0"
-description = "Reproducible data acquisition, DuckDB summarization, chemical depiction, and metric computation for 'Nature's Living Pharmacopeia'"
+description = "Reproducible data acquisition, DuckDB summarization, chemical depiction, and metric computation for 'Names Change, Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata'"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
 license = { text = "CC0-1.0" }

@@ -1,48 +1,101 @@
 #!/usr/bin/env python3
-"""Table of contents graphic (8.25 cm x 4.45 cm): the tree of life and one linked statement in the colors of the LOTUS logo."""
+"""Table of contents graphic (3.25 in x 1.75 in): carnosol linked to shifting rosemary names and provenance."""
 
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-from palette import ROOT, apply_style, save_figure
-from showcase import draw_tree
+from palette import (
+    INK,
+    ROOT,
+    SLATE_BODY,
+    SLATE_RING,
+    SLATE_SUB,
+    TINT_BLUE,
+    TINT_GREEN,
+    TINT_RED,
+    TOL_CRIMSON,
+    TOL_NAVY,
+    TOL_TEAL,
+    apply_style,
+    draw_rdkit_svg_on_axes,
+    save_figure,
+)
 from svg_logo import draw_svg
 
-# Colors of the LOTUS logo petals (left red, center green, right blue) and its grey wordmark.
-LOGO_RED, LOGO_GREEN, LOGO_BLUE, LOGO_GREY = "#990000", "#339966", "#006699", "#484848"
-NODES = (("compound", LOGO_RED, (14, 74)), ("article", LOGO_BLUE, (86, 74)), ("organism", LOGO_GREEN, (50, 27)))
+
+def _card(ax: plt.Axes, x0: float, y0: float, w: float, h: float, fc: str, ec: str, lw: float = 0.85) -> None:
+    ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.0,rounding_size=2.6", fc=fc, ec=ec, lw=lw, zorder=2))
 
 
 def build_toc() -> None:
+    """Build an original 3.25 x 1.75 in (975 x 525 px at 300 DPI) ACS JNP TOC graphic."""
     apply_style()
-    fig = plt.figure(figsize=(8.25 / 2.54, 4.45 / 2.54))
-    ax_tree = fig.add_axes((0.0, 0.0, 0.5, 1.0), projection="polar")
-    ax_tree.set_rlim(0, 1.36)
-    draw_tree(ax_tree, scale=0.45, labels=False)
-
-    ax = fig.add_axes((0.52, 0.0, 0.48, 1.0))
+    fig = plt.figure(figsize=(3.25, 1.75))
+    ax = fig.add_axes((0.0, 0.0, 1.0, 1.0))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
-    # The LOTUS logo sits at the center of the statement it links: compound, organism, article.
-    cx, cy = (sum(node[2][0] for node in NODES) / 3, sum(node[2][1] for node in NODES) / 3)
-    fx, fy = 0.52 + 0.48 * cx / 100, cy / 100
-    logo = fig.add_axes((fx - 0.075, fy - 0.12, 0.15, 0.24))
-    draw_svg(logo, ROOT / "toc" / "lotus_logo.svg")
-    for (_, _c1, (x, y)), (_, _c2, (x2, y2)) in ((NODES[0], NODES[1]), (NODES[0], NODES[2]), (NODES[1], NODES[2])):
-        ax.add_patch(FancyArrowPatch((x, y), (x2, y2), arrowstyle="-", color=LOGO_GREY, lw=0.9, shrinkA=9, shrinkB=9))
-    for label, col, (x, y) in NODES:
-        ax.scatter([x], [y], s=150, color=col, zorder=3)
-        ax.text(x, y - 12 if y < 30 else y + 11, label, fontsize=6.0, color=col, ha="center", va="center", fontweight="bold")
+
+    # Left card: carnosol chemical structure + entity label
+    _card(ax, 2.5, 7.0, 35.5, 86.0, TINT_RED, TOL_CRIMSON)
+    ax_mol = fig.add_axes((0.04, 0.25, 0.325, 0.63))
+    draw_rdkit_svg_on_axes(ax_mol, ROOT / "figures" / "structures" / "carnosol.svg")
+    ax.text(20.25, 19.5, "carnosol", ha="center", va="center", fontsize=6.8, fontweight="bold", color=TOL_CRIMSON, zorder=4)
+    ax.text(20.25, 11.5, "Q16634054 · InChIKey", ha="center", va="center", fontsize=6.0, color=SLATE_BODY, zorder=4)
+
+    # Center vertex: LOTUS petal emblem linking structure, taxonomy, and article provenance
+    ax_logo = fig.add_axes((0.398, 0.36, 0.135, 0.25))
+    draw_svg(ax_logo, ROOT / "toc" / "lotus_logo.svg")
+
+    # Directed semantic links routed cleanly above and below the emblem
+    ax.add_patch(FancyArrowPatch((38.2, 66.0), (54.8, 74.5), arrowstyle="-|>", mutation_scale=7.5, lw=0.9, color=TOL_TEAL, zorder=3))
+    ax.text(46.5, 74.0, "found in\ntaxon", ha="center", va="bottom", fontsize=6.0, color=TOL_TEAL, fontweight="bold", linespacing=0.95)
+
+    ax.add_patch(FancyArrowPatch((38.2, 33.0), (54.8, 24.5), arrowstyle="-|>", mutation_scale=7.5, lw=0.9, color=TOL_NAVY, zorder=3))
+    ax.text(46.5, 25.0, "stated in", ha="center", va="top", fontsize=6.0, color=TOL_NAVY, fontweight="bold")
+
+    # Right-top card: taxonomic name change where link remains invariant
+    _card(ax, 55.2, 54.0, 42.3, 39.0, TINT_GREEN, TOL_TEAL)
+    ax.text(76.35, 84.5, "Rosmarinus officinalis", ha="center", va="center", fontsize=6.3, style="italic", color=SLATE_SUB, zorder=4)
+    ax.text(76.35, 73.5, "↔  replaced synonym", ha="center", va="center", fontsize=6.0, color=SLATE_BODY, zorder=4)
+    ax.text(
+        76.35,
+        62.0,
+        "Salvia rosmarinus",
+        ha="center",
+        va="center",
+        fontsize=6.9,
+        fontweight="bold",
+        style="italic",
+        color=TOL_TEAL,
+        zorder=4,
+    )
+
+    # Right-bottom card: primary article provenance + CC0 open data
+    _card(ax, 55.2, 7.0, 42.3, 38.0, TINT_BLUE, TOL_NAVY)
+    ax.text(76.35, 36.0, "Article DOI", ha="center", va="center", fontsize=6.8, fontweight="bold", color=TOL_NAVY, zorder=4)
+    ax.text(76.35, 25.0, "referenced occurrence", ha="center", va="center", fontsize=6.1, color=SLATE_BODY, zorder=4)
+    ax.text(
+        76.35,
+        14.0,
+        "Wikidata · CC0",
+        ha="center",
+        va="center",
+        fontsize=6.1,
+        color=INK,
+        bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": SLATE_RING, "lw": 0.55},
+        zorder=4,
+    )
+
     renderer = fig.canvas.get_renderer()
     for txt in ax.texts:
         box = txt.get_window_extent(renderer)
         assert fig.bbox.x0 <= box.x0 and box.x1 <= fig.bbox.x1 and fig.bbox.y0 <= box.y0 and box.y1 <= fig.bbox.y1, (
             f"TOC text {txt.get_text()!r} must stay inside the graphic"
         )
-    save_figure(fig, "toc", out_dir=ROOT / "toc")
+    save_figure(fig, "toc", out_dir=ROOT / "toc", dpi=300, bbox_inches=None, pad_inches=0.0)
 
 
 if __name__ == "__main__":

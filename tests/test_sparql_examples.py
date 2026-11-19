@@ -43,18 +43,36 @@ def test_gallery_timing_all_qlever_and_nonzero():
 
 
 def test_figures_exist():
-    for stem in ("figure1_tree", "figure2_statement", "figure3_living", "figure4_missing", "figureS1_recovery", "figureS2_errors"):
+    from PIL import Image
+
+    for stem in (
+        "figure1_tree",
+        "figure2_statement",
+        "figure3_living",
+        "figure4_missing",
+        "figureS1_provenance",
+        "figureS2_recovery",
+        "figureS3_recovery_control",
+    ):
         assert (FIGURES_DIR / f"{stem}.pdf").is_file(), stem
         assert (FIGURES_DIR / f"{stem}.png").is_file(), stem
+
+    toc_pdf = ROOT / "toc" / "toc.pdf"
+    toc_png = ROOT / "toc" / "toc.png"
+    assert toc_pdf.is_file()
+    assert toc_png.is_file()
+    with Image.open(toc_png) as img:
+        w, h = img.size
+    assert w <= 975 and h <= 525, f"TOC PNG {w}x{h} exceeds 3.25x1.75 in (975x525 px at 300 DPI)"
 
 
 def test_template_adds_organism_and_status():
     import json
 
     header = (ROOT / "si" / "structure_organism_template.tsv").read_text(encoding="utf-8").splitlines()[0].split("\t")
-    assert header[:5] == ["compound_number", "name", "smiles", "organism", "status"]
+    assert header[:6] == ["compound_number", "name", "smiles", "organism", "status", "evidence"]
     example = (ROOT / "si" / "jnp_example_2027_submission.tsv").read_text(encoding="utf-8").splitlines()[0].split("\t")
-    assert {"organism", "status"} <= set(example)
+    assert {"organism", "status", "evidence"} <= set(example)
 
     numbers = json.loads((ROOT / "data" / "processed" / "numbers.json").read_text(encoding="utf-8"))
     assert numbers["n"]["npc_total"] == numbers["n"]["compounds"]

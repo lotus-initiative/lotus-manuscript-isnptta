@@ -26,9 +26,9 @@ from palette import (
 KINGDOM_LABELS = {
     "Plantae": "Plants",
     "Fungi": "Fungi",
-    "Bacteria & Archaea": "Bacteria",
+    "Bacteria & Archaea": "Bacteria &\nArchaea",
     "Animalia": "Animals",
-    "Algae & Protists": "Algae",
+    "Algae & Protists": "Algae &\nProtists",
 }
 SHORT = {
     "Shikimates and Phenylpropanoids": "Shikimates & phenylpropanoids",
@@ -126,6 +126,7 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
 
     if labels:
         t_arc = np.linspace(theta[0] - dt / 2, theta[-1] + dt / 2, 400)
+        halo = {"boxstyle": "round,pad=0.12", "fc": "white", "ec": "none", "alpha": 0.9}
         for ref in (1000, 2500, CAP, 20000):
             rr = ring(ref)
             ax.plot(
@@ -134,12 +135,12 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
                 color=SLATE_SUB if ref == CAP else SLATE_RING,
                 lw=0.45 if ref == CAP else 0.3,
                 ls=(0, (1, 2)),
-                zorder=5,
+                zorder=1,
             )
-            ax.text(0.0, rr, f"{ref:,}", ha="center", va="center", fontsize=3.9, color=SLATE_SUB)
+            ax.text(0.0, rr, f"{ref:,}", ha="center", va="center", fontsize=5.0, color=SLATE_SUB, zorder=6, bbox=halo)
         for share in (0.5, 1.0):
             rr = r_bar0 + (r_bar1 - r_bar0) * share
-            ax.text(0.0, rr, f"{int(share * 100)}%", ha="center", va="center", fontsize=3.6, color=SLATE_SUB)
+            ax.text(0.0, rr, f"{int(share * 100)}%", ha="center", va="center", fontsize=4.6, color=SLATE_SUB, zorder=6, bbox=halo)
         clade_tot = {r["clade_id"]: sum(c[3] for c in bins.get(r["clade_id"], [])) for r in rows}
         for i, r in enumerate(rows):
             deg = np.degrees(theta[i]) % 360
@@ -151,8 +152,9 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
                 rotation_mode="anchor",
                 ha="left" if deg <= 180 else "right",
                 va="center",
-                fontsize=4.1,
+                fontsize=6.0,
                 color=SLATE_BODY,
+                zorder=6,
             )
         for kg, th_k in king_theta:
             n_sp = sum(int(r["n_taxa"]) for r in rows if r["kingdom_group"] == kg)
@@ -162,7 +164,7 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
                 f"{KINGDOM_LABELS[kg]}\n{fmt(n_sp)} taxa",
                 ha="center",
                 va="center",
-                fontsize=5.2,
+                fontsize=5.6,
                 fontweight="bold",
                 color=KINGDOM_COLORS[kg],
                 linespacing=1.05,
@@ -176,9 +178,19 @@ def build_figure1() -> None:
     apply_style()
     fig = plt.figure(figsize=(17.8 / 2.54, 21.0 / 2.54))
     ax = fig.add_axes((0.0, 0.25, 1.0, 0.75), projection="polar")
-    ax.set_rlim(0, 1.6)
+    ax.set_rlim(0, 1.68)
     draw_tree(ax)
-    ax.text(0, 0, f"{fmt(n['pairs'])}\nstructure–organism\npairs", ha="center", va="center", fontsize=5.4, color=INK, linespacing=1.1)
+    ax.text(
+        0,
+        0,
+        f"{fmt(n['tree_pairs'])} pairs\n({n['tree_pairs_pct']}% of {fmt(n['pairs'])})\nin {n['tree_clades']} clades",
+        ha="center",
+        va="center",
+        fontsize=5.2,
+        color=INK,
+        linespacing=1.12,
+        zorder=6,
+    )
 
     leg = fig.add_axes((0.04, 0.0, 0.92, 0.245))
     leg.set_xlim(0, 100)
@@ -191,25 +203,25 @@ def build_figure1() -> None:
     uncl = groups.pop("Unclassified", [])
     for k, (pw, items) in enumerate(groups.items()):
         x, y = 25.0 * (k % 4), 96 - 44 * (k // 4)
-        leg.text(x, y, _short(pw), fontsize=5.4, fontweight="bold", color=INK, va="top")
+        leg.text(x, y, _short(pw), fontsize=5.8, fontweight="bold", color=INK, va="top")
         for j, it in enumerate(items[:5]):
             yy = y - 8.5 - j * 6.6
             leg.add_patch(Rectangle((x, yy - 2.2), 2.4, 4.4, color=microshade_hex(it["palette_key"], int(it["shade_idx"])), lw=0))
-            leg.text(x + 3.4, yy, _short(it["bin_label"]), fontsize=4.9, color=SLATE_BODY, va="center")
+            leg.text(x + 3.4, yy, _short(it["bin_label"]), fontsize=5.4, color=SLATE_BODY, va="center")
     x0, y0 = 75.0, 52.0
     if uncl:
         leg.add_patch(Rectangle((x0, y0 - 2.2), 2.4, 4.4, color=microshade_hex(uncl[0]["palette_key"], int(uncl[0]["shade_idx"])), lw=0))
-        leg.text(x0 + 3.4, y0, "Unclassified", fontsize=4.9, color=SLATE_BODY, va="center")
+        leg.text(x0 + 3.4, y0, "Unclassified", fontsize=5.4, color=SLATE_BODY, va="center")
     y0 -= 9.0
-    leg.text(x0, y0, "Rings", fontsize=5.4, fontweight="bold", color=INK, va="top")
-    leg.text(x0, y0 - 10.0, f"outer: compounds per class,\n1/{SQUEEZE} scale beyond {CAP:,}", fontsize=4.9, color=SLATE_BODY, va="center")
-    leg.add_patch(Rectangle((x0, y0 - 21.2), 2.4, 4.4, color=KINGDOM_COLORS["Plantae"], alpha=0.9, lw=0))
-    leg.text(x0 + 3.4, y0 - 19.0, "inner: share found in no other clade", fontsize=4.9, color=SLATE_BODY, va="center")
-    leg.text(x0, y0 - 27.0, "Dots: taxa with recorded compounds", fontsize=4.9, color=SLATE_BODY, va="center")
+    leg.text(x0, y0, "Rings", fontsize=5.8, fontweight="bold", color=INK, va="top")
+    leg.text(x0, y0 - 10.0, f"outer: compounds per class,\n1/{SQUEEZE} scale beyond {CAP:,}", fontsize=5.4, color=SLATE_BODY, va="center")
+    leg.add_patch(Rectangle((x0, y0 - 21.2), 2.4, 4.4, color=SLATE_SUB, alpha=0.85, lw=0))
+    leg.text(x0 + 3.4, y0 - 19.0, "inner: share found in no other clade", fontsize=5.4, color=SLATE_BODY, va="center")
+    leg.text(x0, y0 - 27.0, "Dots: taxa with recorded compounds", fontsize=5.4, color=SLATE_BODY, va="center")
     for j, k in enumerate((10, 100, 1000)):
         xx = x0 + 1.2 + j * 7.5
         leg.scatter([xx], [y0 - 34.0], s=2 + 6 * np.log10(k), color=SLATE_SUB, edgecolor="white", lw=0.25)
-        leg.text(xx + 1.4, y0 - 34.0, f"{k:,}", fontsize=4.5, color=SLATE_SUB, va="center")
+        leg.text(xx + 1.4, y0 - 34.0, f"{k:,}", fontsize=5.0, color=SLATE_SUB, va="center")
     save_figure(fig, "figure1_tree")
 
 

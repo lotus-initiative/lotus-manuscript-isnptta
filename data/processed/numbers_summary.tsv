@@ -163,10 +163,12 @@ n	rec_union_e	8
 n	rec_union_p_pct	54.5
 n	rec_union_e_pct	36.4
 n	si_rows	12
+n	si_articles	6
 n	curate_rows	12
 n	curate_complete	12
 n	curate_minutes	3
 n	curate_date	2026-11-14
+n	curate_date_long	November 14, 2026
 n	si_stereo_incomplete	6
 n	catalogue_total	85
 n	catalogue_np	35
@@ -238,11 +240,18 @@ n	st_achiral	20,008
 n	st_chiral	207,329
 n	st_full	148,338
 n	st_full_pct	71.5
+n	st_partial	24,505
+n	st_partial_pct	11.8
 n	st_incomplete	58,991
 n	st_incomplete_pct	28.5
 n	st_none	34,486
 n	st_none_pct	16.6
-n	st_partial	24,505
+n	st_empty_smiles	24
+n	st_invalid_smiles	3
+n	st_multi_ik_qids	77
+n	st_extra_ik_slots	79
+n	st_multi_qid_iks	16
+n	st_extra_qid_slots	17
 n	plant_clades	56
 n	plant_clades_terp_lead	29
 n	animal_top1	Porifera
@@ -252,6 +261,9 @@ n	uniq_top_pct	93
 n	uniq_low	["Polygonaceae", "Anacardiaceae", "Poaceae"]
 n	uniq_low_pct	39
 n	ott_date	2026-11-15
+n	ott_date_long	November 15, 2026
+n	prov_start_long	October 29, 2026
+n	prov_end_long	November 15, 2026
 n	mag_species	33
 n	mag_genera	11
 n	mag_compounds_linked	864
@@ -261,6 +273,8 @@ n	carnosol_genera	9
 n	carnosol_spec	["12-O-Methylcarnosic acid", "7-O-Methylrosmanol", "rosmanol"]
 n	carnosol_spec_shared	[8, 12, 16]
 n	carnosol_spec_total	[9, 14, 19]
+n	carnosol_carene_shared	10
+n	carnosol_carene_total	289
 n	carnosol_pinene_shared	10
 n	carnosol_pinene_total	1020
 n	mag_multi_genera	6
@@ -288,20 +302,29 @@ n	v_rdkit	2026.9.1
 n	v_duckdb	2.0.0
 n	v_matplotlib	3.11.2
 n	v_lotus_commit	d429a36
+n	v_python	3.13
+n	chembl_version	37
+n	chembl_release_long	May 1, 2026
 n	smp_n	200
+n	smp_distinct_qids	192
 n	smp_opsin_n	200
+n	smp_opsin_err	0
 n	smp_opsin_e	57
 n	smp_opsin_p	58
 n	smp_cir_n	112
+n	smp_cir_err	88
 n	smp_cir_e	94
 n	smp_cir_p	109
 n	smp_chembl_n	197
+n	smp_chembl_err	3
 n	smp_chembl_e	103
 n	smp_chembl_p	118
 n	smp_pubchem_n	200
+n	smp_pubchem_err	0
 n	smp_pubchem_e	127
 n	smp_pubchem_p	131
 n	smp_decimer_n	89
+n	smp_decimer_err	111
 n	smp_decimer_e	26
 n	smp_decimer_p	29
 n	smp_any_e	184
@@ -311,10 +334,15 @@ n	smp_any_p	189
 n	smp_any_p_pct	94
 n	smp_any_p_ci	90–97
 n	smp_opsin_e_pct	28
+n	smp_opsin_e_all_pct	28.5
 n	smp_cir_e_pct	84
+n	smp_cir_e_all_pct	47.0
 n	smp_chembl_e_pct	52
+n	smp_chembl_e_all_pct	51.5
 n	smp_pubchem_e_pct	64
+n	smp_pubchem_e_all_pct	63.5
 n	smp_decimer_e_pct	29
+n	smp_decimer_e_all_pct	13.0
 n	smp_new_n	109
 n	smp_new_any_e_pct	89
 n	smp_new_any_e_ci	82–94

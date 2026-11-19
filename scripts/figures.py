@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Figures 2 to 4 of the manuscript and Figure S1 of the Supporting Information."""
+"""Figures 2 to 4 of the manuscript and Figures S1 to S3 of the Supporting Information."""
 
 from __future__ import annotations
 
+import re
 import textwrap
 from collections import defaultdict
 
@@ -23,6 +24,9 @@ from palette import (
     SLATE_GRID,
     SLATE_RING,
     SLATE_SUB,
+    TOL_AMBER,
+    TOL_CRIMSON,
+    TOL_NAVY,
     apply_style,
     draw_rdkit_svg_on_axes,
     read_tsv,
@@ -35,7 +39,7 @@ GOOD = "#2F6DB5"  # recorded / correct / full
 WARN = "#E0A030"  # partial / needs checking
 BAD = "#C0504D"  # error / missing
 NONE = "#D5DAE1"  # absent
-STEREO_COLORS = {"full": "#339966", "partial": "#006699", "none": "#990000"}  # Wikidata colors
+STEREO_COLORS = {"full": TOL_NAVY, "partial": TOL_AMBER, "none": TOL_CRIMSON}  # Paul Tol CVD-safe triad
 STEREO_WORDS = {"full": "stereo defined", "partial": "stereo partly defined", "none": "stereo undefined"}
 
 
@@ -169,16 +173,16 @@ def build_figure2() -> None:
     ax.axis("off")
     panel(ax, "A", "One statement and its links", y=1.0)
 
-    _node(ax, 20, 46, 26, 10, "carnosol", "XUSYGBPHQBWGAD-PJSUUKDQSA-N", "compound")
-    _node(ax, 66, 46, 26, 10, "Rosmarinus officinalis", "former name", "taxon")
-    _node(ax, 66, 14, 26, 10, "Salvia rosmarinus", "current name", "taxon")
-    _node(ax, 20, 14, 26, 10, "Rosmadial, from Rosemary", "article, 1983, with DOI", "article", fs=5.6)
-    _edge(ax, (33.5, 46), (52.5, 46), "found in taxon", dy=1.4)
-    ax.text(43.0, 42.6, "rank: normal", fontsize=4.5, color=SLATE_SUB, ha="center", va="top")
-    _edge(ax, (66, 19.5), (66, 40.5), "replaced synonym", lpos=0.5, dy=-0.8)
-    _edge(ax, (43, 39.5), (26, 19.5), "stated in", lpos=0.45, dy=0.5)
-    ax.add_patch(plt.Circle((43, 46), 0.9, color=SLATE_SUB, zorder=5))
-    for x, y, lab in ((7, 61, "PubChem CID 442009"), (22, 63.5, "isomeric SMILES"), (34, 61, "formula, mass")):
+    _node(ax, 18, 46, 25, 10, "carnosol", "XUSYGBPHQBWGAD-PJSUUKDQSA-N", "compound")
+    _node(ax, 67, 46, 25, 10, "Rosmarinus officinalis", "former name", "taxon")
+    _node(ax, 67, 14, 25, 10, "Salvia rosmarinus", "current name", "taxon")
+    _node(ax, 18, 14, 25, 10, "Rosmadial, from Rosemary", "article, 1983, with DOI", "article", fs=5.6)
+    _edge(ax, (31.0, 46), (54.0, 46), "found in taxon", dy=1.4)
+    ax.text(46.2, 43.4, "rank: normal", fontsize=4.5, color=SLATE_SUB, ha="center", va="top")
+    _edge(ax, (67, 19.5), (67, 40.5), "replaced synonym", lpos=0.5, dy=-0.8)
+    _edge(ax, (42.5, 45.1), (24.5, 19.5), "stated in", lpos=0.45, dy=0.5)
+    ax.add_patch(plt.Circle((42.5, 46), 0.9, color=SLATE_SUB, zorder=5))
+    for x, y, lab in ((6, 61, "PubChem CID 442009"), (20, 63.5, "isomeric SMILES"), (33, 61, "formula, mass")):
         ax.text(
             x,
             y,
@@ -189,8 +193,8 @@ def build_figure2() -> None:
             color=NODE["id"],
             bbox={"boxstyle": "round,pad=0.25", "fc": "#F4F5F7", "ec": "none"},
         )
-        ax.plot([x, 20], [y - 1.5, 51.5], color=SLATE_RING, lw=0.5)
-    for x, y, lab in ((56, 61, "GBIF 2926634"), (69, 63.5, "Open Tree of Life 778824"), (82, 61, "parent taxon")):
+        ax.plot([x, 18], [y - 1.5, 51.5], color=SLATE_RING, lw=0.5)
+    for x, y, lab in ((57, 61, "GBIF 2926634"), (70, 63.5, "Open Tree of Life 778824"), (83, 61, "parent taxon")):
         ax.text(
             x,
             y,
@@ -201,7 +205,7 @@ def build_figure2() -> None:
             color=NODE["id"],
             bbox={"boxstyle": "round,pad=0.25", "fc": "#F4F5F7", "ec": "none"},
         )
-        ax.plot([x, 66], [y - 1.5, 51.5], color=SLATE_RING, lw=0.5)
+        ax.plot([x, 67], [y - 1.5, 51.5], color=SLATE_RING, lw=0.5)
 
     # B, C: following the links of the statement: carnosol's organisms and their other compounds.
     nb = read_tsv("data/raw/24_carnosol_neighborhood.tsv")
@@ -217,7 +221,9 @@ def build_figure2() -> None:
     yy = np.arange(len(genera))[::-1]
     axC1.barh(yy, [c for _, c in genera], height=0.65, color=NODE["taxon"])
     axC1.set_yticks(yy)
-    axC1.set_yticklabels([g for g, _ in genera], fontsize=5.2, style="italic")
+    axC1.set_yticklabels(
+        [r"$\mathit{Rosmarinus}$ (former)" if g_ == "Rosmarinus" else rf"$\mathit{{{g_}}}$" for g_, _ in genera], fontsize=5.2
+    )
     axC1.set_xlabel("Organisms with carnosol", fontsize=5.6)
     axC1.xaxis.set_major_locator(MaxNLocator(integer=True))
     clean(axC1)
@@ -227,6 +233,16 @@ def build_figure2() -> None:
         ((c / comp_org[ik], c, comp_org[ik], lab, ik) for lab, ik, c in comps_all if c >= 8 and comp_org.get(ik)),
         reverse=True,
     )[:8]
+    companion_labels = {
+        "12-O-Methylcarnosic acid": r"12-$\mathit{O}$-methylcarnosic acid",
+        "7-O-Methylrosmanol": r"7-$\mathit{O}$-methylrosmanol",
+        "rosmanol": "rosmanol",
+        "Isorosmanol": "isorosmanol",
+        "carnosic acid": "carnosic acid",
+        "(±)-3-carene": "(±)-3-carene",
+        "(+)-γ-cadinene": "(+)-γ-cadinene",
+        "(3Z)-β-ocimene": r"(3$\mathit{Z}$)-β-ocimene",
+    }
     axC2 = fig.add_axes((0.78, 0.13, 0.14, 0.3))
     yy = np.arange(len(spec))[::-1]
     cols = [NODE["compound"] if "Diterpen" in npc.get(ik, "") else "#C9A3A3" for *_, ik in spec]
@@ -234,7 +250,7 @@ def build_figure2() -> None:
     for yi, (_, c, tot, _, _) in zip(yy, spec, strict=True):
         axC2.text(101, yi, f"{c}/{tot}", fontsize=4.8, va="center", color=SLATE_SUB)
     axC2.set_yticks(yy)
-    axC2.set_yticklabels([lab for _, _, _, lab, _ in spec], fontsize=5.0)
+    axC2.set_yticklabels([companion_labels.get(lab, lab) for _, _, _, lab, _ in spec], fontsize=5.0)
     axC2.set_xlim(0, 100)
     axC2.set_xlabel("Organisms with this compound\nthat also contain carnosol (%)", fontsize=5.6)
     clean(axC2)
@@ -401,7 +417,7 @@ def build_figure3() -> None:
     for key, word in (("full", "fully defined"), ("partial", "partly defined"), ("none", "undefined")):
         share = 100 * st[key] / chiral
         axC.bar([0], [share], bottom=bottom, width=0.55, color=STEREO_COLORS[key])
-        axC.text(0.36, bottom + share / 2, f"{word}\n{share:.0f}% ({fmt(st[key])})", va="center", ha="left", fontsize=5.4, color=INK)
+        axC.text(0.36, bottom + share / 2, f"{word}\n{share:.1f}% ({fmt(st[key])})", va="center", ha="left", fontsize=5.4, color=INK)
         bottom += share
     axC.set_xlim(-0.4, 1.8)
     axC.set_ylim(0, 100)
@@ -415,9 +431,9 @@ def build_figure3() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Figure 3: a commons that changes.
+# Figure S1: curator flags and the 5-fluorouracil records.
 # ---------------------------------------------------------------------------
-def build_figure_s2() -> None:
+def build_figure_s1() -> None:
     apply_style()
     fig = plt.figure(figsize=(17.8 / 2.54, 12.5 / 2.54))
     gs = gridspec.GridSpec(1, 2, figure=fig, left=0.2, right=0.95, bottom=0.1, top=0.53, wspace=0.62)
@@ -432,7 +448,7 @@ def build_figure_s2() -> None:
     structure(fig, (pos.x0, pos.y0 + pos.height * 0.45, pos.width * 0.09, pos.height * 0.45), "fluorouracil")
     axA.text(11, 92, f"{n['fu_distinct_taxa']} organisms linked to 5-fluorouracil", fontsize=6.2, fontweight="bold", va="top", color=INK)
     axA.text(11, 76, "1 reported source:", fontsize=5.8, va="top", color=GOOD, fontweight="bold")
-    axA.text(11, 64, "Phakellia fusca (sponge)", fontsize=5.8, va="top", style="italic", color=GOOD)
+    axA.text(11, 64, r"$\mathit{Phakellia\ fusca}$ (sponge)", fontsize=5.8, va="top", color=GOOD)
     axA.text(
         38,
         92,
@@ -518,7 +534,7 @@ def build_figure_s2() -> None:
     panel(axC, "C", "One structure, several kingdoms", x=-0.36, y=1.04)
     axC.text(1.0, 1.005, "organisms", transform=axC.transAxes, ha="left", va="bottom", fontsize=5.0, color=SLATE_SUB)
 
-    save_figure(fig, "figureS2_errors")
+    save_figure(fig, "figureS1_provenance")
 
 
 # ---------------------------------------------------------------------------
@@ -578,9 +594,9 @@ def build_figure4() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Figure S1: per-compound recovery matrix
+# Figure S2: per-compound recovery matrix
 # ---------------------------------------------------------------------------
-def build_figure_s1() -> None:
+def build_figure_s2() -> None:
     apply_style()
     rows = read_tsv("data/raw/structure_recovery_benchmark.tsv")
     arms = [("opsin", "OPSIN"), ("cir", "NCI\nresolver"), ("chembl", "ChEMBL"), ("pubchem", "PubChem"), ("decimer", "DECIMER")]
@@ -591,7 +607,7 @@ def build_figure_s1() -> None:
     ax.set_xticklabels([lbl for _, lbl in arms], fontsize=6)
     ax.xaxis.tick_top()
     ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r["name"] for r in rows], fontsize=6)
+    ax.set_yticklabels([re.sub(r"\bO-", r"$\\mathit{O}$-", r["name"]) for r in rows], fontsize=6)
     ax.set_xticks(np.arange(-0.5, len(arms)), minor=True)
     ax.set_yticks(np.arange(-0.5, len(rows)), minor=True)
     ax.grid(which="minor", color="white", lw=1.0)
@@ -611,7 +627,7 @@ def build_figure_s1() -> None:
         frameon=False,
         handlelength=0.9,
     )
-    save_figure(fig, "figureS1_recovery")
+    save_figure(fig, "figureS2_recovery")
 
 
 # ---------------------------------------------------------------------------
@@ -648,10 +664,10 @@ def build_figure_s3() -> None:
             v, nn = share(rows, key)
             dy = 0.14 if k_ == 0 else -0.14
             axD.scatter([v], [yi + dy], s=18, marker=mk, facecolor=face, edgecolor=col, lw=0.9, zorder=3, label=lab if yi == 0 else None)
-            axD.text(v + 2.2, yi + dy, f"n={nn}", fontsize=4.3, va="center", color=col)
+            axD.text(v + 2.4, yi + dy, f"n={nn}", fontsize=5.8, va="center", color=col)
     axD.set_yticks(yy)
     axD.set_yticklabels([lbl for _, lbl in tools], fontsize=5.6)
-    axD.set_xlim(0, 108)
+    axD.set_xlim(-4, 112)
     axD.set_ylim(-0.6, len(tools) - 0.4)
     axD.set_xlabel("Full structures recovered (%)", fontsize=6)
     axD.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, fontsize=5.0, frameon=False, handletextpad=0.3)

@@ -40,7 +40,7 @@ Everything runs through `./mk` from the repository root.
 | `./mk check` | Vale, LanguageTool, typos, citation, sentence-length, abstract-length, identifier and inline-metric checks | no |
 | `./mk test` | ruff lint and format check, then pytest | no |
 | `./mk numbers` | Recompute `data/processed/numbers.json` from the TSVs in `data/` | no |
-| `./mk figs` | Recompute numbers, redraw structures, Figures 1 to 4, Figure S1 and the TOC graphic | no |
+| `./mk figs` | Recompute numbers, redraw structures, Figures 1 to 4, Figures S1 to S3 and the TOC graphic | no |
 | `./mk pdf` | Render `manuscript.pdf` and `si/supporting_information.pdf` | no |
 | `./mk summarise` | Rerun the DuckDB summaries on `data/raw/lotus-export/frozen.csv` and rebuild `si/jnp_example_2027_submission.tsv` | no |
 | `./mk structures` | Redraw the RDKit structure depictions only | no |
@@ -65,7 +65,7 @@ Generated files are committed so that collaborators and the editor can read the 
 | A reference without a DOI | `bib/manual.bib` | `bib/references.bib` | `./mk bib && ./mk pdf` |
 | Figure 1 | `scripts/showcase.py`, `data/processed/tree_*.tsv` | `figures/figure1_tree.*` | `./mk figs && ./mk pdf` |
 | Figures 2 to 4 | `scripts/figures.py` | `figures/figure2_statement.*`, `figures/figure3_living.*`, `figures/figure4_missing.*` | `./mk figs && ./mk pdf` |
-| Figures S1 to S3 | `scripts/figures.py` | `figures/figureS1_recovery.*`, `figures/figureS2_errors.*`, `figures/figureS3_recovery_control.*` | `./mk figs && ./mk pdf` |
+| Figures S1 to S3 | `scripts/figures.py` | `figures/figureS1_provenance.*`, `figures/figureS2_recovery.*`, `figures/figureS3_recovery_control.*` | `./mk figs && ./mk pdf` |
 | Audits (stereo, dereplication case, leakage, titles, carnosol companion classes) | `scripts/audit_export.py` | `data/processed/audit_*.tsv`, `data/processed/npclassifier_compound_classes.tsv` | `./mk summarise`, then `./mk` |
 | Open Tree of Life subtree for Figure 3A | `scripts/fetch_ott_tree.py` | `data/raw/ott_magnoliaceae.nwk`, `data/raw/ott_magnoliaceae_ids.tsv` | network; run by hand |
 | Structure recovery sample (one compound per JNP article) | `scripts/recovery_sample.py`, `scripts/benchmark_structure_recovery.py --sample` | `data/raw/recovery_sample.tsv`, `data/raw/structure_recovery_sample_*.tsv` | network; run by hand |
@@ -140,8 +140,8 @@ Figure colors are defined once in `scripts/palette.py`.
 - **Recovery sample.** `scripts/recovery_sample.py` and `benchmark_structure_recovery.py --sample` query Wikidata and five external services; they are not part of `./mk` and were run once on 2026-11-15.
 - **Hand-read labels.** The compound names in `data/raw/derep_case_labels.tsv` (rosemary case, Figure 2A) were read from the Wikidata API on 2026-11-15; no script fetches them.
 - **Hand-entered counts.** The Mastodon and Zenodo counts in `data/raw/service_counts.tsv` were read by hand on 2026-10-30. `scripts/fetch_external.py` carries them forward and does not query those services.
-- **Benchmark error tracking.** The committed structure-recovery results were produced before the benchmark distinguished network errors from misses. Rerun `./mk external` to obtain results with per-tool error columns.
-- **Tool versions.** The committed benchmark run did not record service versions. `data/raw/structure_recovery_versions.tsv` gives ChEMBL 37, inferred from ChEMBL's release date (2026-05-01) and the commit date of the results (2026-11-04). OPSIN, CIR, PubChem and the DECIMER service do not report a version. Future runs of `./mk external` write this file themselves.
+- **Benchmark error tracking.** The 200-compound random-sample table (`data/raw/structure_recovery_sample_benchmark.tsv`) records per-tool error flags (`202` of `1,000` queries failed after three attempts and are omitted per tool in Figure S3), whereas the 22-compound 2023–2026 table (`data/raw/structure_recovery_benchmark.tsv`) has no per-tool error columns.
+- **Tool versions.** `data/raw/structure_recovery_sample_versions.tsv` and `data/raw/structure_recovery_versions.tsv` record ChEMBL 37 (released May 1, 2026); OPSIN, CIR, PubChem and the DECIMER microservice do not report a version.
 - **`lotus curate` is slow and occasionally flaky.** The archived run (`data/raw/lotus_curate_si_example.tsv`, metadata alongside) took about 3 minutes for 12 rows, almost all of it waiting on remote services. An earlier run the same day returned transient errors for 3 rows that resolved on retry.
 
 ## Before submission
