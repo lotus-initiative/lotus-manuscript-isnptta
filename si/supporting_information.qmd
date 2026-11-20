@@ -1,9 +1,9 @@
 ---
 title: "Supporting Information for: Names Change, Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata"
 author:
-  - Pierre-Marie Allard (University of Fribourg & SIB Swiss Institute of Bioinformatics)
-  - Jonathan Bisson (Collaborative Drug Discovery)
-  - Adriano Rutz (ETH Zürich)
+  - "Pierre-Marie Allard (University of Fribourg & SIB Swiss Institute of Bioinformatics)"
+  - "Jonathan Bisson (Collaborative Drug Discovery)"
+  - "Adriano Rutz* (Institute of Molecular Systems Biology, ETH Zürich; Email: adrutz@ethz.ch)"
 jupyter: python3
 format:
   pdf:
@@ -13,8 +13,11 @@ format:
       - margin=2.2cm
     include-in-header:
       text: |
+        \usepackage{array}
         \usepackage{booktabs}
+        \usepackage[labelfont=bf,labelsep=period]{caption}
         \usepackage{hyperref}
+        \renewcommand{\thepage}{S\arabic{page}}
         \renewcommand{\thefigure}{S\arabic{figure}}
         \renewcommand{\thetable}{S\arabic{table}}
 ---
@@ -40,111 +43,73 @@ def rows(rel):
 1. Figure S1. Curator flags and the 5-fluorouracil records.
 2. Figure S2. Per-compound results of the structure recovery control for recent articles.
 3. Figure S3. Structure recovery by tool.
-4. Table S1. Columns of a structure–organism spreadsheet.
-5. Table S2. Worked example from recent articles of the *Journal of Natural Products*.
-6. Table S3. Occurrences stored only under a linked taxon name.
+4. Table S1. Occurrences stored only under a linked taxon name.
+5. Table S2. Columns of a structure–organism spreadsheet.
+6. Table S3. Worked example from recent articles of the *Journal of Natural Products*.
 7. Table S4. Citation annotations.
+
+All supporting scripts, audit tables, and the `{python} n['sparql_ttl_total']` SPARQL queries are available in the manuscript repository (\url{https://github.com/lotus-initiative/lotus-manuscript-isnptta}), alongside companion machine-readable files `si/structure_organism_template.tsv` and `si/jnp_example_2027_submission.tsv`.
 
 \newpage
 
 ## Figure S1. Curator Flags and Assay Controls
 
-![](../figures/figureS1_provenance.pdf){width=100%}
-
-**Figure S1. Errors made visible by open provenance.**
-(A) Organisms linked to 5-fluorouracil (`{python} n['fu_distinct_taxa']`), with titles of some of the cited articles; one is a reported source, the others come from articles that report other compounds.
-(B) Occurrences flagged as deprecated by curators, by stated reason (`{python} n['dep_p703_stmts']` in total).
-(C) Share of linked organisms by kingdom for six structures reported from more than one kingdom; numbers give the total of linked organisms.
-
-## Figure S2. Structure Recovery, Recent Articles
-
-![](../figures/figureS2_recovery.pdf){width=49%}
-
-**Figure S2. Structures recovered after publication across `{python} n['rec_n']` recent *Journal of Natural Products* compounds.**
-Each compound was looked up by name in OPSIN, the NCI/CADD Chemical Identifier Resolver, ChEMBL and PubChem, and a clean depiction of the recorded structure was read by DECIMER.
-A constitution match agrees on the first InChIKey block, a full match on the complete InChIKey.
-The reference structures are those recorded in Wikidata; `{python} n['si_stereo_incomplete']` of the `{python} n['si_rows']` worked rows in Table S2 leave at least one stereocenter undefined, so a full match is a match to the recorded structure, not proof of complete stereochemistry.
-
-## Figure S3. Structure Recovery by Tool
-
-![](../figures/figureS3_recovery_control.pdf){width=49%}
-
-**Figure S3. Recorded structures returned by each tool.**
-Filled points: `{python} n['smp_n']` article–compound pairs drawn at random from `{python} n['smp_distinct_qids']` distinct compounds in *Journal of Natural Products* articles in the commons, one compound per article draw.
-Open points: the `{python} n['rec_n']` compounds of its 2023–2026 articles in the commons, `{python} n['rec_amanita_n']` of them from `{python} n['rec_amanita_articles']` articles.
-Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test.
-Failed queries are left out per tool (n next to each point) and counted as misses for the combined five-tool result; the image reader worked from clean depictions of the recorded structure.
-
-\newpage
-
-## Table S1. Spreadsheet Columns
-
-The blank template is `si/structure_organism_template.tsv`.
-Tab- or comma-separated files are accepted by `lotus curate`, which resolves `name`, `smiles`, `organism` (or `taxon`), `status` and `doi` against Wikidata while ignoring additional metadata columns (`compound_number`, `evidence`, `host`, `voucher_or_strain`, `part`) that remain preserved in the published spreadsheet; Excel workbooks should be saved as CSV or TSV first.
-
-```{=latex}
-\begin{table}[!htbp]
-\caption{\textbf{Columns of a structure--organism spreadsheet.} The first three are required by the Journal from 2027; the others capture organism provenance, novelty status and evidence level in the published file.}
-\small
-\begin{tabular}{p{3.2cm}p{3.6cm}p{7.6cm}}
-\toprule
-Column & Requirement & Content \\
-\midrule
-\texttt{compound\_number} & Required from 2027 & Compound number as in the article \\
-\texttt{name} & Required from 2027 & Trivial or systematic name \\
-\texttt{smiles} & Required from 2027 & Isomeric SMILES with all assigned stereocenters \\
-\texttt{organism} & Needed & Scientific name of the source organism, with or without authority \\
-\texttt{status} & Needed & \texttt{new}, \texttt{known} or \texttt{revised} \\
-\texttt{evidence} & Needed & \texttt{isolated}, \texttt{detected}, \texttt{culture} or \texttt{semisynthesis} \\
-\texttt{host} & Useful & Host of an isolated microorganism, as a scientific name \\
-\texttt{voucher\_or\_strain} & Useful & Herbarium voucher or culture collection number (e.g., DSM 1234) \\
-\texttt{part} & Useful & Organ, tissue or culture condition \\
-\texttt{doi} & Added at publication & Article DOI, added by the Journal \\
-\bottomrule
-\end{tabular}
-\end{table}
-```
-
-## Table S2. Worked Example
-
 ```{python}
 #| echo: false
 #| output: asis
-import re as _re
-
-ex = rows("si/jnp_example_2027_submission.tsv")
-cur = {r["name"]: r["status"] for r in rows("data/raw/lotus_curate_si_example.tsv")}
-body = "\n".join(
-    rf"{r['compound_number']} & {_re.sub(r'\bO-', r'\\emph{O}-', r['name']).replace('′', r'$^\prime$')} & \emph{{{r['organism']}}} & {r['status']} & \texttt{{{cur[r['name']].replace('_', chr(92) + '_')}}} \\"
-    for r in ex
-)
 print(rf"""
-\begin{{table}}[!htbp]
-\caption{{\textbf{{Worked {n['si_rows']}-row spreadsheet from {n['si_articles']} articles published in the \emph{{Journal of Natural Products}} in 2023--2026}} (\texttt{{si/jnp\_example\_2027\_submission.tsv}}). The last column gives the result of \texttt{{lotus curate}} on {n['curate_date_long']}; \texttt{{existing\_complete}} means that the compound and the occurrence were already in Wikidata. The \texttt{{evidence}} column in the TSV is left blank because Wikidata does not yet store evidence-level qualifiers.}}
-\small
-\begin{{tabular}}{{rllll}}
-\toprule
-No. & Name & Organism & Status & \texttt{{lotus curate}} \\
-\midrule
-{body}
-\bottomrule
-\end{{tabular}}
-\end{{table}}
+\begin{{figure}}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{{../figures/figureS1_provenance.pdf}}
+\caption{{\textbf{{Errors made visible by open provenance.}} (A) Organisms linked to 5-fluorouracil ({n['fu_distinct_taxa']}), with titles of some of the cited articles; one is a reported source, and the others come from articles that report other compounds. (B) Occurrences flagged as deprecated by curators, by stated reason ({n['dep_p703_stmts']} in total; +2 additional active statements still cite a retracted article). (C) Share of linked organisms by kingdom for six well-known natural products recorded across more than one biological kingdom (reflecting literature attributions such as endophytes, host-associated intake, or shared biosynthesis); numbers give the total of linked organisms.}}
+\end{{figure}}
 """)
 ```
 
 \newpage
 
-## Table S3. Occurrences Stored Under Linked Names
+## Figure S2. Structure Recovery, Recent Articles
+
+```{python}
+#| echo: false
+#| output: asis
+print(rf"""
+\begin{{figure}}[!htbp]
+\centering
+\includegraphics[width=0.60\linewidth]{{../figures/figureS2_recovery.pdf}}
+\caption{{\textbf{{Structures recovered after publication across {n['rec_n']} recent \emph{{Journal of Natural Products}} compounds.}} Each compound was looked up by name in OPSIN, the NCI/CADD Chemical Identifier Resolver, ChEMBL, and PubChem, and a clean depiction of the recorded structure was read by DECIMER. A constitution match agrees on the first InChIKey block, a full match on the complete InChIKey. The reference structures are those recorded in Wikidata; {n['si_stereo_incomplete']} of the {n['si_rows']} worked rows in Table S3 leave at least one stereocenter undefined, so a full match indicates agreement with the recorded structure rather than proof of complete stereochemistry.}}
+\end{{figure}}
+""")
+```
+
+\newpage
+
+## Figure S3. Structure Recovery by Tool
+
+```{python}
+#| echo: false
+#| output: asis
+print(rf"""
+\begin{{figure}}[!htbp]
+\centering
+\includegraphics[width=0.60\linewidth]{{../figures/figureS3_recovery_control.pdf}}
+\caption{{\textbf{{Recorded structures returned by each tool.}} Filled points: {n['smp_n']} article--compound pairs drawn at random from {n['smp_distinct_qids']} distinct compounds in \emph{{Journal of Natural Products}} articles in the commons, one compound per article draw. Open points: the {n['rec_n']} compounds of its 2023--2026 articles in the commons, {n['rec_amanita_n']} of them from {n['rec_amanita_articles']} articles. Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test. For the NCI/CADD Chemical Identifier Resolver, {n['smp_cir_http500']} HTTP 500 resolver failures are counted as misses across all {n['smp_cir_n_all']} queries; transport or upstream outages ({n['smp_decimer_err']} in DECIMER and {n['smp_chembl_err']} in ChEMBL) are left out of each tool's per-tool denominator (\emph{{n}} next to each point) and counted as misses for the combined five-tool result, where the image reader worked from clean depictions of the recorded structure.}}
+\end{{figure}}
+""")
+```
+
+\newpage
+
+## Table S1. Occurrences Stored Under Linked Names
 
 ```{python}
 #| echo: false
 #| output: asis
 print(rf"""
 \begin{{table}}[!htbp]
-\caption{{\textbf{{Occurrences stored only under a linked taxon name, by kind of link.}} The LOTUS Explorer follows all four links in both directions. Examples give the structures found under the queried name alone and with the link.}}
+\caption{{\textbf{{Occurrences stored only under a linked taxon name, by kind of link.}} The LOTUS Explorer follows all four nomenclatural links in both directions, and per-relationship counts aggregate per queried name bidirectionally across each link class (including protonyms, the original zoological name combinations). Examples give the structures found under the queried name alone and with the link.}}
 \small
-\begin{{tabular}}{{p{{3.6cm}}rrp{{4.6cm}}r}}
+\begin{{tabular}}{{p{{3.2cm}}rr>{{\raggedright\arraybackslash}}p{{5.6cm}}r}}
 \toprule
 Link & Occurrences & Taxa & Example & Without $\rightarrow$ with \\
 \midrule
@@ -158,9 +123,76 @@ Replacement name & {fmt(n['sw_nov_occ'])} & {fmt(n['sw_nov_taxa'])} & \emph{{Sal
 """)
 ```
 
-## Table S4. Citation Annotations
+\newpage
 
-All files are in the manuscript repository (https://github.com/lotus-initiative/lotus-manuscript-isnptta), including the structure recovery results, the audit tables and all `{python} n['sparql_ttl_total']` queries.
+## Table S2. Spreadsheet Columns
+
+The blank 10-column template is `si/structure_organism_template.tsv`.
+Tab- or comma-separated files are accepted by `lotus curate`, which resolves `name`, `smiles`, `organism` (or `taxon`), `status`, and `doi` against Wikidata while preserving additional metadata columns (`compound_number`, `evidence`, `host`, `voucher_or_strain`, `part`) in the published spreadsheet; Excel workbooks should be exported to CSV or TSV first.
+Recording `semisynthesis` in `evidence` lets automated harvesting scripts separate semisynthetic derivatives from biogenic occurrence claims.
+
+```{=latex}
+\begin{table}[!htbp]
+\caption{\textbf{Columns of a structure--organism spreadsheet.} The first three are required by the Journal from 2027; the others capture organism provenance, novelty status, and evidence level in the published file.}
+\small
+\begin{tabular}{p{3.2cm}p{3.6cm}>{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+Column & Requirement & Content \\
+\midrule
+\texttt{compound\_number} & Required from 2027 & Compound number as in the article \\
+\texttt{name} & Required from 2027 & Trivial or systematic name \\
+\texttt{smiles} & Required from 2027 & Isomeric SMILES with all assigned stereocenters \\
+\texttt{organism} & Needed & Scientific name of the source organism, with or without authority \\
+\texttt{status} & Needed & \texttt{new}, \texttt{known}, or \texttt{revised} \\
+\texttt{evidence} & Needed & \texttt{isolated}, \texttt{detected}, \texttt{cell\_culture}, or \texttt{semisynthesis} \\
+\texttt{host} & Useful & Host of an isolated microorganism, as a scientific name \\
+\texttt{voucher\_or\_strain} & Useful & Herbarium voucher or culture collection number (e.g., DSM 1234) \\
+\texttt{part} & Useful & Organ, tissue, or culture condition \\
+\texttt{doi} & Added at publication & Article DOI, added by the Journal \\
+\bottomrule
+\end{tabular}
+\end{table}
+```
+
+\newpage
+
+## Table S3. Worked Example
+
+```{python}
+#| echo: false
+#| output: asis
+import re as _re
+
+
+def _display_name(name: str) -> str:
+    # Match ACS locant capitalization (capitalize main stem after locant prefix like 14'-O- or 14'-).
+    out = _re.sub(r"^((?:[0-9]+′?-)?(?:[A-Za-z]-)?)([a-z])", lambda m: m.group(1) + m.group(2).upper(), name)
+    out = _re.sub(r"\bO-", r"\\emph{O}-", out)
+    return out.replace("′", r"$^\prime$")
+
+
+ex = rows("si/jnp_example_2027_submission.tsv")
+cur = {r["name"]: r["status"] for r in rows("data/raw/lotus_curate_si_example.tsv")}
+body = "\n".join(
+    rf"{r['compound_number']} & {_display_name(r['name'])} & \emph{{{r['organism']}}} & {r['status']} & \texttt{{{cur[r['name']].replace('_', chr(92) + '_')}}} \\"
+    for r in ex
+)
+print(rf"""
+\begin{{table}}[!htbp]
+\caption{{\textbf{{Worked {n['si_rows']}-row spreadsheet from {n['si_articles']} articles published in the \emph{{Journal of Natural Products}} in 2023--2026}} (\texttt{{si/jnp\_example\_2027\_submission.tsv}}). The companion TSV carries all 10 columns of Table S2; \texttt{{evidence}} and the three optional columns (\texttt{{host}}, \texttt{{voucher\_or\_strain}}, \texttt{{part}}) are left blank because Wikidata does not yet store evidence-level qualifiers, and {n['si_stereo_incomplete']} of the {n['si_rows']} rows leave at least one stereocenter undefined in Wikidata. The last column gives the result of \texttt{{lotus curate}} on {n['curate_date_long']}; \texttt{{existing\_complete}} means that both the compound and the occurrence were already in Wikidata.}}
+\small
+\begin{{tabular}}{{rllll}}
+\toprule
+No. & Name & Organism & Status & \texttt{{lotus curate}} \\
+\midrule
+{body}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+""")
+```
+
+## Table S4. Citation Annotations
 
 ```{python}
 #| echo: false
@@ -171,6 +203,7 @@ cito = Counter(r["cito_property"] for r in rows("data/processed/cito_annotations
 body = "\n".join(rf"\texttt{{{k}}} & {v} \\" for k, v in cito.most_common())
 print(rf"""
 \begin{{table}}[!htbp]
+\captionsetup{{justification=raggedright,singlelinecheck=false}}
 \caption{{\textbf{{Citation Typing Ontology annotations of the main text}} ({sum(cito.values())} in total, \texttt{{data/processed/cito\_annotations.tsv}}).}}
 \small
 \begin{{tabular}}{{lr}}

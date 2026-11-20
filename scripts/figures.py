@@ -11,6 +11,7 @@ import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap
+from matplotlib.offsetbox import AnnotationBbox, HPacker, TextArea
 from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.ticker import MaxNLocator
 
@@ -44,19 +45,48 @@ STEREO_WORDS = {"full": "stereo defined", "partial": "stereo partly defined", "n
 
 
 def panel(ax: plt.Axes, letter: str, title: str, x: float = 0.0, y: float = 1.06) -> None:
-    """Bold panel letter followed by a short title, above the top-left corner of *ax*."""
+    """Bold panel letter followed by a short title (supporting *italic* segments), above the top-left corner of *ax*."""
     ax.text(x, y, letter, transform=ax.transAxes, fontsize=9, fontweight="bold", color=INK, ha="left", va="bottom")
-    ax.annotate(
-        title,
-        xy=(x, y),
-        xycoords="axes fraction",
-        xytext=(10, 0.3),
-        textcoords="offset points",
-        fontsize=7,
-        fontweight="bold",
-        color=INK,
-        ha="left",
-        va="bottom",
+    if "*" not in title:
+        ax.annotate(
+            title,
+            xy=(x, y),
+            xycoords="axes fraction",
+            xytext=(10, 0.3),
+            textcoords="offset points",
+            fontsize=7,
+            fontweight="bold",
+            color=INK,
+            ha="left",
+            va="bottom",
+        )
+        return
+    parts = title.split("*")
+    children = [
+        TextArea(
+            seg,
+            textprops={
+                "fontsize": 7,
+                "fontweight": "bold",
+                "style": "italic" if idx % 2 else "normal",
+                "color": INK,
+            },
+        )
+        for idx, seg in enumerate(parts)
+        if seg
+    ]
+    box = HPacker(children=children, align="baseline", pad=0, sep=0)
+    ax.add_artist(
+        AnnotationBbox(
+            box,
+            xy=(x, y),
+            xycoords="axes fraction",
+            xybox=(10, 0.3),
+            boxcoords="offset points",
+            box_alignment=(0.0, 0.0),
+            frameon=False,
+            pad=0.0,
+        )
     )
 
 
@@ -128,7 +158,7 @@ def _node(ax, x, y, w, h, title, sub, kind, fs=6.2):
             sub,
             ha="center",
             va="center",
-            fontsize=4.4 if len(sub) > 24 else 4.7,
+            fontsize=5.0 if len(sub) > 24 else 5.2,
             color=SLATE_SUB,
             family="monospace" if "-" in sub and len(sub) > 24 else None,
         )
@@ -173,35 +203,35 @@ def build_figure2() -> None:
     ax.axis("off")
     panel(ax, "A", "One statement and its links", y=1.0)
 
-    _node(ax, 18, 46, 25, 10, "carnosol", "XUSYGBPHQBWGAD-PJSUUKDQSA-N", "compound")
+    _node(ax, 17.5, 46, 27.5, 10, "carnosol", "XUSYGBPHQBWGAD-PJSUUKDQSA-N", "compound")
     _node(ax, 67, 46, 25, 10, "Rosmarinus officinalis", "former name", "taxon")
     _node(ax, 67, 14, 25, 10, "Salvia rosmarinus", "current name", "taxon")
-    _node(ax, 18, 14, 25, 10, "Rosmadial, from Rosemary", "article, 1983, with DOI", "article", fs=5.6)
-    _edge(ax, (31.0, 46), (54.0, 46), "found in taxon", dy=1.4)
-    ax.text(46.2, 43.4, "rank: normal", fontsize=4.5, color=SLATE_SUB, ha="center", va="top")
+    _node(ax, 17.5, 14, 27.5, 10, "Rosmadial, from Rosemary", "article, 1983, with DOI", "article", fs=5.6)
+    _edge(ax, (31.8, 46), (54.0, 46), "found in taxon", dy=1.4)
+    ax.text(46.2, 43.2, "rank: normal", fontsize=5.2, color=SLATE_SUB, ha="center", va="top")
     _edge(ax, (67, 19.5), (67, 40.5), "replaced synonym", lpos=0.5, dy=-0.8)
     _edge(ax, (42.5, 45.1), (24.5, 19.5), "stated in", lpos=0.45, dy=0.5)
     ax.add_patch(plt.Circle((42.5, 46), 0.9, color=SLATE_SUB, zorder=5))
-    for x, y, lab in ((6, 61, "PubChem CID 442009"), (20, 63.5, "isomeric SMILES"), (33, 61, "formula, mass")):
+    for x, y, lab in ((5.5, 61, "PubChem CID 442009"), (20, 63.8, "isomeric SMILES"), (34, 61, "formula, mass")):
         ax.text(
             x,
             y,
             lab,
             ha="center",
             va="center",
-            fontsize=4.8,
+            fontsize=5.2,
             color=NODE["id"],
             bbox={"boxstyle": "round,pad=0.25", "fc": "#F4F5F7", "ec": "none"},
         )
-        ax.plot([x, 18], [y - 1.5, 51.5], color=SLATE_RING, lw=0.5)
-    for x, y, lab in ((57, 61, "GBIF 2926634"), (70, 63.5, "Open Tree of Life 778824"), (83, 61, "parent taxon")):
+        ax.plot([x, 17.5], [y - 1.5, 51.5], color=SLATE_RING, lw=0.5)
+    for x, y, lab in ((56, 61, "GBIF 2926634"), (70, 63.8, "Open Tree of Life 778824"), (84, 61, "parent taxon")):
         ax.text(
             x,
             y,
             lab,
             ha="center",
             va="center",
-            fontsize=4.8,
+            fontsize=5.2,
             color=NODE["id"],
             bbox={"boxstyle": "round,pad=0.25", "fc": "#F4F5F7", "ec": "none"},
         )
@@ -248,7 +278,7 @@ def build_figure2() -> None:
     cols = [NODE["compound"] if "Diterpen" in npc.get(ik, "") else "#C9A3A3" for *_, ik in spec]
     axC2.barh(yy, [100 * s_ for s_, *_ in spec], height=0.65, color=cols)
     for yi, (_, c, tot, _, _) in zip(yy, spec, strict=True):
-        axC2.text(101, yi, f"{c}/{tot}", fontsize=4.8, va="center", color=SLATE_SUB)
+        axC2.text(101, yi, f"{c}/{tot}", fontsize=5.2, va="center", color=SLATE_SUB)
     axC2.set_yticks(yy)
     axC2.set_yticklabels([companion_labels.get(lab, lab) for _, _, _, lab, _ in spec], fontsize=5.0)
     axC2.set_xlim(0, 100)
@@ -296,7 +326,7 @@ def build_figure3() -> None:
     axA.set_ylim(ntip + 0.5, -3.0)
     axA.set_xlim(0, 112)
     axA.axis("off")
-    panel(axA, "A", "Magnolia under two classifications", y=1.0)
+    panel(axA, "A", "*Magnolia* under two classifications", y=1.0)
     for x1, y1, x2, y2 in segs:
         axA.plot([x1, x2], [y1, y2], color=SLATE_SUB, lw=0.5, solid_capstyle="butt")
     left_names = []
@@ -304,25 +334,29 @@ def build_figure3() -> None:
         names = ott_names.get(tip.rsplit("_ott", 1)[-1], [tip.replace("_", " ")])
         left_names.append(names)
         label = " / ".join(nm.replace("Magnolia ", "M. ").replace("Liriodendron ", "L. ") for nm in names)
-        axA.text(x_tip + 0.6, i, label, fontsize=4.9, style="italic", va="center", color=INK)
+        axA.text(x_tip + 0.6, i, label, fontsize=5.0, style="italic", va="center", color=INK)
     maxn = max(n_cpd.values())
     bar_x0 = 37.0
     for i, names in enumerate(left_names):
         cnt = sum(n_cpd.get(nm, 0) for nm in names)
         axA.barh(i, 8 * cnt / maxn, left=bar_x0, height=0.6, color=SLATE_SUB, alpha=0.55)
 
-    # Right: linked genus per tip; tips grouped by genus in order of first appearance on the left.
-    def genus_of(names: list[str]) -> tuple[str, str]:
-        for nm in names:
-            if nm in link:
-                return link[nm][1], link[nm][0]
+    # Right: linked genus per tip; retain all linked segregate names on shared-OTT tips like M. gloriensis / M. ovata.
+    def genus_of(names: list[str]) -> tuple[str, str, str]:
+        linked = [(link[nm][1], link[nm][0]) for nm in names if nm in link]
+        if linked:
+            g0, nm0 = linked[0]
+            all_nms = " / ".join(
+                nm.replace(f"{g0} ", f"{g0[0]}. ") if idx > 0 and nm.startswith(f"{g0} ") else nm for idx, (_, nm) in enumerate(linked)
+            )
+            return g0, nm0, all_nms
         nm = names[0]
-        return nm.split()[0], nm
+        return nm.split()[0], nm, nm
 
     right = [genus_of(nms) for nms in left_names]
     # Barycentre ordering: genus groups sorted by the mean left position of their species.
     pos_by_g: dict[str, list[int]] = defaultdict(list)
-    for i, (g_, _) in enumerate(right):
+    for i, (g_, _, _) in enumerate(right):
         pos_by_g[g_].append(i)
     order_g = sorted(pos_by_g, key=lambda g_: sum(pos_by_g[g_]) / len(pos_by_g[g_]))
     ridx = sorted(range(ntip), key=lambda i: (order_g.index(right[i][0]), i))
@@ -343,11 +377,11 @@ def build_figure3() -> None:
         "#D2691E",
     ]
     gcol = {g_: (SLATE_SUB if g_ in ("Magnolia", "Liriodendron") else palette[k % len(palette)]) for k, g_ in enumerate(order_g)}
-    x_rl = 63.0
+    x_rl = 61.2
     for i in range(ntip):
-        g_, nm = right[i]
+        g_, _nm, disp_nm = right[i]
         axA.plot([46.0, x_rl - 0.8], [i, rpos[i]], color=gcol[g_], lw=0.55, alpha=0.9)
-        axA.text(x_rl, rpos[i], nm, fontsize=4.9, style="italic", va="center", ha="left", color=gcol[g_])
+        axA.text(x_rl, rpos[i], disp_nm, fontsize=5.0, style="italic", va="center", ha="left", color=gcol[g_])
     # Right tree: the Wikidata classification of the linked names (parent-taxon edges up to Magnoliaceae).
     kids: dict[str, list[str]] = defaultdict(list)
     for r in read_tsv("data/raw/25_magnoliaceae_linked_lineages.tsv"):
@@ -370,16 +404,24 @@ def build_figure3() -> None:
         return (min(ys) + max(ys)) / 2
 
     draw_right("Magnoliaceae", 0)
+    g_labels: list[list[float | int | str]] = []
     for g_ in order_g:
         ys = [rpos[i] for i in range(ntip) if right[i][0] == g_]
         tot = sum(sum(n_cpd.get(nm, 0) for nm in left_names[i]) for i in range(ntip) if right[i][0] == g_)
+        g_labels.append([(min(ys) + max(ys)) / 2, g_, tot])
+    # Enforce minimum vertical separation between adjacent right-hand genus summaries so singletons never collide.
+    for idx in range(1, len(g_labels)):
+        gap = float(g_labels[idx][0]) - float(g_labels[idx - 1][0])
+        if gap < 2.2:
+            g_labels[idx][0] = float(g_labels[idx - 1][0]) + 2.2
+    for yc, g_, tot in g_labels:
         axA.text(
             98.2,
-            (min(ys) + max(ys)) / 2,
+            float(yc),
             f"$\\it{{{g_}}}$\n0 → {tot}",
-            fontsize=4.7,
+            fontsize=5.0,
             fontweight="bold",
-            color=gcol[g_],
+            color=gcol[str(g_)],
             va="center",
             ha="left",
             linespacing=1.0,
@@ -425,7 +467,7 @@ def build_figure3() -> None:
     axC.set_ylabel("Structures with stereo elements (%)", fontsize=6)
     axC.spines["bottom"].set_visible(False)
     clean(axC, "")
-    panel(axC, "C", "Stereochemistry to complete", x=-0.35, y=1.04)
+    panel(axC, "C", "Stereochemistry to complete", x=-0.35, y=1.02)
 
     save_figure(fig, "figure3_living")
 
@@ -467,7 +509,9 @@ def build_figure_s1() -> None:
         seen.add(title)
         shown.append(title)
     for k, title in enumerate(shown[:6]):
-        txt = textwrap.shorten(title, 96, placeholder="…")
+        txt = re.sub(r"[,;:.\s]+…$", "…", textwrap.shorten(title, 96, placeholder="…"))
+        for sp in ("Antrodia cinnamomea", "Carpesium faberi", "Cedrus deodara"):
+            txt = txt.replace(sp, rf"$\mathit{{{sp.replace(' ', r'\ ')}}}$")
         axA.text(39, 78 - k * 12.5, f"“{txt}”", fontsize=5.4, va="top", color=SLATE_BODY)
 
     # B: errors already flagged by curators.
@@ -561,7 +605,7 @@ def build_figure4() -> None:
     axA.set_yticks(yy)
     axA.set_yticklabels([gr[0] for gr in groups], fontsize=6)
     axA.set_xlim(0, 60)
-    axA.set_xlabel("Species with at least one recorded structure (%)", fontsize=6)
+    axA.set_xlabel("Species with at least one recorded compound (%)", fontsize=6)
     clean(axA)
     panel(axA, "A", "Species with recorded chemistry", x=-0.36)
 
@@ -588,7 +632,7 @@ def build_figure4() -> None:
         arrowprops={"arrowstyle": "-", "color": BAD, "lw": 0.6},
     )
     clean(axC, "y")
-    panel(axC, "B", "J. Nat. Prod. articles in the commons", x=-0.2)
+    panel(axC, "B", "*J. Nat. Prod.* articles in the commons", x=-0.2)
 
     save_figure(fig, "figure4_missing")
 
@@ -607,7 +651,18 @@ def build_figure_s2() -> None:
     ax.set_xticklabels([lbl for _, lbl in arms], fontsize=6)
     ax.xaxis.tick_top()
     ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([re.sub(r"\bO-", r"$\\mathit{O}$-", r["name"]) for r in rows], fontsize=6)
+
+    def _fmt_rec_label(name: str) -> str:
+        # Capitalize first alphabetical stem after leading locants per ACS table/axis style.
+        m = re.match(r"^((?:\d+[′']?-)*O-)([a-z])(.*)$", name)
+        if m:
+            return rf"{m.group(1).replace('O-', r'$\mathit{O}$-')}{m.group(2).upper()}{m.group(3)}"
+        m2 = re.match(r"^((?:\d+[′']?-)+)([a-z])(.*)$", name)
+        if m2:
+            return f"{m2.group(1)}{m2.group(2).upper()}{m2.group(3)}"
+        return re.sub(r"\bO-", r"$\\mathit{O}$-", name)
+
+    ax.set_yticklabels([_fmt_rec_label(r["name"]) for r in rows], fontsize=6)
     ax.set_xticks(np.arange(-0.5, len(arms)), minor=True)
     ax.set_yticks(np.arange(-0.5, len(rows)), minor=True)
     ax.grid(which="minor", color="white", lw=1.0)
@@ -652,9 +707,11 @@ def build_figure_s3() -> None:
     ][::-1]
 
     def share(rows: list[dict[str, str]], key: str) -> tuple[float, int]:
-        """Full-structure share and its denominator; a failed query is left out per tool and counted as a miss for "any"."""
+        """Full-structure share and its denominator; transport failures are left out per tool except CIR HTTP 500 misses."""
         if key == "any":
             return 100 * sum(any(r[f"{k}_exact"] == "1" for k in keys) for r in rows) / len(rows), len(rows)
+        if key == "cir":
+            return 100 * sum(int(r["cir_exact"]) for r in rows) / len(rows), len(rows)
         ok = [r for r in rows if r.get(f"{key}_error", "0") == "0"]
         return 100 * sum(int(r[f"{key}_exact"]) for r in ok) / max(1, len(ok)), len(ok)
 
@@ -664,7 +721,7 @@ def build_figure_s3() -> None:
             v, nn = share(rows, key)
             dy = 0.14 if k_ == 0 else -0.14
             axD.scatter([v], [yi + dy], s=18, marker=mk, facecolor=face, edgecolor=col, lw=0.9, zorder=3, label=lab if yi == 0 else None)
-            axD.text(v + 2.4, yi + dy, f"n={nn}", fontsize=5.8, va="center", color=col)
+            axD.text(v + 2.4, yi + dy, rf"$\mathit{{n}}$ = {nn}", fontsize=5.8, va="center", color=col)
     axD.set_yticks(yy)
     axD.set_yticklabels([lbl for _, lbl in tools], fontsize=5.6)
     axD.set_xlim(-4, 112)

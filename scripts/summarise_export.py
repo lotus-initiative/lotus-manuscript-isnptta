@@ -475,7 +475,18 @@ def build_si_2027_example(out_path: pathlib.Path | None = None) -> pathlib.Path:
                 by_key[k] = row
 
     ordered_keys = list(article_status.keys())
-    header = ["compound_number", "name", "smiles", "organism", "status", "evidence", "doi"]
+    header = [
+        "compound_number",
+        "name",
+        "smiles",
+        "organism",
+        "status",
+        "evidence",
+        "host",
+        "voucher_or_strain",
+        "part",
+        "doi",
+    ]
     out_rows = ["\t".join(header)]
     for idx, k in enumerate(ordered_keys, start=1):
         row = by_key[k]
@@ -488,6 +499,9 @@ def build_si_2027_example(out_path: pathlib.Path | None = None) -> pathlib.Path:
                     row["isomeric_smiles"],
                     row["taxon_name"],
                     article_status[k],
+                    "",
+                    "",
+                    "",
                     "",
                     row["doi"].lower(),
                 ]

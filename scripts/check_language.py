@@ -108,7 +108,7 @@ def missing_tool(name: str, hint: str) -> int:
 
 def render_prose_line(line: str) -> str:
     """Convert a raw Quarto/LaTeX markdown line into clean rendered English prose."""
-    if line.startswith((":::", "\\includegraphics", "\\newpage", "\\clearpage", "![](", "| :---")):
+    if line.startswith((":::", "\\includegraphics", "\\newpage", "\\clearpage", "\\begin{", "\\end{", "\\centering", "![](", "| :---")):
         return ""
     # Replace `{python} ...` with actual evaluated metric values
     out = re.sub(

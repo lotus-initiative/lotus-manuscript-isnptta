@@ -59,7 +59,7 @@ Generated files are committed so that collaborators and the editor can read the 
 | To change | Edit | Generated (do not edit) | Then run |
 |---|---|---|---|
 | Manuscript text and tables | `manuscript.qmd` | `manuscript.tex`, `manuscript.pdf`, `data/processed/cito_annotations.tsv` | `./mk check && ./mk pdf` |
-| Supporting Information | `si/supporting_information.qmd`, `si/structure_organism_template.tsv` | `si/supporting_information.pdf`, `si/jnp_example_2027_submission.tsv` | `./mk check && ./mk pdf` |
+| Supporting Information | `si/supporting_information.qmd`, `si/structure_organism_template.tsv` | `si/supporting_information.pdf`, `si/jnp_example_2027_submission.tsv` (10 columns matching the template) | `./mk check && ./mk pdf` |
 | A number used in the text or a figure | `scripts/compute_numbers.py` | `data/processed/numbers.json`, `data/processed/numbers_summary.tsv` | `./mk numbers`, then `./mk` |
 | A reference with a DOI | append the DOI to `bib/dois.txt` | `bib/references.bib`, `bib/keys.tsv` | `./mk bib && ./mk pdf` |
 | A reference without a DOI | `bib/manual.bib` | `bib/references.bib` | `./mk bib && ./mk pdf` |
@@ -70,7 +70,7 @@ Generated files are committed so that collaborators and the editor can read the 
 | Open Tree of Life subtree for Figure 3A | `scripts/fetch_ott_tree.py` | `data/raw/ott_magnoliaceae.nwk`, `data/raw/ott_magnoliaceae_ids.tsv` | network; run by hand |
 | Structure recovery sample (one compound per JNP article) | `scripts/recovery_sample.py`, `scripts/benchmark_structure_recovery.py --sample` | `data/raw/recovery_sample.tsv`, `data/raw/structure_recovery_sample_*.tsv` | network; run by hand |
 | TOC graphic | `scripts/toc.py` | `toc/toc.*` | `./mk figs` |
-| Structure depictions | `scripts/depict_structures.py` | `figures/structures/*` | `./mk structures` |
+| Structure depictions | `scripts/depict_structures.py` | `figures/structures/*` (4 embedded structure stems: carnosol, 5-fluorouracil, original and revised hyperelodione D) | `./mk structures` |
 | Colors | `scripts/palette.py` | none | `./mk figs && ./mk pdf` |
 | Summaries of the Wikidata export | `scripts/summarise_export.sql`, `scripts/gallery.sql`, `scripts/summarise_export.py` | `data/processed/*.tsv` | `./mk summarise`, then `./mk` |
 | SPARQL queries | `queries/manuscript/*.ttl`, `queries/gallery/*.ttl`, `scripts/fetch_sparql.py` | `data/raw/*.tsv`, `data/raw/gallery_*.tsv` | `./mk data`, then `./mk` |
@@ -87,7 +87,7 @@ All manuscript and gallery queries are stored as SHACL-annotated Turtle (`.ttl`)
 - Do not use em dashes. `./mk check` rejects them.
 - Name computational methods by what they do ("protein structure prediction", "optical chemical structure recognition") and give tool names and versions in the Experimental Section.
 
-The Wikidata links on chemical and taxon names in `manuscript.qmd` were added with [moteado](https://github.com/oolonek/moteado) at commit `54743fc`:
+The initial Wikidata entity links in `manuscript.qmd` were seeded with [moteado](https://github.com/oolonek/moteado) at commit `54743fc`, before subsequent manual prose and citation refinement:
 
 ```bash
 moteado --auto-taxa --auto-chemicals --in-place manuscript.qmd --log moteado-review.log
@@ -118,7 +118,7 @@ uvx pre-commit install
 | Path | Contents |
 |---|---|
 | `manuscript.qmd` | Manuscript source (ACS `achemso`, journal `jnprdf`) |
-| `si/` | Supporting Information source, the 2027 template, and the worked 12-row example |
+| `si/` | Supporting Information source (Tables S1–S4: linked taxon names, spreadsheet columns, worked example, CiTO annotations), the 10-column 2027 template, and the worked 12-row example |
 | `queries/manuscript/`, `queries/gallery/` | 45 executable SPARQL `.ttl` files targeting the QLever Wikidata endpoint (plus IDSM Sachem similarity lookup in `fetch_sparql.py`) |
 | `data/raw/` | Query results, external counts, benchmark results, and logs of query hashes (`_provenance.tsv`) and timings (`_gallery_timing.tsv`, `_gallery_similarity.tsv`) |
 | `data/processed/` | DuckDB summaries, `numbers.json`, CiTO annotations |
@@ -140,7 +140,7 @@ Figure colors are defined once in `scripts/palette.py`.
 - **Recovery sample.** `scripts/recovery_sample.py` and `benchmark_structure_recovery.py --sample` query Wikidata and five external services; they are not part of `./mk` and were run once on 2026-11-15.
 - **Hand-read labels.** The compound names in `data/raw/derep_case_labels.tsv` (rosemary case, Figure 2A) were read from the Wikidata API on 2026-11-15; no script fetches them.
 - **Hand-entered counts.** The Mastodon and Zenodo counts in `data/raw/service_counts.tsv` were read by hand on 2026-10-30. `scripts/fetch_external.py` carries them forward and does not query those services.
-- **Benchmark error tracking.** The 200-compound random-sample table (`data/raw/structure_recovery_sample_benchmark.tsv`) records per-tool error flags (`202` of `1,000` queries failed after three attempts and are omitted per tool in Figure S3), whereas the 22-compound 2023–2026 table (`data/raw/structure_recovery_benchmark.tsv`) has no per-tool error columns.
+- **Benchmark error tracking.** The 200-compound random-sample table (`data/raw/structure_recovery_sample_benchmark.tsv`) records per-tool HTTP and exception status across `1,000` queries: for the NCI/CADD Chemical Identifier Resolver, `88` HTTP 500 resolver failures are scored as misses (`n = 200`), whereas `114` transport or upstream outages (`111` in DECIMER, `3` in ChEMBL) are left out of each tool's per-tool denominator in Figure S3. The 22-compound 2023–2026 table (`data/raw/structure_recovery_benchmark.tsv`) has no per-tool error columns.
 - **Tool versions.** `data/raw/structure_recovery_sample_versions.tsv` and `data/raw/structure_recovery_versions.tsv` record ChEMBL 37 (released May 1, 2026); OPSIN, CIR, PubChem and the DECIMER microservice do not report a version.
 - **`lotus curate` is slow and occasionally flaky.** The archived run (`data/raw/lotus_curate_si_example.tsv`, metadata alongside) took about 3 minutes for 12 rows, almost all of it waiting on remote services. An earlier run the same day returned transient errors for 3 rows that resolved on retry.
 
@@ -151,5 +151,6 @@ Open items are marked `\textbf{[TODO: ...]}` in `manuscript.qmd`. `./mk check` i
 1. Mint the Zenodo DOI for this repository and the Wikidata export, and insert it under Data and Code Availability.
 2. Confirm CRediT roles with all co-authors.
 3. Confirm the competing financial interest statement.
-4. Insert grant numbers and acknowledgments.
-5. Confirm the list of coding and language-model tools and versions (Experimental Section and Acknowledgement).
+4. Insert and confirm grant numbers and acknowledgments.
+5. Confirm the list of coding and language-model tools, versions, and French/German/Italian interface translation review (Experimental Section and Acknowledgments).
+6. Document how and when the NPClassifier assignments were obtained, add a license file matching `pyproject.toml`, and insert the ACS Publications SI DOI placeholder at production.

@@ -72,7 +72,7 @@ def test_template_adds_organism_and_status():
     header = (ROOT / "si" / "structure_organism_template.tsv").read_text(encoding="utf-8").splitlines()[0].split("\t")
     assert header[:6] == ["compound_number", "name", "smiles", "organism", "status", "evidence"]
     example = (ROOT / "si" / "jnp_example_2027_submission.tsv").read_text(encoding="utf-8").splitlines()[0].split("\t")
-    assert {"organism", "status", "evidence"} <= set(example)
+    assert example == header
 
     numbers = json.loads((ROOT / "data" / "processed" / "numbers.json").read_text(encoding="utf-8"))
     assert numbers["n"]["npc_total"] == numbers["n"]["compounds"]

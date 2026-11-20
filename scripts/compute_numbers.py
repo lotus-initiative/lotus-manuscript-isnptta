@@ -633,6 +633,10 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         reverse=True,
     )
     mono = magnolia_monophyly()
+    ott_nwk_txt = (RAW_DIR / "ott_magnoliaceae.nwk").read_text(encoding="utf-8").splitlines()[-1]
+    ott_shown_names = {r["taxon_name"] for r in read_tsv_dicts(RAW_DIR / "ott_magnoliaceae_ids.tsv") if f"_ott{r['ott_id']}" in ott_nwk_txt}
+    mag_shown_pairs = sum(v[1] for nm, v in mag_first.items() if nm in ott_shown_names)
+    mag_omitted_compounds = sum(v[1] for nm, v in mag_first.items() if nm not in ott_shown_names)
     nb_gen = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) == "genus"]
     [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) != "genus"]
     jnp7 = read_tsv_dicts(PROC_DIR / "export_jnp_recent_7.tsv")
@@ -689,6 +693,8 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "mag_genera": len({v[0] for v in mag_first.values()}),
         "mag_compounds_linked": sum(v[1] for v in mag_first.values()),
         "mag_compounds_on_links": sum(int(v[2] or 0) for v in mag_first.values()),
+        "mag_shown_pairs": mag_shown_pairs,
+        "mag_omitted_compounds": mag_omitted_compounds,
         "carnosol_organisms": sum(c for _, c in nb_gen),
         "carnosol_genera": len(nb_gen),
         "carnosol_spec": [x[3] for x in spec[:3]],
@@ -752,6 +758,12 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         for tool in tools:
             out[f"smp_{tool}_e_pct"] = pct(out[f"smp_{tool}_e"], out[f"smp_{tool}_n"], 0)
             out[f"smp_{tool}_e_all_pct"] = pct(out[f"smp_{tool}_e"], len(smp), 1)
+        # NCI/CADD CIR returns HTTP 500 for unrecognized trivial NP names (uniformly distributed across
+        # all batches, unlike DECIMER's burst rate-limiting), so separate CIR HTTP 500s from outages.
+        out["smp_cir_http500"] = out["smp_cir_err"]
+        out["smp_cir_n_all"] = len(smp)
+        out["smp_cir_e_all_int_pct"] = pct(out["smp_cir_e"], len(smp), 0)
+        out["smp_transport_err"] = out["smp_decimer_err"] + out["smp_chembl_err"]
         flags = read_tsv_dicts(PROC_DIR / "recovery_sample_first_report.tsv")
         new_rows = [r for r, fl in zip(smp, flags, strict=True) if fl["first_reported_here"] == "1"]
         new_hits = sum(any(r[f"{t_}_exact"] == "1" for t_ in tools) for r in new_rows)

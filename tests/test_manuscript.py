@@ -54,3 +54,24 @@ def test_query_count_matches_files():
     n = json.loads((ROOT / "data" / "processed" / "numbers.json").read_text(encoding="utf-8"))["n"]
     assert len(list((ROOT / "queries" / "manuscript").glob("*.ttl"))) == n["sparql_ttl_manuscript"]
     assert len(list((ROOT / "queries" / "gallery").glob("*.ttl"))) == n["sparql_ttl_gallery"]
+
+
+def test_bibliography_files_in_sync():
+    """Cited keys, dois.txt, keys.tsv, manual.bib, and references.bib must match 1:1."""
+    bib_dir = ROOT / "bib"
+    dois_txt = {
+        ln.strip()
+        for ln in (bib_dir / "dois.txt").read_text(encoding="utf-8").splitlines()
+        if ln.strip() and not ln.strip().startswith("#")
+    }
+    tsv_rows = [
+        ln.split("\t") for ln in (bib_dir / "keys.tsv").read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")
+    ]
+    tsv_dois = {r[0] for r in tsv_rows}
+    tsv_keys = {r[1] for r in tsv_rows}
+    manual_keys = set(re.findall(r"^@[A-Za-z]+\{([^,\s]+)", (bib_dir / "manual.bib").read_text(encoding="utf-8"), re.M))
+    ref_keys = set(re.findall(r"^@[A-Za-z]+\{([^,\s]+)", (bib_dir / "references.bib").read_text(encoding="utf-8"), re.M))
+    cited_keys = {key for p in PROSE for key in re.findall(r"@cito_[A-Za-z_]+:([A-Za-z0-9_]+)", p.read_text(encoding="utf-8"))}
+    assert tsv_dois == dois_txt
+    assert not (tsv_keys & manual_keys)
+    assert tsv_keys | manual_keys == ref_keys == cited_keys

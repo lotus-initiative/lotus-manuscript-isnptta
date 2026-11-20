@@ -268,6 +268,8 @@ n	mag_species	33
 n	mag_genera	11
 n	mag_compounds_linked	864
 n	mag_compounds_on_links	0
+n	mag_shown_pairs	863
+n	mag_omitted_compounds	1
 n	carnosol_organisms	25
 n	carnosol_genera	9
 n	carnosol_spec	["12-O-Methylcarnosic acid", "7-O-Methylrosmanol", "rosmanol"]
@@ -343,6 +345,10 @@ n	smp_pubchem_e_pct	64
 n	smp_pubchem_e_all_pct	63.5
 n	smp_decimer_e_pct	29
 n	smp_decimer_e_all_pct	13.0
+n	smp_cir_http500	88
+n	smp_cir_n_all	200
+n	smp_cir_e_all_int_pct	47
+n	smp_transport_err	114
 n	smp_new_n	109
 n	smp_new_any_e_pct	89
 n	smp_new_any_e_ci	82–94

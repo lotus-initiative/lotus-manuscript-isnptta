@@ -140,7 +140,7 @@ def draw_tree(ax: plt.Axes, scale: float = 1.0, labels: bool = True):
             ax.text(0.0, rr, f"{ref:,}", ha="center", va="center", fontsize=5.0, color=SLATE_SUB, zorder=6, bbox=halo)
         for share in (0.5, 1.0):
             rr = r_bar0 + (r_bar1 - r_bar0) * share
-            ax.text(0.0, rr, f"{int(share * 100)}%", ha="center", va="center", fontsize=4.6, color=SLATE_SUB, zorder=6, bbox=halo)
+            ax.text(0.0, rr, f"{int(share * 100)}%", ha="center", va="center", fontsize=5.0, color=SLATE_SUB, zorder=6, bbox=halo)
         clade_tot = {r["clade_id"]: sum(c[3] for c in bins.get(r["clade_id"], [])) for r in rows}
         for i, r in enumerate(rows):
             deg = np.degrees(theta[i]) % 360

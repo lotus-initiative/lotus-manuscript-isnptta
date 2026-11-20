@@ -32,6 +32,12 @@ KEY_OVERRIDES = {
     "CmaraLeret2026": "CamaraLeret2026",
 }
 
+YEAR_OVERRIDES = {
+    "10.1093/nar/gkae1059": ("2025", "Jan"),
+    "10.1093/nar/gkae1063": ("2025", "Jan"),
+    "10.1093/nar/gkae1093": ("2025", "Jan"),
+}
+
 GREEK_MAP = {
     "α": "{$\\alpha$}",
     "β": "{$\\beta$}",
@@ -104,7 +110,7 @@ CASSI_JOURNALS = {
     "Journal of Cheminformatics": "J. Cheminf.",
     "Journal of Medicinal Chemistry": "J. Med. Chem.",
     "Journal of Natural Products": "J. Nat. Prod.",
-    "Journal of Web Semantics": "J. Web Semant.",
+    "Journal of Web Semantics": "Web Semant.",
     "Microbiology Resource Announcements": "Microbiol. Resour. Announc.",
     "Natural Product Reports": "Nat. Prod. Rep.",
     "Nature Biotechnology": "Nat. Biotechnol.",
@@ -117,7 +123,7 @@ CASSI_JOURNALS = {
     "Quantitative Science Studies": "Quant. Sci. Stud.",
     "Scientific Data": "Sci. Data",
     "The Journal of Organic Chemistry": "J. Org. Chem.",
-    "Zeitschrift für Lebensmittel-Untersuchung und -Forschung": "Z. Lebensm.-Unters. Forsch.",
+    "Zeitschrift für Lebensmittel-Untersuchung und -Forschung": "Z. Lebensm.-Unters.-Forsch.",
 }
 
 
@@ -199,6 +205,10 @@ def main() -> None:
                 bib = bib.replace(greek, tex)
             bib = format_title_field(bib)
             bib = normalize_journal_field(bib)
+            if doi in YEAR_OVERRIDES:
+                yr, mo = YEAR_OVERRIDES[doi]
+                bib = re.sub(r"year\s*=\s*\{[^}]+\}", f"year={{{yr}}}", bib)
+                bib = re.sub(r"month\s*=\s*[A-Za-z0-9{}]+", f"month={mo}", bib)
             entries.append(bib)
             key_rows.append(f"{doi}\t{new_key}")
 

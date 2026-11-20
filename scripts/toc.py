@@ -45,16 +45,28 @@ def build_toc() -> None:
     ax.text(20.25, 19.5, "carnosol", ha="center", va="center", fontsize=6.8, fontweight="bold", color=TOL_CRIMSON, zorder=4)
     ax.text(20.25, 11.5, "Q16634054 · InChIKey", ha="center", va="center", fontsize=6.0, color=SLATE_BODY, zorder=4)
 
-    # Center vertex: LOTUS petal emblem linking structure, taxonomy, and article provenance
-    ax_logo = fig.add_axes((0.398, 0.36, 0.135, 0.25))
+    # Center-top vertex: LOTUS emblem above the statement-provenance junction
+    ax_logo = fig.add_axes((0.398, 0.72, 0.135, 0.24))
     draw_svg(ax_logo, ROOT / "toc" / "lotus_logo.svg")
 
-    # Directed semantic links routed cleanly above and below the emblem
-    ax.add_patch(FancyArrowPatch((38.2, 66.0), (54.8, 74.5), arrowstyle="-|>", mutation_scale=7.5, lw=0.9, color=TOL_TEAL, zorder=3))
-    ax.text(46.5, 74.0, "found in\ntaxon", ha="center", va="bottom", fontsize=6.0, color=TOL_TEAL, fontweight="bold", linespacing=0.95)
+    # Semantic links matching Figure 2A: found in taxon statement with stated in branching from the statement node
+    ax.add_patch(FancyArrowPatch((38.2, 49.0), (54.8, 57.5), arrowstyle="-|>", mutation_scale=7.5, lw=0.95, color=TOL_TEAL, zorder=3))
+    ax.scatter([44.5], [52.2], s=16, color=SLATE_SUB, zorder=5)
+    ax.text(46.5, 56.8, "found in\ntaxon", ha="center", va="bottom", fontsize=6.0, color=TOL_TEAL, fontweight="bold", linespacing=0.95)
 
-    ax.add_patch(FancyArrowPatch((38.2, 33.0), (54.8, 24.5), arrowstyle="-|>", mutation_scale=7.5, lw=0.9, color=TOL_NAVY, zorder=3))
-    ax.text(46.5, 25.0, "stated in", ha="center", va="top", fontsize=6.0, color=TOL_NAVY, fontweight="bold")
+    ax.add_patch(
+        FancyArrowPatch(
+            (44.5, 52.2),
+            (54.8, 24.5),
+            arrowstyle="-|>",
+            mutation_scale=7.5,
+            lw=0.95,
+            color=TOL_NAVY,
+            connectionstyle="arc3,rad=0.18",
+            zorder=3,
+        )
+    )
+    ax.text(44.0, 26.5, "stated in", ha="center", va="top", fontsize=6.0, color=TOL_NAVY, fontweight="bold")
 
     # Right-top card: taxonomic name change where link remains invariant
     _card(ax, 55.2, 54.0, 42.3, 39.0, TINT_GREEN, TOL_TEAL)

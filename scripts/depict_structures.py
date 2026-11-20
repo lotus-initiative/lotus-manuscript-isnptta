@@ -24,8 +24,7 @@ from PIL import Image
 from rdkit import Chem
 from rdkit.Chem import rdAbbreviations, rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
-from rdkit.Chem.Scaffolds import MurckoScaffold
-from rdkit.Geometry import Point2D, Point3D
+from rdkit.Geometry import Point3D
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -351,6 +350,8 @@ def draw_mol_acs1996(
     sopts.fixedFontSize = round(10 * scale)
     sopts.bondLineWidth = 0.65 * scale
     sopts.multipleBondOffset = 0.18
+    sopts.continuousHighlight = True
+    sopts.highlightBondWidthMultiplier = 16
     sopts.clearBackground = False
     sopts.useBWAtomPalette()
     d_svg.DrawMolecule(
@@ -372,6 +373,8 @@ def draw_mol_acs1996(
     popts.fixedFontSize = round(10 * scale)
     popts.bondLineWidth = 0.65 * scale
     popts.multipleBondOffset = 0.18
+    popts.continuousHighlight = True
+    popts.highlightBondWidthMultiplier = 16
     popts.clearBackground = True
     popts.useBWAtomPalette()
     d_png.DrawMolecule(
@@ -388,92 +391,89 @@ def draw_mol_acs1996(
     print(f"[depict] Wrote ACS-1996 vector {stem}.svg and high-DPI {stem}.png")
 
 
-def main() -> None:
-    # 1. Quillaic acid (wd:Q27108137, CID 101810, pentacyclic olean-12-ene triterpenoid aglycone of Quillaja saponaria)
-    quillaic_smi = "C[C@]12CC[C@@H]([C@@]([C@@H]1CC[C@@]3([C@@H]2CC=C4[C@]3(C[C@H]([C@@]5([C@H]4CC(CC5)(C)C)C(=O)O)O)C)C)(C)C=O)O"
-    mol_quillaic = prepare_np_mol(
-        quillaic_smi,
-        prefer_coordgen=True,
-        condense_abbrevs=True,
-        align_junctions=True,
-        flip_v=False,
-    )
-    draw_mol_acs1996(mol_quillaic, "quillaic_acid")
+def _build_carnosol_mol() -> Chem.Mol:
+    """Build canonical IUPAC bridged-abietane 2D coordinates for carnosol (XUSYGBPHQBWGAD-PJSUUKDQSA-N).
 
-    # 2. Piperine (wd:Q414501, CID 638024, from gallery_piperine_seed.tsv)
-    piperine_lines = (RAW_DIR / "gallery_piperine_seed.tsv").read_text(encoding="utf-8").splitlines()[1:]
-    piperine_smiles = piperine_lines[0].split("\t")[-1].strip().strip('"')
-    mol_piperine = prepare_np_mol(
-        piperine_smiles,
-        prefer_coordgen=True,
-        condense_abbrevs=False,
-    )
-    draw_mol_acs1996(mol_piperine, "piperine")
-
-    # 3. Amarogentin (wd:Q3613679, CID 115149), carnosic acid (wd:Q412827, CID 65126), and subtortin A (wd:Q141671552, JNP 2026)
-    amarogentin_smi = "C=C[C@@H]1[C@@H]2CCOC(=O)C2=CO[C@H]1O[C@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)OC(=O)C4=C(C=C(C=C4C5=CC(=CC=C5)O)O)O"
-    carnosic_smi = "CC(C)C1=C(C(=C2C(=C1)CC[C@@H]3[C@@]2(CCCC3(C)C)C(=O)O)O)O"
+    Both 10beta,7beta-lactone bridge bonds (C10->C20 and C7->O21) carry bold wedges while C5-H is
+    hashed (5alpha-H), avoiding misleading wedging on the A-ring C10-C1 backbone and giving the
+    bridged lactone unobstructed ~120 deg carbonyl geometry.
+    """
     carnosol_smi = "CC(C)C1=C(C(=C2C(=C1)[C@@H]3C[C@@H]4[C@@]2(CCCC4(C)C)C(=O)O3)O)O"
-    subtortin_smi = (
-        r"CC(=O)O[C@@H]1CC[C@]2(C)[C@H]3CC(=O)/C(=C(\C(=O)O)[C@@H](O)"
-        r"/C=C/[C@]4(C)C[C@H](O)C(=O)C(C)(C)O4)[C@]3(C)CC[C@H]2C1(C)C"
-    )
-    mol_amarogentin = prepare_np_mol(
-        amarogentin_smi,
-        prefer_coordgen=True,
-        condense_abbrevs=False,
-    )
-    # Angle the secoiridoid C-9 bridgehead H slightly down-right (-62 deg) away from the C-7 vinyl group
-    xy_am = _get_xy(mol_amarogentin)
-    bl_am = rdMolDraw2D.MeanBondLength(mol_amarogentin)
-    for a in mol_amarogentin.GetAtoms():
-        if a.GetSymbol() == "H" and a.GetDegree() == 1:
-            nb = a.GetNeighbors()[0]
-            rad_am = math.radians(-62.0)
-            xy_am[a.GetIdx()] = xy_am[nb.GetIdx()] + 0.76 * bl_am * np.array([math.cos(rad_am), math.sin(rad_am)])
-    _set_xy(mol_amarogentin, xy_am)
+    bond_len = 1.50
+    dx, dy = bond_len * math.sqrt(3) / 2.0, bond_len / 2.0
+    width_b = 2.38
+    coords = {
+        12: (0.0, dy),
+        11: (0.0, -dy),
+        13: (-dx, bond_len),
+        14: (-2 * dx, dy),
+        15: (-2 * dx, -dy),
+        16: (-dx, -bond_len),
+        17: (-dx - bond_len * math.cos(math.radians(64)), -bond_len - bond_len * math.sin(math.radians(64))),
+        18: (-dx + bond_len * math.cos(math.radians(64)), -bond_len - bond_len * math.sin(math.radians(64))),
+        6: (width_b, dy),
+        7: (width_b, -dy),
+        5: (width_b + dx, bond_len),
+        4: (width_b + 2 * dx, dy),
+        3: (width_b + 2 * dx, -dy),
+        8: (width_b + dx, -bond_len),
+        22: (width_b + dx, 2 * bond_len),
+        23: (width_b + 3 * dx, dy + bond_len / 2),
+        1: (width_b + 3 * dx, -dy - bond_len / 2),
+        2: (width_b + 4 * dx, -dy),
+        0: (width_b + 3 * dx, -dy - bond_len / 2 - bond_len),
+        10: (0.38, -2.32),
+        9: (1.92, -2.32),
+        19: (0.86, -0.18),
+        21: (1.02, -1.42),
+    }
+    ang_co = math.radians(18.0)
+    coords[20] = (coords[19][0] + 1.24 * math.cos(ang_co), coords[19][1] + 1.24 * math.sin(ang_co))
 
-    mol_carnosic = prepare_np_mol(
-        carnosic_smi,
-        prefer_coordgen=True,
-        condense_abbrevs=True,
-        align_junctions=True,
-    )
-    mol_carnosol_raw = Chem.MolFromSmiles(Chem.MolToSmiles(Chem.RemoveHs(Chem.MolFromSmiles(carnosol_smi)), isomericSmiles=True))
-    rdDepictor.SetPreferCoordGen(False)
-    rdDepictor.Compute2DCoords(mol_carnosol_raw)
-    rdDepictor.NormalizeDepiction(mol_carnosol_raw, canonicalize=0)
-    # Tuck the bicyclic lactone C(=O)-O bridge into the open interior pocket so no C=O bond crosses the ring C5-H bond.
-    lactone_match = mol_carnosol_raw.GetSubstructMatch(Chem.MolFromSmarts("[C;R](=[O;D1])[O;R][C;R]"))
-    if len(lactone_match) >= 3:
-        c_acyl, o_carb, o_ring = lactone_match[0], lactone_match[1], lactone_match[2]
-        c_conf = mol_carnosol_raw.GetConformer()
-        c_conf.SetAtomPosition(c_acyl, Point3D(-0.76, -0.45, 0.0))
-        c_conf.SetAtomPosition(o_carb, Point3D(-0.04, -0.34, 0.0))
-        c_conf.SetAtomPosition(o_ring, Point3D(-0.56, -1.42, 0.0))
-    mol_carnosol = rdMolDraw2D.PrepareMolForDrawing(mol_carnosol_raw, addChiralHs=True)
-    mol_subtortin = prepare_np_mol(
-        subtortin_smi,
-        prefer_coordgen=True,
-        condense_abbrevs=True,
-        align_junctions=True,
-    )
-    draw_mol_acs1996(mol_amarogentin, "amarogentin")
-    draw_mol_acs1996(mol_carnosic, "carnosic_acid")
-    draw_mol_acs1996(mol_carnosol, "carnosol")
-    draw_mol_acs1996(mol_subtortin, "subtortin_a")
+    mol_base = Chem.AddHs(Chem.MolFromSmiles(carnosol_smi), onlyOnAtoms=[11])
+    rw = Chem.RWMol(mol_base)
+    b_c7_o21 = rw.GetBondBetweenAtoms(9, 21)
+    bt = b_c7_o21.GetBondType()
+    rw.RemoveBond(9, 21)
+    rw.AddBond(9, 21, bt)
+    mol_c = rw.GetMol()
+    Chem.SanitizeMol(mol_c)
 
-    # 4. Figure 2 missing-link exemplars (canonical/isomeric SMILES verified on QLever)
-    fig2_specs = [
-        ("camptothecin", "CC[C@@]1(C2=C(COC1=O)C(=O)N3CC4=CC5=CC=CC=C5N=C4C3=C2)O"),
-        ("ergometrine", "C[C@@H](CO)NC(=O)[C@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C"),
-        ("emodin", "CC1=CC(=C2C(=C1)C(=O)C3=CC(=CC(=C3C2=O)O)O)O"),
-        ("fluorouracil", "C1=C(C(=O)NC(=O)N1)F"),
-    ]
-    for stem, smi in fig2_specs:
-        draw_mol_acs1996(prepare_np_mol(smi), stem)
+    conf = Chem.Conformer(mol_c.GetNumAtoms())
+    conf.Set3D(False)
+    for idx, (x_val, y_val) in coords.items():
+        conf.SetAtomPosition(idx, Point3D(x_val, y_val, 0.0))
+    for a in mol_c.GetAtoms():
+        if a.GetSymbol() == "H":
+            conf.SetAtomPosition(
+                a.GetIdx(),
+                Point3D(
+                    coords[11][0] + 1.15 * math.cos(math.radians(-113)),
+                    coords[11][1] + 1.15 * math.sin(math.radians(-113)),
+                    0.0,
+                ),
+            )
+    mol_c.AddConformer(conf, assignId=True)
+    for b in mol_c.GetBonds():
+        b.SetBondDir(Chem.BondDir.NONE)
+        u, v = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+        if (u == 11 and mol_c.GetAtomWithIdx(v).GetSymbol() == "H") or (v == 11 and mol_c.GetAtomWithIdx(u).GetSymbol() == "H"):
+            b.SetBondDir(Chem.BondDir.BEGINDASH)
+        elif (u == 12 and v == 19) or (u == 9 and v == 21):
+            b.SetBondDir(Chem.BondDir.BEGINWEDGE)
 
-    # 4. Hyperelodione D (deprecated 2020 vs. normal 2022 from gallery_hyperelodione_d.tsv)
+    ik_roundtrip = Chem.MolToInchiKey(Chem.MolFromMolBlock(Chem.MolToMolBlock(mol_c)))
+    if ik_roundtrip != "XUSYGBPHQBWGAD-PJSUUKDQSA-N":
+        raise AssertionError(f"Carnosol stereo round-trip mismatch: {ik_roundtrip}")
+    return rdMolDraw2D.PrepareMolForDrawing(mol_c, kekulize=True, addChiralHs=False, wedgeBonds=False)
+
+
+def main() -> None:
+    # 1. Carnosol for the TOC graphic and 5-fluorouracil for Figure S1A
+    draw_mol_acs1996(_build_carnosol_mol(), "carnosol")
+    draw_mol_acs1996(prepare_np_mol("C1=C(C(=O)NC(=O)N1)F"), "fluorouracil")
+
+    # 2. Hyperelodione D (deprecated 2021 vs. revised 2022 from gallery_hyperelodione_d.tsv)
     hyp_rows: dict[str, str] = {}
     for line in (RAW_DIR / "gallery_hyperelodione_d.tsv").read_text(encoding="utf-8").splitlines()[1:]:
         if not line.strip():
@@ -504,109 +504,58 @@ def main() -> None:
     mol_dep = rdMolDraw2D.PrepareMolForDrawing(mol_dep_raw, addChiralHs=True)
     mol_norm = rdMolDraw2D.PrepareMolForDrawing(mol_norm_raw, addChiralHs=True)
 
-    for md in (mol_dep, mol_norm):
+    for md, expected_ik in ((mol_dep, "GBKDFEWPGPDDBU-HPEFMPOCSA-N"), (mol_norm, "BYCBKRGQDGTNSG-GEAJLEHFSA-N")):
         mean_bl = rdMolDraw2D.MeanBondLength(md)
         xy = _get_xy(md)
+        oh_pairs: list[tuple[float, int, Chem.Atom]] = []
         for a in md.GetAtoms():
             if a.GetSymbol() == "O" and a.GetDegree() == 1:
                 nb = a.GetNeighbors()[0]
                 if nb.GetHybridization() == Chem.HybridizationType.SP3 and nb.IsInRing():
-                    c_pos = xy[nb.GetIdx()]
-                    other_sp3_oh = [
-                        x.GetNeighbors()[0].GetIdx()
-                        for x in md.GetAtoms()
-                        if x.GetSymbol() == "O"
-                        and x.GetDegree() == 1
-                        and x.GetNeighbors()[0].GetHybridization() == Chem.HybridizationType.SP3
-                        and x.GetNeighbors()[0].IsInRing()
-                        and x.GetIdx() != a.GetIdx()
-                    ]
-                    if other_sp3_oh and c_pos[0] < xy[other_sp3_oh[0], 0]:
-                        # Left tertiary -OH (C36): +86 deg keeps label 'OH' upright and clear of C=O and left C=C
-                        ang_deg, scale_len = 86.0, 0.62
-                    else:
-                        # Right tertiary -OH (C38): -34 deg places 'OH' cleanly inside the lower-right ring pocket
-                        ang_deg, scale_len = -34.0, 0.62
-                    rad = math.radians(ang_deg)
-                    xy[a.GetIdx()] = c_pos + scale_len * mean_bl * np.array([math.cos(rad), math.sin(rad)])
+                    oh_pairs.append((float(xy[nb.GetIdx(), 0]), a.GetIdx(), nb))
             elif a.GetSymbol() == "H" and a.GetDegree() == 1:
                 nb = a.GetNeighbors()[0]
                 v_h = xy[a.GetIdx()] - xy[nb.GetIdx()]
                 n_h = float(np.linalg.norm(v_h))
                 if n_h > 1e-6:
-                    xy[a.GetIdx()] = xy[nb.GetIdx()] + 0.78 * mean_bl * (v_h / n_h)
+                    xy[a.GetIdx()] = xy[nb.GetIdx()] + 0.76 * mean_bl * (v_h / n_h)
+        oh_pairs.sort()
+        for pos_i, (_, oh_idx, nb) in enumerate(oh_pairs):
+            c_pos = xy[nb.GetIdx()]
+            # Left OH (+88 deg) clears ketone C=O; right OH (+4 deg) sits cleanly inside the empty cyclohexene ring.
+            ang_deg, scale_len = (88.0, 0.60) if pos_i == 0 else (4.0, 0.70)
+            rad = math.radians(ang_deg)
+            xy[oh_idx] = c_pos + scale_len * mean_bl * np.array([math.cos(rad), math.sin(rad)])
         _set_xy(md, xy)
+        ik_roundtrip = Chem.MolToInchiKey(Chem.MolFromMolBlock(Chem.MolToMolBlock(md)))
+        if ik_roundtrip != expected_ik:
+            raise AssertionError(f"Hyperelodione D round-trip mismatch: {ik_roundtrip} != {expected_ik}")
 
     match_dep = set(mol_dep.GetSubstructMatch(core))
     match_norm = set(mol_norm.GetSubstructMatch(core))
 
-    # Keep explicit Hs inside match_dep/match_norm so only the continuous C5 revised moiety is highlighted
     diff_dep = [a.GetIdx() for a in mol_dep.GetAtoms() if a.GetIdx() not in match_dep and a.GetSymbol() != "H"]
     diff_norm = [a.GetIdx() for a in mol_norm.GetAtoms() if a.GetIdx() not in match_norm and a.GetSymbol() != "H"]
     bonds_dep = [b.GetIdx() for b in mol_dep.GetBonds() if b.GetBeginAtomIdx() in diff_dep and b.GetEndAtomIdx() in diff_dep]
     bonds_norm = [b.GetIdx() for b in mol_norm.GetBonds() if b.GetBeginAtomIdx() in diff_norm and b.GetEndAtomIdx() in diff_norm]
 
-    # Paul Tol colorblind-safe Crimson vs Navy highlights matching Figure 3B panel headers
-    tol_crimson_rgba = (187 / 255.0, 85 / 255.0, 102 / 255.0, 0.26)
-    tol_navy_rgba = (47 / 255.0, 109 / 255.0, 181 / 255.0, 0.24)
+    # Opaque Paul Tol pastel tints with continuousHighlight prevent vertex polka-dot artifacts.
+    tol_crimson_tint = (245 / 255.0, 222 / 255.0, 227 / 255.0, 1.0)
+    tol_navy_tint = (220 / 255.0, 232 / 255.0, 246 / 255.0, 1.0)
     draw_mol_acs1996(
         mol_dep,
         "hyperelodione_d_deprecated",
         highlight_atoms=diff_dep,
         highlight_bonds=bonds_dep,
-        highlight_color=tol_crimson_rgba,
+        highlight_color=tol_crimson_tint,
     )
     draw_mol_acs1996(
         mol_norm,
         "hyperelodione_d_normal",
         highlight_atoms=diff_norm,
         highlight_bonds=bonds_norm,
-        highlight_color=tol_navy_rgba,
+        highlight_color=tol_navy_tint,
     )
-
-    depict_derep_case()
-
-
-def depict_derep_case() -> None:
-    """Draw every structure of the rosemary dereplication case on one shared 2D frame.
-
-    Stereocentres that RDKit finds but the record leaves undefined are highlighted.
-    """
-    rows = [ln.split("\t") for ln in (ROOT / "data" / "processed" / "audit_derep_case.tsv").read_text(encoding="utf-8").splitlines()]
-    head, body = rows[0], rows[1:]
-    recs = [dict(zip(head, r)) for r in body]
-    ref = Chem.MolFromSmiles(recs[0]["smiles"])
-    rdDepictor.SetPreferCoordGen(True)
-    rdDepictor.Compute2DCoords(ref)
-    rotate_mol_2d(ref, 180.0)
-    # Try the whole skeleton first (duplicates get the identical layout), then smaller shared cores.
-    skeleton = Chem.MolFromSmiles(Chem.MolToSmiles(ref, isomericSmiles=False))
-    patterns = [
-        Chem.MolFromSmarts(Chem.MolToSmarts(skeleton)),
-        Chem.MolFromSmarts(Chem.MolToSmarts(MurckoScaffold.GetScaffoldForMol(skeleton))),
-    ]
-    undefined_rgba = (0.87, 0.67, 0.20, 0.45)
-    for rec in recs:
-        mol = Chem.MolFromSmiles(rec["smiles"])
-        ref_conf = ref.GetConformer()
-        for patt in patterns:
-            if mol.HasSubstructMatch(patt) and ref.HasSubstructMatch(patt):
-                pairs = zip(mol.GetSubstructMatch(patt), ref.GetSubstructMatch(patt))
-                coord_map = {mi: Point2D(ref_conf.GetAtomPosition(ri).x, ref_conf.GetAtomPosition(ri).y) for mi, ri in pairs}
-                rdDepictor.SetPreferCoordGen(False)
-                rdDepictor.Compute2DCoords(mol, coordMap=coord_map)
-                rdDepictor.SetPreferCoordGen(True)
-                break
-        else:
-            rdDepictor.Compute2DCoords(mol)
-            flip_mol_2d(mol, horizontal=True)
-        undefined = [
-            si.centeredOn
-            for si in Chem.FindPotentialStereo(mol)
-            if si.specified == Chem.StereoSpecified.Unspecified and si.type == Chem.StereoType.Atom_Tetrahedral
-        ]
-        mol = rdMolDraw2D.PrepareMolForDrawing(mol, addChiralHs=True)
-        draw_mol_acs1996(mol, f"derep_{rec['qid']}", highlight_atoms=undefined, highlight_color=undefined_rgba)
 
 
 if __name__ == "__main__":
