@@ -1,9 +1,8 @@
 ---
 title: "Supporting Information for: Names Change, Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata"
 author:
-  - "Pierre-Marie Allard (University of Fribourg & SIB Swiss Institute of Bioinformatics)"
-  - "Jonathan Bisson (Collaborative Drug Discovery)"
-  - "Adriano Rutz* (Institute of Molecular Systems Biology, ETH Zürich; Email: adrutz@ethz.ch)"
+  - "Pierre-Marie Allard$^{1,2}$, Jonathan Bisson$^{3}$, and Adriano Rutz$^{*,4}$"
+date: ""
 jupyter: python3
 format:
   pdf:
@@ -38,6 +37,19 @@ def rows(rel):
         return list(csv.DictReader(fh, delimiter="\t"))
 ```
 
+```{=latex}
+\begin{center}
+\small
+$^{1}$Department of Biology, University of Fribourg, Fribourg 1700, Switzerland\\
+$^{2}$SIB Swiss Institute of Bioinformatics, Lausanne 1015, Switzerland\\
+$^{3}$Collaborative Drug Discovery, Burlingame, California 94010, United States\\
+$^{4}$Institute of Molecular Systems Biology, ETH Z\"urich, Z\"urich 8093, Switzerland\\
+\medskip
+$^{*}$Email: \href{mailto:adrutz@ethz.ch}{adrutz@ethz.ch}
+\end{center}
+\bigskip
+```
+
 ## Contents
 
 1. Figure S1. Assay controls, curator flags, and cross-kingdom records (p. S2).
@@ -61,7 +73,7 @@ print(rf"""
 \begin{{figure}}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{{../figures/figureS1_provenance.pdf}}
-\caption{{\textbf{{Errors made visible by open provenance.}} (A) Organisms linked to 5-fluorouracil ({n['fu_distinct_taxa']}), with titles of some of the cited articles; one is a reported source, and the others come from articles that report other compounds. (B) Occurrences flagged as deprecated by curators, by stated reason ({n['dep_p703_stmts']} in total; +2 additional active statements still cite a retracted article). (C) Share of linked organisms by kingdom for six well-known natural products recorded across more than one biological kingdom (reflecting literature attributions such as endophytes, host-associated intake, or shared biosynthesis); numbers give the total of linked organisms.}}
+\caption{{\textbf{{Errors made visible by open provenance.}} (A) Organisms linked to 5-fluorouracil ({n['fu_distinct_taxa']}), with titles of some of the cited articles; one is a reported source, and the others come from articles that report other compounds. (B) Occurrences flagged as deprecated by curators, by stated reason ({n['dep_p703_stmts']} in total; +{n['uncaught_retracted_stmts']} additional active statements still cite a retracted article). (C) Share of linked organisms by kingdom for six well-known natural products recorded across more than one biological kingdom (reflecting literature attributions such as endophytes, host-associated intake, or shared biosynthesis); numbers give the total of linked organisms.}}
 \end{{figure}}
 """)
 ```
@@ -77,7 +89,7 @@ print(rf"""
 \begin{{figure}}[!htbp]
 \centering
 \includegraphics[width=0.60\linewidth]{{../figures/figureS2_recovery.pdf}}
-\caption{{\textbf{{Structures recovered after publication across {n['rec_n']} recent \emph{{Journal of Natural Products}} compounds.}} Each compound was looked up by name in OPSIN, the NCI/CADD Chemical Identifier Resolver, ChEMBL, and PubChem, and a clean depiction of the recorded structure was read by DECIMER. A constitution match agrees on the first InChIKey block, a full match on the complete InChIKey. The reference structures are those recorded in Wikidata; {n['si_stereo_incomplete']} of the {n['si_rows']} worked rows in Table S3 leave at least one stereocenter undefined, so a full match indicates agreement with the recorded structure rather than proof of complete stereochemistry.}}
+\caption{{\textbf{{Structures recovered after publication across {n['rec_n']} recent \emph{{Journal of Natural Products}} compounds.}} Each compound was looked up by name in OPSIN, the NCI/CADD Chemical Identifier Resolver (CIR), ChEMBL, and PubChem, and a clean depiction of the recorded structure was read by DECIMER. A constitution match agrees on the first InChIKey block, a full match on the complete InChIKey. The reference structures are those recorded in Wikidata; {n['si_stereo_incomplete']} of the {n['si_rows']} worked rows in Table S3 leave at least one stereocenter undefined, so a full match indicates agreement with the recorded structure rather than proof of complete stereochemistry.}}
 \end{{figure}}
 """)
 ```
@@ -93,7 +105,7 @@ print(rf"""
 \begin{{figure}}[!htbp]
 \centering
 \includegraphics[width=0.60\linewidth]{{../figures/figureS3_recovery_control.pdf}}
-\caption{{\textbf{{Recorded structures returned by each tool.}} Filled points: {n['smp_n']} article--compound pairs drawn at random across {n['smp_distinct_qids']} distinct compounds in \emph{{Journal of Natural Products}} articles in the commons, one compound per article draw. Open points: the {n['rec_n']} compounds of its 2023--2026 articles in the commons, {n['rec_amanita_n']} of them from {n['rec_amanita_articles']} articles. Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test. For the NCI/CADD Chemical Identifier Resolver, resolver error responses ({n['smp_cir_http500']} of {n['smp_cir_n_all']} queries; CIR characteristically returns HTTP 500 for unrecognized names) are counted as misses; transport or upstream outages ({n['smp_decimer_err']} in DECIMER and {n['smp_chembl_err']} in ChEMBL) are left out of each tool's per-tool denominator (\emph{{n}} next to each point) and counted as misses for the combined five-tool result, where the image reader worked from clean depictions of the recorded structure.}}
+\caption{{\textbf{{Recorded structures returned by each tool.}} Filled points: {n['smp_n']} article--compound pairs drawn at random across {n['smp_distinct_qids']} distinct compounds in \emph{{Journal of Natural Products}} articles in the commons, one compound per article draw. Open points: the {n['rec_n']} compounds of its 2023--2026 articles in the commons, {n['rec_amanita_n']} of them from {n['rec_amanita_articles']} articles. Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test. For the NCI/CADD Chemical Identifier Resolver (CIR), resolver error responses ({n['smp_cir_http500']} of {n['smp_cir_n_all']} queries; CIR characteristically returns HTTP 500 for unrecognized names) are counted as misses; transport or upstream outages ({n['smp_decimer_err']} in DECIMER and {n['smp_chembl_err']} in ChEMBL) are left out of each tool's per-tool denominator (\emph{{n}} next to each point) and counted as misses for the combined five-tool result, where the image reader worked from clean depictions of the recorded structure.}}
 \end{{figure}}
 """)
 ```
@@ -107,7 +119,7 @@ print(rf"""
 #| output: asis
 print(rf"""
 \begin{{table}}[!htbp]
-\caption{{\textbf{{Occurrences stored only under a linked taxon name, by kind of link.}} The LOTUS Explorer follows all four nomenclatural links in both directions, and per-relationship counts aggregate per queried name bidirectionally across each link class (including protonyms, the original zoological name combinations). Examples give the structures found under the queried name alone and with the link.}}
+\caption{{\textbf{{Occurrences stored only under a linked taxon name, by kind of link.}} The LOTUS Explorer follows all four nomenclatural links in both directions, and per-relationship counts aggregate per queried name bidirectionally across each link class (including protonyms, the original zoological (and ambiregnal) name combinations). Examples give the structures found under the queried name alone and with the link.}}
 \small
 \begin{{tabular}}{{p{{3.2cm}}rr>{{\raggedright\arraybackslash}}p{{5.6cm}}r}}
 \toprule
@@ -128,7 +140,7 @@ Replacement name & {fmt(n['sw_nov_occ'])} & {fmt(n['sw_nov_taxa'])} & \emph{{Sal
 ## Table S2. Spreadsheet Columns
 
 The blank 10-column template is `structure_organism_template.tsv`.
-Tab- or comma-separated files are accepted by `lotus curate`, which reads `name`, `smiles`, `organism` (or `taxon`), `status`, and `doi`, resolves structures (via InChIKey), organisms, and DOIs against Wikidata, evaluates `status = revised` locally to suppress item creation, and preserves additional metadata columns (`compound_number`, `evidence`, `host`, `voucher_or_strain`, `part`) in the published spreadsheet; Excel workbooks should be exported to CSV or TSV first.
+Tab- or comma-separated files are accepted by `lotus curate`, which reads `name`, `smiles`, `organism` (or `taxon`), `status`, and `doi`, resolves structures (via InChIKey), organisms, and DOIs against Wikidata, evaluates `status = revised` locally to suppress item creation, and tolerates (ignores) additional metadata columns (`compound_number`, `evidence`, `host`, `voucher_or_strain`, `part`) kept in the published spreadsheet; Excel workbooks should be exported to CSV or TSV first.
 Recording `semisynthesis` in `evidence` lets automated harvesting scripts separate semisynthetic derivatives from biogenic occurrence claims.
 
 ```{=latex}
@@ -204,7 +216,7 @@ body = "\n".join(rf"\texttt{{{k}}} & {v} \\" for k, v in cito.most_common())
 print(rf"""
 \begin{{table}}[!htbp]
 \captionsetup{{justification=raggedright,singlelinecheck=false}}
-\caption{{\textbf{{Citation Typing Ontology annotations of the main text}} ({sum(cito.values())} in total, \texttt{{data/processed/cito\_annotations.tsv}}).}}
+\caption{{\textbf{{Citation Typing Ontology annotations of the main text}} ({sum(cito.values())} in total; archived in the manuscript repository at \texttt{{data/processed/cito\_annotations.tsv}}).}}
 \small
 \begin{{tabular}}{{lr}}
 \toprule

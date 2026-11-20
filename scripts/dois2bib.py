@@ -38,6 +38,10 @@ YEAR_OVERRIDES = {
     "10.1093/nar/gkae1093": ("2025", "Jan"),
 }
 
+ADDRESS_OVERRIDES = {
+    "10.1145/3132847.3132921": "New York, NY",
+}
+
 GREEK_MAP = {
     "α": "{$\\alpha$}",
     "β": "{$\\beta$}",
@@ -165,6 +169,14 @@ def format_title_field(bib: str) -> str:
     return bib[: m.start()] + prefix + title + suffix + bib[m.end() :]
 
 
+def apply_address_override(bib: str, doi: str) -> str:
+    """Inject a missing publisher city for conference proceedings DOIs."""
+    addr = ADDRESS_OVERRIDES.get(doi)
+    if addr is None or re.search(r"\baddress\s*=", bib, flags=re.IGNORECASE):
+        return bib
+    return re.sub(r"(\s*\})\s*$", f", address={{{addr}}}\\1", bib)
+
+
 def main() -> None:
     dois = [
         line.strip() for line in DOIS_FILE.read_text(encoding="utf-8").splitlines() if line.strip() and not line.strip().startswith("#")
@@ -209,6 +221,7 @@ def main() -> None:
                 yr, mo = YEAR_OVERRIDES[doi]
                 bib = re.sub(r"year\s*=\s*\{[^}]+\}", f"year={{{yr}}}", bib)
                 bib = re.sub(r"month\s*=\s*[A-Za-z0-9{}]+", f"month={mo}", bib)
+            bib = apply_address_override(bib, doi)
             entries.append(bib)
             key_rows.append(f"{doi}\t{new_key}")
 

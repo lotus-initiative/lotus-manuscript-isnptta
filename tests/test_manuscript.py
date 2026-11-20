@@ -75,3 +75,18 @@ def test_bibliography_files_in_sync():
     assert tsv_dois == dois_txt
     assert not (tsv_keys & manual_keys)
     assert tsv_keys | manual_keys == ref_keys == cited_keys
+
+
+def test_manual_bib_matches_references_tail():
+    manual = (ROOT / "bib" / "manual.bib").read_text(encoding="utf-8").strip()
+    references = (ROOT / "bib" / "references.bib").read_text(encoding="utf-8").strip()
+    assert references.endswith(manual)
+
+
+def test_dois2bib_address_override():
+    import dois2bib
+
+    sample = "@inproceedings{Bast2017, publisher={ACM}, year={2017} }"
+    updated = dois2bib.apply_address_override(sample, "10.1145/3132847.3132921")
+    assert "address={New York, NY}" in updated
+    assert dois2bib.apply_address_override(updated, "10.1145/3132847.3132921") == updated

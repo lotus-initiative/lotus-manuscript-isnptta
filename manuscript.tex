@@ -370,15 +370,15 @@ used in the commons, the article with its DOI and year, and a link to
 the Wikidata statement. Exact lookups match Wikidata identifiers,
 InChIKeys, or compound names directly or search SMILES and Molfile
 inputs via the IDSM Sachem service at full-similarity cutoff 1.0,
-whereas substructure searches match queries via IDSM Sachem without a
-cutoff and similarity searches query IDSM Sachem above a chosen cutoff;
-default occurrence queries filter out statements marked with a
-deprecated rank \citep{Kratochvil2018, Galgonek2021}. The result can be
-downloaded as a table together with the query that produced it, the
-date, and a checksum, so that a list used in a dereplication report can
-be cited and regenerated. The Explorer displays the query of each
-completed search, written in the standard query language SPARQL; a
-companion curated catalog
+whereas substructure searches query Sachem without a cutoff and
+similarity searches return hits at or above a chosen cutoff; default
+occurrence queries filter out statements marked with a deprecated rank
+\citep{Kratochvil2018, Galgonek2021}. The result can be downloaded as a
+table together with the query that produced it, the date, and a
+checksum, so that a list used in a dereplication report can be cited and
+regenerated. The Explorer displays the query of each completed search,
+written in the standard query language SPARQL; a companion curated
+catalog
 (\url{https://github.com/lotus-initiative/lotus-sparql-examples})
 gathers 85 questions in plain language, 35 of them on natural products,
 pairing each with its query for readers who want to adapt one
@@ -475,8 +475,8 @@ recorded in Wikidata for the 25 organisms containing carnosol;
 \emph{Rosmarinus} appears separately where statements link directly to
 \emph{Rosmarinus officinalis} rather than \emph{Salvia rosmarinus}. (C)
 Eight compounds in at least eight of these organisms with the highest
-share also reporting carnosol; counts are given next to the bars, and
-diterpenoids are in dark red.}
+share of their recorded organisms also reporting carnosol; counts are
+given next to the bars, and diterpenoids are in dark red.}
 
 \end{figure}%
 
@@ -572,11 +572,11 @@ the recent literature \citep{Poynton2024, Chandrasekhar2024}, and we did
 not measure their coverage.
 
 Once established in the commons, structures can usually be recovered
-again by name or from clean structure drawings in public databases:
-across the random control set of 200 \emph{Journal of Natural Products}
-pairs, the five name and image tools together recovered the recorded
-structure for 184 (92.0\%), whereas for the 22 compounds from the 7
-recent articles they returned 8 (36.4\%; Figures S2 and S3). This
+again by name in public databases and resolvers or from clean structure
+drawings: across the random control set of 200 \emph{Journal of Natural
+Products} pairs, the five name and image tools together recovered the
+recorded structure for 184 (92.0\%), whereas for the 22 compounds from
+the 7 recent articles they returned 8 (36.4\%; Figures S2 and S3). This
 comparison is a control, since the databases queried partly copy the
 commons.
 
@@ -713,28 +713,28 @@ public QLever endpoint and falls back to the Wikidata Query Service;
 exact lookups match compound identifiers, InChIKeys, or names directly,
 whereas SMILES or Molfile inputs use the IDSM Sachem service for exact
 fingerprint matching (cutoff 1.0), substructure matching without a
-cutoff, and similarity matching above a chosen cutoff without sorting
-result rows by score \citep{Kratochvil2018, Galgonek2021}. Default
-occurrence queries filter out deprecated statements, and the web
+cutoff, and similarity matching at or above a chosen cutoff without
+sorting result rows by score \citep{Kratochvil2018, Galgonek2021}.
+Default occurrence queries filter out deprecated statements, and the web
 interface warns on multi-component SMILES inputs containing salts or
 mixtures. The archived \texttt{lotus\ curate} example was run on
 November 14, 2026, with pre-release commit d429a36 (prior to CSV input
-and the \texttt{status\ =\ revised} guard added on the release branch),
-and took about 3 minutes, nearly all of it waiting for remote services;
-an earlier run returned transient errors for three rows that resolved on
-retry. Every number in this article is computed by Python 3.13 scripts
-in the repository from the archived export and query results, and
-inserted into the text at build time. Figures were drawn with matplotlib
-3.11.2 \citep{Hunter2007} and RDKit 2026.9.1 \citep{LandrumRDKit}. Each
-citation carries a Citation Typing Ontology annotation (Table S4)
-\citep{Peroni2012}.
+and the \texttt{status\ =\ revised} guard added in subsequent
+pre-release commits), and took about 3 minutes, nearly all of it waiting
+for remote services; an earlier run returned transient errors for three
+rows that resolved on retry. Every number in this article is computed by
+Python 3.13 scripts in the repository from the archived export and query
+results, and inserted into the text at build time. Figures were drawn
+with matplotlib 3.11.2 \citep{Hunter2007} and RDKit 2026.9.1
+\citep{LandrumRDKit}. Each citation carries a Citation Typing Ontology
+annotation (Table S4) \citep{Peroni2012}.
 
 \subsection{Use of Language Models}\label{use-of-language-models}
 
 Coding assistants based on large language models were used throughout
 the development of the LOTUS Explorer and of the analysis scripts, and
 to edit and critically review the text of this article.
-\textbf{[TODO: Authors to confirm the complete list of tools and versions across all co-authors and whether the French, German, and Italian interface texts were machine translated and reviewed by native speakers; public commit trailers record Anthropic Claude Opus 4.8, Claude Opus 5.5, Claude Fable 5.2, and opencode across both repositories, alongside sessions with Google Antigravity and earlier models without commit trailers.]}
+\textbf{[TODO: Authors to confirm the complete list of tools and versions across all co-authors and whether the French, German, and Italian interface texts were machine translated and reviewed by native speakers; public commit trailers record Anthropic Claude Opus 4.8, Claude Opus 5.5, and Claude Fable 5.2, and Git author metadata in lotus-explore-rs records opencode, alongside sessions with Google Antigravity and earlier models without commit attribution.]}
 Many commits made with such assistance are marked in the public history
 of both repositories. No language model produced or altered data: all
 numbers and figures are generated from the archived data by scripts, and

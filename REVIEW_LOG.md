@@ -222,5 +222,18 @@ Verdicts before Round 4 edits: R1 Minor Revision, R2 Minor Revision, R3 Minor Re
 
 Open **author** items kept as `[TODO]`: NPClassifier provenance script/archive, complete AI model & FR/DE/IT translation confirmation, Zenodo DOI + repo license harmonization, ACS SI URL/DOI at publication, CRediT roles, competing financial interests, funding confirmation + named acknowledgments, cover letter date/preprint/reviewers.
 
+## Round 5 (2026-11-20)
+
+Verdicts from Round 5 Final Proof: R1 Accept (0 defects), R2 Accept (0 defects), R5 Accept (3 pre-upload cleanups), R3 Minor Revision (4 pipeline/doc fixes), R4 Minor Revision (7 prose/accuracy/metric fixes). `lotus-explore-rs` (`1c17c6d`) and all figures, TOC graphic, and chemical depictions achieved unanimous zero defects.
+
+| Reviewer | Point | Response | Change |
+|---|---|---|---|
+| R3 | `./mk bib` dropping `address={New York, NY}` on `Bast2017`; single-space formatting drift on `Ozga2026`/`Jagora2026`/`OtogoNNang2023` in `bib/manual.bib` | Accepted | Added `ADDRESS_OVERRIDES` and `apply_address_override()` in `scripts/dois2bib.py`, aligned `bib/manual.bib` with `bib/references.bib`, and added regression tests in `tests/test_manuscript.py` |
+| R3, R4 | LLM `[TODO]` conflating Git commit trailers (`Claude`) with Git author metadata (`opencode` in `lotus-explore-rs`); three stale pipeline notes in `README.md` | Accepted | Separated `Co-Authored-By` trailers from `opencode` author metadata in `manuscript.qmd` and updated `README.md` target/script documentation |
+| R4 | Sachem similarity cutoff inclusivity (`at or above`), Fig 2C `"highest share"` antecedent, misplaced `"in public databases"` modifier on clean structure drawings, `d429a36` `"release branch"` wording, hardcoded `12-row` and `+2` counts | Accepted | Updated prose in `manuscript.qmd` and captions in `si/supporting_information.qmd` (`{python} n['si_rows']`-row in `.suppinfo`, `{n['uncaught_retracted_stmts']}` in Fig S1B), clarified `"at or above a chosen cutoff"` and `"subsequent pre-release commits"` |
+| R1, R4, R5 | Table S2 `lotus curate` `"preserves"` vs tolerates/ignores extra columns; standalone SI `(CIR)` definition; Table S1 ambiregnal note; SI cover-page affiliations matching Title Page; Table S4 path clarity; `cover_letter.md` SI file-type wording | Accepted | Updated `si/supporting_information.qmd` (full numbered cover affiliations + clickable email, `(CIR)`, `(and ambiregnal)`, `"tolerates (ignores)"`, Table S4 archive wording) and harmonized `cover_letter.md` SI phrasing |
+
+Open **author** items kept as `[TODO]`: NPClassifier provenance script/archive, complete AI model & FR/DE/IT translation confirmation, Zenodo DOI + repo license harmonization, ACS SI URL/DOI at publication, CRediT roles, competing financial interests, funding confirmation + named acknowledgments, cover letter date/preprint/reviewers.
+
 
 
