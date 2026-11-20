@@ -200,23 +200,24 @@ Natural Product Occurrences as Open Data in Wikidata}
 \begin{abstract}
 Natural products research joins chemistry, biology, and taxonomy around
 one observation: this compound was found in this organism, according to
-this article. Linked open data gives each part a persistent identifier
-and lets anyone connect it to other data. In Wikidata, 543,779
+this article. In 2022, LOTUS placed these observations into Wikidata as
+an open commons, yet querying across name changes, auditing provenance,
+and contributing new records remained technically steep outside
+specialist circles. As of October 29, 2026, the commons holds 543,779
 referenced structure--organism pairs linking 227,302 compounds and
-37,509 organisms across 91,439 articles form the LOTUS commons. The
-community keeps improving it: names are revised, structures corrected,
-and errors flagged with their reasons. We introduce the commons, as of
-October 29, 2026, through questions natural products chemists ask and
-present the LOTUS Explorer, a free tool that searches it by organism,
-compound, or structure and links each result to its source article.
-Following linked names changes search results: rosemary yields 25
-compounds as \emph{Salvia rosmarinus} and 304 once \emph{Rosmarinus
-officinalis} is followed. Of 207,329 structures with stereogenic
-elements, 71.5\% define all of them. Only 3.4\% of vascular plant
+37,509 organisms across 91,439 articles. To deliver on that promise for
+the broader natural products community, we present the LOTUS Explorer
+and a spreadsheet workflow to access, curate, and prepare new
+occurrences without writing SPARQL. Following linked names changes
+search results: rosemary yields 25 compounds as \emph{Salvia rosmarinus}
+and 304 once \emph{Rosmarinus officinalis} is followed. Open provenance
+also exposes where curation matters: 71.5\% of 207,329 structures with
+stereogenic elements define all of them, only 3.4\% of vascular plant
 species in Wikidata have a recorded compound, and 7 of 1,280 articles
 published in this Journal in 2023--2026 have entered the commons.
-Recording the source organism and evidence level next to structures
-required from 2027 would let new articles join as they appear.
+Capturing organism and evidence metadata beside the structures required
+from 2027 lets authors validate and contribute new records as articles
+appear.
 \end{abstract}
 
 
@@ -337,40 +338,52 @@ prediction was built on fifty years of coordinates deposited in the
 Protein Data Bank \citep{PDB1971, Jumper2021}.
 
 In 2022, the LOTUS initiative deposited over half a million referenced
-structure--organism pairs in Wikidata \citep{Rutz2022}. Together with
-every addition and correction that followed, they form a commons: a
-shared resource that anyone can use and anyone can improve. It has not
-stood still. Taxonomists renamed species, chemists corrected structures,
-and curators flagged errors and kept the reasons. We built the LOTUS
-Explorer for this: it follows taxonomic name changes, reads every
-statement with its source, and displays the query behind each search
-\citep{Rutz2026lotus}. The commons complements commercial compilations
-and curated open resources such as the Natural Products Atlas and
-COCONUT \citep{Poynton2024, Chandrasekhar2024}: every claim in it is
-free to reuse, can be cited on its own, and can be improved by its
-readers. At the same time, this Journal has requested raw NMR data
+structure--organism pairs in Wikidata and proposed a living,
+community-maintained commons: a shared resource that anyone can use and
+anyone can improve \citep{Rutz2022}. It has not stood still. Taxonomists
+renamed species, chemists corrected structures, and curators flagged
+errors and kept the reasons. Yet putting that vision into daily practice
+remained technically steep for bench natural products chemists: querying
+across taxonomic name changes required writing SPARQL, inspecting
+statement provenance meant navigating Wikidata directly, and
+contributing newly published findings had no straightforward path. This
+article is not a new bulk data release; rather, it delivers the
+practical tools and workflow needed to open the commons to a wider
+audience across its full lifecycle. We built the LOTUS Explorer to lower
+the barrier to access, curation, and publication: it searches across
+taxonomic name changes without SPARQL, exposes every statement with its
+source and underlying query, and turns the incoming 2027 spreadsheet
+requirement into a direct curation on-ramp \citep{Rutz2026lotus}. The
+commons complements commercial compilations and curated open resources
+such as the Natural Products Atlas and COCONUT
+\citep{Poynton2024, Chandrasekhar2024}: every claim in it is free to
+reuse, can be cited on its own, and can be improved by its readers. At
+the same time, this Journal has requested raw NMR data
 \citep{Proteau2023} and refined crystallographic deposition
 \citep{Moore2025}, and it will require machine-readable SMILES for every
 numbered compound from January 2027 \citep{Linington2026, Steffen2025}.
 
-Here we introduce the commons through the questions that chemists ask,
-show how it is searched, measure how it changes and where it can grow,
-and suggest how new articles can join it.
+Here we show how chemists can search the commons without SPARQL, audit
+how its chemistry, nomenclature, stereochemistry, and provenance behave
+in practice, measure where open coverage can grow, and prepare
+reviewable contributions as new articles appear.
 
 \section{Results and Discussion}\label{results-and-discussion}
 
 \subsection{Searching the Commons}\label{searching-the-commons}
 
-The Explorer takes an organism name, a compound name, an InChIKey, a
-SMILES string, a drawn structure, or the DOI of an article, alone or
-combined, and warns on multi-component SMILES such as salts or mixtures,
-so users can query the neutral parent structure. Each row of the result
-is one claim: the structure, the compound, the organism under the name
-used in the commons, the article with its DOI and year, and a link to
-the Wikidata statement. Exact lookups match Wikidata identifiers,
-InChIKeys, or compound names directly or search SMILES and Molfile
-inputs via the IDSM Sachem service at full-similarity cutoff 1.0,
-whereas substructure searches query Sachem without a cutoff and
+Opening the commons to bench chemists starts with removing the need to
+write SPARQL while keeping every claim auditable. The Explorer takes an
+organism name, a compound name, an InChIKey, a SMILES string, a drawn
+structure, or the DOI of an article, alone or combined, and warns on
+multi-component SMILES such as salts or mixtures, so users can query the
+neutral parent structure. Each row of the result is one claim: the
+structure, the compound, the organism under the name used in the
+commons, the article with its DOI and year, and a direct link to inspect
+or flag the Wikidata statement. Exact lookups match Wikidata
+identifiers, InChIKeys, or compound names directly or search SMILES and
+Molfile inputs via the IDSM Sachem service at full-similarity cutoff
+1.0, whereas substructure searches query Sachem without a cutoff and
 similarity searches return hits at or above a chosen cutoff; default
 occurrence queries filter out statements marked with a deprecated rank
 \citep{Kratochvil2018, Galgonek2021}. The result can be downloaded as a
@@ -416,13 +429,17 @@ studied, so the figure describes the commons, not biosynthetic capacity.
 
 \caption{\label{fig-tree}\textbf{Recorded natural products chemistry
 across the tree of life.} Each tip is one of 96 clades, which together
-hold 77.4\% of all organisms and 81.5\% of all pairs in the commons; dot
-size shows the number of taxa with at least one recorded compound. Bars
-on the leaves give the share of each clade's compounds recorded in no
-other clade. The outer ring gives the number of compounds per clade,
-stacked by NPClassifier pathway (hue) and superclass (shade)
+hold 77.4\% of all 37,509 organisms, 83.2\% of all 227,302 distinct
+compounds, and 81.5\% of all 543,779 structure--organism pairs in the
+commons. Kingdom labels show taxa in the plotted clades out of all taxa
+of that group in the commons, and dot size shows the number of taxa per
+clade with at least one recorded compound. Bars on the leaves give the
+share of each clade's compounds recorded in no other plotted clade. The
+outer ring gives the number of distinct compounds (full structures) per
+clade, counting shared compounds in each clade where they occur, stacked
+by NPClassifier pathway (hue) and superclass (shade)
 \citep{Kim2021npclassifier}. Its scale is linear up to 5,000 compounds
-and ten times shallower beyond. Data as of October 29, 2026.}
+and four times shallower beyond. Data as of October 29, 2026.}
 
 \end{figure}%
 
@@ -600,37 +617,44 @@ because older articles often carry the date of their online archive.}
 
 \subsection{Joining the Commons}\label{joining-the-commons}
 
-The spreadsheet of numbered compounds required from 2027 will make every
-new structure machine-readable \citep{Linington2026}. A statement in the
-commons needs little more: the scientific name of the source organism,
-whether the compound is new, known, or revised, and the level of
-evidence (for instance, \texttt{isolated}, \texttt{detected},
-\texttt{cell\_culture}, or \texttt{semisynthesis}). A voucher or strain
-number and the part of the organism are welcome additions. The commons
-grew from the isolation literature, and most of its compounds were
-isolated and fully characterized. Some entries, however, were only
-detected, or come from cell cultures or semisynthesis, and statements
-carry no qualifier for this yet because earlier compilations did not
-collect it. Authors know it when they write, and recording it then
-spares anyone from returning to the article later to dig it out. Where
-benefit-sharing or traditional knowledge terms apply, authors can
-generalize or withhold the organism \citep{Nagoya2010, Carroll2020}. The
-Supporting Information gives a template and a 12-row worked spreadsheet
-across 6 recent articles of this Journal (Tables S2 and S3). The
-\texttt{lotus\ curate} command reads standard columns (\texttt{name},
-\texttt{smiles}, \texttt{organism}, \texttt{status}, \texttt{doi}),
-tolerates extra template columns such as \texttt{evidence},
-\texttt{host}, \texttt{voucher\_or\_strain}, and \texttt{part},
-suppresses item creation when \texttt{status} is \texttt{revised}, and
-prepares reviewable QuickStatements without ever writing directly to
-Wikidata. As a check of the tool, it recognized all 12 example rows,
-which were taken from the commons, as already present. Spreadsheets
-published with articles could be harvested in this way by anyone.
+Closing the gap between a read-only database and the living commons
+envisioned in 2022 requires making contribution practical for publishing
+authors, not only cheminformaticians. The spreadsheet of numbered
+compounds required from 2027 will make every new structure
+machine-readable \citep{Linington2026}. A statement in the commons needs
+little more: the scientific name of the source organism, whether the
+compound is new, known, or revised, and the level of evidence (for
+instance, \texttt{isolated}, \texttt{detected}, \texttt{cell\_culture},
+or \texttt{semisynthesis}). A voucher or strain number and the part of
+the organism are welcome additions. The commons grew from the isolation
+literature, and most of its compounds were isolated and fully
+characterized. Some entries, however, were only detected, or come from
+cell cultures or semisynthesis, and statements carry no qualifier for
+this yet because earlier compilations did not collect it. Authors know
+it when they write, and recording it then spares anyone from returning
+to the article later to dig it out. Where benefit-sharing or traditional
+knowledge terms apply, authors can generalize or withhold the organism
+\citep{Nagoya2010, Carroll2020}. The Supporting Information gives a
+template and a 12-row worked spreadsheet across 6 recent articles of
+this Journal (Tables S2 and S3). The \texttt{lotus\ curate} command
+reads standard columns (\texttt{name}, \texttt{smiles},
+\texttt{organism}, \texttt{status}, \texttt{doi}), tolerates extra
+template columns such as \texttt{evidence}, \texttt{host},
+\texttt{voucher\_or\_strain}, and \texttt{part}, suppresses item
+creation when \texttt{status} is \texttt{revised}, and prepares
+reviewable QuickStatements without ever writing directly to Wikidata. As
+a check of the tool, it recognized all 12 example rows, which were taken
+from the commons, as already present. Spreadsheets published with
+articles could be harvested in this way by anyone.
 
-The commons is free, traceable to its sources, and open to correction,
-and it follows names as they change. Its gaps, in coverage, in checking,
-and in the recent literature, can be measured because the data are open,
-and each can be closed by those who publish the structures.
+The 2022 release placed natural product occurrences into an open
+commons, free, traceable to its sources, and following names as they
+change; lowering the technical barrier to access, curate, and publish
+through the LOTUS Explorer and author spreadsheets turns that foundation
+into a daily workflow for the broader community. Its gaps, in coverage,
+in stereochemical and provenance checking, and in the recent literature,
+are visible because the data are open, and each can be closed by those
+who discover and publish the structures.
 
 \section{Experimental Section}\label{experimental-section}
 

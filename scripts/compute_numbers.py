@@ -131,6 +131,7 @@ def compute() -> dict[str, dict[str, Any]]:
     stereo_sum = {r["key"]: int(r["value"]) for r in read_tsv_dicts(PROC_DIR / "export_stereo_summary.tsv")}
     yr_kg_rows = read_tsv_dicts(PROC_DIR / "export_pairs_by_year_kingdom.tsv")
     tol_rows = read_tsv_dicts(PROC_DIR / "tree_of_life_clades.tsv")
+    tks_rows = {r["kingdom_group"]: r for r in read_tsv_dicts(PROC_DIR / "tree_kingdom_summary.tsv")}
 
     def yr_kg(year: int, kg: str) -> int:
         return sum(int(r["new_pairs"]) for r in yr_kg_rows if int(r["year"]) == year and r["kingdom_group"] == kg)
@@ -324,6 +325,16 @@ def compute() -> dict[str, dict[str, Any]]:
         "tree_pairs": sum(int(r["n_pairs"]) for r in tol_rows),
         "tree_taxa_pct": pct(sum(int(r["n_taxa"]) for r in tol_rows), int(exp["taxa"]), 1),
         "tree_pairs_pct": pct(sum(int(r["n_pairs"]) for r in tol_rows), int(exp["pairs"]), 1),
+        "tree_compounds": int(tks_rows["TOTAL"]["tree_compounds"]),
+        "tree_compounds_pct": pct(int(tks_rows["TOTAL"]["tree_compounds"]), int(exp["compounds"]), 1),
+        "tree_connectivities": int(tks_rows["TOTAL"]["tree_connectivities"]),
+        "tree_connectivities_pct": pct(int(tks_rows["TOTAL"]["tree_connectivities"]), int(exp["connectivities"]), 1),
+        "tree_plantae_total_taxa": int(tks_rows["Plantae"]["total_taxa"]),
+        "tree_fungi_total_taxa": int(tks_rows["Fungi"]["total_taxa"]),
+        "tree_animalia_total_taxa": int(tks_rows["Animalia"]["total_taxa"]),
+        "tree_bacteria_total_taxa": int(tks_rows["Bacteria & Archaea"]["total_taxa"]),
+        "tree_algae_total_taxa": int(tks_rows["Algae & Protists"]["total_taxa"]),
+        "tree_unclassified_taxa": int(tks_rows["Unclassified"]["total_taxa"]),
         "jnp_articles_2326": sum(v for y, v in jnp_cr.items() if y >= 2023 and v > 0),
         "jnp_refs_2326": sum(jnp_lt.get(y, 0) for y, v in jnp_cr.items() if y >= 2023 and v > 0),
         "jnp_rec_pairs": len(jnp_rec7),
@@ -407,6 +418,7 @@ def compute() -> dict[str, dict[str, Any]]:
     npc_cls = npc_tot - npc_uncl
     npc_leg = read_tsv_dicts(PROC_DIR / "tree_npclassifier_legend.tsv")
     tol_rows = read_tsv_dicts(PROC_DIR / "tree_of_life_clades.tsv")
+    tks_rows = {r["kingdom_group"]: r for r in read_tsv_dicts(PROC_DIR / "tree_kingdom_summary.tsv")}
     eth_rows = read_tsv_rows(RAW_DIR / "17_taxon_ethnobotanical_uses.tsv")[1:]
     xk_pairs = {unq(r[0]): int(r[1]) for r in read_tsv_rows(RAW_DIR / "19_cross_kingdom_shared_structures.tsv")[1:]}
     xk_ex_rows = read_tsv_rows(RAW_DIR / "19b_cross_kingdom_exemplars.tsv")[1:]

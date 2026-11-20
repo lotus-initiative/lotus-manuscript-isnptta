@@ -35,3 +35,24 @@ def test_metrics_fmt_accepts_strings():
 
     assert metrics.fmt("1,234") == "1,234"
     assert metrics.fmt(12.0) == "12"
+
+
+def test_tree_kingdom_summary_partition():
+    """Kingdom partition rows in tree_kingdom_summary.tsv sum cleanly to TOTAL and match headline metrics."""
+    rows = compute_numbers.read_tsv_dicts(ROOT / "data" / "processed" / "tree_kingdom_summary.tsv")
+    by_kg = {r["kingdom_group"]: r for r in rows}
+    parts = [r for r in rows if r["kingdom_group"] != "TOTAL"]
+    total = by_kg["TOTAL"]
+    for col in ("tree_clades", "tree_taxa", "total_taxa", "tree_pairs", "total_pairs"):
+        assert sum(int(r[col]) for r in parts) == int(total[col])
+    n = compute_numbers.compute()["n"]
+    assert int(total["tree_clades"]) == n["tree_clades"]
+    assert int(total["tree_taxa"]) == n["tree_taxa"]
+    assert int(total["total_taxa"]) == n["taxa"]
+    assert int(total["tree_compounds"]) == n["tree_compounds"]
+    assert int(total["total_compounds"]) == n["compounds"]
+    assert int(total["tree_connectivities"]) == n["tree_connectivities"]
+    assert int(total["total_connectivities"]) == n["connectivities"]
+    assert int(total["tree_pairs"]) == n["tree_pairs"]
+    assert int(total["total_pairs"]) == n["pairs"]
+    assert n["tree_compounds_pct"] == "83.2"

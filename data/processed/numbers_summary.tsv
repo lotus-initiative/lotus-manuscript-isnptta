@@ -134,6 +134,16 @@ n	tree_taxa	29048
 n	tree_pairs	443363
 n	tree_taxa_pct	77.4
 n	tree_pairs_pct	81.5
+n	tree_compounds	189187
+n	tree_compounds_pct	83.2
+n	tree_connectivities	127026
+n	tree_connectivities_pct	83.6
+n	tree_plantae_total_taxa	28259
+n	tree_fungi_total_taxa	3992
+n	tree_animalia_total_taxa	2637
+n	tree_bacteria_total_taxa	1607
+n	tree_algae_total_taxa	945
+n	tree_unclassified_taxa	69
 n	jnp_articles_2326	1280
 n	jnp_refs_2326	7
 n	jnp_rec_pairs	22
