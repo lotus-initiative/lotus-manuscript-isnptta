@@ -42,6 +42,7 @@ Everything runs through `./mk` from the repository root.
 | `./mk numbers` | Recompute `data/processed/numbers.json` from the TSVs in `data/` | no |
 | `./mk figs` | Recompute numbers, redraw structures, Figures 1 to 4, Figures S1 to S3 and the TOC graphic | no |
 | `./mk pdf` | Render `manuscript.pdf` and `si/supporting_information.pdf` | no |
+| `./mk preview` | Render watermarked editor-preview PDFs (`manuscript_editor_preview.pdf`, `si/supporting_information_editor_preview.pdf`) | no |
 | `./mk summarise` | Rerun the DuckDB summaries on `data/raw/lotus-export/frozen.csv` and rebuild `si/jnp_example_2027_submission.tsv` | no |
 | `./mk structures` | Redraw the RDKit structure depictions only | no |
 | `./mk bib` | Rebuild `bib/references.bib` from `bib/dois.txt` (Crossref) and `bib/manual.bib` | yes |
@@ -118,6 +119,7 @@ uvx pre-commit install
 | Path | Contents |
 |---|---|
 | `manuscript.qmd` | Manuscript source (ACS `achemso`, journal `jnprdf`) |
+| `cover_letter.md`, `email_to_editor.md` | Formal Paragon Plus cover letter and pre-submission editorial inquiry email (distinct drafts; preview PDFs accompany `email_to_editor.md`) |
 | `si/` | Supporting Information source (Tables S1–S4: linked taxon names, spreadsheet columns, worked example, CiTO annotations), the 10-column 2027 template, and the worked 12-row example |
 | `queries/manuscript/`, `queries/gallery/` | 45 executable SPARQL `.ttl` files targeting the QLever Wikidata endpoint (plus IDSM Sachem similarity lookup in `fetch_sparql.py`) |
 | `data/raw/` | Query results, external counts, benchmark results, and logs of query hashes (`_provenance.tsv`) and timings (`_gallery_timing.tsv`, `_gallery_similarity.tsv`) |
@@ -144,6 +146,10 @@ Figure colors are defined once in `scripts/palette.py`.
 - **Tool versions.** `data/raw/structure_recovery_sample_versions.tsv` records ChEMBL 37 (released May 1, 2026); `data/raw/structure_recovery_versions.tsv` records only inferred metadata dates, and OPSIN, CIR, PubChem and the DECIMER microservice do not report a version.
 - **`lotus curate` is slow and occasionally flaky.** The archived run (`data/raw/lotus_curate_si_example.tsv`, metadata alongside) took about 3 minutes for 12 rows, almost all of it waiting on remote services. An earlier run the same day returned transient errors for 3 rows that resolved on retry.
 
+## License
+
+Code, scripts, tests, build files, Lua filters, and SPARQL queries (`scripts/`, `tests/`, `queries/`, `mk`, `_extensions/cito/`) are licensed under the MIT License; manuscript prose, figures, TOC graphic, and documentation (`manuscript.qmd`, `si/`, `figures/`, `toc/`, `README.md`, `cover_letter.md`, `email_to_editor.md`) are licensed under Creative Commons Attribution 4.0 International (`CC-BY-4.0`; see `LICENSE`). Wikidata structured data remain under `CC0-1.0`, and vendored/third-party content retains its original terms.
+
 ## Before submission
 
 Open items are marked `\textbf{[TODO: ...]}` in `manuscript.qmd`. `./mk check` ignores these markers.
@@ -153,4 +159,4 @@ Open items are marked `\textbf{[TODO: ...]}` in `manuscript.qmd`. `./mk check` i
 3. Confirm the competing financial interest statement.
 4. Insert and confirm grant numbers and acknowledgments.
 5. Confirm the list of coding and language-model tools, versions, and French/German/Italian interface translation review (Experimental Section and Acknowledgments).
-6. Document how and when the NPClassifier assignments were obtained, add a license file matching `pyproject.toml`, and insert the ACS Publications SI DOI placeholder at production.
+6. Document how and when the NPClassifier assignments were obtained, and insert the ACS Publications SI DOI placeholder at production.

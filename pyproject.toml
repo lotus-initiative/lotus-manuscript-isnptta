@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "Reproducible data acquisition, DuckDB summarization, chemical depiction, and metric computation for 'Names Change, Links Remain: Searching Natural Product Occurrences as Open Data in Wikidata'"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
-license = { text = "CC0-1.0" }
+# Code and scripts: MIT; manuscript text, figures, and documentation: CC-BY-4.0 (see LICENSE).
+license = { text = "MIT AND CC-BY-4.0" }
 authors = [
   { name = "Pierre-Marie Allard" },
   { name = "Jonathan Bisson" },

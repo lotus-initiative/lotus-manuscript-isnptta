@@ -90,3 +90,32 @@ def test_dois2bib_address_override():
     updated = dois2bib.apply_address_override(sample, "10.1145/3132847.3132921")
     assert "address={New York, NY}" in updated
     assert dois2bib.apply_address_override(updated, "10.1145/3132847.3132921") == updated
+
+
+def test_license_files_and_pyproject_harmonized():
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert "MIT" in license_text
+    assert "CC-BY-4.0" in license_text or "CC BY 4.0" in license_text
+    assert 'license = { text = "MIT AND CC-BY-4.0" }' in pyproject
+
+
+def test_editor_preview_watermark_injection():
+    import build_editor_preview
+
+    ms_sample = "---\ntitle: T\nformat:\n  acs-pdf:\n    keep-tex: true\n    include-in-header:\n      text: |\n        \\usepackage{booktabs}\nfilters:\n  - x.lua\n---\n\nBody.\n"
+    ms_out = build_editor_preview.inject_watermark(
+        ms_sample,
+        build_editor_preview.MANUSCRIPT_WATERMARK,
+        disable_keep_tex=True,
+    )
+    assert "keep-tex: false" in ms_out
+    assert r"\usepackage{booktabs}" in ms_out
+    assert r"\usepackage{eso-pic}" in ms_out
+    assert "DRAFT VERSION" in ms_out
+    assert "filters:\n" in ms_out
+
+    si_sample = "---\ntitle: S\nformat:\n  pdf:\n    include-in-header:\n      text: |\n        \\usepackage{array}\n---\n\nSI Body.\n"
+    si_out = build_editor_preview.inject_watermark(si_sample, build_editor_preview.SI_WATERMARK)
+    assert r"\usepackage{array}" in si_out
+    assert "DRAFT SI" in si_out

@@ -405,6 +405,7 @@ def check_no_em_dashes() -> int:
     scan_paths = [
         ROOT / "manuscript.qmd",
         ROOT / "cover_letter.md",
+        ROOT / "email_to_editor.md",
         ROOT / "README.md",
         *sorted((ROOT / "si").glob("*.qmd")),
         *sorted((ROOT / "si").glob("*.md")),
