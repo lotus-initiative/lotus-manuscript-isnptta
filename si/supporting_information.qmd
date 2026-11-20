@@ -40,19 +40,19 @@ def rows(rel):
 
 ## Contents
 
-1. Figure S1. Curator flags and the 5-fluorouracil records.
-2. Figure S2. Per-compound results of the structure recovery control for recent articles.
-3. Figure S3. Structure recovery by tool.
-4. Table S1. Occurrences stored only under a linked taxon name.
-5. Table S2. Columns of a structure–organism spreadsheet.
-6. Table S3. Worked example from recent articles of the *Journal of Natural Products*.
-7. Table S4. Citation annotations.
+1. Figure S1. Assay controls, curator flags, and cross-kingdom records (p. S2).
+2. Figure S2. Structure recovery, recent articles (p. S3).
+3. Figure S3. Structure recovery by tool (p. S4).
+4. Table S1. Occurrences stored under linked names (p. S5).
+5. Table S2. Spreadsheet columns (p. S6).
+6. Table S3. Worked example from recent articles of the *Journal of Natural Products* (p. S7).
+7. Table S4. Citation annotations (p. S7).
 
-All supporting scripts, audit tables, and the `{python} n['sparql_ttl_total']` SPARQL queries are available in the manuscript repository (\url{https://github.com/lotus-initiative/lotus-manuscript-isnptta}), alongside companion machine-readable files `si/structure_organism_template.tsv` and `si/jnp_example_2027_submission.tsv`.
+All supporting scripts, audit tables, and the `{python} n['sparql_ttl_total']` SPARQL queries are available in the manuscript repository (\url{https://github.com/lotus-initiative/lotus-manuscript-isnptta}), alongside companion machine-readable files `structure_organism_template.tsv` and `jnp_example_2027_submission.tsv`.
 
 \newpage
 
-## Figure S1. Curator Flags and Assay Controls
+## Figure S1. Assay Controls, Curator Flags, and Cross-Kingdom Records
 
 ```{python}
 #| echo: false
@@ -93,7 +93,7 @@ print(rf"""
 \begin{{figure}}[!htbp]
 \centering
 \includegraphics[width=0.60\linewidth]{{../figures/figureS3_recovery_control.pdf}}
-\caption{{\textbf{{Recorded structures returned by each tool.}} Filled points: {n['smp_n']} article--compound pairs drawn at random from {n['smp_distinct_qids']} distinct compounds in \emph{{Journal of Natural Products}} articles in the commons, one compound per article draw. Open points: the {n['rec_n']} compounds of its 2023--2026 articles in the commons, {n['rec_amanita_n']} of them from {n['rec_amanita_articles']} articles. Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test. For the NCI/CADD Chemical Identifier Resolver, {n['smp_cir_http500']} HTTP 500 resolver failures are counted as misses across all {n['smp_cir_n_all']} queries; transport or upstream outages ({n['smp_decimer_err']} in DECIMER and {n['smp_chembl_err']} in ChEMBL) are left out of each tool's per-tool denominator (\emph{{n}} next to each point) and counted as misses for the combined five-tool result, where the image reader worked from clean depictions of the recorded structure.}}
+\caption{{\textbf{{Recorded structures returned by each tool.}} Filled points: {n['smp_n']} article--compound pairs drawn at random across {n['smp_distinct_qids']} distinct compounds in \emph{{Journal of Natural Products}} articles in the commons, one compound per article draw. Open points: the {n['rec_n']} compounds of its 2023--2026 articles in the commons, {n['rec_amanita_n']} of them from {n['rec_amanita_articles']} articles. Names are Wikidata labels, the reference structure is the one recorded in Wikidata, and PubChem holds records copied from it, so this is a control and not an independent test. For the NCI/CADD Chemical Identifier Resolver, resolver error responses ({n['smp_cir_http500']} of {n['smp_cir_n_all']} queries; CIR characteristically returns HTTP 500 for unrecognized names) are counted as misses; transport or upstream outages ({n['smp_decimer_err']} in DECIMER and {n['smp_chembl_err']} in ChEMBL) are left out of each tool's per-tool denominator (\emph{{n}} next to each point) and counted as misses for the combined five-tool result, where the image reader worked from clean depictions of the recorded structure.}}
 \end{{figure}}
 """)
 ```
@@ -127,8 +127,8 @@ Replacement name & {fmt(n['sw_nov_occ'])} & {fmt(n['sw_nov_taxa'])} & \emph{{Sal
 
 ## Table S2. Spreadsheet Columns
 
-The blank 10-column template is `si/structure_organism_template.tsv`.
-Tab- or comma-separated files are accepted by `lotus curate`, which resolves `name`, `smiles`, `organism` (or `taxon`), `status`, and `doi` against Wikidata while preserving additional metadata columns (`compound_number`, `evidence`, `host`, `voucher_or_strain`, `part`) in the published spreadsheet; Excel workbooks should be exported to CSV or TSV first.
+The blank 10-column template is `structure_organism_template.tsv`.
+Tab- or comma-separated files are accepted by `lotus curate`, which reads `name`, `smiles`, `organism` (or `taxon`), `status`, and `doi`, resolves structures (via InChIKey), organisms, and DOIs against Wikidata, evaluates `status = revised` locally to suppress item creation, and preserves additional metadata columns (`compound_number`, `evidence`, `host`, `voucher_or_strain`, `part`) in the published spreadsheet; Excel workbooks should be exported to CSV or TSV first.
 Recording `semisynthesis` in `evidence` lets automated harvesting scripts separate semisynthetic derivatives from biogenic occurrence claims.
 
 ```{=latex}
@@ -179,7 +179,7 @@ body = "\n".join(
 )
 print(rf"""
 \begin{{table}}[!htbp]
-\caption{{\textbf{{Worked {n['si_rows']}-row spreadsheet from {n['si_articles']} articles published in the \emph{{Journal of Natural Products}} in 2023--2026}} (\texttt{{si/jnp\_example\_2027\_submission.tsv}}). The companion TSV carries all 10 columns of Table S2; \texttt{{evidence}} and the three optional columns (\texttt{{host}}, \texttt{{voucher\_or\_strain}}, \texttt{{part}}) are left blank because Wikidata does not yet store evidence-level qualifiers, and {n['si_stereo_incomplete']} of the {n['si_rows']} rows leave at least one stereocenter undefined in Wikidata. The last column gives the result of \texttt{{lotus curate}} on {n['curate_date_long']}; \texttt{{existing\_complete}} means that both the compound and the occurrence were already in Wikidata.}}
+\caption{{\textbf{{Worked {n['si_rows']}-row spreadsheet from {n['si_articles']} articles published in the \emph{{Journal of Natural Products}} in 2023--2026}} (\texttt{{jnp\_example\_2027\_submission.tsv}}). The companion TSV carries all 10 columns of Table S2; \texttt{{evidence}} and the three optional columns (\texttt{{host}}, \texttt{{voucher\_or\_strain}}, \texttt{{part}}) are left blank because Wikidata does not yet store evidence-level qualifiers, and {n['si_stereo_incomplete']} of the {n['si_rows']} rows leave at least one stereocenter undefined in Wikidata. The last column gives the result of \texttt{{lotus curate}} on {n['curate_date_long']}; \texttt{{existing\_complete}} means that both the compound and the occurrence were already in Wikidata.}}
 \small
 \begin{{tabular}}{{rllll}}
 \toprule

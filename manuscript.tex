@@ -105,6 +105,7 @@
 
 \usepackage{booktabs}
 \AddToHook{begindocument/end}{\let\citep\cite}
+\setkeys{acs}{etalmode=truncate,maxauthors=10}
 \renewcommand*{\acknowledgementname}{ACKNOWLEDGMENTS}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
@@ -170,19 +171,19 @@ data}},
 
 \author{Pierre-Marie Allard}
 \affiliation{Department of Biology, University of
-Fribourg, Fribourg, Switzerland}
+Fribourg, Fribourg 1700, Switzerland}
 \alsoaffiliation{SIB Swiss Institute of
-Bioinformatics, Lausanne, Switzerland}
+Bioinformatics, Lausanne 1015, Switzerland}
 
 
 \author{Jonathan Bisson}
-\affiliation{Collaborative Drug Discovery, Burlingame, CA, United
-States}
+\affiliation{Collaborative Drug Discovery, Burlingame,
+California 94010, United States}
 
 
 \author{Adriano Rutz}
 \affiliation{Institute of Molecular Systems Biology, ETH
-Zürich, Zürich, Switzerland}
+Zürich, Zürich 8093, Switzerland}
 
 
 \email{adrutz@ethz.ch}
@@ -368,18 +369,19 @@ is one claim: the structure, the compound, the organism under the name
 used in the commons, the article with its DOI and year, and a link to
 the Wikidata statement. Exact lookups match Wikidata identifiers,
 InChIKeys, or compound names directly or search SMILES and Molfile
-inputs via the IDSM Sachem service at connectivity or full-similarity
-threshold, whereas substructure and similarity searches query IDSM
-Sachem above a cutoff; default occurrence queries filter out statements
-marked with a deprecated rank \citep{Kratochvil2018, Galgonek2021}. The
-result can be downloaded as a table together with the query that
-produced it, the date, and a checksum, so that a list used in a
-dereplication report can be cited and regenerated. The Explorer displays
-the query of each completed search, written in the standard query
-language SPARQL, and links to a curated catalog
-(\url{https://github.com/lotus-initiative/lotus-sparql-examples}) of 85
-questions in plain language, 35 of them on natural products, pairing
-each with its query for readers who want to adapt one
+inputs via the IDSM Sachem service at full-similarity cutoff 1.0,
+whereas substructure searches match queries via IDSM Sachem without a
+cutoff and similarity searches query IDSM Sachem above a chosen cutoff;
+default occurrence queries filter out statements marked with a
+deprecated rank \citep{Kratochvil2018, Galgonek2021}. The result can be
+downloaded as a table together with the query that produced it, the
+date, and a checksum, so that a list used in a dereplication report can
+be cited and regenerated. The Explorer displays the query of each
+completed search, written in the standard query language SPARQL; a
+companion curated catalog
+(\url{https://github.com/lotus-initiative/lotus-sparql-examples})
+gathers 85 questions in plain language, 35 of them on natural products,
+pairing each with its query for readers who want to adapt one
 \citep{Willighagen2024, Bolleman2025}.
 
 By default, the Explorer follows four kinds of links between taxon
@@ -446,12 +448,13 @@ officinalis} rather than \emph{Salvia rosmarinus}. One step further
 gives the compounds recorded from those organisms (Figure 2C). Of the 19
 organisms with rosmanol, 16 also have carnosol, against 10 of the 289
 with (±)-3-carene shown in Figure 2C, and 10 of the 1,020 with
-\(\alpha\)-pinene. The compounds that most often accompany carnosol in
-this set (Figure 2C) are 12-\emph{O}-methylcarnosic acid,
-7-\emph{O}-methylrosmanol, rosmanol, isorosmanol, and carnosic acid.
-Carnosol itself and rosmanol form by oxidation of carnosic acid, and
-several of these companions are isolation artifacts produced during
-extraction and workup rather than independent chemotaxonomic markers
+\(\alpha\)-pinene. The companions with the highest share of organisms
+also reporting carnosol in this set (Figure 2C) are
+12-\emph{O}-methylcarnosic acid, 7-\emph{O}-methylrosmanol, rosmanol,
+isorosmanol, and carnosic acid. Carnosol itself and rosmanol form by
+oxidation of carnosic acid, and several of these companions are
+isolation artifacts produced during extraction and workup rather than
+independent chemotaxonomic markers
 \citep{Wenkert1965, Schwarz1992, Masuda2001}. The counts are small, the
 genera are those of the commons, and compounds reported in the same
 article are not independent observations.
@@ -480,7 +483,8 @@ diterpenoids are in dark red.}
 \subsection{Names and Structures
 Change}\label{names-and-structures-change}
 
-\emph{Magnolia} shows what is at stake (Figure 3A). The genus is treated
+When classifications split a genus, unlinked records can hide its
+chemistry, as \emph{Magnolia} shows (Figure 3A). The genus is treated
 either broadly or as several segregate genera, and Wikidata keeps both
 views as linked names. The chemistry of 33 \emph{Magnolia} species is
 recorded only under their \emph{Magnolia} names, while their names in 11
@@ -506,18 +510,19 @@ their constitution with a fully defined one. Each such pair invites a
 check of the original article: if it established the configuration, the
 two items describe one compound; if not, they should stay distinct.
 
-Errors are flagged in the open. Curators have marked 42 occurrences as
-wrong, most often because the article was retracted or its content
-misread, and the flags stay on the commons with their reasons (Figure
-S1B). The number is small against the size of the commons, so most
-claims still await a second reader, and every reader can be one. Anyone
-can see, for example, that 23 of the 24 organisms linked to
+Errors are flagged in the open, and anyone can see where automated
+abstraction has gone astray: 23 of the 24 organisms linked to
 5-fluorouracil come from articles that report other compounds, in which
-it most likely served as a positive control (Figure S1A). The fungal
-paclitaxel statements cite articles that report it from endophytes of
-yew and other plants \citep{Stierle1993}, a biological origin still
-debated \citep{Heinig2013}; the commons keeps each claim with its source
-across kingdoms, and readers can weigh it (Figure S1C).
+it most likely served as a positive control (Figure S1A). Curators have
+also marked 42 occurrences as wrong, most often because the article was
+retracted or its content misread, and the flags stay on the commons with
+their reasons (Figure S1B). The number is small against the size of the
+commons, so most claims still await a second reader, and every reader
+can be one. The fungal paclitaxel statements cite articles that report
+it from endophytes of yew and other plants \citep{Stierle1993}, a
+biological origin still debated \citep{Heinig2013}; the commons keeps
+each claim with its source across kingdoms, and readers can weigh it
+(Figure S1C).
 
 \begin{figure}[!htbp]
 
@@ -528,17 +533,18 @@ across kingdoms, and readers can weigh it (Figure S1C).
 }
 
 \caption{\label{fig-living}\textbf{Names and structures change.} (A)
-Species of \emph{Magnolia} with recorded chemistry are shown on the Open
-Tree of Life synthetic phylogeny (left; resolved taxa join at internal
-nodes, unresolved taxa join at the root, and \emph{M. gloriensis} and
-\emph{M. ovata} share one identifier). Bars give the compounds recorded
-under each \emph{Magnolia} name and connect to linked segregate-genus
-names (right; 863 pairs shown, with \emph{M. mutabilis} omitted for lack
-of an Open Tree identifier, 1 compound), where counts indicate pairs
-without and with following the links. (B) The original and revised
-structures of hyperelodione D, kept on one item; the revised part is
-shaded. (C) Stereochemical completeness of all 207,329 structures with
-at least one stereocenter or stereogenic double bond.}
+Species of \emph{Magnolia} with recorded chemistry and linked
+segregate-genus names are shown on the Open Tree of Life synthetic
+phylogeny (left; resolved taxa join at internal nodes, unresolved taxa
+join at the root, and \emph{M. gloriensis} and \emph{M. ovata} share one
+identifier). Bars give the compounds recorded under each \emph{Magnolia}
+name and connect to linked segregate-genus names (right; 863 pairs
+shown, with \emph{M. mutabilis} omitted for lack of an Open Tree
+identifier, 1 compound), where counts indicate pairs without and with
+following the links. (B) The original and revised structures of
+hyperelodione D, kept on one item; the revised part is shaded. (C)
+Stereochemical completeness of all 207,329 structures with at least one
+stereocenter or stereogenic double bond.}
 
 \end{figure}%
 
@@ -565,13 +571,14 @@ not the field: the Natural Products Atlas and COCONUT curate parts of
 the recent literature \citep{Poynton2024, Chandrasekhar2024}, and we did
 not measure their coverage.
 
-Once an article has been abstracted, its structures can usually be found
-again by name in public databases: across the random control set of 200
-\emph{Journal of Natural Products} pairs, the five name and image tools
-together recovered the recorded structure for 184 (92\%), whereas for
-the 22 compounds from the 7 recent articles they returned 8 (36.4\%;
-Figures S2 and S3). This comparison is a control, since the databases
-queried partly copy the commons.
+Once established in the commons, structures can usually be recovered
+again by name or from clean structure drawings in public databases:
+across the random control set of 200 \emph{Journal of Natural Products}
+pairs, the five name and image tools together recovered the recorded
+structure for 184 (92.0\%), whereas for the 22 compounds from the 7
+recent articles they returned 8 (36.4\%; Figures S2 and S3). This
+comparison is a control, since the databases queried partly copy the
+commons.
 
 \begin{figure}[!htbp]
 
@@ -681,21 +688,22 @@ commons
 \citep{OtogoNNang2023, Laforest2023, Berger2024, Mollerke2024, Jagora2025, Jagora2026, Ozga2026};
 11 of them come from 2 articles on \emph{Amanita}. Each compound was
 queried by its Wikidata label in OPSIN \citep{Lowe2011opsin}, the
-NCI/CADD Chemical Identifier Resolver \citep{NCICIR}, ChEMBL
+NCI/CADD Chemical Identifier Resolver (CIR) \citep{NCICIR}, ChEMBL
 \citep{Zdrazil2024}, and PubChem \citep{Kim2024} in November 2026. A 600
 × 600 pixel RDKit depiction of each structure was read by DECIMER
 \citep{Rajan2021decimer, Rajan2023decimer} through the Cheminformatics
 Microservice \citep{Chandrasekhar2023}. A full match agrees on the
-complete InChIKey with the structure recorded in Wikidata. For the
-NCI/CADD Chemical Identifier Resolver, HTTP 500 resolver failures (88 of
-200 queries) are counted as misses (47.0\% recovered), matching how
-unparsed names are scored on the recent set. The remaining 114 transport
-or upstream service failures across the 1,000 random-set queries (111 in
-DECIMER and 3 in ChEMBL) were left out of each tool's per-tool
-denominator in Figure S3 and counted as misses in the combined five-tool
-result. Metadata recorded during the random-sample benchmark identify
-ChEMBL 37 (released May 1, 2026), whereas OPSIN, CIR, PubChem, and the
-DECIMER microservice do not report versions.
+complete InChIKey with the structure recorded in Wikidata. For CIR,
+resolver error responses (88 of 200 queries; CIR characteristically
+returns HTTP 500 for unrecognized names) are counted as misses (47.0\%
+recovered), matching how unparsed names are scored on the recent set.
+The remaining 114 transport or upstream service failures across the
+1,000 random-set queries (111 in DECIMER and 3 in ChEMBL) were left out
+of each tool's per-tool denominator in Figure S3 and counted as misses
+in the combined five-tool result. Metadata recorded during the
+random-sample benchmark identify ChEMBL 37 (released May 1, 2026),
+whereas OPSIN, CIR, PubChem, and the DECIMER microservice do not report
+versions.
 
 \subsection{Software}\label{software}
 
@@ -703,30 +711,32 @@ The LOTUS Explorer is a static web application and a command-line
 program built from one code base. It sends its occurrence queries to the
 public QLever endpoint and falls back to the Wikidata Query Service;
 exact lookups match compound identifiers, InChIKeys, or names directly,
-whereas SMILES or Molfile exact queries and similarity searches query
-the IDSM Sachem service (cutoff 1.0 for exact fingerprint matching, and
-above a chosen cutoff without sorting result rows by score for
-similarity) \citep{Kratochvil2018, Galgonek2021}. Default occurrence
-queries filter out deprecated statements, and the web interface warns on
-multi-component SMILES inputs containing salts or mixtures. The
-\texttt{lotus\ curate} example was run with pre-release commit d429a36
-on November 14, 2026, and took about 3 minutes, nearly all of it waiting
-for remote services; an earlier run returned transient errors for three
-rows that resolved on retry. Every number in this article is computed by
-Python 3.13 scripts in the repository from the archived export and query
-results, and inserted into the text at build time. Figures were drawn
-with matplotlib 3.11.2 \citep{Hunter2007} and RDKit 2026.9.1
-\citep{LandrumRDKit}. Each citation carries a Citation Typing Ontology
-annotation (Table S4) \citep{Peroni2012}.
+whereas SMILES or Molfile inputs use the IDSM Sachem service for exact
+fingerprint matching (cutoff 1.0), substructure matching without a
+cutoff, and similarity matching above a chosen cutoff without sorting
+result rows by score \citep{Kratochvil2018, Galgonek2021}. Default
+occurrence queries filter out deprecated statements, and the web
+interface warns on multi-component SMILES inputs containing salts or
+mixtures. The archived \texttt{lotus\ curate} example was run on
+November 14, 2026, with pre-release commit d429a36 (prior to CSV input
+and the \texttt{status\ =\ revised} guard added on the release branch),
+and took about 3 minutes, nearly all of it waiting for remote services;
+an earlier run returned transient errors for three rows that resolved on
+retry. Every number in this article is computed by Python 3.13 scripts
+in the repository from the archived export and query results, and
+inserted into the text at build time. Figures were drawn with matplotlib
+3.11.2 \citep{Hunter2007} and RDKit 2026.9.1 \citep{LandrumRDKit}. Each
+citation carries a Citation Typing Ontology annotation (Table S4)
+\citep{Peroni2012}.
 
 \subsection{Use of Language Models}\label{use-of-language-models}
 
 Coding assistants based on large language models were used throughout
 the development of the LOTUS Explorer and of the analysis scripts, and
 to edit and critically review the text of this article.
-\textbf{[TODO: Authors to confirm the complete list of tools and versions for all co-authors, and whether the French, German and Italian interface texts were machine translated and reviewed by native speakers. The public commit histories record Anthropic Claude Opus 4.8, Claude Opus 5.5, Claude Fable 5.2, opencode, and Google Antigravity across both repositories.]}
-Commits made with such assistance are marked in the public history of
-both repositories. No language model produced or altered data: all
+\textbf{[TODO: Authors to confirm the complete list of tools and versions across all co-authors and whether the French, German, and Italian interface texts were machine translated and reviewed by native speakers; public commit trailers record Anthropic Claude Opus 4.8, Claude Opus 5.5, Claude Fable 5.2, and opencode across both repositories, alongside sessions with Google Antigravity and earlier models without commit trailers.]}
+Many commits made with such assistance are marked in the public history
+of both repositories. No language model produced or altered data: all
 numbers and figures are generated from the archived data by scripts, and
 no generative image tool was used. The authors reviewed all code and
 text and take full responsibility for them.
@@ -738,7 +748,7 @@ The LOTUS Explorer is freely available at
 \url{https://lotus-initiative.github.io/lotus-explore-rs}, its source
 code, with installation instructions and example input, at
 \url{https://github.com/lotus-initiative/lotus-explore-rs} under the
-AGPL-3.0 license, and its SPARQL query catalog at
+AGPL-3.0 license, and the companion SPARQL query catalog at
 \url{https://github.com/lotus-initiative/lotus-sparql-examples}. All
 queries, scripts, tables, a locked software environment, and the source
 of this article are available at
@@ -756,38 +766,39 @@ The Supporting Information is available free of charge on the ACS
 Publications website at
 \textbf{[TODO: ACS Publications SI URL/DOI inserted at publication]}.
 
-Figures S1--S3 (PDF): curator flags, deprecated occurrence reasons, and
-cross-kingdom records including 5-fluorouracil and paclitaxel (Figure
-S1); per-compound recovery for recent articles (Figure S2); and recovery
-by tool across both benchmark sets (Figure S3). Tables S1--S4 (PDF):
-occurrences stored only under linked taxon names (Table S1); columns of
-a structure--organism spreadsheet (Table S2); a worked 12-row example
-from recent articles of this Journal (Table S3); and the Citation Typing
-Ontology annotations (Table S4). Machine-readable companion files (TSV):
-blank 10-column submission template
-(\texttt{si/structure\_organism\_template.tsv}) and worked 12-row
-curation example (\texttt{si/jnp\_example\_2027\_submission.tsv}).
+Figures S1--S3 (PDF): 5-fluorouracil assay-control records, curator
+deprecation flags and reasons, and cross-kingdom records including
+paclitaxel (Figure S1); per-compound recovery for recent articles
+(Figure S2); and recovery by tool across both benchmark sets (Figure
+S3). Tables S1--S4 (PDF): occurrences stored only under linked taxon
+names (Table S1); columns of a structure--organism spreadsheet (Table
+S2); a worked 12-row example from recent articles of this Journal (Table
+S3); and the Citation Typing Ontology annotations (Table S4).
+Machine-readable companion files (TSV): blank 10-column submission
+template (\texttt{structure\_organism\_template.tsv}) and worked 12-row
+curation example (\texttt{jnp\_example\_2027\_submission.tsv}).
 
 \end{suppinfo}
 
-\section{Author Information}\label{author-information}
+\section{AUTHOR INFORMATION}\label{author-information}
 
 \textbf{Corresponding Author}
 
 \textbf{Adriano Rutz} -- Institute of Molecular Systems Biology, ETH
-Zürich, 8093 Zürich, Switzerland; ORCID:
-https://orcid.org/0000-0003-0443-9902; Email: adrutz@ethz.ch
+Zürich, Zürich 8093, Switzerland; ORCID:
+\url{https://orcid.org/0000-0003-0443-9902}; Email:
+\href{mailto:adrutz@ethz.ch}{adrutz@ethz.ch}
 
 \textbf{Authors}
 
 \textbf{Pierre-Marie Allard} -- Department of Biology, University of
-Fribourg, 1700 Fribourg, Switzerland, and SIB Swiss Institute of
-Bioinformatics, 1015 Lausanne, Switzerland; ORCID:
-https://orcid.org/0000-0003-3389-2191
+Fribourg, Fribourg 1700, Switzerland, and SIB Swiss Institute of
+Bioinformatics, Lausanne 1015, Switzerland; ORCID:
+\url{https://orcid.org/0000-0003-3389-2191}
 
 \textbf{Jonathan Bisson} -- Collaborative Drug Discovery, Burlingame,
 California 94010, United States; ORCID:
-https://orcid.org/0000-0003-1640-9989
+\url{https://orcid.org/0000-0003-1640-9989}
 
 \textbf{Author Contributions (CRediT)}
 
@@ -804,7 +815,7 @@ Writing -- Review \& Editing.
 
 \begin{acknowledgement}
 \textbf{Funding.}
-\textbf{[TODO: Confirm funding sources and grant numbers for all co-authors (P.-M.A., J.B., and A.R.) and add any specific individuals to thank by initials and surname per ACS style.]}
+\textbf{[TODO: Confirm P.-M.A.'s listed grants and add funding sources (or state none) for J.B. and A.R.]}
 P.-M.A.~was supported by Swiss Open Research Data Grants (CHORD), a
 program jointly organized by swissuniversities and the ETH Domain, and
 by Swiss National Science Foundation (SNSF) grant nos. 10000895
@@ -816,6 +827,7 @@ described in the Experimental Section.
 
 We thank the editors of Wikidata, whose corrections and flags are part
 of the commons described here.
+\textbf{[TODO: Add any specific individuals to thank by initials and surname per ACS style.]}
 
 \end{acknowledgement}
 

@@ -347,6 +347,7 @@ def draw_mol_acs1996(
     d_svg = rdMolDraw2D.MolDraw2DSVG(-1, -1)
     sopts = d_svg.drawOptions()
     rdMolDraw2D.SetACS1996Mode(sopts, mean_bl / scale)
+    sopts.prepareMolsBeforeDrawing = False
     sopts.fixedFontSize = round(10 * scale)
     sopts.bondLineWidth = 0.65 * scale
     sopts.multipleBondOffset = 0.18
@@ -370,6 +371,7 @@ def draw_mol_acs1996(
     d_png = rdMolDraw2D.MolDraw2DCairo(-1, -1)
     popts = d_png.drawOptions()
     rdMolDraw2D.SetACS1996Mode(popts, mean_bl / scale)
+    popts.prepareMolsBeforeDrawing = False
     popts.fixedFontSize = round(10 * scale)
     popts.bondLineWidth = 0.65 * scale
     popts.multipleBondOffset = 0.18
@@ -401,7 +403,7 @@ def _build_carnosol_mol() -> Chem.Mol:
     carnosol_smi = "CC(C)C1=C(C(=C2C(=C1)[C@@H]3C[C@@H]4[C@@]2(CCCC4(C)C)C(=O)O3)O)O"
     bond_len = 1.50
     dx, dy = bond_len * math.sqrt(3) / 2.0, bond_len / 2.0
-    width_b = 2.38
+    width_b = 2.68
     coords = {
         12: (0.0, dy),
         11: (0.0, -dy),
@@ -422,13 +424,13 @@ def _build_carnosol_mol() -> Chem.Mol:
         1: (width_b + 3 * dx, -dy - bond_len / 2),
         2: (width_b + 4 * dx, -dy),
         0: (width_b + 3 * dx, -dy - bond_len / 2 - bond_len),
-        10: (0.38, -2.32),
-        9: (1.92, -2.32),
-        19: (0.86, -0.18),
-        21: (1.02, -1.42),
+        10: (0.45, -2.32),
+        9: (2.12, -2.32),
+        19: (0.84, -0.14),
+        21: (1.06, -1.42),
     }
-    ang_co = math.radians(18.0)
-    coords[20] = (coords[19][0] + 1.24 * math.cos(ang_co), coords[19][1] + 1.24 * math.sin(ang_co))
+    ang_co = math.radians(24.0)
+    coords[20] = (coords[19][0] + 1.08 * math.cos(ang_co), coords[19][1] + 1.08 * math.sin(ang_co))
 
     mol_base = Chem.AddHs(Chem.MolFromSmiles(carnosol_smi), onlyOnAtoms=[11])
     rw = Chem.RWMol(mol_base)
@@ -523,7 +525,7 @@ def main() -> None:
         for pos_i, (_, oh_idx, nb) in enumerate(oh_pairs):
             c_pos = xy[nb.GetIdx()]
             # Left OH (+88 deg) clears ketone C=O; right OH (+4 deg) sits cleanly inside the empty cyclohexene ring.
-            ang_deg, scale_len = (88.0, 0.60) if pos_i == 0 else (4.0, 0.70)
+            ang_deg, scale_len = (88.0, 0.78) if pos_i == 0 else (4.0, 0.70)
             rad = math.radians(ang_deg)
             xy[oh_idx] = c_pos + scale_len * mean_bl * np.array([math.cos(rad), math.sin(rad)])
         _set_xy(md, xy)

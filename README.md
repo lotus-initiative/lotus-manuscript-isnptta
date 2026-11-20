@@ -82,12 +82,12 @@ All manuscript and gallery queries are stored as SHACL-annotated Turtle (`.ttl`)
 ## Writing in `manuscript.qmd`
 
 - Put one sentence on each line so that diffs and reviews show sentence-level changes.
-- Do not type numbers that come from data. Use the metrics loaded by `scripts/metrics.py`: `n` (manuscript), `g` (Figure 1 gallery) and `s` (downstream services). For example, `` `{python} fmt(n['pairs'])` `` renders as `543,779`. `./mk check` and the tests fail if an expression refers to a metric that does not exist.
+- Do not type numbers that come from data. Use the metrics loaded by `scripts/metrics.py`: `n` (manuscript), `g` (cross-name lookup gallery counts, such as rosemary) and `s` (downstream services). For example, `` `{python} fmt(n['pairs'])` `` renders as `543,779`. `./mk check` and the tests fail if an expression refers to a metric that does not exist.
 - Annotate every citation with a [CiTO](http://purl.org/spar/cito/) property, for example `[@cito_citesAsDataSource:Rutz2022]` or `[@cito_usesMethodIn:Bolyen2019; @cito_usesMethodIn:Pluskal2010]`. `./mk check` rejects a bare `[@Key]`. Look up the key for a DOI in `bib/keys.tsv`.
 - Do not use em dashes. `./mk check` rejects them.
 - Name computational methods by what they do ("protein structure prediction", "optical chemical structure recognition") and give tool names and versions in the Experimental Section.
 
-The initial Wikidata entity links in `manuscript.qmd` were seeded with [moteado](https://github.com/oolonek/moteado) at commit `54743fc`, before subsequent manual prose and citation refinement:
+The initial Wikidata entity links in `manuscript.qmd` were seeded with [moteado](https://github.com/oolonek/moteado) at commit `5eda44a`, before subsequent manual prose and citation refinement:
 
 ```bash
 moteado --auto-taxa --auto-chemicals --in-place manuscript.qmd --log moteado-review.log
@@ -103,7 +103,7 @@ Name matching can miss or misidentify entities, so review the diff and the log b
 - `si/jnp_example_2027_submission.tsv` equals what `scripts/summarise_export.py` builds.
 - The structure-recovery summary agrees with the per-compound detail table.
 - Every inline metric expression in the manuscript and SI evaluates.
-- Every citation is CiTO-annotated, and the CiTO counts hand-written in the SI match the extracted annotations.
+- Every citation is CiTO-annotated, the SI CiTO table is dynamically generated from the extracted annotations, and `bib/dois.txt`, `bib/keys.tsv`, `bib/manual.bib`, and `bib/references.bib` stay in 1:1 sync with cited keys.
 
 GitHub Actions (`.github/workflows/check.yml`) runs `./mk test`, confirms that `./mk numbers` changes nothing, and runs `./mk check` with Vale, LanguageTool and typos installed. CI does not render the PDFs.
 
@@ -138,10 +138,10 @@ Figure colors are defined once in `scripts/palette.py`.
 - **Open Tree subtree.** `scripts/fetch_ott_tree.py` queries the Open Tree of Life API; it is not part of `./mk` and was run once on 2026-11-15.
 - **TOC logo.** `toc/lotus_logo.svg` is copied from `lotus-explore-rs` and drawn as vector paths by `scripts/svg_logo.py` (see `toc/README.md`).
 - **Recovery sample.** `scripts/recovery_sample.py` and `benchmark_structure_recovery.py --sample` query Wikidata and five external services; they are not part of `./mk` and were run once on 2026-11-15.
-- **Hand-read labels.** The compound names in `data/raw/derep_case_labels.tsv` (rosemary case, Figure 2A) were read from the Wikidata API on 2026-11-15; no script fetches them.
+- **Hand-read labels.** The compound names in `data/raw/derep_case_labels.tsv` (used by `scripts/audit_export.py` and the rosemary dereplication summary) were read from the Wikidata API on 2026-11-15; no script fetches them.
 - **Hand-entered counts.** The Mastodon and Zenodo counts in `data/raw/service_counts.tsv` were read by hand on 2026-10-30. `scripts/fetch_external.py` carries them forward and does not query those services.
-- **Benchmark error tracking.** The 200-compound random-sample table (`data/raw/structure_recovery_sample_benchmark.tsv`) records per-tool HTTP and exception status across `1,000` queries: for the NCI/CADD Chemical Identifier Resolver, `88` HTTP 500 resolver failures are scored as misses (`n = 200`), whereas `114` transport or upstream outages (`111` in DECIMER, `3` in ChEMBL) are left out of each tool's per-tool denominator in Figure S3. The 22-compound 2023–2026 table (`data/raw/structure_recovery_benchmark.tsv`) has no per-tool error columns.
-- **Tool versions.** `data/raw/structure_recovery_sample_versions.tsv` and `data/raw/structure_recovery_versions.tsv` record ChEMBL 37 (released May 1, 2026); OPSIN, CIR, PubChem and the DECIMER microservice do not report a version.
+- **Benchmark error tracking.** The 200-pair random-sample table (`data/raw/structure_recovery_sample_benchmark.tsv`, across `192` distinct compounds) records binary `0`/`1` `*_error` flags across `1,000` queries: in the archived 2026-11-15 run, `88` CIR HTTP 500 resolver failures were logged in `cir_error` and are scored as misses (`n = 200`), whereas the updated `scripts/benchmark_structure_recovery.py` now classifies HTTP 500 directly as a non-error miss (`cir_error = 0`), and `114` transport or upstream outages (`111` in DECIMER, `3` in ChEMBL) are left out of each tool's per-tool denominator in Figure S3. The 22-compound 2023–2026 table (`data/raw/structure_recovery_benchmark.tsv`) has no per-tool error columns.
+- **Tool versions.** `data/raw/structure_recovery_sample_versions.tsv` records ChEMBL 37 (released May 1, 2026); `data/raw/structure_recovery_versions.tsv` records only inferred metadata dates, and OPSIN, CIR, PubChem and the DECIMER microservice do not report a version.
 - **`lotus curate` is slow and occasionally flaky.** The archived run (`data/raw/lotus_curate_si_example.tsv`, metadata alongside) took about 3 minutes for 12 rows, almost all of it waiting on remote services. An earlier run the same day returned transient errors for 3 rows that resolved on retry.
 
 ## Before submission

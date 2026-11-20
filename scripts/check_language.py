@@ -133,6 +133,7 @@ def render_prose_line(line: str) -> str:
     out = re.sub(r"`([^`]+)`", _clean_code_span, out)
     # Convert LaTeX macros to plain text
     out = re.sub(r"\\textbf\{\[TODO:[^\}]*\]\}", "", out)
+    out = re.sub(r"\\href\{[^}]*\}\{([^}]*)\}", r"\1", out)
     out = re.sub(r"\\textbf\{([^}]*)\}", r"\1", out)
     out = re.sub(r"\\emph\{([^}]*)\}", r"\1", out)
     out = re.sub(r"\\url\{([^}]*)\}", "the web portal", out)

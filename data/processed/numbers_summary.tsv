@@ -331,9 +331,11 @@ n	smp_decimer_e	26
 n	smp_decimer_p	29
 n	smp_any_e	184
 n	smp_any_e_pct	92
+n	smp_any_e_1dec	92.0
 n	smp_any_e_ci	87–95
 n	smp_any_p	189
 n	smp_any_p_pct	94
+n	smp_any_p_1dec	94.5
 n	smp_any_p_ci	90–97
 n	smp_opsin_e_pct	28
 n	smp_opsin_e_all_pct	28.5

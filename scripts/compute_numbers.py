@@ -753,13 +753,15 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
             k_hits = sum(any(r[f"{t_}_{kind}"] == "1" for t_ in tools) for r in smp)
             out[f"smp_any_{key}"] = k_hits
             out[f"smp_any_{key}_pct"] = pct(k_hits, len(smp), 0)
+            out[f"smp_any_{key}_1dec"] = pct(k_hits, len(smp), 1)
             lo, hi = wilson(k_hits, len(smp))
             out[f"smp_any_{key}_ci"] = f"{100 * lo:.0f}–{100 * hi:.0f}"
         for tool in tools:
             out[f"smp_{tool}_e_pct"] = pct(out[f"smp_{tool}_e"], out[f"smp_{tool}_n"], 0)
             out[f"smp_{tool}_e_all_pct"] = pct(out[f"smp_{tool}_e"], len(smp), 1)
-        # NCI/CADD CIR returns HTTP 500 for unrecognized trivial NP names (uniformly distributed across
-        # all batches, unlike DECIMER's burst rate-limiting), so separate CIR HTTP 500s from outages.
+        # In the archived 2026-11-15 TSV, all 88 CIR `cir_error=1` entries were HTTP 500
+        # unrecognized-name misses (whereas the updated benchmark_structure_recovery.py now
+        # records HTTP 500 directly with `cir_error=0`). On fresh runs, add a separate column if needed.
         out["smp_cir_http500"] = out["smp_cir_err"]
         out["smp_cir_n_all"] = len(smp)
         out["smp_cir_e_all_int_pct"] = pct(out["smp_cir_e"], len(smp), 0)
