@@ -35,6 +35,8 @@ case "${1:-all}" in
               # scripts/sitecustomize.py at startup and n/g/s/fmt/pct become builtins.
               quarto render manuscript.qmd --to acs-pdf --execute-daemon-restart
               quarto render si/supporting_information.qmd --to pdf ;;
+  preview)    uv run python scripts/compute_numbers.py
+              uv run python scripts/build_editor_preview.py ;;
   all)        "$0" check && "$0" figs && "$0" pdf ;;
-  *)          echo "usage: ./mk data|external|summarise|structures|numbers|figs|bib|check|test|pdf|all" >&2; exit 2 ;;
+  *)          echo "usage: ./mk data|external|summarise|structures|numbers|figs|bib|check|test|pdf|preview|all" >&2; exit 2 ;;
 esac

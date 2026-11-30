@@ -122,21 +122,28 @@ def main() -> None:
 
     smiles: dict[str, str] = {}
     qid: dict[str, str] = {}
+    all_qids: set[str] = set()
+    qids_per_ik: dict[str, set[str]] = defaultdict(set)
+    iks_per_qid: dict[str, set[str]] = defaultdict(set)
     taxa: dict[str, set[str]] = defaultdict(set)
     refs: dict[tuple[str, str], set[str]] = defaultdict(set)
     pairs: set[tuple[str, str]] = set()
     titled: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
     with FROZEN.open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
+            row_qid = row["compound_qid"]
+            all_qids.add(row_qid)
             ik = row["compound_inchikey"]
             if not ik:
                 continue
             smiles.setdefault(ik, row["compound_smiles_iso"] or row["compound_smiles_can"])
-            qid.setdefault(ik, row["compound_qid"])
+            qid.setdefault(ik, row_qid)
+            qids_per_ik[ik].add(row_qid)
+            iks_per_qid[row_qid].add(ik)
             pairs.add((ik, row["taxon_qid"]))
             taxa[ik].add(row["taxon_name"])
-            if row["compound_qid"] in TITLE_TEST:
-                titled[row["compound_qid"]].add((row["taxon_name"], row["reference_qid"], row["reference_title"]))
+            if row_qid in TITLE_TEST:
+                titled[row_qid].add((row["taxon_name"], row["reference_qid"], row["reference_title"]))
             if row["taxon_name"] in (DEREP_CURRENT, DEREP_FORMER):
                 refs[(ik, row["taxon_name"])].add(row["reference_qid"])
 
@@ -149,6 +156,24 @@ def main() -> None:
         w.writerow(["status", "structures", "structures_atoms_only"])
         for key in ("achiral", "full", "partial", "none", "unparsed"):
             w.writerow([key, counts.get(key, 0), definite.get(key, 0)])
+
+    empty_smiles_iks = sum(1 for smi in smiles.values() if not smi)
+    invalid_smiles_iks = sum(1 for ik, smi in smiles.items() if smi and status[ik][0] == "unparsed")
+    multi_ik_qids = sum(1 for s in iks_per_qid.values() if len(s) > 1)
+    extra_ik_slots = sum(len(s) - 1 for s in iks_per_qid.values() if len(s) > 1)
+    multi_qid_iks = sum(1 for s in qids_per_ik.values() if len(s) > 1)
+    extra_qid_slots = sum(len(s) - 1 for s in qids_per_ik.values() if len(s) > 1)
+    with (PROC / "audit_smiles_keys.tsv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["metric", "value"])
+        w.writerow(["distinct_qids", len(all_qids)])
+        w.writerow(["distinct_inchikeys", len(smiles)])
+        w.writerow(["empty_smiles_iks", empty_smiles_iks])
+        w.writerow(["invalid_smiles_iks", invalid_smiles_iks])
+        w.writerow(["multi_ik_qids", multi_ik_qids])
+        w.writerow(["extra_ik_slots", extra_ik_slots])
+        w.writerow(["multi_qid_iks", multi_qid_iks])
+        w.writerow(["extra_qid_slots", extra_qid_slots])
 
     with (PROC / "audit_title_test.tsv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")

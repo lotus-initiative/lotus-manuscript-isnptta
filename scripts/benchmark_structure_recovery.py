@@ -110,9 +110,16 @@ def query_opsin(name: str) -> list[str]:
 def query_cir(name: str) -> list[str]:
     url = f"https://cactus.nci.nih.gov/chemical/structure/{urllib.parse.quote(name)}/stdinchikey"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=8) as r:
-        txt = r.read().decode().strip().replace("InChIKey=", "")
-        return [line.strip() for line in txt.splitlines() if line.strip()]
+    try:
+        with urllib.request.urlopen(req, timeout=8) as r:
+            txt = r.read().decode().strip().replace("InChIKey=", "")
+            return [line.strip() for line in txt.splitlines() if line.strip()]
+    except urllib.error.HTTPError as exc:
+        # NCI/CADD CIR returns HTTP 500 ("Page not found (500)") for unresolved trivial NP names,
+        # unlike HTTP 502/503/504 proxy or server outages.
+        if exc.code == 500:
+            return []
+        raise
 
 
 def query_chembl(name: str) -> list[str]:

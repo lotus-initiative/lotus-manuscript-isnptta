@@ -38,3 +38,23 @@ def test_exact_hit_implies_planar_hit():
     for r in _read("structure_recovery_benchmark.tsv"):
         for t in TOOLS:
             assert int(r[f"{t}_exact"]) <= int(r[f"{t}_planar"]), (r["name"], t)
+
+
+def test_cir_http_500_counts_as_miss_not_transport_error(monkeypatch):
+    import io
+    import urllib.error
+
+    import benchmark_structure_recovery as bench
+
+    def fake_urlopen_500(req, timeout=8):
+        raise urllib.error.HTTPError(req.full_url, 500, "Page not found (500)", {}, io.BytesIO(b"Page not found"))
+
+    def fake_urlopen_503(req, timeout=8):
+        raise urllib.error.HTTPError(req.full_url, 503, "Service Unavailable", {}, io.BytesIO(b""))
+
+    monkeypatch.setattr(bench.time, "sleep", lambda _secs: None)
+    monkeypatch.setattr(bench.urllib.request, "urlopen", fake_urlopen_500)
+    assert bench.run_query(bench.query_cir, "Stachyline B", attempts=2) == ([], False)
+
+    monkeypatch.setattr(bench.urllib.request, "urlopen", fake_urlopen_503)
+    assert bench.run_query(bench.query_cir, "Stachyline B", attempts=2) == ([], True)

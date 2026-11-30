@@ -431,6 +431,109 @@ def summarise_additional_exports() -> None:
             """
         )
 
+        con.execute(
+            f"""
+            COPY (
+              WITH taxon_kg AS (
+                SELECT qid, coalesce(nullif(kg, ''), '') AS kg FROM tc
+              ),
+              matched AS (
+                SELECT f.taxon_qid, d.ord, d.cid, d.kg_grp,
+                       row_number() OVER (PARTITION BY f.taxon_qid ORDER BY d.ord DESC) AS rn
+                FROM (SELECT DISTINCT taxon_qid FROM f) f
+                JOIN lin ON f.taxon_qid = lin.qid
+                LEFT JOIN taxon_kg tk ON f.taxon_qid = tk.qid
+                JOIN clade_defs d ON lin.anc = d.anc AND coalesce(tk.kg, '') = d.allow_kg
+              ),
+              assigned AS (
+                SELECT taxon_qid, ord, cid, kg_grp FROM matched WHERE rn = 1
+              ),
+              tk AS (
+                SELECT qid, string_agg(DISTINCT kg, '|') AS kgs FROM tc GROUP BY 1
+              ),
+              taxon_grp AS (
+                SELECT f.taxon_qid,
+                       a.cid,
+                       (a.cid IS NOT NULL) AS in_tree,
+                       CASE
+                         WHEN a.kg_grp IS NOT NULL THEN a.kg_grp
+                         WHEN tk.kgs LIKE '%Plantae%'
+                           AND NOT EXISTS (
+                             SELECT 1 FROM lin
+                             WHERE lin.qid = f.taxon_qid
+                               AND lin.anc IN ('Chlorophyta', 'Rhodophyta', 'Phaeophyceae', 'Bacillariophyta', 'Dinophyceae')
+                           ) THEN 'Plantae'
+                         WHEN tk.kgs LIKE '%Fungi%' THEN 'Fungi'
+                         WHEN tk.kgs LIKE '%Animalia%' THEN 'Animalia'
+                         WHEN EXISTS (
+                           SELECT 1 FROM unnest(string_split(coalesce(tk.kgs, ''), '|')) t(k)
+                           WHERE t.k IN ('Bacillati', 'Pseudomonadati', 'Methanobacteriati', 'Thermotogati', 'Thermoproteati')
+                         ) THEN 'Bacteria & Archaea'
+                         WHEN tk.kgs LIKE '%Chromista%'
+                           OR tk.kgs LIKE '%Protista%'
+                           OR tk.kgs LIKE '%Protozoa%'
+                           OR EXISTS (
+                             SELECT 1 FROM lin
+                             WHERE lin.qid = f.taxon_qid
+                               AND lin.anc IN ('Chlorophyta', 'Rhodophyta', 'Phaeophyceae', 'Bacillariophyta', 'Dinophyceae')
+                           ) THEN 'Algae & Protists'
+                         ELSE 'Unclassified'
+                       END AS kg_group
+                FROM (SELECT DISTINCT taxon_qid FROM f) f
+                LEFT JOIN assigned a ON f.taxon_qid = a.taxon_qid
+                LEFT JOIN tk ON f.taxon_qid = tk.qid
+              ),
+              by_kg AS (
+                SELECT CASE t.kg_group
+                         WHEN 'Plantae' THEN 1
+                         WHEN 'Fungi' THEN 2
+                         WHEN 'Animalia' THEN 3
+                         WHEN 'Bacteria & Archaea' THEN 4
+                         WHEN 'Algae & Protists' THEN 5
+                         ELSE 6
+                       END AS ord,
+                       t.kg_group AS kingdom_group,
+                       count(DISTINCT t.cid) AS tree_clades,
+                       count(DISTINCT f.taxon_qid) FILTER (WHERE t.in_tree) AS tree_taxa,
+                       count(DISTINCT f.taxon_qid) AS total_taxa,
+                       count(DISTINCT f.compound_qid) FILTER (WHERE t.in_tree) AS tree_compounds,
+                       count(DISTINCT f.compound_qid) AS total_compounds,
+                       count(DISTINCT substr(f.compound_inchikey, 1, 14)) FILTER (WHERE t.in_tree) AS tree_connectivities,
+                       count(DISTINCT substr(f.compound_inchikey, 1, 14)) AS total_connectivities,
+                       count(DISTINCT f.compound_qid || '|' || f.taxon_qid) FILTER (WHERE t.in_tree) AS tree_pairs,
+                       count(DISTINCT f.compound_qid || '|' || f.taxon_qid) AS total_pairs
+                FROM taxon_grp t
+                JOIN f ON t.taxon_qid = f.taxon_qid
+                GROUP BY 2
+              ),
+              tot AS (
+                SELECT 99 AS ord,
+                       'TOTAL' AS kingdom_group,
+                       count(DISTINCT t.cid) AS tree_clades,
+                       count(DISTINCT f.taxon_qid) FILTER (WHERE t.in_tree) AS tree_taxa,
+                       count(DISTINCT f.taxon_qid) AS total_taxa,
+                       count(DISTINCT f.compound_qid) FILTER (WHERE t.in_tree) AS tree_compounds,
+                       count(DISTINCT f.compound_qid) AS total_compounds,
+                       count(DISTINCT substr(f.compound_inchikey, 1, 14)) FILTER (WHERE t.in_tree) AS tree_connectivities,
+                       count(DISTINCT substr(f.compound_inchikey, 1, 14)) AS total_connectivities,
+                       count(DISTINCT f.compound_qid || '|' || f.taxon_qid) FILTER (WHERE t.in_tree) AS tree_pairs,
+                       count(DISTINCT f.compound_qid || '|' || f.taxon_qid) AS total_pairs
+                FROM taxon_grp t
+                JOIN f ON t.taxon_qid = f.taxon_qid
+              )
+              SELECT kingdom_group, tree_clades, tree_taxa, total_taxa,
+                     tree_compounds, total_compounds, tree_connectivities, total_connectivities,
+                     tree_pairs, total_pairs
+              FROM (
+                SELECT * FROM by_kg
+                UNION ALL
+                SELECT * FROM tot
+              ) combined
+              ORDER BY ord
+            ) TO '{PROC_DIR / "tree_kingdom_summary.tsv"}' (DELIMITER '\t', HEADER)
+            """
+        )
+
     con.close()
     print("[duckdb] Wrote stereoisomer, kingdom-year, and tree-of-life summaries")
 
@@ -475,13 +578,37 @@ def build_si_2027_example(out_path: pathlib.Path | None = None) -> pathlib.Path:
                 by_key[k] = row
 
     ordered_keys = list(article_status.keys())
-    header = ["compound_number", "name", "smiles", "organism", "status", "doi"]
+    header = [
+        "compound_number",
+        "name",
+        "smiles",
+        "organism",
+        "status",
+        "evidence",
+        "host",
+        "voucher_or_strain",
+        "part",
+        "doi",
+    ]
     out_rows = ["\t".join(header)]
     for idx, k in enumerate(ordered_keys, start=1):
         row = by_key[k]
         cqid = row["compound_qid"]
         out_rows.append(
-            "\t".join([str(idx), labels.get(cqid, cqid), row["isomeric_smiles"], row["taxon_name"], article_status[k], row["doi"].lower()])
+            "\t".join(
+                [
+                    str(idx),
+                    labels.get(cqid, cqid),
+                    row["isomeric_smiles"],
+                    row["taxon_name"],
+                    article_status[k],
+                    "",
+                    "",
+                    "",
+                    "",
+                    row["doi"].lower(),
+                ]
+            )
         )
 
     out_path.write_text("\n".join(out_rows) + "\n", encoding="utf-8")

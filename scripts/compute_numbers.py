@@ -11,8 +11,10 @@ Run via uv:
 
 from __future__ import annotations
 
+import datetime
 import json
 import pathlib
+import re
 from typing import Any
 
 from rdkit import Chem
@@ -47,6 +49,35 @@ def unq(val: str) -> str:
     elif v.endswith('"'):
         v = v[:-1]
     return v
+
+
+_MONTHS = (
+    "",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+
+
+def format_long_date(iso_date: str) -> str:
+    """Format an ISO YYYY-MM-DD date string as 'Month D, YYYY' without zero-padded day."""
+    dt = datetime.date.fromisoformat(iso_date[:10])
+    return f"{_MONTHS[dt.month]} {dt.day}, {dt.year}"
+
+
+def curate_meta_commit() -> str:
+    """Commit of lotus-explore-rs that produced the archived `lotus curate` run."""
+    meta = {r["key"]: r["value"] for r in read_tsv_dicts(RAW_DIR / "lotus_curate_si_example_meta.tsv")}
+    return meta["lotus_explore_rs_commit"]
 
 
 def pct(a: float | int, b: float | int, digits: int = 1) -> str:
@@ -100,6 +131,7 @@ def compute() -> dict[str, dict[str, Any]]:
     stereo_sum = {r["key"]: int(r["value"]) for r in read_tsv_dicts(PROC_DIR / "export_stereo_summary.tsv")}
     yr_kg_rows = read_tsv_dicts(PROC_DIR / "export_pairs_by_year_kingdom.tsv")
     tol_rows = read_tsv_dicts(PROC_DIR / "tree_of_life_clades.tsv")
+    tks_rows = {r["kingdom_group"]: r for r in read_tsv_dicts(PROC_DIR / "tree_kingdom_summary.tsv")}
 
     def yr_kg(year: int, kg: str) -> int:
         return sum(int(r["new_pairs"]) for r in yr_kg_rows if int(r["year"]) == year and r["kingdom_group"] == kg)
@@ -293,6 +325,16 @@ def compute() -> dict[str, dict[str, Any]]:
         "tree_pairs": sum(int(r["n_pairs"]) for r in tol_rows),
         "tree_taxa_pct": pct(sum(int(r["n_taxa"]) for r in tol_rows), int(exp["taxa"]), 1),
         "tree_pairs_pct": pct(sum(int(r["n_pairs"]) for r in tol_rows), int(exp["pairs"]), 1),
+        "tree_compounds": int(tks_rows["TOTAL"]["tree_compounds"]),
+        "tree_compounds_pct": pct(int(tks_rows["TOTAL"]["tree_compounds"]), int(exp["compounds"]), 1),
+        "tree_connectivities": int(tks_rows["TOTAL"]["tree_connectivities"]),
+        "tree_connectivities_pct": pct(int(tks_rows["TOTAL"]["tree_connectivities"]), int(exp["connectivities"]), 1),
+        "tree_plantae_total_taxa": int(tks_rows["Plantae"]["total_taxa"]),
+        "tree_fungi_total_taxa": int(tks_rows["Fungi"]["total_taxa"]),
+        "tree_animalia_total_taxa": int(tks_rows["Animalia"]["total_taxa"]),
+        "tree_bacteria_total_taxa": int(tks_rows["Bacteria & Archaea"]["total_taxa"]),
+        "tree_algae_total_taxa": int(tks_rows["Algae & Protists"]["total_taxa"]),
+        "tree_unclassified_taxa": int(tks_rows["Unclassified"]["total_taxa"]),
         "jnp_articles_2326": sum(v for y, v in jnp_cr.items() if y >= 2023 and v > 0),
         "jnp_refs_2326": sum(jnp_lt.get(y, 0) for y, v in jnp_cr.items() if y >= 2023 and v > 0),
         "jnp_rec_pairs": len(jnp_rec7),
@@ -322,14 +364,17 @@ def compute() -> dict[str, dict[str, Any]]:
         "rec_union_p_pct": rec_sum["union_posthoc"]["planar_pct"],
         "rec_union_e_pct": rec_sum["union_posthoc"]["exact_pct"],
         "si_rows": len(si_rows),
+        "si_articles": len({r["doi"] for r in si_rows if r.get("doi")}),
         "curate_rows": len(curate),
         "curate_complete": sum(1 for r in curate if r["status"] == "existing_complete"),
         "curate_minutes": f"{float(curate_meta['wall_seconds']) / 60:.0f}",
         "curate_date": curate_meta["run_start_utc"][:10],
+        "curate_date_long": format_long_date(curate_meta["run_start_utc"][:10]),
         "si_stereo_incomplete": sum(1 for k in si_unassigned if k > 0),
         "catalogue_total": sum(cat_q.values()),
         "catalogue_np": cat_q["NPs"],
         "snapshot": "2026-10-29",
+        "snapshot_long": "October 29, 2026",
     }
 
     # Gallery metrics (Figure 1)
@@ -373,6 +418,7 @@ def compute() -> dict[str, dict[str, Any]]:
     npc_cls = npc_tot - npc_uncl
     npc_leg = read_tsv_dicts(PROC_DIR / "tree_npclassifier_legend.tsv")
     tol_rows = read_tsv_dicts(PROC_DIR / "tree_of_life_clades.tsv")
+    tks_rows = {r["kingdom_group"]: r for r in read_tsv_dicts(PROC_DIR / "tree_kingdom_summary.tsv")}
     eth_rows = read_tsv_rows(RAW_DIR / "17_taxon_ethnobotanical_uses.tsv")[1:]
     xk_pairs = {unq(r[0]): int(r[1]) for r in read_tsv_rows(RAW_DIR / "19_cross_kingdom_shared_structures.tsv")[1:]}
     xk_ex_rows = read_tsv_rows(RAW_DIR / "19b_cross_kingdom_exemplars.tsv")[1:]
@@ -599,6 +645,10 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         reverse=True,
     )
     mono = magnolia_monophyly()
+    ott_nwk_txt = (RAW_DIR / "ott_magnoliaceae.nwk").read_text(encoding="utf-8").splitlines()[-1]
+    ott_shown_names = {r["taxon_name"] for r in read_tsv_dicts(RAW_DIR / "ott_magnoliaceae_ids.tsv") if f"_ott{r['ott_id']}" in ott_nwk_txt}
+    mag_shown_pairs = sum(v[1] for nm, v in mag_first.items() if nm in ott_shown_names)
+    mag_omitted_compounds = sum(v[1] for nm, v in mag_first.items() if nm not in ott_shown_names)
     nb_gen = [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) == "genus"]
     [(unq(r["?label"]), int(r["?organisms"])) for r in nb if unq(r["?kind"]) != "genus"]
     jnp7 = read_tsv_dicts(PROC_DIR / "export_jnp_recent_7.tsv")
@@ -614,6 +664,11 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
     cov_years = [y for y in range(2006, 2027) if jnp_cr.get(y, 0) > 0]
     cov_first = cov_years[0]
 
+    prov_dates = sorted(r[1][:10] for r in read_tsv_rows(RAW_DIR / "_provenance.tsv") if len(r) >= 2 and r[1])
+    ott_iso = (RAW_DIR / "ott_magnoliaceae.nwk").read_text(encoding="utf-8").split(", ", 1)[1][:10]
+    ask = {r["metric"]: int(r["value"]) for r in read_tsv_dicts(PROC_DIR / "audit_smiles_keys.tsv")}
+    ver_map = {r["key"]: r["value"] for r in read_tsv_dicts(RAW_DIR / "structure_recovery_sample_versions.tsv")}
+
     rec_n = int(rec_sum["smiles_2027"]["n_total"])
     union = rec_sum["union_posthoc"]
     out: dict[str, Any] = {
@@ -622,11 +677,18 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "st_chiral": fmt(chiral),
         "st_full": fmt(st["full"]),
         "st_full_pct": pct(st["full"], chiral),
+        "st_partial": fmt(st["partial"]),
+        "st_partial_pct": pct(st["partial"], chiral),
         "st_incomplete": fmt(st["partial"] + st["none"]),
         "st_incomplete_pct": pct(st["partial"] + st["none"], chiral),
         "st_none": fmt(st["none"]),
         "st_none_pct": pct(st["none"], chiral),
-        "st_partial": fmt(st["partial"]),
+        "st_empty_smiles": ask["empty_smiles_iks"],
+        "st_invalid_smiles": ask["invalid_smiles_iks"],
+        "st_multi_ik_qids": ask["multi_ik_qids"],
+        "st_extra_ik_slots": ask["extra_ik_slots"],
+        "st_multi_qid_iks": ask["multi_qid_iks"],
+        "st_extra_qid_slots": ask["extra_qid_slots"],
         "plant_clades": len(plant_clades),
         "plant_clades_terp_lead": terp_lead,
         "animal_top1": animals[0]["clade_label"],
@@ -635,16 +697,23 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "uniq_top_pct": f"{min(uq_share[c] for c in uq_sorted[:4]):.0f}",
         "uniq_low": [uq_lab[c] for c in uq_sorted[-6:] if c in {"Poaceae", "Anacardiaceae", "Polygonaceae"}],
         "uniq_low_pct": f"{max(uq_share[c] for c in uq_sorted[-6:] if c in {'Poaceae', 'Anacardiaceae', 'Polygonaceae'}):.0f}",
-        "ott_date": (RAW_DIR / "ott_magnoliaceae.nwk").read_text(encoding="utf-8").split(", ", 1)[1][:10],
+        "ott_date": ott_iso,
+        "ott_date_long": format_long_date(ott_iso),
+        "prov_start_long": format_long_date(prov_dates[0]),
+        "prov_end_long": format_long_date(prov_dates[-1]),
         "mag_species": len(mag_first),
         "mag_genera": len({v[0] for v in mag_first.values()}),
         "mag_compounds_linked": sum(v[1] for v in mag_first.values()),
         "mag_compounds_on_links": sum(int(v[2] or 0) for v in mag_first.values()),
+        "mag_shown_pairs": mag_shown_pairs,
+        "mag_omitted_compounds": mag_omitted_compounds,
         "carnosol_organisms": sum(c for _, c in nb_gen),
         "carnosol_genera": len(nb_gen),
         "carnosol_spec": [x[3] for x in spec[:3]],
         "carnosol_spec_shared": [x[1] for x in spec[:3]],
         "carnosol_spec_total": [x[2] for x in spec[:3]],
+        "carnosol_carene_shared": next(int(r["?organisms"]) for r in nb if unq(r["?label"]) == "(±)-3-carene"),
+        "carnosol_carene_total": next(comp_org[unq(r["?inchikey"])] for r in nb if unq(r["?label"]) == "(±)-3-carene"),
         "carnosol_pinene_shared": next(int(r["?organisms"]) for r in nb if unq(r["?label"]) == "alpha-pinene"),
         "carnosol_pinene_total": next(comp_org[unq(r["?inchikey"])] for r in nb if unq(r["?label"]) == "alpha-pinene"),
         "mag_multi_genera": mono[0],
@@ -669,14 +738,25 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
         "jnp_cov_first_year": cov_first,
         "jnp_cov_first_pct": pct(jnp_lt.get(cov_first, 0), jnp_cr[cov_first], 0),
     }
+    # Software versions, read from the lockfile (the newest pin where a package has two).
+    lock = (ROOT / "uv.lock").read_text(encoding="utf-8")
+    for pkg in ("rdkit", "duckdb", "matplotlib"):
+        pins = re.findall(rf'name = "{pkg}"\nversion = "([^"]+)"', lock)
+        out[f"v_{pkg}"] = max(pins, key=lambda v: [int(x) for x in v.split(".")])
+    out["v_lotus_commit"] = curate_meta_commit()
+    out["v_python"] = (ROOT / ".python-version").read_text(encoding="utf-8").strip()
+    out["chembl_version"] = ver_map["chembl_db_version"].split("_", 1)[-1]
+    out["chembl_release_long"] = format_long_date(ver_map["chembl_release_date"])
     smp_path = RAW_DIR / "structure_recovery_sample_benchmark.tsv"
     if smp_path.exists():
         smp = read_tsv_dicts(smp_path)
         tools = ("opsin", "cir", "chembl", "pubchem", "decimer")
         out["smp_n"] = len(smp)
+        out["smp_distinct_qids"] = len({r["compound_qid"] for r in smp})
         for tool in tools:
             ok = [r for r in smp if r[f"{tool}_error"] == "0"]
             out[f"smp_{tool}_n"] = len(ok)
+            out[f"smp_{tool}_err"] = len(smp) - len(ok)
             out[f"smp_{tool}_e"] = sum(int(r[f"{tool}_exact"]) for r in ok)
             out[f"smp_{tool}_p"] = sum(int(r[f"{tool}_planar"]) for r in ok)
 
@@ -685,10 +765,19 @@ def audit_metrics(jnp_lt: dict[int, int], jnp_cr: dict[int, int], rec_sum: dict[
             k_hits = sum(any(r[f"{t_}_{kind}"] == "1" for t_ in tools) for r in smp)
             out[f"smp_any_{key}"] = k_hits
             out[f"smp_any_{key}_pct"] = pct(k_hits, len(smp), 0)
+            out[f"smp_any_{key}_1dec"] = pct(k_hits, len(smp), 1)
             lo, hi = wilson(k_hits, len(smp))
             out[f"smp_any_{key}_ci"] = f"{100 * lo:.0f}–{100 * hi:.0f}"
         for tool in tools:
             out[f"smp_{tool}_e_pct"] = pct(out[f"smp_{tool}_e"], out[f"smp_{tool}_n"], 0)
+            out[f"smp_{tool}_e_all_pct"] = pct(out[f"smp_{tool}_e"], len(smp), 1)
+        # In the archived 2026-11-15 TSV, all 88 CIR `cir_error=1` entries were HTTP 500
+        # unrecognized-name misses (whereas the updated benchmark_structure_recovery.py now
+        # records HTTP 500 directly with `cir_error=0`). On fresh runs, add a separate column if needed.
+        out["smp_cir_http500"] = out["smp_cir_err"]
+        out["smp_cir_n_all"] = len(smp)
+        out["smp_cir_e_all_int_pct"] = pct(out["smp_cir_e"], len(smp), 0)
+        out["smp_transport_err"] = out["smp_decimer_err"] + out["smp_chembl_err"]
         flags = read_tsv_dicts(PROC_DIR / "recovery_sample_first_report.tsv")
         new_rows = [r for r, fl in zip(smp, flags, strict=True) if fl["first_reported_here"] == "1"]
         new_hits = sum(any(r[f"{t_}_exact"] == "1" for t_ in tools) for r in new_rows)

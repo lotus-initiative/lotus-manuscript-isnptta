@@ -23,6 +23,7 @@ LOTUS_SKIP_TOOLS=vale,typos,languagetool to skip one deliberately.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import pathlib
@@ -40,11 +41,10 @@ from metrics import fmt, g, n, pct, s  # noqa: E402
 PROSE_FILES = [
     ROOT / "manuscript.qmd",
     ROOT / "si" / "supporting_information.qmd",
-    ROOT / "si" / "editorial_addendum_proposal.md",
 ]
 
 MAX_BODY_SENTENCE_WORDS = 85
-MAX_ABSTRACT_WORDS = 205
+MAX_ABSTRACT_WORDS = 200
 
 # Known wrong/hallucinated OBO CURIEs or disambiguation QIDs caught during live OLS4/Wikidata verification
 BANNED_IDENTIFIERS: dict[str, str] = {
@@ -108,7 +108,7 @@ def missing_tool(name: str, hint: str) -> int:
 
 def render_prose_line(line: str) -> str:
     """Convert a raw Quarto/LaTeX markdown line into clean rendered English prose."""
-    if line.startswith((":::", "\\includegraphics", "\\newpage", "\\clearpage", "![](", "| :---")):
+    if line.startswith((":::", "\\includegraphics", "\\newpage", "\\clearpage", "\\begin{", "\\end{", "\\centering", "![](", "| :---")):
         return ""
     # Replace `{python} ...` with actual evaluated metric values
     out = re.sub(
@@ -133,6 +133,7 @@ def render_prose_line(line: str) -> str:
     out = re.sub(r"`([^`]+)`", _clean_code_span, out)
     # Convert LaTeX macros to plain text
     out = re.sub(r"\\textbf\{\[TODO:[^\}]*\]\}", "", out)
+    out = re.sub(r"\\href\{[^}]*\}\{([^}]*)\}", r"\1", out)
     out = re.sub(r"\\textbf\{([^}]*)\}", r"\1", out)
     out = re.sub(r"\\emph\{([^}]*)\}", r"\1", out)
     out = re.sub(r"\\url\{([^}]*)\}", "the web portal", out)
@@ -403,9 +404,9 @@ def check_no_em_dashes() -> int:
     """Ensure no Unicode em dashes (U+2014) or inline LaTeX triple-dashes (---) exist in prose, docs, or figure scripts."""
     scan_paths = [
         ROOT / "manuscript.qmd",
-        ROOT / "README.md",
-        ROOT / "PROPOSAL.md",
+        ROOT / "cover_letter.md",
         ROOT / "email_to_editor.md",
+        ROOT / "README.md",
         *sorted((ROOT / "si").glob("*.qmd")),
         *sorted((ROOT / "si").glob("*.md")),
         *sorted((ROOT / "scripts").glob("*.py")),
@@ -486,7 +487,56 @@ def check_identifier_integrity() -> int:
     return issues
 
 
-def main() -> int:
+def check_find_replace_artifacts() -> int:
+    """Catch accidental global find-and-replace strings such as `commonsed` or `commonsing`."""
+    artifact_re = re.compile(r"\bcommons(?:ed|ing|er|ers)\b", re.IGNORECASE)
+    scan_paths = [
+        ROOT / "manuscript.qmd",
+        ROOT / "cover_letter.md",
+        ROOT / "README.md",
+        *sorted((ROOT / "si").glob("*.qmd")),
+        *sorted((ROOT / "si").glob("*.md")),
+    ]
+    issues = 0
+    for path in scan_paths:
+        if not path.exists():
+            continue
+        rel = path.relative_to(ROOT)
+        for lno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            for match in artifact_re.finditer(line):
+                issues += 1
+                print(f"  [Artifact:ERROR] {rel}:{lno} contains find-and-replace artifact `{match.group(0)}`")
+    if issues == 0:
+        print(f"  OK (0 find-and-replace artifacts across {len(scan_paths)} prose and doc files)")
+    return issues
+
+
+def check_todos_absent() -> int:
+    """Optional pre-submission check (`--no-todos`): fail if any `[TODO` marker remains."""
+    scan_paths = [
+        ROOT / "manuscript.qmd",
+        ROOT / "cover_letter.md",
+        *sorted((ROOT / "si").glob("*.qmd")),
+    ]
+    issues = 0
+    for path in scan_paths:
+        if not path.exists():
+            continue
+        rel = path.relative_to(ROOT)
+        for lno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if "[TODO" in line:
+                issues += 1
+                print(f"  [TODO:ERROR] {rel}:{lno}: {line.strip()[:80]}")
+    if issues == 0:
+        print("  OK (0 [TODO] markers remaining)")
+    return issues
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Language, citation, and identifier checks for the manuscript.")
+    parser.add_argument("--no-todos", action="store_true", help="Fail if any [TODO marker remains in prose or cover letter.")
+    args = parser.parse_args(argv)
+
     print("=== 1. Vale (ACS Style Guide + proselint + write-good) ===")
     vale_issues = run_vale()
     if vale_issues == 0:
@@ -517,7 +567,10 @@ def main() -> int:
     print("=== 8. Ontology CURIE & Wikidata QID Integrity ===")
     id_issues = check_identifier_integrity()
 
-    print("=== 9. Inline Python Metric Expressions ===")
+    print("=== 9. Find-and-Replace Artifact Guardrail ===")
+    artifact_issues = check_find_replace_artifacts()
+
+    print("=== 10. Inline Python Metric Expressions ===")
     for path in PROSE_FILES:
         extract_rendered_lines(path)
     for expr, err in sorted(INLINE_ERRORS):
@@ -526,7 +579,24 @@ def main() -> int:
         print("  OK (all inline expressions evaluate)")
     inline_issues = len(INLINE_ERRORS)
 
-    total = inline_issues + vale_issues + typos_issues + lt_issues + bib_issues + len_issues + dash_issues + abs_issues + id_issues
+    todo_issues = 0
+    if args.no_todos:
+        print("=== 11. Pre-Submission [TODO] Marker Check ===")
+        todo_issues = check_todos_absent()
+
+    total = (
+        inline_issues
+        + vale_issues
+        + typos_issues
+        + lt_issues
+        + bib_issues
+        + len_issues
+        + dash_issues
+        + abs_issues
+        + id_issues
+        + artifact_issues
+        + todo_issues
+    )
     if total > 0:
         print(f"\nFound {total} language/grammar/style/bibliography/identifier issue(s).")
         return 1

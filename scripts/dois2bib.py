@@ -32,6 +32,16 @@ KEY_OVERRIDES = {
     "CmaraLeret2026": "CamaraLeret2026",
 }
 
+YEAR_OVERRIDES = {
+    "10.1093/nar/gkae1059": ("2025", "Jan"),
+    "10.1093/nar/gkae1063": ("2025", "Jan"),
+    "10.1093/nar/gkae1093": ("2025", "Jan"),
+}
+
+ADDRESS_OVERRIDES = {
+    "10.1145/3132847.3132921": "New York, NY",
+}
+
 GREEK_MAP = {
     "α": "{$\\alpha$}",
     "β": "{$\\beta$}",
@@ -72,6 +82,9 @@ PROTECTED_TITLE_TERMS = [
 
 ITALIC_TITLE_TERMS = [
     "Journal of Natural Products",
+    "Rosmarinus officinalis",
+    "Salvia officinalis",
+    "Taxomyces andreanae",
     "Swertia chirayita",
     "Hypericum elodeoides",
     "Cortinarius subtortus",
@@ -80,6 +93,52 @@ ITALIC_TITLE_TERMS = [
     "Mitragyna speciosa",
     "Heteromurus nitidus",
 ]
+
+CASSI_JOURNALS = {
+    "ACM Transactions on the Web": "ACM Trans. Web",
+    "ACS Central Science": "ACS Cent. Sci.",
+    "Agricultural and Biological Chemistry": "Agric. Biol. Chem.",
+    "Angewandte Chemie International Edition": "Angew. Chem., Int. Ed.",
+    "Bioorganic Chemistry": "Bioorg. Chem.",
+    "Briefings in Bioinformatics": "Briefings Bioinf.",
+    "Communications of the ACM": "Commun. ACM",
+    "Computing in Science & Engineering": "Comput. Sci. Eng.",
+    "Current Opinion in Biotechnology": "Curr. Opin. Biotechnol.",
+    "Current Opinion in Chemical Biology": "Curr. Opin. Chem. Biol.",
+    "Current Research in Food Science": "Curr. Res. Food Sci.",
+    "Data Science Journal": "Data Sci. J.",
+    "Frontiers in Plant Science": "Front. Plant Sci.",
+    "Journal of Agricultural and Food Chemistry": "J. Agric. Food Chem.",
+    "Journal of Chemical Information and Computer Sciences": "J. Chem. Inf. Comput. Sci.",
+    "Journal of Chemical Information and Modeling": "J. Chem. Inf. Model.",
+    "Journal of Cheminformatics": "J. Cheminf.",
+    "Journal of Medicinal Chemistry": "J. Med. Chem.",
+    "Journal of Natural Products": "J. Nat. Prod.",
+    "Journal of Web Semantics": "Web Semant.",
+    "Microbiology Resource Announcements": "Microbiol. Resour. Announc.",
+    "Natural Product Reports": "Nat. Prod. Rep.",
+    "Nature Biotechnology": "Nat. Biotechnol.",
+    "Nature Communications": "Nat. Commun.",
+    "Nature New Biology": "Nat. New Biol.",
+    "Nature Reviews Drug Discovery": "Nat. Rev. Drug Discovery",
+    "Nucleic Acids Research": "Nucleic Acids Res.",
+    "PLOS Computational Biology": "PLoS Comput. Biol.",
+    "Proceedings of the National Academy of Sciences": "Proc. Natl. Acad. Sci. U. S. A.",
+    "Quantitative Science Studies": "Quant. Sci. Stud.",
+    "Scientific Data": "Sci. Data",
+    "The Journal of Organic Chemistry": "J. Org. Chem.",
+    "Zeitschrift für Lebensmittel-Untersuchung und -Forschung": "Z. Lebensm.-Unters.-Forsch.",
+}
+
+
+def normalize_journal_field(bib: str) -> str:
+    """Standardize BibTeX journal names to ACS CASSI abbreviations."""
+    m = re.search(r"(journal\s*=\s*\{)(.*?)(\})", bib, flags=re.S)
+    if not m:
+        return bib
+    full = " ".join(m.group(2).split())
+    abbr = CASSI_JOURNALS.get(full, full)
+    return bib[: m.start()] + m.group(1) + abbr + m.group(3) + bib[m.end() :]
 
 
 def ascii_alnum(text: str) -> str:
@@ -108,6 +167,14 @@ def format_title_field(bib: str) -> str:
         if f"{{{term}}}" not in title:
             title = re.sub(rf"(?<!\{{)\b{re.escape(term)}\b(?!\}})", f"{{{term}}}", title)
     return bib[: m.start()] + prefix + title + suffix + bib[m.end() :]
+
+
+def apply_address_override(bib: str, doi: str) -> str:
+    """Inject a missing publisher city for conference proceedings DOIs."""
+    addr = ADDRESS_OVERRIDES.get(doi)
+    if addr is None or re.search(r"\baddress\s*=", bib, flags=re.IGNORECASE):
+        return bib
+    return re.sub(r"(\s*\})\s*$", f", address={{{addr}}}\\1", bib)
 
 
 def main() -> None:
@@ -149,6 +216,12 @@ def main() -> None:
             for greek, tex in GREEK_MAP.items():
                 bib = bib.replace(greek, tex)
             bib = format_title_field(bib)
+            bib = normalize_journal_field(bib)
+            if doi in YEAR_OVERRIDES:
+                yr, mo = YEAR_OVERRIDES[doi]
+                bib = re.sub(r"year\s*=\s*\{[^}]+\}", f"year={{{yr}}}", bib)
+                bib = re.sub(r"month\s*=\s*[A-Za-z0-9{}]+", f"month={mo}", bib)
+            bib = apply_address_override(bib, doi)
             entries.append(bib)
             key_rows.append(f"{doi}\t{new_key}")
 
